@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap');
+
+:root {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  color: #3a2318;
+  background: #c9b990;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #c9b990; }
+canvas { display: block; position: fixed !important; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: inherit; }
+
+.ui-shell { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.brand-card, .guide-card, .status-ribbon, .landmark-card { pointer-events: auto; }
+
+.brand-card {
+  position: absolute; top: 24px; left: 26px; display: flex; gap: 12px; align-items: center;
+  padding: 10px 16px 10px 10px; background: #f4ead4; border: 1px solid #a98a5f;
+  box-shadow: 0 8px 24px rgba(76, 47, 24, .2), inset 0 0 18px rgba(157, 119, 71, .08);
+  transform: rotate(-1deg); clip-path: polygon(0 3%, 98% 0, 100% 94%, 2% 100%);
+}
+.brand-card::after, .guide-card::after { content: ""; position: absolute; inset: 0; opacity: .1; pointer-events: none; background-image: repeating-linear-gradient(16deg, transparent 0 6px, #775b38 7px 8px); }
+.brand-card span:last-child { display: grid; }
+.brand-card strong { font-size: 17px; letter-spacing: .04em; }
+.brand-card small { color: #785b3e; font-size: 11px; letter-spacing: .15em; }
+.brand-stamp { display: grid; place-items: center; width: 38px; height: 38px; color: #f7ead1; background: #a93b2f; border: 2px solid #862b23; border-radius: 50%; font: 700 13px Georgia; transform: rotate(7deg); }
+
+.guide-card {
+  position: absolute; top: 110px; left: 28px; width: min(310px, calc(100vw - 56px));
+  padding: 28px 26px 24px; background: #efe0c4; border: 1px solid #af8e62;
+  box-shadow: 0 16px 36px rgba(64, 39, 20, .22); transform: rotate(.5deg);
+  clip-path: polygon(1% 0, 99% 2%, 100% 97%, 3% 100%, 0 48%);
+  transition: width .25s ease;
+}
+.guide-card.is-collapsed { width: 68px; height: 45px; padding: 0; background: transparent; border: 0; box-shadow: none; clip-path: none; }
+.fold-tab { position: absolute; top: 10px; right: 12px; border: 0; color: #6d5135; background: transparent; cursor: pointer; font-size: 12px; z-index: 2; }
+.guide-card h1 { margin: 7px 0 14px; font-size: 28px; line-height: 1.35; color: #5a2d22; }
+.guide-card p { margin: 0; font-size: 13px; line-height: 1.85; color: #6b5038; }
+.eyebrow { color: #a13c30 !important; font-size: 10px !important; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.legend { display: flex; gap: 14px; margin-top: 18px; padding-top: 13px; border-top: 1px dashed #b79b73; color: #72563d; font-size: 11px; }
+.dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; box-shadow: 0 1px 0 #fff7; }
+.dot-red { background: #a93b2f; } .dot-teal { background: #3e746f; }
+
+.status-ribbon {
+  position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%) rotate(-.3deg);
+  width: min(680px, calc(100vw - 40px)); min-height: 68px; display: grid;
+  grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 10px 18px 13px 12px;
+  background: #f3e6cd; border: 1px solid #ac8b61; box-shadow: 0 12px 28px rgba(60, 38, 21, .25);
+  clip-path: polygon(0 6%, 98% 0, 100% 93%, 2% 100%);
+}
+.location-pin { display: grid; place-items: center; width: 42px; height: 42px; background: #a93b2f; color: #f8ead0; border-radius: 50% 50% 50% 10%; transform: rotate(-45deg); font-weight: 700; }
+.location-pin::first-letter { transform: rotate(45deg); }
+.status-ribbon div:nth-child(2) { display: grid; gap: 2px; }
+.status-ribbon small { color: #8a6544; font-size: 10px; letter-spacing: .1em; }
+.status-ribbon strong { font-size: 14px; }
+.distance { display: grid; text-align: right; line-height: 1; }
+.distance b { color: #a13c30; font-size: 22px; }
+.distance span { font-size: 9px; color: #87684a; }
+.progress { position: absolute; left: 62px; right: 20px; bottom: 7px; height: 3px; overflow: hidden; background: #cbb995; }
+.progress i { display: block; height: 100%; background: #a93b2f; transition: width .3s ease; }
+
+.corner-note { position: absolute; right: 24px; top: 26px; display: flex; gap: 6px; }
+.corner-note span { padding: 7px 10px; color: #6b4d33; background: #eee0c4cc; border: 1px solid #b79a70; font-size: 10px; transform: rotate(1deg); }
+
+.landmark-card {
+  position: absolute; top: 50%; right: 30px; transform: translateY(-50%) rotate(.4deg);
+  width: min(430px, calc(100vw - 60px)); max-height: min(84vh, 760px); overflow: auto;
+  padding: 30px 28px 24px; background: #f1e4ca;
+  border: 1px solid #a9855a; box-shadow: 0 20px 45px rgba(61, 34, 18, .32);
+  clip-path: polygon(2% 0, 100% 2%, 98% 98%, 0 96%);
+}
+.landmark-card h2 { margin: 8px 0 12px; font-size: 28px; color: #7a2825; }
+.landmark-card > p:not(.eyebrow):not(.source-note) { font-size: 13px; line-height: 1.9; color: #5f4732; }
+.landmark-lead { margin-bottom: 15px; }
+.landmark-copy { clear: both; display: grid; gap: 12px; padding: 12px 0 4px; border-top: 1px dashed #b99a72; }
+.landmark-copy section { padding-left: 12px; border-left: 3px solid #b64a3c; }
+.landmark-copy h3 { margin: 0 0 4px; color: #7a2825; font-size: 13px; letter-spacing: .08em; }
+.landmark-copy p { margin: 0; color: #624a34; font-size: 11px; line-height: 1.8; }
+.close-card { position: absolute; right: 14px; top: 10px; border: 0; background: transparent; color: #7d5d3f; font-size: 25px; cursor: pointer; }
+.postmark { float: right; display: grid; place-items: center; width: 88px; height: 88px; color: #a13c30; border: 3px double #a13c30; border-radius: 50%; text-align: center; font: 9px/1.2 Georgia; transform: rotate(8deg); opacity: .82; }
+.postmark b { font-size: 20px; }
+.landmark-card dl { clear: both; border-top: 1px dashed #b99a72; padding-top: 8px; }
+.landmark-card dl div { display: grid; grid-template-columns: 76px 1fr; gap: 9px; padding: 6px 0; font-size: 11px; }
+.landmark-card dt { color: #9b3c30; } .landmark-card dd { margin: 0; color: #624a34; }
+.source-note { padding: 9px 10px; background: #ded0b4; color: #735b42; font-size: 10px; line-height: 1.6; }
+
+@media (max-width: 720px) {
+  .guide-card { top: 92px; width: 235px; padding: 22px 20px; }
+  .guide-card h1 { font-size: 21px; }
+  .guide-card p { line-height: 1.65; }
+  .corner-note { display: none; }
+  .landmark-card { right: 16px; left: 16px; width: auto; top: auto; bottom: 105px; transform: rotate(.3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

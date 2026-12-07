@@ -1,0 +1,76 @@
+# Development log
+
+## 2026-12-07 — Phase 0 start
+
+- Confirmed empty Git repository; Node 22.20.0, npm 10.9.3, Git 2.39.5.
+- Installed Papercraft 0.7.0 from `xikhar/papercraft` commit `30e9aaf` after the initial network operation exceeded the command observation window.
+- Verified installed `SKILL.md` and `paperkit-3d.js` checksums against the Git checkout.
+- Read the skill, README, required 3D/structure/material/character/process references, public exports, `popup-3d` harness, and capture workflow.
+- Decision: preserve the upstream harness and runtime libraries; write an original Beijing scene without the countryside example.
+- Initialized the React 19, TypeScript 5.9, Vite 7, Three.js 0.187, Vitest 4, and ESLint 9 toolchain with pinned versions.
+- Built an original Beijing test card with printed terrain, a layered Temple of Heaven, a multi-card traveler, click/WASD movement, proximity hysteresis, landmark detail UI, and paper-specific lighting/material treatment.
+- Verified the production scene in a real browser: click movement updates the paper ruler, approach unfolds the landmark in stages, clicking the open landmark presents its card, and leaving refolds it.
+- Corrected a rear-layer overlap in the traveler and made keyboard-only distance/status updates independent from click destinations.
+- `npm run typecheck`, `npm run test` (4 tests), `npm run lint`, and `npm run build` all pass.
+- Known follow-ups: the main production chunk is about 1.08 MB minified (311 kB gzip), so later phases should split the Three.js scene; `npm audit` currently reports 10 transitive dependency findings and should be reviewed without applying a forced major-version rewrite.
+
+## 2026-12-07 — folded landmark cover and richer interpretation
+
+- Added a subject-specific reverse V-fold folio around the Temple of Heaven. It stands closed while dormant, rotates flat first on approach, then reveals the existing platform and three staged temple folds; departure plays the exact reverse sequence.
+- Expanded the landmark card with architectural form, timber-column symbolism, a concise historical timeline, and a clearer explanation of the paper mechanism.
+- Browser-verified the closed folio, approach transition, settled landmark, scrollable interpretation card, and reverse departure sequence; no new console warnings or errors were emitted.
+
+## 2026-12-07 — pop-up book mechanism correction
+
+- Replaced the upright V-fold screen with a physical two-sheet pop-up book: a static lower page, a top cover lying flat over the compressed landmark, and a far-edge book-spine hinge that opens to a broad display angle.
+- The Temple of Heaven now remains folded between the sheets until the cover has opened, then rises from the lower page; departure compresses the landmark before closing the cover.
+- Added a laminated spine tall enough to contain the compressed platform stack. Browser review confirmed that the closed red cover hides the inner landmark, the mid-rise exposes the flat inner page first, and the settled cover rests behind rather than intersecting the temple; no console warnings or errors were emitted.
+
+## 2026-12-07 — compressed-layer containment and walking recovery
+
+- An intermediate book-edge clipping approach prevented nested tiers from escaping the cover, but was rejected because it only hid geometry rather than modelling a physical fold.
+- Removed the permanent circular collision zone around the landmark, inset click destinations by the traveler's foot radius, and added a no-progress timeout that cancels unreachable click navigation instead of leaving the traveler walking in place.
+
+## 2026-12-07 — physical Temple of Heaven insert
+
+- Removed the clipping planes, delayed visibility, and nested volumetric prism stack from the landmark mechanism.
+- Rebuilt the Temple of Heaven as a real pop-up insert: a folding stone plinth, two printed architectural silhouette cards, and a slotted half-cross support. Every component exists from the first frame, lies physically flat between the lower page and raised cover when closed, and rises only through its hinge motion on approach.
+- Browser-verified a clean closed cover with no temple fragments outside the folio, the fully erected architectural card and support after approach, successful arrival beside the landmark, and a clean console.
+
+## 2026-12-07 — volumetric landmark restored at the spine
+
+- Replaced the front-page silhouette insert with three linked ten-sided folded volumes, each carrying its own red hall wall and teal pyramidal roof. The opened landmark is once again a three-dimensional tiered building rather than a standee.
+- Moved the shared building crease to the rear of the lower page beside the red cover. A forward-folding custom hinge turns the tiers' standing height into depth inside the book, keeping every physical panel under the closed cover without visibility or clipping tricks.
+- Browser-verified both the clean closed cover and the settled three-dimensional landmark beside the red spine; proximity arrival and the surrounding page remain unobstructed.
+
+## 2026-12-07 — one-time historical construction event
+
+- Removed the book cover and reversible landmark folding lifecycle. The circular stone foundation is now a permanent part of the map, with three physical folded-volume construction bundles already lying on the site.
+- Added three articulated historical builder dolls. On the first approach they walk in from separate directions while the lower hall, middle hall, upper roof, and named signpost rise in a staged eight-second hinge sequence.
+- The completed Temple of Heaven and its `祈年殿` sign remain erected after the traveler leaves. Completion is persisted in local storage, so later visits and reloads keep the landmark in the world; distance is represented only by the existing depth-of-field blur.
+- Updated the guide, status messages, and landmark structure description to match the construction interaction.
+
+## 2026-12-07 — roadside block-drop construction
+
+- Moved the Temple of Heaven plaza farther to the left of the vermilion road and relocated nearby shrubs and a stone lantern so the road remains visually and physically clear.
+- Removed the rectangular raised platform entirely. The initial landmark site is now defined only by the concentric rings printed directly on the ground.
+- Replaced the builder choreography with three complete volumetric paper tiers descending from above the camera in sequence. Each tier accelerates downward, makes a short damped paper bounce on contact, and remains stacked; the named sign unfolds after the final tier lands.
+- Browser-verified the empty circular site, sequential completion, final roadside composition, and persisted completed state after reload.
+
+## 2026-12-07 — tighter plaza and falling sign
+
+- Tightened the printed plaza rings to the temple footprint so their outer edge remains visibly separate from the vermilion road; moved the sign closer to the landmark side of that gap.
+- Shortened the three tier drops from roughly six seconds to under five seconds while preserving their order and damped contact bounce.
+- Replaced the sign's hinge-rise ending with an upright sign descending from above, briefly overshooting below its ground position and settling as though inserted into the paper terrain.
+## 2026-12-07 — landmark and scenery scale pass
+
+- Reduced the complete Temple of Heaven construction to 78% while preserving the three-tier proportions and drop animation, leaving a clear printed-ring margin around the roof.
+- Reduced trees, shrubs/hay-like ground pieces, and stone lanterns to 78% so the traveller remains the stable scale reference and paths feel less crowded.
+- Kept the printed foundation rings and hero unchanged.
+
+## 2026-12-07 — earlier build trigger and true scenery scaling
+
+- Expanded the one-time construction trigger from 12 to 18 paper units so fast travel starts the sequence before the hero reaches the foundation rings.
+- Reduced the environment baseline from 78% to 62% and removed the duplicated per-tree outline scaling that had made larger variants appear almost unchanged.
+- Extended the approach progress range and updated the guide copy to describe the earlier trigger.
+
