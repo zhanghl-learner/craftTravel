@@ -58,9 +58,8 @@
 - Impact: Current applicability is unknown.
 - Current action: Do not claim they remain without a fresh audit; no dependency changes in this task.
 
-## ISSUE-010 — Documentation drift remains possible outside allowed files
+## ISSUE-010 — Documentation drift
 
-- Status: Open
-- Evidence: `README.md` still uses earlier unfold wording.
-- Impact: Readers may confuse historical reveal language with current construction behavior.
-- Current action: Recorded only because CT-P0-CLOSEOUT-001 does not authorize README edits.
+- Status: Resolved
+- Resolution: Resolved by `CT-P0-CLOSEOUT-002` on 2026-12-08.
+- Evidence: README, product design, roadmap, test plan, and city development guide now distinguish the current one-time construction from historical folding prototypes and pending long-term reveal language.

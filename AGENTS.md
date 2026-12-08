@@ -55,4 +55,6 @@ After completing work:
 5. Update `.ai/HANDOFF.md` with Git state, changed files, tests, runtime verification, and pending decisions.
 6. Update `.ai/TASK.md` with the final task status.
 
+In `.ai/HANDOFF.md`, record the task starting baseline and delivery state instead of a self-referential “current HEAD.” Determine the live repository HEAD with `git log -1` or the remote repository.
+
 The `.ai/` directory is the concise AI collaboration context. Formal product, art, and historical development records remain in `docs/`.

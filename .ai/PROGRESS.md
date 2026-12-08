@@ -1,7 +1,9 @@
 # Engineering progress
 
 Updated: 2026-12-08
-Baseline: `main` at `714f82c384933334eb6cda8949b1a92c5817b324`
+Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
+CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
+CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
 
 ## Implemented
 
@@ -36,6 +38,21 @@ Observed on 2026-12-08:
 - `npm run build`: passed; 38 modules transformed in 882 ms.
 - Main JavaScript output: 1,085.87 kB minified / 313.09 kB gzip; Vite emitted a non-blocking chunk-size warning.
 - Browser interaction/visual regression: not performed because this task changed documentation and AI context only.
+
+## Context consistency patch — CT-P0-CLOSEOUT-002
+
+- Reconciled README and formal Phase 0 documentation with the current one-time construction lifecycle and persistent built state.
+- Corrected HANDOFF Git semantics to record task starting baseline and delivery state.
+- Changed no runtime behavior; Phase 1 remains not started.
+
+Observed on 2026-12-08:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; one test file and four tests.
+- `npm run lint`: passed.
+- `npm run build`: passed; 38 modules transformed in 873 ms.
+- Main JavaScript output: 1,085.87 kB minified / 313.09 kB gzip; Vite emitted its existing non-blocking chunk-size warning.
+- Browser interaction/visual regression: not performed because this was a documentation/context-only task.
 
 ## Not implemented
 

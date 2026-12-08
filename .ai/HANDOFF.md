@@ -1,32 +1,30 @@
 # Latest Handoff
 
 - Updated: 2026-12-08
-- Commit: `714f82c384933334eb6cda8949b1a92c5817b324` (working tree contains the uncommitted closeout documentation)
+- Task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
 - Branch: `main`
-- Task: `CT-P0-CLOSEOUT-001`
+- Delivery state: Committed and pushed to `origin/main`
+- Task: `CT-P0-CLOSEOUT-002`
 - Status: Completed
+
+The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
 ## What changed
 
-Established the concise `.ai/` collaboration context, reconciled approved documentation with the current Temple construction behavior, and added the AI collaboration workflow to `AGENTS.md`. No business source or runtime behavior changed.
+Reconciled README and formal Phase 0 documentation with the current one-time Temple construction behavior, corrected handoff Git semantics, and resolved the tracked documentation drift. No runtime behavior changed.
 
 ## Files changed
 
 - `AGENTS.md`
-- `.ai/ARCHITECTURE.md`
-- `.ai/CONTEXT.md`
-- `.ai/DECISIONS.md`
-- `.ai/DISCUSSIONS.md`
-- `.ai/HANDOFF.md`
-- `.ai/ISSUES.md`
-- `.ai/PROGRESS.md`
-- `.ai/ROADMAP.md`
-- `.ai/TASK.md`
-- `docs/ARCHITECTURE.md`
+- `README.md`
 - `docs/CITY_DEVELOPMENT_GUIDE.md`
 - `docs/PRODUCT_DESIGN.md`
 - `docs/ROADMAP.md`
 - `docs/TEST_PLAN.md`
+- `.ai/HANDOFF.md`
+- `.ai/ISSUES.md`
+- `.ai/PROGRESS.md`
+- `.ai/TASK.md`
 
 ## Tests executed
 
@@ -37,24 +35,28 @@ Established the concise `.ai/` collaboration context, reconciled approved docume
 
 ## Test results
 
-All commands passed on 2026-12-08. Vitest reported one test file and four passing tests. Vite produced a 1,085.87 kB minified / 313.09 kB gzip main JavaScript chunk and emitted its non-blocking chunk-size warning.
+All commands passed on 2026-12-08. Vitest reported one test file and four passing tests. Vite produced a 1,085.87 kB minified / 313.09 kB gzip main JavaScript chunk and emitted its existing non-blocking chunk-size warning.
 
 ## Runtime / browser verification
 
-Not performed; this task does not change business behavior.
+Not performed — documentation/context-only task.
 
-## Known issues
+## Business source
 
-See `.ai/ISSUES.md`.
+Not modified.
+
+## Remaining issues
+
+See `.ai/ISSUES.md`; documentation drift tracked by ISSUE-010 is resolved, while the other technical and architecture issues remain open or historical as recorded.
 
 ## Decisions made
 
-No new product or architecture decisions. Existing Phase 0 decisions were normalized from source and history.
+No new product or architecture decision. The current Phase 0 behavior and the pending long-term reveal-language decision were clarified only.
 
 ## Decisions still pending
 
-See `.ai/DISCUSSIONS.md`.
+See `.ai/DISCUSSIONS.md`, especially Landmark Reveal Language and Unified Landmark Lifecycle.
 
 ## Recommended next ChatGPT action
 
-Review the normalized closeout context and approve or revise the pending product/architecture discussions. Do not start Phase 1 until that sign-off and a separately approved implementation task exist.
+ChatGPT performs P0 acceptance review. If accepted, begin product/architecture discussion for P1 Landmark Reveal Language + Unified Landmark Lifecycle. Do not start Phase 1 implementation.

@@ -1,45 +1,49 @@
 # Current Codex task
 
-- Task ID: `CT-P0-CLOSEOUT-001`
-- Name: Phase 0 context closeout
+- Task ID: `CT-P0-CLOSEOUT-002`
+- Name: Phase 0 context consistency patch
 - Status: Completed
-- Baseline branch: `main`
-- Baseline commit: `714f82c384933334eb6cda8949b1a92c5817b324`
+- Task starting branch: `main`
+- Task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
 
 ## Scope
 
-- Establish `.ai/` as the concise ChatGPT/Codex collaboration context.
-- Reconcile documentation with the current one-time Temple construction lifecycle.
-- Record current facts, historical decisions, known issues, and pending discussions.
-- Add the AI collaboration workflow to `AGENTS.md`.
-- Run typecheck, tests, lint, and production build.
+- Reconcile the user-facing and formal Phase 0 documents with the current one-time Temple construction behavior.
+- Correct the handoff Git semantics and remove stale uncommitted-worktree claims.
+- Preserve fold/pop-up reveal as design history and a pending long-term product choice.
+- Record actual verification and resolve the tracked documentation-drift issue.
 
 ## Allowed changes
 
 - `AGENTS.md`
-- `.ai/*`
-- Existing `docs/` files only where needed to correct factual drift
+- `README.md`
+- `docs/PRODUCT_DESIGN.md`
+- `docs/ROADMAP.md`
+- `docs/TEST_PLAN.md`
+- `docs/CITY_DEVELOPMENT_GUIDE.md`
+- `.ai/HANDOFF.md`
+- `.ai/PROGRESS.md`
+- `.ai/TASK.md`
+- `.ai/ISSUES.md`
 
 ## Forbidden changes
 
-- Business code, tests, dependencies, build configuration, and visual behavior
-- Phase 1 implementation
-- Major product or architecture decisions
-- Remote push or history rewrite
+- Business source, tests, dependencies, build configuration, and runtime behavior
+- Landmark animation, movement, persistence, proximity logic, or scene structure
+- Phase 1 implementation or unapproved product/architecture decisions
 
-## Acceptance criteria
+## Verification
 
-- All nine required `.ai` files exist and agree with source facts.
-- Current construction, persistence, movement, and event architecture are documented.
-- Historical fold/book mechanisms are not presented as current behavior.
-- Current prototype choices are not presented as permanent product architecture.
-- Required verification is executed and recorded.
-- Final Git diff contains only approved documentation/context files.
+- `npm run typecheck`: passed.
+- `npm run test`: passed; one test file and four tests.
+- `npm run lint`: passed.
+- `npm run build`: passed; 38 modules transformed in 873 ms.
+- Browser/visual regression: not performed; documentation/context-only task.
 
 ## Completion summary
 
-- Added and reconciled the nine required `.ai/` context files.
-- Updated approved documentation to match the current one-time Temple construction behavior.
-- Added the ChatGPT/Codex collaboration workflow to `AGENTS.md`.
-- Verified typecheck, four unit tests, lint, and production build successfully on 2026-12-08.
-- Did not modify business source, tests, dependencies, build configuration, or runtime behavior.
+- README and formal documents now describe one-time construction and persistent built state as the current Phase 0 behavior.
+- Historical folding mechanisms remain documented without being presented as the current implementation.
+- Falling construction remains a Phase 0 instance rather than a universal future rule.
+- HANDOFF now uses task starting baseline and delivery state instead of a self-referential current HEAD.
+- No business source, tests, dependencies, or build configuration changed. Phase 1 remains not started.
