@@ -31,5 +31,28 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 - Do not claim a test or visual check passed unless it was executed.
 - Capture settled, mid-rise, close, and walking frames after meaningful visual changes.
-- Phase 0 is complete only when click movement, keyboard movement, proximity unfolding, landmark click card, build, typecheck, unit tests, and a browser preview have all been verified.
+- Phase 0 is complete only when click movement, keyboard movement, one-time landmark construction, landmark click card, persistence, build, typecheck, unit tests, and a browser preview have all been verified.
 - Current status is tracked in `docs/ROADMAP.md` and `docs/DEV_LOG.md`.
+
+## AI collaboration workflow
+
+ChatGPT owns product direction, architecture discussion, creative and interaction design, roadmap planning, acceptance criteria, and Codex task design. Codex owns approved implementation, debugging, verification, Git operations, and repository context maintenance. Product or architecture decisions that exceed an approved task must be recorded for discussion rather than implemented implicitly.
+
+Before starting work:
+
+1. Read `AGENTS.md`.
+2. Read `.ai/HANDOFF.md`.
+3. Read `.ai/TASK.md`.
+4. Read `.ai/PROGRESS.md` and `.ai/ISSUES.md` when current state matters.
+5. Read only the additional `.ai/`, `docs/`, and source files relevant to the task. Do not re-read the entire repository by default.
+
+After completing work:
+
+1. Run the verification required by the task and record only observed results.
+2. Update `.ai/PROGRESS.md` if project state changed.
+3. Update `.ai/DECISIONS.md` only for confirmed decisions; put proposals in `.ai/DISCUSSIONS.md`.
+4. Update `.ai/ISSUES.md` for new risks or technical debt.
+5. Update `.ai/HANDOFF.md` with Git state, changed files, tests, runtime verification, and pending decisions.
+6. Update `.ai/TASK.md` with the final task status.
+
+The `.ai/` directory is the concise AI collaboration context. Formal product, art, and historical development records remain in `docs/`.

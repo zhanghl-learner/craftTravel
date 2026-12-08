@@ -1,0 +1,101 @@
+# Confirmed decisions
+
+## DEC-001 — React/scene event boundary
+
+- Status: Confirmed
+- Date: 2026-12-08 (normalized from Phase 0 implementation)
+- Context: React owns UI while Three.js/Papercraft owns realtime rendering.
+- Decision: Communicate through DOM `crafttravel:*` CustomEvents; keep React out of the render loop. Treat `window.__craftTravel` as debug/inspection only.
+- Reason: Preserves separation between UI state and realtime rendering.
+- Consequences: Event contracts need stable names and payloads.
+- Source: `docs/ARCHITECTURE.md`, `src/app/App.tsx`, `src/papercraft/scene.js`.
+
+## DEC-002 — Preserve the Papercraft upstream boundary
+
+- Status: Confirmed
+- Date: 2026-12-07
+- Context: CraftTravel vendors Papercraft runtime plumbing and harness.
+- Decision: Keep `src/papercraft/harness.js` and `src/vendor/papercraft/lib/` upstream-aligned; put CraftTravel behavior in owned modules.
+- Reason: Reduce divergence and preserve a clear third-party boundary.
+- Consequences: Runtime changes require explicit architecture review.
+- Source: `AGENTS.md`, `THIRD_PARTY_NOTICES.md`, `docs/DEV_LOG.md`.
+
+## DEC-003 — Do not reuse countryside example content
+
+- Status: Confirmed
+- Date: 2026-12-07
+- Context: Papercraft examples demonstrate technique, not CraftTravel content.
+- Decision: CraftTravel's Beijing scene, silhouettes, prints, palette, UI, and character are original.
+- Reason: Preserve subject specificity and avoid example-scene leakage.
+- Consequences: Each city needs original art direction and assets.
+- Source: `AGENTS.md`, `THIRD_PARTY_NOTICES.md`, `docs/DEV_LOG.md`.
+
+## DEC-004 — Phase 0 is a Beijing local test card
+
+- Status: Confirmed
+- Date: 2026-12-07
+- Context: Phase 0 validates the core material and interaction loop.
+- Decision: Use an artistic Beijing local scene, not a nationwide or administrative map.
+- Reason: Bound Phase 0 to a testable vertical slice.
+- Consequences: It must not be presented as real GIS or navigation.
+- Source: `README.md`, `docs/PRODUCT_DESIGN.md`, `src/app/App.tsx`.
+
+## DEC-005 — Separate geographic and artistic coordinates
+
+- Status: Confirmed principle
+- Date: 2026-12-07
+- Context: Future map locations and city-scene layouts serve different purposes.
+- Decision: Keep longitude/latitude distinct from local artistic scene coordinates.
+- Reason: Real geography cannot directly define stylized paper composition.
+- Consequences: A future projection and mapping boundary is required.
+- Source: `AGENTS.md`, `docs/CITY_DEVELOPMENT_GUIDE.md`.
+
+## DEC-006 — Future cities are data-driven
+
+- Status: Confirmed principle
+- Date: 2026-12-07
+- Context: City expansion must not add city-specific branches to core logic.
+- Decision: Stable city/landmark IDs and independently loadable city content will drive future expansion.
+- Reason: Avoid copying the Phase 0 monolith per city.
+- Consequences: Final schema/runtime APIs remain to be designed.
+- Source: `AGENTS.md`, `docs/CITY_DEVELOPMENT_GUIDE.md`.
+
+## DEC-007 — Phase 0 uses one-time historical construction
+
+- Status: Confirmed current implementation; not a long-term universal rule
+- Date: 2026-12-07
+- Context: Reversible fold/book/insert mechanisms were explored and superseded.
+- Decision: The current Temple uses `UNBUILT → BUILDING → BUILT` with falling paper volumes and sign insertion.
+- Reason: Historical rationale not fully documented; `DEV_LOG.md` records the implementation sequence and visual revisions.
+- Consequences: Generic proximity semantics no longer describe the Temple lifecycle.
+- Source: `docs/DEV_LOG.md`, `src/papercraft/scene.js`.
+
+## DEC-008 — Completed Temple remains built
+
+- Status: Confirmed current implementation
+- Date: 2026-12-07
+- Context: The construction event represents a first discovery.
+- Decision: Leaving the area does not remove or refold the Temple.
+- Reason: Historical rationale not fully documented.
+- Consequences: Distance affects framing/blur, not durable discovery.
+- Source: `docs/DEV_LOG.md`, `src/papercraft/scene.js`.
+
+## DEC-009 — Phase 0 built state uses localStorage
+
+- Status: Confirmed prototype decision
+- Date: 2026-12-07
+- Context: Reloads should retain the completed Temple.
+- Decision: Store `built` under `crafttravel:temple-built-v11`.
+- Reason: Minimal persistence suitable for Phase 0.
+- Consequences: Versioning, migration, discovery schema, and multi-device behavior are unresolved.
+- Source: `src/app/App.tsx`, `src/papercraft/scene.js`.
+
+## DEC-010 — Click travel is direct steering
+
+- Status: Confirmed current implementation
+- Date: 2026-12-07
+- Context: Phase 0 only needs local test-card movement.
+- Decision: Raycast to the ground, clamp the destination, and steer directly toward it.
+- Reason: Historical rationale not fully documented.
+- Consequences: This is not route planning and cannot guarantee navigation around complex blockers.
+- Source: `src/papercraft/scene.js`.
