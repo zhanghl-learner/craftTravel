@@ -5,14 +5,13 @@
 - Status: Open
 - Evidence: `src/papercraft/scene.js` owns art, layout, traveler, movement, construction, persistence, events, and debug state.
 - Impact: It is a Phase 0 prototype monolith and cannot be copied safely for many cities.
-- Current action: Document only; no refactor in CT-P0-CLOSEOUT-001.
+- Current action: `CT-P1-LIFECYCLE-001` extracts lifecycle semantics only; broader scene decomposition remains pending.
 
 ## ISSUE-002 — Proximity and construction lifecycles are semantically detached
 
-- Status: Open
-- Evidence: `src/travel/proximity.ts` models reversible fold/open states while the Temple uses one-time `UNBUILT / BUILDING / BUILT` state in `scene.js`.
-- Impact: Future landmark APIs could expose contradictory state.
-- Current action: Await DISC-002.
+- Status: Mitigated by `CT-P1-LIFECYCLE-001`
+- Evidence: `src/landmarks/lifecycle.ts` now separates durable Discovery, Presence, and Reveal; the Temple uses that lifecycle as its semantic source of truth. The legacy proximity utility remains for generic hysteresis/status compatibility.
+- Remaining impact: Other landmarks and a future streaming/runtime layer do not yet exist, so the abstraction has only one scene integration.
 
 ## ISSUE-003 — City data is not extracted
 
@@ -41,15 +40,15 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: Four Vitest tests cover only the proximity utility.
-- Impact: Construction, persistence, movement, events, UI, browser flows, and visual output lack automated regression coverage.
+- Evidence: Eleven Vitest tests cover proximity and pure Landmark lifecycle transitions. Construction timing, localStorage integration, movement, events, UI, and visual output are browser-verified but do not have committed automated regression coverage.
+- Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
 
 - Status: Open; re-verified 2026-12-08
-- Evidence: `npm run build` produced 1,085.87 kB minified / 313.09 kB gzip and emitted Vite's chunk-size warning.
+- Evidence: `npm run build` for `CT-P1-LIFECYCLE-001` produced 1,087.04 kB minified / 313.49 kB gzip and emitted Vite's chunk-size warning.
 - Impact: Future city growth requires code/asset splitting and performance budgets.
-- Current action: Record only in Phase 0; no build-configuration or dependency changes are authorized in this task.
+- Current action: Record only; build-configuration and dependency changes are outside this task.
 
 ## ISSUE-009 — Historical npm audit findings
 

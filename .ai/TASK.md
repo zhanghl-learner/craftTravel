@@ -1,49 +1,54 @@
 # Current Codex task
 
-- Task ID: `CT-P0-CLOSEOUT-002`
-- Name: Phase 0 context consistency patch
+- Task ID: `CT-P1-LIFECYCLE-001`
+- Name: Landmark Reveal + Unified Lifecycle Foundation
 - Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
+- Task starting baseline: `9c095b6862e14f8e6e49eeeb485b85645100fe55`
 
 ## Scope
 
-- Reconcile the user-facing and formal Phase 0 documents with the current one-time Temple construction behavior.
-- Correct the handoff Git semantics and remove stale uncommitted-worktree claims.
-- Preserve fold/pop-up reveal as design history and a pending long-term product choice.
-- Record actual verification and resolve the tracked documentation-drift issue.
+- Add a small, pure, testable Landmark lifecycle core.
+- Separate Discovery, Presence, proximity input, Reveal, and reveal-mechanism identity.
+- Integrate the existing Temple historical-construction visual controller without redesigning it.
+- Preserve the existing localStorage key, React event bridge, landmark card, movement, and legacy debug compatibility.
+- Add lifecycle unit tests and verify first discovery, persistence reload, and leave/revisit in a browser.
 
-## Allowed changes
+## Implemented model
 
-- `AGENTS.md`
-- `README.md`
-- `docs/PRODUCT_DESIGN.md`
-- `docs/ROADMAP.md`
-- `docs/TEST_PLAN.md`
-- `docs/CITY_DEVELOPMENT_GUIDE.md`
-- `.ai/HANDOFF.md`
-- `.ai/PROGRESS.md`
-- `.ai/TASK.md`
-- `.ai/ISSUES.md`
+- Discovery: `UNDISCOVERED | DISCOVERED`
+- Presence: `UNLOADED | PRELOADED | ACTIVE`
+- Reveal: `RESTING | REVEALING | REVEALED`
+- Mechanism vocabulary: `historical-construction | popup-fold | layered-unfold`
+- Implemented visual mechanism: `historical-construction` only
+- Proximity: scene-owned distance/threshold input, not lifecycle state
 
-## Forbidden changes
+## Allowed implementation
 
-- Business source, tests, dependencies, build configuration, and runtime behavior
-- Landmark animation, movement, persistence, proximity logic, or scene structure
-- Phase 1 implementation or unapproved product/architecture decisions
+- A lightweight TypeScript lifecycle module and unit tests
+- Minimal Temple integration in `src/papercraft/scene.js`
+- Debug-surface extension and required `.ai/` context updates
+
+## Explicitly not implemented
+
+- City Runtime, City Data Schema, Scene/Landmark factories, or generalized persistence
+- True asset streaming or unloading
+- New reveal animations
+- Nationwide map, GIS, travel routing, journal, account, or backend
+- Papercraft harness/vendor changes or a large `scene.js` refactor
 
 ## Verification
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; one test file and four tests.
+- `npm run test`: passed; two files and eleven tests.
 - `npm run lint`: passed.
-- `npm run build`: passed; 38 modules transformed in 873 ms.
-- Browser/visual regression: not performed; documentation/context-only task.
+- `npm run build`: passed; 39 modules transformed in 918 ms.
+- Browser scenario A: passed.
+- Browser scenario B: passed.
+- Browser scenario C: passed.
+- Page/console errors: none observed.
+- Mid-rise and settled visual frames: inspected; no regression observed.
 
 ## Completion summary
 
-- README and formal documents now describe one-time construction and persistent built state as the current Phase 0 behavior.
-- Historical folding mechanisms remain documented without being presented as the current implementation.
-- Falling construction remains a Phase 0 instance rather than a universal future rule.
-- HANDOFF now uses task starting baseline and delivery state instead of a self-referential current HEAD.
-- No business source, tests, dependencies, or build configuration changed. Phase 1 remains not started.
+The lifecycle reducer is now the Temple's semantic state source. Its original tier/sign animation, timing, storage key, event bridge, and information-card behavior remain compatible. Discovery persists across reload, leaving, and revisiting. Phase 1 nationwide-map implementation has not started.

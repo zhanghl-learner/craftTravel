@@ -4,6 +4,7 @@ Updated: 2026-12-08
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
+CT-P1-LIFECYCLE-001 task starting baseline: `9c095b6862e14f8e6e49eeeb485b85645100fe55`
 
 ## Implemented
 
@@ -18,14 +19,17 @@ CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66
 - Landmark interpretation card with architecture and history content.
 - DOM CustomEvent bridge between React and scene.
 - Generic proximity hysteresis logic and four Vitest tests.
+- Pure Landmark lifecycle reducer with separate Discovery, Presence, and Reveal state.
+- Hybrid Reveal mechanism identity; Temple integrated as `historical-construction`.
+- Persistent Temple restore mapped to `DISCOVERED + REVEALED` without changing the Phase 0 storage key.
+- Seven Landmark lifecycle unit tests in addition to the four proximity tests.
 
 ## Historically verified
 
 `docs/DEV_LOG.md` records successful typecheck, tests, lint, production build, and browser preview during Phase 0 iterations. It also records visual checks of superseded V-fold, book, insert, and reversible-fold prototypes. Those historical checks are not proof of current runtime behavior unless re-run.
 
-## Not re-verified in current task
+## Not currently verified
 
-- Browser interaction and visual regression: not required for the documentation-only closeout.
 - Runtime FPS, memory, clipping diagnostics, and mobile behavior.
 
 ## Verification for CT-P0-CLOSEOUT-001
@@ -54,6 +58,25 @@ Observed on 2026-12-08:
 - Main JavaScript output: 1,085.87 kB minified / 313.09 kB gzip; Vite emitted its existing non-blocking chunk-size warning.
 - Browser interaction/visual regression: not performed because this was a documentation/context-only task.
 
+## Landmark lifecycle foundation — CT-P1-LIFECYCLE-001
+
+- Added a Three.js/React/persistence-independent lifecycle core.
+- Replaced the Temple's independent construction-state strings with lifecycle-derived compatibility state.
+- Preserved the accepted three-tier and sign falling controller and landmark-card interaction.
+- Extended `window.__craftTravel` with observable Landmark lifecycle state while retaining existing fields.
+
+Observed on 2026-12-08:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; two test files and eleven tests (four proximity, seven lifecycle).
+- `npm run lint`: passed.
+- `npm run build`: passed; 39 modules transformed in 918 ms.
+- Main JavaScript output: 1,087.04 kB minified / 313.49 kB gzip; Vite emitted its existing non-blocking chunk-size warning.
+- Browser first discovery: passed; three tiers descended in order, sign completed last, persistence written, and the landmark card opened.
+- Browser persistence reload: passed; restored `DISCOVERED + REVEALED`, no full reveal replay, landmark card opened.
+- Browser leave/revisit: passed; Discovery remained durable, Temple remained settled, no replay, landmark card opened.
+- Console/page errors: none observed. Mid-rise and settled frames were inspected with no visual regression observed.
+
 ## Not implemented
 
 - Nationwide/provincial map and GIS projection.
@@ -62,10 +85,11 @@ Observed on 2026-12-08:
 - Structured city/landmark data packages and validation.
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
 - Sound system and production persistence schema.
+- True Landmark asset streaming or unloading.
+- Visual controllers for `popup-fold` and `layered-unfold`.
 
 ## Deferred
 
-- Landmark reveal-language decision.
-- Unified landmark lifecycle.
 - Scene decomposition and city-data architecture.
-- Phase 1 planning and implementation.
+- Generalized persistence/discovery schema.
+- Nationwide-map Phase 1 planning and implementation.

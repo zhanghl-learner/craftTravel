@@ -1,15 +1,14 @@
-# Pending discussions
+# Architecture discussions
 
 ## DISC-001 — Long-term landmark reveal language
 
-- Status: Pending
-- Question: Should first discovery use fold reveal, historical construction, or both depending on landmark/city?
-- Constraint: Do not treat the Phase 0 falling construction as universal.
+- Status: Resolved / Confirmed
+- Resolution: Hybrid reveal language; mechanism varies by landmark/city. See DEC-011 and DEC-015.
 
 ## DISC-002 — Unified Landmark Lifecycle
 
-- Status: Pending
-- Question: How should proximity/render state, first construction, durable discovery, revisits, and unloading coexist?
+- Status: Resolved / Confirmed
+- Resolution: Discovery, Presence, proximity input, and Reveal are separate dimensions; Discovery is durable. See DEC-012 through DEC-014.
 
 ## DISC-003 — City data schema
 

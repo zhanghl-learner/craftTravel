@@ -15,7 +15,8 @@ Travel and proximity logic
 - `src/papercraft/harness.js`: upstream-aligned Papercraft 3D harness.
 - `src/vendor/papercraft/lib/`: vendored upstream runtime plumbing.
 - `src/travel/proximity.ts`: deterministic proximity hysteresis state machine independent of rendering.
-- `tests/`: currently contains Vitest coverage for proximity logic.
+- `src/landmarks/lifecycle.ts`: pure Landmark lifecycle state and reducer, independent of rendering, UI, and persistence.
+- `tests/`: Vitest coverage for proximity logic and Landmark lifecycle transitions.
 
 React does not enter the render loop. Production UI listens for `crafttravel:status`, `crafttravel:landmark`, and `crafttravel:close-card`. `window.__craftTravel` is a debug and automated-inspection surface, not the production UI data source.
 
@@ -23,15 +24,25 @@ React does not enter the render loop. Production UI listens for `crafttravel:sta
 
 Pointer input is raycast to a ground plane, clamped into the walk area, stored as a destination, and passed to direct steering. Keyboard movement is provided by the harness. There is no pathfinding, route graph, water avoidance, or general obstacle-routing system.
 
-## Current landmark construction
+## Landmark Runtime foundation
 
-The Temple of Heaven uses `UNBUILT → BUILDING → BUILT` in `scene.js`. At 18 paper units, three complete folded volumes descend in sequence and the sign descends last. The completed landmark remains in the scene.
+```text
+Landmark
+├── Identity
+├── Discovery: UNDISCOVERED | DISCOVERED
+├── Presence: UNLOADED | PRELOADED | ACTIVE
+├── Proximity: distance/threshold input owned by the scene
+└── Reveal: RESTING | REVEALING | REVEALED
+    └── Mechanism identity
+```
 
-This construction lifecycle is separate from the generic `UNLOADED / PRELOADED / FOLDED / UNFOLDING / OPEN / FOLDING` proximity state machine. Their future relationship is unresolved.
+The lifecycle reducer is independent of Three.js, React, and localStorage. Discovery, Presence, proximity input, and Reveal remain separate concepts; proximity does not define visual lifecycle state. Presence is currently a semantic boundary only—the Beijing scene keeps the Temple `ACTIVE` and does not implement asset streaming.
+
+The Temple of Heaven uses the `historical-construction` mechanism. At 18 paper units the scene dispatches the first discovery trigger, then its existing visual controller drops three complete paper volumes and the sign in sequence. Animation elapsed time and status-message stage remain visual-controller details in `scene.js`; lifecycle state is the semantic source of truth. Compatibility debug state maps `RESTING / REVEALING / REVEALED` to `UNBUILT / BUILDING / BUILT`.
 
 ## Persistence
 
-Phase 0 reads and writes `localStorage` key `crafttravel:temple-built-v11`. This is prototype persistence, not a versioned discovery schema.
+The scene adapts `localStorage` key `crafttravel:temple-built-v11` to the lifecycle: `built` restores `DISCOVERED + REVEALED`, and completed first reveal writes the same key. This is prototype persistence, not a versioned discovery schema.
 
 ## Prototype monolith
 
@@ -47,3 +58,5 @@ Confirmed constraints only:
 - City content, model construction, persistence, travel, and UI concerns should become separable modules over time.
 
 JSON versus TypeScript modules, schema validation, City Runtime and factory APIs, map projection, streaming, asset manifests, state management, persistence, and pathfinding remain pending decisions.
+
+`popup-fold` and `layered-unfold` are type-level mechanism vocabulary only; their visual controllers are not implemented.

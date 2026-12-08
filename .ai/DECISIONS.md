@@ -99,3 +99,53 @@
 - Reason: Historical rationale not fully documented.
 - Consequences: This is not route planning and cannot guarantee navigation around complex blockers.
 - Source: `src/papercraft/scene.js`.
+
+## DEC-011 — Hybrid Landmark Reveal Language
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: Discovery needs common product semantics without forcing every culture and landmark into one animation.
+- Decision: Use unified Landmark Discovery with a hybrid reveal vocabulary. `historical-construction`, `popup-fold`, and `layered-unfold` are valid mechanism identities; only the first is implemented today.
+- Reason: Reveal should fit the landmark's cultural, architectural, and visual meaning.
+- Consequences: Mechanism identity is shared, while each implemented visual controller may differ.
+- Source: User + ChatGPT approval in `CT-P1-LIFECYCLE-001`.
+
+## DEC-012 — Separate Discovery, Presence, Proximity, and Reveal
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: The legacy proximity utility mixes fold/open visual stages with distance transitions.
+- Decision: Keep durable Discovery, scene Presence, proximity/trigger input, and visual Reveal as separate dimensions rather than one large enum.
+- Reason: Distance, loading, first discovery, and animation completion have different lifetimes and owners.
+- Consequences: The lifecycle core owns Discovery, Presence, and Reveal; the scene supplies distance and thresholds.
+- Source: User + ChatGPT approval in `CT-P1-LIFECYCLE-001`.
+
+## DEC-013 — First discovery owns the full Reveal event
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: First discovery should remain a meaningful paper-physical event while revisits stay immediate.
+- Decision: An undiscovered resting Landmark enters `REVEALING` on its discovery trigger and becomes `DISCOVERED + REVEALED` only after the full mechanism completes. Restored discoveries start revealed.
+- Reason: Couples durable discovery completion to a successfully completed first reveal without replaying it on every visit.
+- Consequences: Visual controllers report completion to the lifecycle reducer.
+- Source: User + ChatGPT approval in `CT-P1-LIFECYCLE-001`.
+
+## DEC-014 — Landmark Discovery is durable
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: Rendering, distance, unloading, folding, or replay must not erase player history.
+- Decision: No Presence, proximity, or visual change can transition `DISCOVERED` back to `UNDISCOVERED`.
+- Reason: Discovery is player progress, not rendering state.
+- Consequences: Future persistence and journal systems may enrich Discovery but cannot infer it from current visibility.
+- Source: User + ChatGPT approval in `CT-P1-LIFECYCLE-001`.
+
+## DEC-015 — Temple uses historical-construction
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: The Phase 0 Temple visual is accepted and must become the first mechanism instance without redesign.
+- Decision: Identify the Temple as `historical-construction` and adapt its existing tier/sign falling controller to the shared lifecycle.
+- Reason: Preserves the accepted paper visual while establishing a reusable semantic boundary.
+- Consequences: `popup-fold` and `layered-unfold` remain unimplemented future options.
+- Source: User + ChatGPT approval in `CT-P1-LIFECYCLE-001`, `src/papercraft/scene.js`.

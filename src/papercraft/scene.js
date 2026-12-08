@@ -3,6 +3,7 @@
 import * as P2 from 'papercraft/lib/paperkit-2d.js'
 import { hinge, makeCard, prismFold } from 'papercraft/lib/paperkit-3d.js'
 import { createHarness } from './harness.js'
+import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../landmarks/lifecycle.ts'
 import { nextProximityState, proximityProgress } from '../travel/proximity.ts'
 
 const C = {
@@ -13,6 +14,7 @@ const C = {
 }
 
 const TEMPLE = { x: -11.5, z: -13 }
+const TEMPLE_ID = 'temple-of-heaven'
 const HERO_AT = { x: 10, z: 8 }
 const SITE = { signX: TEMPLE.x + 4.1, signZ: TEMPLE.z + 2.2 }
 const BUILD_KEY = 'crafttravel:temple-built-v11'
@@ -28,6 +30,12 @@ const SIGN_DROP = { start: 3.35, duration: 0.72, height: 42 }
 const wasTempleBuilt = (() => {
   try { return localStorage.getItem(BUILD_KEY) === 'built' } catch { return false }
 })()
+let templeLifecycle = createLandmarkLifecycle({
+  landmarkId: TEMPLE_ID,
+  revealMechanism: 'historical-construction',
+  presenceState: 'ACTIVE',
+  discovered: wasTempleBuilt,
+})
 const H = createHarness({
   ground: C.ground,
   stock: C.page,
@@ -242,7 +250,7 @@ function buildTemple() {
   sign.groundY = sign.group.position.y
   landmarkHandles.push(...tierHandles, sign)
 
-  for (const handle of landmarkHandles) handle.group.traverse((object) => { object.userData.landmarkId = 'temple-of-heaven' })
+  for (const handle of landmarkHandles) handle.group.traverse((object) => { object.userData.landmarkId = TEMPLE_ID })
   H.spots.temple = [TEMPLE.x, TEMPLE.z]
   return { tierHandles, sign }
 }
@@ -330,12 +338,17 @@ let proximityState = 'UNLOADED'
 let destination = null
 let lastStatusAt = -1
 let lastReportedDistance = Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z)
-let constructionState = wasTempleBuilt ? 'BUILT' : 'UNBUILT'
 let constructionElapsed = wasTempleBuilt ? 8 : 0
 let constructionMessageStage = -1
 let blockedFor = 0
 let lastHeroX = HERO_AT.x
 let lastHeroZ = HERO_AT.z
+
+function legacyConstructionState() {
+  if (templeLifecycle.revealState === 'REVEALING') return 'BUILDING'
+  if (templeLifecycle.revealState === 'REVEALED') return 'BUILT'
+  return 'UNBUILT'
+}
 
 function emitStatus(mode, distance, hint) {
   const now = performance.now()
@@ -377,7 +390,9 @@ function updateTempleDrop() {
 }
 
 function beginConstruction(distance) {
-  constructionState = 'BUILDING'
+  const nextLifecycle = reduceLandmarkLifecycle(templeLifecycle, { type: 'DISCOVERY_TRIGGERED' })
+  if (nextLifecycle === templeLifecycle) return
+  templeLifecycle = nextLifecycle
   constructionElapsed = 0
   constructionMessageStage = 0
   emitStatus('ARRIVING', distance, '第一层纸构件正从上方落向地基圆环')
@@ -391,9 +406,9 @@ H.onStep((_time, dt) => {
   const distance = Math.hypot(dx, dz)
   proximityState = nextProximityState(proximityState, distance)
 
-  if (constructionState === 'UNBUILT' && distance <= CONSTRUCTION_TRIGGER_RADIUS) beginConstruction(distance)
+  if (templeLifecycle.revealState === 'RESTING' && distance <= CONSTRUCTION_TRIGGER_RADIUS) beginConstruction(distance)
 
-  if (constructionState === 'BUILDING') {
+  if (templeLifecycle.revealState === 'REVEALING') {
     constructionElapsed += dt
     updateTempleDrop()
     const nextStage = constructionElapsed >= 4.25 ? 4 : constructionElapsed >= 3.3 ? 3 : constructionElapsed >= 2.2 ? 2 : constructionElapsed >= 1.15 ? 1 : 0
@@ -409,7 +424,7 @@ H.onStep((_time, dt) => {
       emitStatus('ARRIVING', distance, hints[nextStage])
     }
     if (constructionElapsed >= 4.85) {
-      constructionState = 'BUILT'
+      templeLifecycle = reduceLandmarkLifecycle(templeLifecycle, { type: 'REVEAL_COMPLETED' })
       try { localStorage.setItem(BUILD_KEY, 'built') } catch { /* storage can be unavailable */ }
       emitStatus('EXPLORING', distance, '祈年殿营建完成，可点击建筑查看介绍')
     }
@@ -433,6 +448,7 @@ H.onStep((_time, dt) => {
       emitStatus('IDLE', distance, '已停在最近可达位置，点击其他纸面继续旅行')
     } else {
       api.steer(mx, mz)
+      const constructionState = legacyConstructionState()
       const hint = constructionState === 'BUILDING'
         ? '沿朱砂纸路靠近施工中的祈年殿'
         : constructionState === 'BUILT'
@@ -440,7 +456,8 @@ H.onStep((_time, dt) => {
           : distance < CONSTRUCTION_TRIGGER_RADIUS + 1 ? '已进入营建范围，第一层构件即将落下…' : '沿朱砂纸路前往道路左侧的天坛地基'
       emitStatus('WALKING', distance, hint)
     }
-  } else if (constructionState !== 'BUILDING' && Math.abs(distance - lastReportedDistance) > 0.35) {
+  } else if (templeLifecycle.revealState !== 'REVEALING' && Math.abs(distance - lastReportedDistance) > 0.35) {
+    const constructionState = legacyConstructionState()
     const hint = constructionState === 'BUILT'
       ? (distance < 13 ? '祈年殿就在前方，可点击建筑查看介绍' : '已建成的祈年殿会一直留在地图上')
       : (distance < CONSTRUCTION_TRIGGER_RADIUS + 1 ? '已接近营建范围，三层构件即将依次落下' : '点击纸质地面，前往道路左侧的天坛地基')
@@ -451,7 +468,6 @@ H.onStep((_time, dt) => {
     window.__craftTravel.distance = distance
     window.__craftTravel.proximity = proximityState
     window.__craftTravel.progress = proximityProgress(distance, 8, 22)
-    window.__craftTravel.construction = constructionState
   }
   lastHeroX = api.heroPos.x
   lastHeroZ = api.heroPos.z
@@ -461,7 +477,7 @@ H.start()
 
 // The landscape is permanent. Completed volumes begin above the camera for the one-time drop sequence.
 ambient.forEach((handle, index) => H.fold(handle, true, Math.min(index * 0.018, 0.45)))
-if (wasTempleBuilt) {
+if (templeLifecycle.revealState === 'REVEALED') {
   landmarkHandles.forEach((handle) => handle.reset(1))
   temple.tierHandles.forEach((handle) => {
     handle.group.position.y = handle.groundY
@@ -494,15 +510,15 @@ H.renderer.domElement.addEventListener('pointerup', (event) => {
   raycaster.setFromCamera(pointer, H.camera)
 
   const landmarkHit = raycaster.intersectObjects(H.scene.children, true).find((hit) => {
-    for (let object = hit.object; object; object = object.parent) if (object.userData.landmarkId === 'temple-of-heaven') return true
+    for (let object = hit.object; object; object = object.parent) if (object.userData.landmarkId === TEMPLE_ID) return true
     return false
   })
   if (landmarkHit && window.__craftTravel.distance < 13) {
-    if (constructionState === 'BUILT') {
-      window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: 'temple-of-heaven' } }))
+    if (templeLifecycle.revealState === 'REVEALED') {
+      window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: TEMPLE_ID } }))
       emitStatus('EXPLORING', window.__craftTravel.distance, '正在阅读天坛纸艺卡片')
     } else {
-      emitStatus('ARRIVING', window.__craftTravel.distance, constructionState === 'BUILDING' ? '祈年殿正在逐层落下叠合，请稍候片刻' : '这里目前只有地基圆环，再靠近一些触发搭建')
+      emitStatus('ARRIVING', window.__craftTravel.distance, templeLifecycle.revealState === 'REVEALING' ? '祈年殿正在逐层落下叠合，请稍候片刻' : '这里目前只有地基圆环，再靠近一些触发搭建')
     }
     return
   }
@@ -529,10 +545,11 @@ window.__craftTravel = {
   distance: Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z),
   proximity: proximityState,
   progress: 0,
-  construction: constructionState,
+  get construction() { return legacyConstructionState() },
+  get landmarkState() { return templeLifecycle },
   get destination() { return destination },
   goToTemple() { destination = { x: TEMPLE.x + 4.5, z: TEMPLE.z + 4 } },
-  openLandmark() { window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: 'temple-of-heaven' } })) },
+  openLandmark() { window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: TEMPLE_ID } })) },
   temple,
 }
 
