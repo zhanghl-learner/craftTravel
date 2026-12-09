@@ -1,36 +1,50 @@
 # Latest Handoff
 
 - Updated: 2026-12-09
-- Task starting baseline: `55052529d31553b50871f7936dc53b7f1a64251c`
+- Task starting baseline: `2a812dcbfcb2152dad927bbbe113d6a5fb3694c4`
 - Branch: `main`
 - Delivery state: Committed and pushed to `origin/main`
-- Task: `CT-P2-CITY-ARCH-001`
+- Task: `CT-P3-GEO-FOUNDATION-001`
 - Status: Completed
 
 The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
 ## What changed
 
-Established the first CityDefinition boundary, validated Beijing data through a thin registry, and extracted the Beijing paper-world composition from the top-level scene. The top-level scene now selects Beijing, invokes its builder, and obtains Temple runtime handles through `temple-of-heaven` while retaining application runtime behavior.
+Added a pure TypeScript geography foundation: CRS-aware source coordinates, spherical Albers projection, projected-bounds normalization, national-map logical coordinates, post-projection artistic adjustment, dataset provenance metadata, and minimal administrative-region vocabulary. City geography validation now reuses the shared geography layer.
 
-## City architecture
+## Coordinate and projection contract
 
-- Data contract: render-independent TypeScript interfaces with stable IDs, optional `geo`, separate `scenePosition`, mechanism identity, and radii.
-- Registry: eager and intentionally thin; no plugins, asynchronous loading, or dependency injection.
-- Beijing data: `beijing`, `temple-of-heaven`, `{ x: -11.5, z: -13 }`, `historical-construction`, discovery radius 18, interaction radius 13.
-- Beijing scene: palette, harness configuration, ground/road, trees/shrubs/lanterns, Temple volumes/sign, hero visual and artistic start.
-- Orchestrator: lifecycle, reveal timing, movement, pointer input, persistence, events, debug API, and frame updates.
-- Geography: not populated because the repository has no recorded authoritative coordinate source.
+- Source geography: immutable `GeoCoordinate { lat, lng, crs }` supporting `EPSG:4490` and `EPSG:4326`.
+- Projection: spherical Albers Equal Area Conic with 105° central meridian, 25°/47° standard parallels, and 0° latitude of origin.
+- Projection output: `ProjectedCoordinate` in display-projection metres.
+- Normalized output: `NationalMapCoordinate` with east `+X` and north `+Y`.
+- Artistic adjustment: optional positive scale and finite offsets after normalization.
+- Local scene: `ScenePosition` remains a separate artistic `x/z` domain.
+- CRS limitation: both supported CRSs can enter the display projection, but no datum conversion or numerical-equivalence claim is made.
+
+## Data and provenance status
+
+- No production geography dataset or province boundary was downloaded or integrated.
+- No Beijing or Temple `geo` value was added.
+- Metadata requires stable dataset ID, provider, source CRS, and license/terms.
+- Tests use an explicitly non-production synthetic fixture.
+- Formal China bounds must come from a future approved dataset, not guessed constants.
 
 ## Files changed
 
+- `src/shared/stableId.ts`
+- `src/geography/types.ts`
+- `src/geography/validation.ts`
+- `src/geography/projection.ts`
+- `src/geography/normalization.ts`
+- `src/geography/metadata.ts`
 - `src/cities/types.ts`
-- `src/cities/index.ts`
-- `src/cities/beijing/data.ts`
-- `src/cities/beijing/scene.js`
-- `src/papercraft/scene.js`
 - `tests/cityDefinition.test.ts`
-- `AGENTS.md`
+- `tests/geographyProjection.test.ts`
+- `tests/geographyNormalization.test.ts`
+- `tests/geographyMetadata.test.ts`
+- `docs/DATA_SOURCES.md`
 - `.ai/ARCHITECTURE.md`
 - `.ai/DECISIONS.md`
 - `.ai/DISCUSSIONS.md`
@@ -39,52 +53,37 @@ Established the first CityDefinition boundary, validated Beijing data through a 
 - `.ai/PROGRESS.md`
 - `.ai/TASK.md`
 
-## Tests executed
+## Tests and build
 
-- `npm run typecheck`
-- `npm run test`
-- `npm run lint`
-- `npm run build`
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 43 tests across six files.
+  - proximity: 4
+  - Landmark lifecycle: 7
+  - CityDefinition: 9
+  - geography foundation: 23
+- `npm run lint`: passed.
+- `npm run build`: passed; final verification transformed 45 modules in 739 ms.
+- `git diff --check`: passed.
+- Main JavaScript: 1,089.66 kB minified / 314.79 kB gzip with the existing non-blocking chunk-size warning.
 
-All commands passed again after task resumption on 2026-12-09. Vitest reported three files and twenty passing tests: four proximity, seven Landmark lifecycle, and nine CityDefinition tests. Vite built 43 modules in 749 ms and produced a 1,089.43 kB minified / 314.69 kB gzip main JavaScript chunk with the existing non-blocking chunk-size warning. `git diff --check` also passed.
+## Runtime verification
 
-## Browser verification
+The runtime scene files were not modified. A browser smoke check loaded the Beijing canvas, reported `cityId === 'beijing'` and `landmarkId === 'temple-of-heaven'`, initialized the Temple lifecycle, and produced no page or console errors.
 
-- Initial render: Beijing road, ground, vegetation, lanterns, hero, and foundation rendered correctly.
-- First discovery: three tiers descended in the existing sequence, the sign completed last, lifecycle reached `DISCOVERED + REVEALED`, and the existing storage key was written.
-- Persistence reload: Temple restored settled without replaying the first reveal.
-- Leave/revisit: Discovery remained durable, Temple remained built, and no reveal replay occurred.
-- Movement: pointer destination steering and keyboard movement passed; the final `KeyW` check moved the traveler 5.296 paper units.
-- Landmark card: opened on first completion, reload, and revisit.
-- Debug: `cityId === 'beijing'` and `landmarkId === 'temple-of-heaven'`.
-- Console/page errors: none observed.
-- Visual frames: overview, mid-reveal, settled, and walking inspected; mid-reveal and settled captures visually match their pre-refactor references.
+## Issues updated
 
-## Behavior compatibility
+- ISSUE-007 now records the actual 43-test coverage and remaining lack of committed runtime/visual automation.
+- ISSUE-008 is re-verified on 2026-12-09 with the P3 build result.
+- ISSUE-011 remains open: the foundation supports CRS/provenance, but authoritative production geography is still absent.
 
-No user-facing change is intended. Camera, lighting, paper materials, composition, reveal timing, movement, interaction radii, CustomEvents, landmark card, lifecycle semantics, and `crafttravel:temple-built-v11` were preserved.
+## Remaining geography decisions
 
-## Issues resolved or mitigated
-
-- ISSUE-001 is mitigated: Beijing scene composition no longer lives in the top-level runtime scene.
-- ISSUE-003 is resolved for the P2 foundation: CityDefinition, validation, registry, and Beijing data now exist.
-- ISSUE-011 records the missing authoritative geography source.
-
-## Remaining issues
-
-- The top-level scene still combines multiple runtime concerns; a complete City Runtime does not exist.
-- Landmark content remains hardcoded in React.
-- Persistence remains the prototype single-landmark key.
-- Presence has no true streaming/unloading.
-- Browser/visual regression is still not committed as an automated test suite.
-- The bundle-size warning remains open.
-
-## Pending discussions
-
-- DISC-003 and DISC-004 are partially resolved by this foundation.
-- DISC-008 has a foundation but the full City Runtime/factory API remains pending.
-- DISC-005 nationwide coordinates, DISC-006 pathfinding, and DISC-007 persistence schema remain pending.
+- Approved production China/province dataset, provider, version, license, and review information.
+- Dataset-derived projected China bounds.
+- Province asset preprocessing format and tooling.
+- Capital-city source coordinates and anchors.
+- Papercraft world-map geometry and world/local scene transition design.
 
 ## Recommended next ChatGPT action
 
-Review `CT-P2-CITY-ARCH-001`. If accepted, choose the next highest-priority architecture/product dependency. Do not start nationwide-map implementation without user/ChatGPT approval.
+Review `CT-P3-GEO-FOUNDATION-001`. If accepted, design and approve `CT-P3-GEO-DATA-002` for authoritative China province dataset integration. Do not import or render production province geography before approval.

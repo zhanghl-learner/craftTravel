@@ -58,7 +58,7 @@ describe('city definition', () => {
   it('rejects non-finite scene coordinates and out-of-range geographic coordinates', () => {
     const invalid: CityDefinition = {
       ...beijingCity,
-      geo: { lat: 91, lng: Number.NaN },
+      geo: { lat: 91, lng: Number.NaN, crs: 'EPSG:4490' },
       landmarks: [{ ...beijingCity.landmarks[0], scenePosition: { x: Number.POSITIVE_INFINITY, z: -13 } }],
     }
     expect(validateCityDefinition(invalid)).toHaveLength(3)

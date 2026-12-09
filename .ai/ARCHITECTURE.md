@@ -15,12 +15,16 @@ Travel and proximity logic
 - `src/cities/index.ts`: thin registry from stable city ID to validated CityDefinition.
 - `src/cities/beijing/data.ts`: Beijing and Temple identity, display names, artistic scene position, mechanism, and radii.
 - `src/cities/beijing/scene.js`: Beijing paper-world composition, Temple geometry/handles, and local artistic layout.
+- `src/geography/types.ts`: CRS-aware geography, projected-map, national-map, bounds, art-adjustment, and administrative-region vocabulary.
+- `src/geography/projection.ts`: pure spherical Albers equal-area display projection.
+- `src/geography/normalization.ts`: projected-bounds normalization and post-projection artistic adjustment.
+- `src/geography/metadata.ts`: geography dataset provenance contract and validation.
 - `src/papercraft/scene.js`: runtime orchestrator for city selection/composition, lifecycle, movement, interaction, persistence, events, and debug API.
 - `src/papercraft/harness.js`: upstream-aligned Papercraft 3D harness.
 - `src/vendor/papercraft/lib/`: vendored upstream runtime plumbing.
 - `src/travel/proximity.ts`: deterministic proximity hysteresis state machine independent of rendering.
 - `src/landmarks/lifecycle.ts`: pure Landmark lifecycle state and reducer, independent of rendering, UI, and persistence.
-- `tests/`: Vitest coverage for proximity logic and Landmark lifecycle transitions.
+- `tests/`: Vitest coverage for proximity, Landmark lifecycle, CityDefinition, projection, normalization, provenance metadata, and administrative vocabulary.
 
 React does not enter the render loop. Production UI listens for `crafttravel:status`, `crafttravel:landmark`, and `crafttravel:close-card`. `window.__craftTravel` is a debug and automated-inspection surface, not the production UI data source.
 
@@ -43,6 +47,34 @@ Landmark Lifecycle
 Geographic coordinates and artistic local coordinates are distinct domains. Beijing and the Temple currently omit `geo` because no authoritative source is recorded in the repository; the artistic Temple position remains `{ x: -11.5, z: -13 }`.
 
 The registry eagerly validates its small static set and is intentionally not a plugin or dynamic-loading framework. The Beijing builder returns landmark runtime handles keyed by `temple-of-heaven`; the orchestrator never imports Temple geometry internals.
+
+## Geography foundation
+
+```text
+Source Geography + provenance metadata
+   ↓
+GeoCoordinate { lat, lng, crs }
+   ↓ Albers Equal Area Conic display projection
+ProjectedCoordinate
+   ↓ normalize with dataset-derived projected bounds
+NationalMapCoordinate (east = +X, north = +Y)
+   ↓ optional post-projection art adjustment
+Future Papercraft map geometry
+```
+
+The three coordinate domains are intentionally distinct:
+
+- `GeoCoordinate` is sourced geographic fact and retains either `EPSG:4490` or `EPSG:4326` identity.
+- `NationalMapCoordinate` is renderer-independent logical space for a future nationwide map.
+- `ScenePosition` is a city-local artistic `x/z` composition coordinate.
+
+`NationalMapCoordinate` is not `ScenePosition`. Future `WORLD_MAP` and `CITY_LOCAL` scenes are separate spatial modes; no transition runtime is implemented yet. A later render adapter may map national-map `x/y` to world `x/z`, but geography logic does not perform that conversion.
+
+The default display projection is spherical Albers Equal Area Conic with central meridian 105°, standard parallels 25°/47°, and latitude of origin 0°. It accepts both supported geographic CRSs as longitude/latitude input but does not claim they are numerically identical and does not perform datum transformation. Any future source requiring precise datum conversion needs an independently approved preprocessing step.
+
+Projection, normalization, provenance validation, and artistic adjustment are pure TypeScript without Three.js, React, DOM, storage, or Papercraft dependencies. Formal China projected bounds must be calculated from an approved production dataset; the foundation does not guess or hardcode them. Projection is intended primarily for preprocessing rather than per-frame rendering.
+
+`AdministrativeRegion` and `CityDefinition` remain separate domain entities. Future capital anchors derive from authoritative `CityDefinition.geo`, never polygon centroids. Artistic displacement applies only after projection and never mutates source geography.
 
 ## Current movement
 
@@ -81,6 +113,6 @@ Confirmed constraints only:
 - Geographic coordinates and artistic local coordinates remain separate.
 - City content, model construction, persistence, travel, and UI concerns should become separable modules over time.
 
-The first data form is a TypeScript module with dependency-free validation. Future field growth/versioning, a complete City Runtime, factory APIs, map projection, streaming, asset manifests, state management, persistence, and pathfinding remain pending decisions.
+The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, and provenance policy now have a confirmed foundation. Production datasets, projected China bounds, preprocessing tooling, a complete City Runtime, factory APIs, streaming, asset manifests, state management, persistence, and pathfinding remain pending decisions.
 
 `popup-fold` and `layered-unfold` are type-level mechanism vocabulary only; their visual controllers are not implemented.

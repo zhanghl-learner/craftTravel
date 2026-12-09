@@ -6,6 +6,7 @@ CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
 CT-P1-LIFECYCLE-001 task starting baseline: `9c095b6862e14f8e6e49eeeb485b85645100fe55`
 CT-P2-CITY-ARCH-001 task starting baseline: `55052529d31553b50871f7936dc53b7f1a64251c`
+CT-P3-GEO-FOUNDATION-001 task starting baseline: `2a812dcbfcb2152dad927bbbe113d6a5fb3694c4`
 
 ## Implemented
 
@@ -30,6 +31,13 @@ CT-P2-CITY-ARCH-001 task starting baseline: `55052529d31553b50871f7936dc53b7f1a6
 - Beijing paper-world composition extracted to `src/cities/beijing/scene.js`.
 - Top-level scene converted toward runtime orchestration and Temple handles resolved by stable landmark ID.
 - Nine CityDefinition tests in addition to the existing eleven tests.
+- CRS-aware `GeoCoordinate` supporting `EPSG:4490` and `EPSG:4326`.
+- Pure spherical Albers Equal Area Conic display projection with the confirmed China configuration.
+- Separate `ProjectedCoordinate`, `NationalMapCoordinate`, and city-local `ScenePosition` domains.
+- Synthetic-bounds normalization with east `+X` and north `+Y` orientation.
+- Post-projection map-art offset/scale helper.
+- Geography dataset provenance metadata and minimal province-level AdministrativeRegion vocabulary.
+- Twenty-three geography foundation tests in addition to the existing twenty tests.
 
 ## Historically verified
 
@@ -105,9 +113,28 @@ Initial visual browser verification was observed on 2026-12-08; the full browser
 - Overview, mid-reveal, settled, and walking frames were inspected. Mid-reveal and settled frames visually match the pre-refactor reference captures.
 - `git diff --check`: passed after the final documentation and agent-guide updates.
 
+## Geography coordinate and projection foundation — CT-P3-GEO-FOUNDATION-001
+
+- Added pure CRS-aware geography validation and shared stable ASCII ID validation.
+- Added spherical Albers projection with display parameters 105° / 25° / 47° / 0°.
+- Added explicit projected and national-map coordinate domains, bounds normalization, and post-projection art adjustment.
+- Added provenance metadata validation and minimal AdministrativeRegion vocabulary without a province list.
+- Migrated CityDefinition geography validation to the shared geography layer while leaving Beijing and Temple `geo` absent.
+- Added no GIS dependency, province dataset, boundary asset, capital pin, renderer integration, or runtime scene change.
+
+Observed on 2026-12-09:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; six files and forty-three tests (4 proximity, 7 lifecycle, 9 CityDefinition, 23 geography).
+- `npm run lint`: passed.
+- `npm run build`: passed; final verification transformed 45 modules in 739 ms.
+- `git diff --check`: passed.
+- Main JavaScript output: 1,089.66 kB minified / 314.79 kB gzip; the existing non-blocking chunk-size warning remains.
+- Browser smoke check: Beijing canvas loaded with `beijing` / `temple-of-heaven`, lifecycle initialized, and no page or console errors observed.
+
 ## Not implemented
 
-- Nationwide/provincial map and GIS projection.
+- Nationwide/provincial map rendering and production geography integration.
 - Multiple cities and a complete City Runtime.
 - City selection, teleport, inter-city walking, route graph, or pathfinding.
 - City content schema and external data loading/versioning.
@@ -115,6 +142,8 @@ Initial visual browser verification was observed on 2026-12-08; the full browser
 - Sound system and production persistence schema.
 - True Landmark asset streaming or unloading.
 - Visual controllers for `popup-fold` and `layered-unfold`.
+- Official province boundaries, national outline, capital anchors, world-map scene, or transitions.
+- Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.
 
 ## Deferred
 

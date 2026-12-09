@@ -209,3 +209,83 @@
 - Reason: A universal geometry/reveal plugin API would be speculative at the current scale.
 - Consequences: Factory abstractions are reconsidered only after another real mechanism or city creates evidence.
 - Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
+
+## DEC-022 — Geo, national-map, and local-scene coordinates are separate domains
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: Geographic facts, nationwide-map layout, and city-local paper composition have different owners and semantics.
+- Decision: Keep `GeoCoordinate`, `NationalMapCoordinate`, and `ScenePosition` as distinct types and coordinate spaces.
+- Reason: Prevents sourced geography from being confused with normalized or artistic positions.
+- Consequences: Render adapters, not geography logic, will eventually map national `x/y` into Three.js `x/z`.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-023 — China display projection uses Albers Equal Area Conic
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: A deterministic nationwide logical plane is needed before integrating province data.
+- Decision: Use a spherical Albers Equal Area Conic display projection with central meridian 105°, standard parallels 25° and 47°, and latitude of origin 0°.
+- Reason: Provides an explicit equal-area display foundation suitable for preprocessing and testing.
+- Consequences: These are CraftTravel display parameters, not a claim about China's sole legal projection.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-024 — Geography projection remains renderer-independent
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: Projection and normalization should be reusable in preprocessing without loading the realtime scene.
+- Decision: Implement projection, normalization, and map-art adjustment as pure TypeScript without Three.js, Papercraft, React, DOM, or storage dependencies.
+- Reason: Keeps geography deterministic, testable, and outside the render loop.
+- Consequences: Future map geometry consumes projected assets through a separate adapter.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-025 — Geographic source provenance is mandatory
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: Boundary and coordinate data cannot be evaluated safely without source and usage information.
+- Decision: Every future geography dataset must retain dataset ID, provider, source CRS, and license/terms, with version, retrieval, and review metadata where available.
+- Reason: Geography is sourced factual data, not anonymous render content.
+- Consequences: Synthetic fixtures must be explicitly non-production; no production dataset is integrated by this task.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-026 — AdministrativeRegion and CityDefinition are separate domains
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: Administrative polygons and playable city definitions can share strings while representing different entities.
+- Decision: Model province-level `AdministrativeRegion` separately from `CityDefinition`.
+- Reason: Prevents administrative geometry, city content, and local scenes from collapsing into one schema.
+- Consequences: Matching IDs do not imply type or lifecycle equivalence.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-027 — Capital anchors derive from authoritative city geography
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: Polygon centroids do not reliably represent capital-city locations.
+- Decision: Future capital anchors must project approved `CityDefinition.geo` coordinates, not administrative polygon centroids.
+- Reason: Anchors represent sourced cities rather than geometric centers.
+- Consequences: No capital anchor can be produced until the relevant city geography has an approved source.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-028 — Artistic displacement occurs only after projection
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Context: A papercraft map may need spacing adjustments without corrupting factual coordinates.
+- Decision: Apply optional offset/scale only to `NationalMapCoordinate` or later render coordinates.
+- Reason: Source `GeoCoordinate` must remain immutable and auditable.
+- Consequences: Art adjustments cannot be written back as geography.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-029 — World map and local city scene use separate spatial modes
+
+- Status: Confirmed foundation
+- Date: 2026-12-09
+- Context: A nationwide map and a detailed city diorama require different scales and coordinate systems.
+- Decision: Treat future `WORLD_MAP` and `CITY_LOCAL` as separate spaces connected by an explicit transition.
+- Reason: Avoids one enormous shared Three.js world and coordinate ambiguity.
+- Consequences: This task records the boundary only; it does not add mode state, routing, or transitions.
+- Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.

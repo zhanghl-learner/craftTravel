@@ -22,8 +22,9 @@
 
 ## DISC-005 — Nationwide map coordinate system
 
-- Status: Pending
-- Question: Which licensed geography source, projection, world-coordinate transform, and artistic displacement rules should Phase 1 use?
+- Status: Partially resolved / Coordinate foundation confirmed
+- Resolution so far: Geography now has separate CRS-aware source, projected, normalized national-map, and local scene coordinate domains. The display projection is spherical Albers Equal Area Conic with parameters 105° / 25° / 47° / 0°; normalization retains east `+X` and north `+Y`; artistic displacement occurs after projection; world-map and city-local spaces remain separate.
+- Still pending: approved production geography provider/dataset/version, actual China projected bounds, province integration, preprocessing CLI, render geometry, and world-map transitions.
 
 ## DISC-006 — Travel and pathfinding architecture
 

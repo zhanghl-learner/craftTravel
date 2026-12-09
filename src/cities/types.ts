@@ -1,9 +1,9 @@
 import type { LandmarkRevealMechanism } from '../landmarks/lifecycle'
+import type { GeoCoordinate } from '../geography/types'
+import { validateGeoCoordinate } from '../geography/validation'
+import { isStableAsciiId } from '../shared/stableId'
 
-export interface GeoCoordinate {
-  readonly lat: number
-  readonly lng: number
-}
+export type { GeoCoordinate } from '../geography/types'
 
 export interface ScenePosition {
   readonly x: number
@@ -27,28 +27,21 @@ export interface CityDefinition {
   readonly landmarks: readonly LandmarkDefinition[]
 }
 
-const STABLE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-
 function validateGeo(label: string, geo: GeoCoordinate | undefined, errors: string[]) {
   if (!geo) return
-  if (!Number.isFinite(geo.lat) || geo.lat < -90 || geo.lat > 90) {
-    errors.push(`${label} latitude must be finite and between -90 and 90`)
-  }
-  if (!Number.isFinite(geo.lng) || geo.lng < -180 || geo.lng > 180) {
-    errors.push(`${label} longitude must be finite and between -180 and 180`)
-  }
+  errors.push(...validateGeoCoordinate(geo).map((error) => `${label} ${error}`))
 }
 
 export function validateCityDefinition(city: CityDefinition): readonly string[] {
   const errors: string[] = []
   const landmarkIds = new Set<string>()
 
-  if (!STABLE_ID.test(city.id)) errors.push('City id must be a non-empty stable ASCII id')
+  if (!isStableAsciiId(city.id)) errors.push('City id must be a non-empty stable ASCII id')
   validateGeo(`City ${city.id || '<empty>'}`, city.geo, errors)
 
   for (const landmark of city.landmarks) {
     const label = `Landmark ${landmark.id || '<empty>'}`
-    if (!STABLE_ID.test(landmark.id)) errors.push(`${label} id must be a non-empty stable ASCII id`)
+    if (!isStableAsciiId(landmark.id)) errors.push(`${label} id must be a non-empty stable ASCII id`)
     if (landmarkIds.has(landmark.id)) errors.push(`${label} id must be unique within its city`)
     landmarkIds.add(landmark.id)
 

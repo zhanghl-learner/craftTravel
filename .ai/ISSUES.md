@@ -39,13 +39,13 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: Eleven Vitest tests cover proximity and pure Landmark lifecycle transitions. Construction timing, localStorage integration, movement, events, UI, and visual output are browser-verified but do not have committed automated regression coverage.
+- Evidence: Forty-three Vitest tests cover proximity, Landmark lifecycle, CityDefinition, geography projection/normalization, provenance metadata, and administrative vocabulary. Construction timing, localStorage integration, movement, events, UI, and visual output are browser-verified but do not have committed automated regression coverage.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
 
-- Status: Open; re-verified 2026-12-08
-- Evidence: `npm run build` for `CT-P2-CITY-ARCH-001` produced 1,089.43 kB minified / 314.69 kB gzip and emitted Vite's chunk-size warning.
+- Status: Open; re-verified 2026-12-09
+- Evidence: `npm run build` for `CT-P3-GEO-FOUNDATION-001` produced 1,089.66 kB minified / 314.79 kB gzip and emitted Vite's chunk-size warning.
 - Impact: Future city growth requires code/asset splitting and performance budgets.
 - Current action: Record only; build-configuration and dependency changes are outside this task.
 
@@ -67,4 +67,4 @@
 - Status: Open
 - Evidence: `docs/DATA_SOURCES.md` records no authoritative Beijing or Temple latitude/longitude source; P2 therefore leaves optional `geo` fields absent.
 - Impact: Future nationwide projection and map placement cannot rely on CityDefinition geography yet.
-- Current action: Record and review a licensed authoritative geography source before populating `geo`; do not derive it from artistic `scenePosition`.
+- Current action: The geography foundation now supports explicit CRS and provenance metadata, but production coordinates remain absent pending approved source integration. Do not derive them from artistic `scenePosition` or polygon centroids.
