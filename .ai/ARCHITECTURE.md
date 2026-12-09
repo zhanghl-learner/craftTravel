@@ -19,6 +19,8 @@ Travel and proximity logic
 - `src/geography/projection.ts`: pure spherical Albers equal-area display projection.
 - `src/geography/normalization.ts`: projected-bounds normalization and post-projection artistic adjustment.
 - `src/geography/metadata.ts`: geography dataset provenance contract and validation.
+- `src/geography/geometry.ts`: renderer-independent Polygon/MultiPolygon vocabulary, ring validation, projection, deterministic simplification, bounds, and normalization.
+- `src/geography/processing.ts`: normalized province-source boundary, relationship validation, aspect-preserving fit, and processed dataset manifest.
 - `src/papercraft/scene.js`: runtime orchestrator for city selection/composition, lifecycle, movement, interaction, persistence, events, and debug API.
 - `src/papercraft/harness.js`: upstream-aligned Papercraft 3D harness.
 - `src/vendor/papercraft/lib/`: vendored upstream runtime plumbing.
@@ -74,6 +76,26 @@ The default display projection is spherical Albers Equal Area Conic with central
 
 Projection, normalization, provenance validation, and artistic adjustment are pure TypeScript without Three.js, React, DOM, storage, or Papercraft dependencies. Formal China projected bounds must be calculated from an approved production dataset; the foundation does not guess or hardcode them. Projection is intended primarily for preprocessing rather than per-frame rendering.
 
+## Province geography preprocessing
+
+```text
+Authorized provider source
+   ↓ provider-specific adapter (future)
+Normalized raw geography + source metadata
+   ↓ structural, CRS, and region-relationship validation
+Projected MultiPolygon geometry
+   ↓ deterministic projected-space simplification
+Dataset-derived projected bounds
+   ↓ one uniform aspect-preserving scale
+Processed province geography + provenance manifest
+```
+
+The normalized raw model is the provider adapter boundary. Core processing does not understand Tianditu, ArcGIS, GeoJSON service payloads, React, or Three.js. A future provider adapter may translate an approved response into this model without changing the processing stages.
+
+`AdministrativeRegion` stores administrative identity and display metadata. `AdministrativeRegionGeometry` stores renderer-independent normalized polygons keyed by `regionId`; they are separate objects with a validated one-to-one relationship. Geometry preserves MultiPolygon parts and holes, normalizes outer rings counterclockwise and holes clockwise, and never removes a small disconnected polygon merely because it is small.
+
+Raw data is immutable and not redistributed by default. Processed geometry is JSON-serializable but may be committed only when source terms permit derived redistribution. The current pipeline is exercised solely with a clearly synthetic two-region fixture; no production geography asset exists.
+
 `AdministrativeRegion` and `CityDefinition` remain separate domain entities. Future capital anchors derive from authoritative `CityDefinition.geo`, never polygon centroids. Artistic displacement applies only after projection and never mutates source geography.
 
 ## Current movement
@@ -113,6 +135,6 @@ Confirmed constraints only:
 - Geographic coordinates and artistic local coordinates remain separate.
 - City content, model construction, persistence, travel, and UI concerns should become separable modules over time.
 
-The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, and provenance policy now have a confirmed foundation. Production datasets, projected China bounds, preprocessing tooling, a complete City Runtime, factory APIs, streaming, asset manifests, state management, persistence, and pathfinding remain pending decisions.
+The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, and offline province processing pipeline now have confirmed foundations. Production datasets, capital geography, a complete City Runtime, factory APIs, streaming, state management, persistence, and pathfinding remain pending decisions.
 
 `popup-fold` and `layered-unfold` are type-level mechanism vocabulary only; their visual controllers are not implemented.

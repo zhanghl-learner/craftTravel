@@ -7,6 +7,7 @@ CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66
 CT-P1-LIFECYCLE-001 task starting baseline: `9c095b6862e14f8e6e49eeeb485b85645100fe55`
 CT-P2-CITY-ARCH-001 task starting baseline: `55052529d31553b50871f7936dc53b7f1a64251c`
 CT-P3-GEO-FOUNDATION-001 task starting baseline: `2a812dcbfcb2152dad927bbbe113d6a5fb3694c4`
+CT-P3-GEO-DATA-002 task starting baseline: `06627a243826462d50328e8b760b25c016f6eea1`
 
 ## Implemented
 
@@ -38,6 +39,14 @@ CT-P3-GEO-FOUNDATION-001 task starting baseline: `2a812dcbfcb2152dad927bbbe113d6
 - Post-projection map-art offset/scale helper.
 - Geography dataset provenance metadata and minimal province-level AdministrativeRegion vocabulary.
 - Twenty-three geography foundation tests in addition to the existing twenty tests.
+- Renderer-independent Polygon/MultiPolygon geometry vocabulary with holes and disconnected pieces.
+- Raw province dataset, relationship, ring, coordinate, and CRS validation.
+- Whole-geometry projection with deterministic outer/hole orientation.
+- Projected-space RDP simplification that preserves valid rings and all polygons.
+- Dataset-derived bounds across every region, polygon, outer ring, and hole.
+- Uniform aspect-preserving national-map fitting and normalization.
+- Serializable processed province dataset manifest with source provenance and processing version.
+- Synthetic two-region end-to-end fixture and twenty-one province-pipeline tests.
 
 ## Historically verified
 
@@ -132,6 +141,24 @@ Observed on 2026-12-09:
 - Main JavaScript output: 1,089.66 kB minified / 314.79 kB gzip; the existing non-blocking chunk-size warning remains.
 - Browser smoke check: Beijing canvas loaded with `beijing` / `temple-of-heaven`, lifecycle initialized, and no page or console errors observed.
 
+## Province geography preprocessing pipeline — CT-P3-GEO-DATA-002
+
+- Added normalized raw, projected, and national-map MultiPolygon models without renderer objects.
+- Added pure validation, projection, orientation normalization, simplification, bounds, aspect-preserving fit, and processed manifest stages.
+- Preserved source immutability, every disconnected polygon, provenance metadata, and one-to-one region/geometry relationships.
+- Added no production geography, provider adapter, GIS dependency, capital coordinate, world-map renderer, or runtime scene change because no authorized production source is recorded.
+
+Observed on 2026-12-09:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; eight files and sixty-four tests (43 existing and 21 new province-pipeline tests).
+- `npm run lint`: passed.
+- `npm run build`: passed; final verification transformed 45 modules in 821 ms.
+- `git diff --check`: passed.
+- Main JavaScript remained 1,089.66 kB minified / 314.79 kB gzip, so the offline pipeline did not enter the runtime bundle.
+- Lightweight browser smoke: title, Beijing UI, and canvas loaded with no page-console errors; runtime files were unchanged.
+- Commit and push state are recorded in `.ai/HANDOFF.md`.
+
 ## Not implemented
 
 - Nationwide/provincial map rendering and production geography integration.
@@ -142,7 +169,7 @@ Observed on 2026-12-09:
 - Sound system and production persistence schema.
 - True Landmark asset streaming or unloading.
 - Visual controllers for `popup-fold` and `layered-unfold`.
-- Official province boundaries, national outline, capital anchors, world-map scene, or transitions.
+- Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.
 - Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.
 
 ## Deferred

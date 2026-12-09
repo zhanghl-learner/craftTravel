@@ -22,9 +22,9 @@
 
 ## DISC-005 — Nationwide map coordinate system
 
-- Status: Partially resolved / Coordinate foundation confirmed
-- Resolution so far: Geography now has separate CRS-aware source, projected, normalized national-map, and local scene coordinate domains. The display projection is spherical Albers Equal Area Conic with parameters 105° / 25° / 47° / 0°; normalization retains east `+X` and north `+Y`; artistic displacement occurs after projection; world-map and city-local spaces remain separate.
-- Still pending: approved production geography provider/dataset/version, actual China projected bounds, province integration, preprocessing CLI, render geometry, and world-map transitions.
+- Status: Further resolved / Province pipeline foundation established
+- Resolution so far: Geography now has separate CRS-aware source, projected, normalized national-map, and local scene coordinate domains. The display projection is spherical Albers Equal Area Conic with parameters 105° / 25° / 47° / 0°. The offline province pipeline validates normalized MultiPolygon input, projects and simplifies it, derives dataset bounds, preserves aspect ratio, and emits a provenance-linked serializable asset. Artistic displacement still occurs only after projection; world-map and city-local spaces remain separate.
+- Still pending: an authorized production provider and exact dataset/version, production province geometry and licensing approval, authoritative capital coordinates, render geometry, and world-map transitions. A CLI is optional until a real provider adapter requires one.
 
 ## DISC-006 — Travel and pathfinding architecture
 

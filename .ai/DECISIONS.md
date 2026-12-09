@@ -289,3 +289,67 @@
 - Reason: Avoids one enormous shared Three.js world and coordinate ambiguity.
 - Consequences: This task records the boundary only; it does not add mode state, routing, or transitions.
 - Source: User + ChatGPT approval in `CT-P3-GEO-FOUNDATION-001`.
+
+## DEC-030 — Province geography enters through offline preprocessing
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Provider data must be adapted to a normalized raw model and processed offline; runtime code does not call geography provider APIs.
+- Consequences: The processing core remains deterministic and provider-independent.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-031 — Administrative metadata and geometry remain separate
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: `AdministrativeRegion` and `AdministrativeRegionGeometry` are separate records linked by a validated stable region ID.
+- Consequences: Administrative facts do not become renderer geometry, and geometry does not own region metadata.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-032 — Province geometry supports MultiPolygon and holes
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: One region owns one MultiPolygon object that preserves every polygon, disconnected piece, outer ring, and hole.
+- Consequences: Processing may not guess merges or silently remove islands.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-033 — Simplification occurs after projection
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Deterministic ring simplification operates in projected-coordinate space with an explicit tolerance.
+- Consequences: It does not simplify degree coordinates, mutate raw input, change outer/hole roles, or emit invalid rings.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-034 — Nationwide bounds derive from approved input
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Projected bounds are calculated from all coordinates in the approved dataset rather than hardcoded as guessed China bounds.
+- Consequences: Empty and degenerate datasets fail processing.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-035 — Province-map normalization preserves aspect ratio
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Province dataset fitting uses one uniform X/Y scale and derives the target height from the projected aspect ratio.
+- Consequences: The normalized national map is centered without geographic stretching.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-036 — Raw geography is not redistributed by default
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Raw sources stay outside Git unless authorization explicitly permits redistribution; derived data is committed only when its terms also permit it.
+- Consequences: Unclear licensing stops production intake.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-037 — Province ingestion does not imply capital geography
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Province geometry intake neither creates capital anchors nor populates city coordinates.
+- Consequences: Capital geography remains a separately sourced and approved task.
+- Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.

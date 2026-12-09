@@ -6,7 +6,9 @@ The Temple of Heaven content card uses stable general cultural knowledge only. T
 
 ## Geography source policy
 
-No production geography dataset, national outline, province boundary data, or authoritative Beijing/Temple coordinate has been integrated. The geography foundation supports CRS-aware coordinates and provenance metadata, but it contains synthetic test fixtures only.
+No production geography dataset, national outline, province boundary data, or authoritative Beijing/Temple coordinate has been integrated. The geography foundation and province preprocessing pipeline contain synthetic test fixtures only.
+
+The preferred production source is an explicitly authorized Tianditu or natural-resources authority administrative-boundary dataset. Natural-resources standard maps are compliance and visual-reference material; publication does not by itself establish a license to transform and redistribute a machine-readable dataset. Random GitHub GeoJSON, blog downloads, public CDNs, and sources with unknown terms are not acceptable production inputs.
 
 Before any production geography is added, record at minimum:
 
@@ -17,3 +19,9 @@ Before any production geography is added, record at minimum:
 - review/approval information when applicable.
 
 Artistic `scenePosition` values, polygon centroids, unknown-license repositories, and unsourced web data are not valid substitutes for authoritative geography. Development fixtures must be explicitly marked as non-production data.
+
+## Storage and redistribution
+
+Raw geography is not committed to Git by default. It may be stored or redistributed only when the recorded authorization explicitly permits that use. Derived or simplified geometry is not assumed redistributable merely because it was processed; its source terms and authorization must also permit committing the processed asset. Ambiguous terms stop production intake rather than being interpreted by the project.
+
+Every processed dataset must retain a stable source dataset ID and processing manifest so its provider, source CRS, version, retrieval date, usage terms, projection, derived bounds, simplification tolerance, and processing version can be audited. Runtime code consumes only approved, renderer-independent processed assets and does not call a provider API directly.
