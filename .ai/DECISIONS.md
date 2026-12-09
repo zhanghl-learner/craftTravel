@@ -353,3 +353,59 @@
 - Decision: Province geometry intake neither creates capital anchors nor populates city coordinates.
 - Consequences: Capital geography remains a separately sourced and approved task.
 - Source: User + ChatGPT approval in `CT-P3-GEO-DATA-002`.
+
+## DEC-038 — World Map renderer consumes only processed geography
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: The renderer accepts `ProcessedProvinceDataset`, never raw coordinates or provider payloads.
+- Consequences: Projection and simplification stay outside the renderer and its runtime interaction loop.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-039 — Region Group owns MultiPolygon interaction identity
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Every region is one logical group whose Polygon children share stable `regionId`, hover, and selection.
+- Consequences: Hitting a detached island selects and raises the full logical region.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-040 — World Map uses thick papercraft region geometry
+
+- Status: Confirmed prototype decision
+- Date: 2026-12-09
+- Decision: Region polygons render as matte 0.26-unit die-cut cardstock with visible edge and contact shadow.
+- Consequences: The map does not use zero-thickness GIS planes or glossy PBR surfaces.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-041 — Polygon holes remain real render holes
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Inner rings become `THREE.Path` holes in the shape/extrusion rather than decorative marks.
+- Consequences: The paper board remains visible through each hole.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-042 — World Map prototype uses synthetic geography only
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: Renderer development uses an explicitly labeled two-region processed fixture until production geography is authorized.
+- Consequences: The prototype contains no real China boundary, province name, or capital coordinate.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-043 — Default product entry remains Beijing during prototype stage
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: `/` continues to load Beijing; only `/?scene=world-map-test` loads the synthetic map.
+- Consequences: Invalid scene queries safely fall back to Beijing and prototype code is dynamically split.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-044 — Region selection does not imply teleport
+
+- Status: Confirmed
+- Date: 2026-12-09
+- Decision: P4 selection provides visual/debug state and a DOM event only.
+- Consequences: No city loading, transition, route planning, or travel action occurs.
+- Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.

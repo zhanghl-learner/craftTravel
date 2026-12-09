@@ -22,9 +22,9 @@
 
 ## DISC-005 — Nationwide map coordinate system
 
-- Status: Further resolved / Province pipeline foundation established
-- Resolution so far: Geography now has separate CRS-aware source, projected, normalized national-map, and local scene coordinate domains. The display projection is spherical Albers Equal Area Conic with parameters 105° / 25° / 47° / 0°. The offline province pipeline validates normalized MultiPolygon input, projects and simplifies it, derives dataset bounds, preserves aspect ratio, and emits a provenance-linked serializable asset. Artistic displacement still occurs only after projection; world-map and city-local spaces remain separate.
-- Still pending: an authorized production provider and exact dataset/version, production province geometry and licensing approval, authoritative capital coordinates, render geometry, and world-map transitions. A CLI is optional until a real provider adapter requires one.
+- Status: Further resolved / Synthetic renderer prototype established
+- Resolution so far: The coordinate and province-pipeline foundations now feed a prototype renderer through processed geography only. Synthetic Polygon holes, MultiPolygon grouping, thick paper extrusion, hover, and selection are browser-verified. `WORLD_MAP` and `CITY_LOCAL` remain separate modes with only a debug query selecting the former.
+- Still pending: an authorized production provider and exact dataset/version, production province geometry and licensing/publication review, authoritative capital coordinates, formal China-map integration, and the world/local transition. A CLI is optional until a real provider adapter requires one.
 
 ## DISC-006 — Travel and pathfinding architecture
 
@@ -40,3 +40,4 @@
 
 - Status: Foundation established; full City Runtime remains pending
 - Resolution so far: Stable city IDs select validated CityDefinitions; a small explicit Beijing builder returns landmark handles by stable ID. Scene/Landmark factory APIs, asset manifests, asynchronous loading, fallback behavior, and state management remain undecided.
+- P4 note: The minimal query resolver and parallel world-map module do not establish a general City Runtime or SceneManager.

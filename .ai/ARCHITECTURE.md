@@ -21,6 +21,7 @@ Travel and proximity logic
 - `src/geography/metadata.ts`: geography dataset provenance contract and validation.
 - `src/geography/geometry.ts`: renderer-independent Polygon/MultiPolygon vocabulary, ring validation, projection, deterministic simplification, bounds, and normalization.
 - `src/geography/processing.ts`: normalized province-source boundary, relationship validation, aspect-preserving fit, and processed dataset manifest.
+- `src/world-map/`: prototype-only processed fixture, render adapter, interaction state, and Papercraft/Three.js scene composition.
 - `src/papercraft/scene.js`: runtime orchestrator for city selection/composition, lifecycle, movement, interaction, persistence, events, and debug API.
 - `src/papercraft/harness.js`: upstream-aligned Papercraft 3D harness.
 - `src/vendor/papercraft/lib/`: vendored upstream runtime plumbing.
@@ -95,6 +96,24 @@ The normalized raw model is the provider adapter boundary. Core processing does 
 `AdministrativeRegion` stores administrative identity and display metadata. `AdministrativeRegionGeometry` stores renderer-independent normalized polygons keyed by `regionId`; they are separate objects with a validated one-to-one relationship. Geometry preserves MultiPolygon parts and holes, normalizes outer rings counterclockwise and holes clockwise, and never removes a small disconnected polygon merely because it is small.
 
 Raw data is immutable and not redistributed by default. Processed geometry is JSON-serializable but may be committed only when source terms permit derived redistribution. The current pipeline is exercised solely with a clearly synthetic two-region fixture; no production geography asset exists.
+
+## World-map renderer prototype
+
+```text
+ProcessedProvinceDataset
+   ↓ world-map descriptor / THREE.Shape adapter
+Logical Region Group
+   ↓ one thick paper mesh per Polygon child
+Papercraft World Map Scene
+   ↓ stable region identity
+Hover / single selection
+```
+
+The geography layer remains renderer-independent; only `src/world-map/geometry.ts` imports Three.js. One `AdministrativeRegionGeometry` becomes one logical `THREE.Group`, so every MultiPolygon child shares hover and selection. Polygon holes become real `THREE.Path` holes and remain open through the extruded paper card.
+
+Scene mode resolution is intentionally minimal: `/` loads Beijing `CITY_LOCAL`, while `/?scene=world-map-test` dynamically loads the synthetic `WORLD_MAP` prototype. Unknown values fall back to Beijing. This establishes no general SceneManager or world/local transition. Region selection emits `crafttravel:region-select` and never implies teleport.
+
+The runtime fixture is a tiny preprocessed, explicitly synthetic module. It does not import the projection, simplification, or preprocessing implementation into the world-map scene. Production geography remains absent and the prototype cannot become the default entry before renderer acceptance and data authorization.
 
 `AdministrativeRegion` and `CityDefinition` remain separate domain entities. Future capital anchors derive from authoritative `CityDefinition.geo`, never polygon centroids. Artistic displacement applies only after projection and never mutates source geography.
 

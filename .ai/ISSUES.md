@@ -39,15 +39,15 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: Sixty-four Vitest tests cover proximity, Landmark lifecycle, CityDefinition, geography foundations, province geometry, and the preprocessing pipeline. Construction timing, localStorage integration, movement, events, UI, and visual output are browser-verified but do not have committed automated regression coverage.
+- Evidence: Seventy-nine Vitest tests cover proximity, Landmark lifecycle, CityDefinition, geography foundations, province processing, scene-mode resolution, world-map geometry, and region interaction. Construction timing, localStorage integration, movement, DOM integration, UI, and visual output are browser-verified but do not have committed automated regression coverage.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
 
 - Status: Open; re-verified 2026-12-09
-- Evidence: `npm run build` for `CT-P3-GEO-DATA-002` produced 1,089.66 kB minified / 314.79 kB gzip and emitted Vite's chunk-size warning. This is unchanged from the accepted geography-foundation build, confirming that the offline pipeline did not enter the runtime bundle.
+- Evidence: `CT-P4-WORLD-MAP-001` dynamically split the build into index 201.79 kB / 64.85 kB gzip, shared harness 869.71 kB / 241.46 kB gzip, Beijing scene 18.06 kB / 7.93 kB gzip, and prototype world-map scene 6.63 kB / 2.98 kB gzip. Vite still warns about the 869.71 kB shared harness chunk.
 - Impact: Future city growth requires code/asset splitting and performance budgets.
-- Current action: Record only; build-configuration and dependency changes are outside this task.
+- Current action: The prototype scene is query-loaded rather than added to Beijing's scene chunk. Further shared-runtime splitting remains outside this task.
 
 ## ISSUE-009 — Historical npm audit findings
 
@@ -68,3 +68,10 @@
 - Evidence: `docs/DATA_SOURCES.md` records no authoritative Beijing or Temple latitude/longitude source; P2 therefore leaves optional `geo` fields absent.
 - Impact: Future nationwide projection and map placement cannot rely on CityDefinition geography yet.
 - Current action: The geography foundation and province preprocessing pipeline support explicit CRS, provenance, MultiPolygon data, and dataset-derived bounds, but no authorized production province source or city/capital coordinates are integrated. Do not derive them from artistic `scenePosition`, polygon centroids, random repositories, or unknown-license data.
+
+## ISSUE-012 — World Map renderer is synthetic-only
+
+- Status: Open by design
+- Evidence: `/?scene=world-map-test` consumes `synthetic-world-map-processed`, labels itself `SYNTHETIC GEOGRAPHY / NOT PRODUCTION CHINA MAP`, and contains only Fixture North/South.
+- Impact: Renderer behavior is validated, but the prototype cannot represent or be published as a real China map.
+- Current action: Keep the default entry on Beijing. Require authorized province data, derived-data permission, and compliance review before production promotion.

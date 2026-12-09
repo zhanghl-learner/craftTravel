@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { TravelSceneMode } from '../travel/sceneMode'
 
 const initialTempleBuilt = (() => {
   try { return localStorage.getItem('crafttravel:temple-built-v11') === 'built' } catch { return false }
@@ -11,7 +12,49 @@ const initialStatus: CraftTravelStatusDetail = {
   hint: initialTempleBuilt ? '祈年殿已经建成，并会一直留在道路左侧' : '道路左侧是祈年殿地基圆环，抵达圆环前就会触发逐层搭建',
 }
 
-export function App() {
+function WorldMapPrototypeUi() {
+  const [selected, setSelected] = useState<CraftTravelRegionSelectDetail>({ regionId: null, name: null })
+
+  useEffect(() => {
+    const onRegionSelect = (event: CustomEvent<CraftTravelRegionSelectDetail>) => setSelected(event.detail)
+    window.addEventListener('crafttravel:region-select', onRegionSelect)
+    return () => window.removeEventListener('crafttravel:region-select', onRegionSelect)
+  }, [])
+
+  return (
+    <main className="ui-shell world-map-shell">
+      <header className="brand-card world-map-brand" aria-label="CraftTravel World Map Renderer Prototype">
+        <span className="brand-stamp">CT</span>
+        <span>
+          <strong>CraftTravel</strong>
+          <small>World Map Renderer Prototype</small>
+        </span>
+      </header>
+
+      <aside className="prototype-card" aria-label="Synthetic geography warning">
+        <p className="eyebrow">P4 · PAPER REGION TEST</p>
+        <h1>合成纸艺地图</h1>
+        <strong>SYNTHETIC GEOGRAPHY</strong>
+        <strong>NOT PRODUCTION CHINA MAP</strong>
+        <p>仅用于验证厚卡纸区域、真实孔洞、MultiPolygon 分组和选择反馈。没有真实省界、城市或旅行入口。</p>
+        <div className="prototype-key">
+          <span><i className="swatch swatch-north" /> Fixture North</span>
+          <span><i className="swatch swatch-south" /> Fixture South</span>
+        </div>
+      </aside>
+
+      <section className="map-status" aria-live="polite">
+        <span className="map-status-mark">MAP</span>
+        <div>
+          <small>HOVER TO LIFT · CLICK TO SELECT</small>
+          <strong>{selected.regionId ? `已选择 ${selected.name} · ${selected.regionId}` : '尚未选择合成区域'}</strong>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function CityLocalApp() {
   const [status, setStatus] = useState(initialStatus)
   const [landmarkOpen, setLandmarkOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(true)
@@ -110,4 +153,8 @@ export function App() {
       )}
     </main>
   )
+}
+
+export function App({ sceneMode }: { readonly sceneMode: TravelSceneMode }) {
+  return sceneMode.type === 'WORLD_MAP' ? <WorldMapPrototypeUi /> : <CityLocalApp />
 }

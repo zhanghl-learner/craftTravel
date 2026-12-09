@@ -1,27 +1,27 @@
 # Current Codex task
 
-- Task ID: `CT-P3-GEO-DATA-002`
-- Name: Authoritative Province Geography Intake + Preprocessing Pipeline
-- Status: Completed — pipeline foundation; production geography not integrated
+- Task ID: `CT-P4-WORLD-MAP-001`
+- Name: Synthetic Papercraft World Map Renderer Prototype
+- Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `06627a243826462d50328e8b760b25c016f6eea1`
+- Task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
 
 ## Scope delivered
 
-- Established a provider-independent normalized raw province geometry boundary.
-- Added structural, finite-coordinate, CRS, stable-ID, and region/geometry relationship validation.
-- Added whole-MultiPolygon projection, deterministic ring orientation, projected-space simplification, dataset-derived bounds, and uniform aspect-preserving normalization.
-- Added a JSON-serializable processed dataset and provenance manifest.
-- Exercised the full pipeline with an explicitly non-production synthetic fixture.
+- Added a minimal scene-mode resolver: `/` remains Beijing and `/?scene=world-map-test` opens the prototype.
+- Added an explicitly synthetic, already-processed two-region runtime fixture without importing preprocessing code.
+- Added the processed-geography render adapter, real polygon holes, MultiPolygon Region Groups, and thick matte paper meshes.
+- Added smooth whole-region hover, single selection, clear selection, stable region IDs, a DOM selection event, and debug state.
+- Added prominent synthetic/non-production UI warnings and no travel, teleport, route, or province content.
 
 ## Explicitly not implemented
 
-- Production province geography or provider-specific intake; no source with complete authorization evidence is recorded.
-- Capital/city coordinates, national outline, Three.js world map, province interaction, scene transitions, teleport, or pathfinding.
-- GIS dependencies or a preprocessing CLI; the pure processing module is directly tested.
+- Production China/province geography, real province names, national outline, or capital coordinates.
+- `WORLD_MAP ↔ CITY_LOCAL` product transition, teleport, pathfinding, formal world-map UI, or a general SceneManager.
 
 ## Verification status
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; 64 tests across eight files (43 existing, 21 new).
-- Final lint, build, diff, runtime smoke, bundle, Git, and push results are recorded in `.ai/HANDOFF.md`.
+- `npm run test`: passed; 79 tests across 11 files (64 existing, 15 new).
+- Browser verification covered default Beijing, synthetic overview, warning, hole, MultiPolygon, hover, selection switching, child-island selection, clear selection, and console errors.
+- Final lint, build, diff, bundle, Git, and push results are recorded in `.ai/HANDOFF.md`.

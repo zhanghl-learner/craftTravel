@@ -8,6 +8,7 @@ CT-P1-LIFECYCLE-001 task starting baseline: `9c095b6862e14f8e6e49eeeb485b8564510
 CT-P2-CITY-ARCH-001 task starting baseline: `55052529d31553b50871f7936dc53b7f1a64251c`
 CT-P3-GEO-FOUNDATION-001 task starting baseline: `2a812dcbfcb2152dad927bbbe113d6a5fb3694c4`
 CT-P3-GEO-DATA-002 task starting baseline: `06627a243826462d50328e8b760b25c016f6eea1`
+CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
 
 ## Implemented
 
@@ -47,6 +48,10 @@ CT-P3-GEO-DATA-002 task starting baseline: `06627a243826462d50328e8b760b25c016f6
 - Uniform aspect-preserving national-map fitting and normalization.
 - Serializable processed province dataset manifest with source provenance and processing version.
 - Synthetic two-region end-to-end fixture and twenty-one province-pipeline tests.
+- Explicit `WORLD_MAP` prototype mode at `/?scene=world-map-test`, with Beijing retained as the default `CITY_LOCAL` entry.
+- Prototype-only preprocessed synthetic asset with Fixture North/South, one real hole, and a disconnected MultiPolygon island.
+- Thick matte paper-region meshes, Region Group identity, smooth hover elevation, single selection, clear selection, and `crafttravel:region-select`.
+- Fifteen scene-mode, world-map geometry, and interaction tests.
 
 ## Historically verified
 
@@ -159,9 +164,27 @@ Observed on 2026-12-09:
 - Lightweight browser smoke: title, Beijing UI, and canvas loaded with no page-console errors; runtime files were unchanged.
 - Commit and push state are recorded in `.ai/HANDOFF.md`.
 
+## Synthetic Papercraft World Map Renderer — CT-P4-WORLD-MAP-001
+
+- Added a prototype-only `WORLD_MAP` entry at `/?scene=world-map-test`; `/` and invalid scene values retain Beijing `CITY_LOCAL`.
+- Rendered an already-processed synthetic fixture as thick matte paper Region Groups with a real hole and disconnected MultiPolygon island.
+- Added smooth whole-region hover, exclusive selection, empty-board clear, stable region IDs, a DOM event, and prototype debug surface.
+- Added prominent non-production warnings and no real geography, teleport, transition, route, or formal nationwide UI.
+
+Observed on 2026-12-09:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 79 tests across 11 files (64 existing, 15 new world-map tests).
+- `npm run lint`: passed.
+- `npm run build`: passed; 51 modules transformed in 1.65 s.
+- `git diff --check`: passed.
+- Split build: index 201.79 kB / 64.85 kB gzip; shared harness 869.71 kB / 241.46 kB gzip; world-map scene 6.63 kB / 2.98 kB gzip; Beijing scene 18.06 kB / 7.93 kB gzip. Existing shared-chunk warning remains.
+- Browser default entry: Beijing UI/canvas loaded, prototype warning absent, no console errors.
+- Browser prototype: overview, warnings, hole, MultiPolygon, hover, exclusive selection, detached-island hit, and empty-board clear passed with no console errors.
+
 ## Not implemented
 
-- Nationwide/provincial map rendering and production geography integration.
+- Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
 - Multiple cities and a complete City Runtime.
 - City selection, teleport, inter-city walking, route graph, or pathfinding.
 - City content schema and external data loading/versioning.

@@ -1,41 +1,81 @@
 # Latest Handoff
 
 - Updated: 2026-12-09
-- Task starting baseline: `06627a243826462d50328e8b760b25c016f6eea1`
+- Task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
 - Branch: `main`
 - Delivery state: Committed and pushed to `origin/main`
-- Task: `CT-P3-GEO-DATA-002`
-- Status: Completed — pipeline foundation; production geography not integrated
+- Task: `CT-P4-WORLD-MAP-001`
+- Status: Completed
 
 The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
-## Pipeline implemented
+## Prototype entry and data status
 
-- Provider-independent normalized raw province dataset boundary.
-- Polygon/MultiPolygon vocabulary with holes and disconnected pieces.
-- Ring, coordinate, CRS, stable-ID, and one-region/one-geometry relationship validation.
-- Whole-geometry Albers projection with outer CCW and holes CW.
-- Deterministic RDP simplification in projected space with valid-ring fallback and no silent island deletion.
-- Projected bounds calculated across all regions, polygons, outer rings, and holes.
-- One uniform X/Y fit into national-map space, centered with an aspect-derived height.
-- JSON-serializable processed dataset and provenance/processing manifest.
-
-## Production and licensing status
-
+- Default `/`: Beijing `CITY_LOCAL`, unchanged in intent.
+- Prototype `/?scene=world-map-test`: synthetic `WORLD_MAP` renderer test.
 - Production geography integrated: No.
-- No provider, exact production dataset identity, usage terms, and authorization scope are jointly recorded in the repository.
-- No production data was downloaded, fabricated, or committed.
-- The end-to-end fixture is marked `test-fixture`, `Internal test fixture only`, and `NOT PRODUCTION GEOGRAPHY`.
-- Raw and derived redistribution remain subject to explicit source authorization; raw data is not committed by default.
+- Runtime data is the static `synthetic-world-map-processed` fixture with Fixture North/South only.
+- The overlay prominently states `SYNTHETIC GEOGRAPHY` and `NOT PRODUCTION CHINA MAP`.
+- No real boundary, province name, capital coordinate, external data, API key, or provider call was added.
+
+## World-map architecture
+
+```text
+ProcessedProvinceDataset
+  → render descriptors / THREE.Shape holes
+  → one logical Region Group per region
+  → thick die-cut paper mesh per Polygon
+  → hover / single selection
+```
+
+- Geography remains renderer-independent; `src/geography/**` was not changed.
+- MultiPolygon child meshes carry and resolve the same stable region ID.
+- Holes use real shape paths and expose the printed paper board below.
+- Region cards are matte 0.26-unit extrusions with printed fibre, cut edge, thickness, and coloured contact/cast shadows.
+- Hover uses damped group translation only; it never scales or rebuilds geometry.
+- Selection emits `crafttravel:region-select`; it never teleports or enters a city.
+- Scene modules are dynamically imported, so the debug scene is isolated from the default Beijing scene chunk.
+
+## Browser visual verification
+
+Observed in the in-app browser against the local Vite server:
+
+- Default Beijing: existing Beijing UI and canvas loaded; no prototype warning and no console errors.
+- World-map overview: both synthetic logical regions and the detached island fully entered the frame.
+- Synthetic warning: both required English warning lines were visible; no China/real-province product label appeared.
+- Hole: the neutral paper board was clearly visible through Fixture North's inner ring.
+- MultiPolygon: Fixture South main polygon and detached island rendered separately with one shared visual state.
+- Hover: moving to Fixture South raised the main polygon and detached island together without selection or scale/gloss effects.
+- Selection: North/South switched exclusively; clicking the detached island selected `fixture-south`; clicking empty board cleared selection.
+- Console errors: none observed in either entry.
+
+## Tests and build
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 79 tests across 11 files.
+  - existing tests: 64
+  - new world-map tests: 15
+- `npm run lint`: passed.
+- `npm run build`: passed; 51 modules transformed in 1.65 s.
+- `git diff --check`: passed.
+- Final split build: index 201.79 kB / 64.85 kB gzip; shared harness 869.71 kB / 241.46 kB gzip; world-map scene 6.63 kB / 2.98 kB gzip; Beijing scene 18.06 kB / 7.93 kB gzip. Existing shared-chunk warning remains.
 
 ## Files changed
 
-- `src/geography/geometry.ts`
-- `src/geography/processing.ts`
-- `tests/fixtures/syntheticProvinceDataset.ts`
-- `tests/geographyGeometry.test.ts`
-- `tests/geographyProcessing.test.ts`
-- `docs/DATA_SOURCES.md`
+- `src/travel/sceneMode.ts`
+- `src/world-map/syntheticProcessedDataset.ts`
+- `src/world-map/geometry.ts`
+- `src/world-map/interaction.ts`
+- `src/world-map/scene.js`
+- `src/world-map/scene.d.ts`
+- `src/papercraft/scene.d.ts`
+- `src/main.tsx`
+- `src/app/App.tsx`
+- `src/styles.css`
+- `src/vite-env.d.ts`
+- `tests/sceneMode.test.ts`
+- `tests/worldMapGeometry.test.ts`
+- `tests/worldMapInteraction.test.ts`
 - `.ai/ARCHITECTURE.md`
 - `.ai/DECISIONS.md`
 - `.ai/DISCUSSIONS.md`
@@ -44,38 +84,15 @@ The live repository HEAD must be read from Git or GitHub; this file does not sto
 - `.ai/PROGRESS.md`
 - `.ai/TASK.md`
 
-No package, dependency, vendor, city scene, application UI, Papercraft runtime, travel, or landmark file changed.
+No geography foundation, Beijing composition, Landmark, vendor, harness implementation, dependency, or package file changed.
 
-## Tests and build
+## Remaining blockers
 
-- `npm run typecheck`: passed.
-- `npm run test`: passed; 64 tests across eight files.
-  - existing tests: 43
-  - new province geometry/pipeline tests: 21
-- `npm run lint`: passed.
-- `npm run build`: passed; final verification transformed 45 modules in 821 ms.
-- `git diff --check`: passed.
-- Main JavaScript: 1,089.66 kB minified / 314.79 kB gzip with the existing non-blocking chunk-size warning.
-- Bundle impact: unchanged from the accepted geography-foundation baseline; pipeline modules did not enter the runtime graph.
-
-## Runtime verification
-
-Passed a lightweight browser smoke check at `http://127.0.0.1:4174/`: the CraftTravel title, Beijing UI, and canvas loaded, and no page-console errors were observed. Runtime scene files and the runtime dependency graph were not changed. The in-app browser's isolated evaluation context did not expose the page debug globals, so this check did not reassert their values.
-
-## Issues updated
-
-- ISSUE-007 records 64 total tests while retaining the runtime/visual automation gap.
-- ISSUE-008 remains open and records the unchanged main bundle plus its existing chunk-size warning.
-- ISSUE-011 remains open and now explicitly includes the absent authorized province source as well as city/capital geography.
-
-## Remaining geography decisions
-
-- Approved production provider, exact dataset/version, CRS, usage terms, and authorization evidence.
-- Whether source terms allow raw and/or processed geometry redistribution.
-- Provider-specific adapter and optional CLI once a real source is approved.
-- Authoritative capital-city coordinates in a separate task.
-- Papercraft world-map geometry and world/local scene transition design after geography acceptance.
+- Authorized production province provider/dataset/version and redistribution terms.
+- China-map publication/compliance review and approved processed production asset.
+- Authoritative capital geography.
+- Product design for the future `WORLD_MAP ↔ CITY_LOCAL` transition.
 
 ## Recommended next ChatGPT action
 
-Review `CT-P3-GEO-DATA-002`. If accepted, decide whether an approved production province source is available. Then design either production dataset intake or `CT-P3-CAPITAL-GEO-003`. Do not begin world-map rendering before geography acceptance.
+Review `CT-P4-WORLD-MAP-001`. If accepted, choose among production geography authorization/intake, capital geography sourcing, or `WORLD_MAP ↔ CITY_LOCAL` transition design. Do not promote the synthetic prototype to the production entry.

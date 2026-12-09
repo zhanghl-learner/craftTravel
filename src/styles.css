@@ -87,12 +87,43 @@ button { font: inherit; }
 .landmark-card dt { color: #9b3c30; } .landmark-card dd { margin: 0; color: #624a34; }
 .source-note { padding: 9px 10px; background: #ded0b4; color: #735b42; font-size: 10px; line-height: 1.6; }
 
+.world-map-brand small { text-transform: uppercase; }
+.prototype-card {
+  pointer-events: auto; position: absolute; top: 112px; left: 28px; width: min(328px, calc(100vw - 56px));
+  padding: 25px 25px 22px; color: #4b3225; background: #efe2c7; border: 1px solid #9d7958;
+  box-shadow: 0 16px 38px rgba(55, 35, 22, .22); transform: rotate(.35deg);
+  clip-path: polygon(1% 0, 100% 2%, 98% 98%, 3% 100%, 0 44%);
+}
+.prototype-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+  background-image: repeating-linear-gradient(14deg, transparent 0 7px, #6c4a32 8px 9px);
+}
+.prototype-card h1 { margin: 6px 0 16px; color: #603127; font-size: 27px; }
+.prototype-card > strong { position: relative; z-index: 1; display: block; color: #8b332c; font: 700 12px/1.6 Georgia, serif; letter-spacing: .11em; }
+.prototype-card > p:not(.eyebrow) { margin: 14px 0 0; color: #654b37; font-size: 12px; line-height: 1.75; }
+.prototype-key { display: grid; gap: 8px; margin-top: 17px; padding-top: 13px; border-top: 1px dashed #ad8c67; color: #654b37; font-size: 11px; }
+.swatch { display: inline-block; width: 14px; height: 10px; margin-right: 7px; border: 1px solid #694332; box-shadow: 1px 2px 0 #6a432744; transform: rotate(-2deg); }
+.swatch-north { background: #b95c49; }
+.swatch-south { background: #3f7773; }
+.map-status {
+  position: absolute; left: 50%; bottom: 27px; transform: translateX(-50%) rotate(-.25deg);
+  width: min(590px, calc(100vw - 40px)); min-height: 66px; display: flex; align-items: center; gap: 14px;
+  padding: 11px 18px; background: #f0e3ca; border: 1px solid #a48661;
+  box-shadow: 0 12px 28px rgba(60, 38, 21, .24); clip-path: polygon(0 7%, 99% 0, 100% 92%, 2% 100%);
+}
+.map-status-mark { display: grid; place-items: center; width: 48px; height: 38px; color: #f4e8d0; background: #734138; border: 2px solid #563027; font: 700 10px Georgia; letter-spacing: .08em; transform: rotate(-3deg); }
+.map-status div { display: grid; gap: 4px; }
+.map-status small { color: #856448; font: 700 9px Georgia; letter-spacing: .12em; }
+.map-status strong { color: #4d3326; font-size: 13px; }
+
 @media (max-width: 720px) {
   .guide-card { top: 92px; width: 235px; padding: 22px 20px; }
   .guide-card h1 { font-size: 21px; }
   .guide-card p { line-height: 1.65; }
   .corner-note { display: none; }
   .landmark-card { right: 16px; left: 16px; width: auto; top: auto; bottom: 105px; transform: rotate(.3deg); }
+  .prototype-card { top: 92px; width: 250px; padding: 21px 20px; }
+  .prototype-card h1 { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
