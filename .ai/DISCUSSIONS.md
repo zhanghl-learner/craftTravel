@@ -12,13 +12,13 @@
 
 ## DISC-003 — City data schema
 
-- Status: Pending
-- Question: JSON or TypeScript modules; which schema/versioning/validation strategy; how are real facts separated from artistic coordinates?
+- Status: Partially resolved / Foundation confirmed
+- Resolution so far: P2 uses a minimal TypeScript-module CityDefinition, dependency-free validation, stable IDs, optional `geo`, and separate `scenePosition`. Future content fields, schema versioning, and external serialization/loading remain pending.
 
 ## DISC-004 — `scene.js` decomposition
 
-- Status: Pending
-- Question: Which responsibilities become engine, city scene, landmark factory, traveler, interaction, and persistence modules, and in what order?
+- Status: Partially resolved
+- Resolution so far: Beijing palette, ground, vegetation/layout, Temple geometry, and local visual composition moved to `src/cities/beijing/scene.js`. The top-level scene remains the runtime orchestrator for lifecycle, movement, interaction, persistence, events, and debug state. Later decomposition remains evidence-driven.
 
 ## DISC-005 — Nationwide map coordinate system
 
@@ -37,5 +37,5 @@
 
 ## DISC-008 — City Runtime and factory APIs
 
-- Status: Pending
-- Question: City package boundaries, Scene Factory, Landmark Factory, asset manifests, loading strategy, fallback behavior, and state manager remain undecided.
+- Status: Foundation established; full City Runtime remains pending
+- Resolution so far: Stable city IDs select validated CityDefinitions; a small explicit Beijing builder returns landmark handles by stable ID. Scene/Landmark factory APIs, asset manifests, asynchronous loading, fallback behavior, and state management remain undecided.

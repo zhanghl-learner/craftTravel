@@ -2,10 +2,9 @@
 
 ## ISSUE-001 — `scene.js` owns too many responsibilities
 
-- Status: Open
-- Evidence: `src/papercraft/scene.js` owns art, layout, traveler, movement, construction, persistence, events, and debug state.
-- Impact: It is a Phase 0 prototype monolith and cannot be copied safely for many cities.
-- Current action: `CT-P1-LIFECYCLE-001` extracts lifecycle semantics only; broader scene decomposition remains pending.
+- Status: Mitigated by `CT-P2-CITY-ARCH-001`
+- Evidence: Beijing palette, ground, vegetation, Temple geometry, and local visual composition now live in `src/cities/beijing/scene.js`; `src/papercraft/scene.js` remains responsible for lifecycle/reveal orchestration, movement, persistence, events, and debug state.
+- Remaining impact: The top-level scene is substantially smaller but still combines several runtime concerns; a complete City Runtime does not yet exist.
 
 ## ISSUE-002 — Proximity and construction lifecycles are semantically detached
 
@@ -15,9 +14,9 @@
 
 ## ISSUE-003 — City data is not extracted
 
-- Status: Open
-- Evidence: Beijing layout and landmark construction are hardcoded in `scene.js`.
-- Impact: A second city would encourage duplication without an approved data boundary.
+- Status: Resolved for the P2 foundation
+- Resolution: `CT-P2-CITY-ARCH-001` added render-independent CityDefinition types, validation, a thin registry, and Beijing/Temple data with stable IDs.
+- Remaining scope: The schema is intentionally minimal and has not yet been reproduced by a second city.
 
 ## ISSUE-004 — Landmark content is hardcoded in React
 
@@ -46,7 +45,7 @@
 ## ISSUE-008 — Main production chunk size
 
 - Status: Open; re-verified 2026-12-08
-- Evidence: `npm run build` for `CT-P1-LIFECYCLE-001` produced 1,087.04 kB minified / 313.49 kB gzip and emitted Vite's chunk-size warning.
+- Evidence: `npm run build` for `CT-P2-CITY-ARCH-001` produced 1,089.43 kB minified / 314.69 kB gzip and emitted Vite's chunk-size warning.
 - Impact: Future city growth requires code/asset splitting and performance budgets.
 - Current action: Record only; build-configuration and dependency changes are outside this task.
 
@@ -62,3 +61,10 @@
 - Status: Resolved
 - Resolution: Resolved by `CT-P0-CLOSEOUT-002` on 2026-12-08.
 - Evidence: README, product design, roadmap, test plan, and city development guide now distinguish the current one-time construction from historical folding prototypes and pending long-term reveal language.
+
+## ISSUE-011 — Authoritative city and landmark geography is not sourced
+
+- Status: Open
+- Evidence: `docs/DATA_SOURCES.md` records no authoritative Beijing or Temple latitude/longitude source; P2 therefore leaves optional `geo` fields absent.
+- Impact: Future nationwide projection and map placement cannot rely on CityDefinition geography yet.
+- Current action: Record and review a licensed authoritative geography source before populating `geo`; do not derive it from artistic `scenePosition`.

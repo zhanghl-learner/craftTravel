@@ -1,54 +1,40 @@
 # Current Codex task
 
-- Task ID: `CT-P1-LIFECYCLE-001`
-- Name: Landmark Reveal + Unified Lifecycle Foundation
+- Task ID: `CT-P2-CITY-ARCH-001`
+- Name: City Data Architecture + Beijing Scene Composition Extraction
 - Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `9c095b6862e14f8e6e49eeeb485b85645100fe55`
+- Task starting baseline: `55052529d31553b50871f7936dc53b7f1a64251c`
 
 ## Scope
 
-- Add a small, pure, testable Landmark lifecycle core.
-- Separate Discovery, Presence, proximity input, Reveal, and reveal-mechanism identity.
-- Integrate the existing Temple historical-construction visual controller without redesigning it.
-- Preserve the existing localStorage key, React event bridge, landmark card, movement, and legacy debug compatibility.
-- Add lifecycle unit tests and verify first discovery, persistence reload, and leave/revisit in a browser.
+- Establish a minimal render-independent CityDefinition contract and lightweight validation.
+- Add the Beijing CityDefinition and a thin stable-ID city registry.
+- Extract Beijing paper composition from the prototype runtime orchestrator.
+- Preserve Temple lifecycle, timing, persistence, movement, interaction, React events, and visual output.
+- Add CityDefinition unit coverage and browser-regression verification.
 
-## Implemented model
+## Implemented architecture
 
-- Discovery: `UNDISCOVERED | DISCOVERED`
-- Presence: `UNLOADED | PRELOADED | ACTIVE`
-- Reveal: `RESTING | REVEALING | REVEALED`
-- Mechanism vocabulary: `historical-construction | popup-fold | layered-unfold`
-- Implemented visual mechanism: `historical-construction` only
-- Proximity: scene-owned distance/threshold input, not lifecycle state
+- `src/cities/types.ts`: City/Landmark contracts and dependency-free validation.
+- `src/cities/index.ts`: eager, thin registry keyed by stable city ID.
+- `src/cities/beijing/data.ts`: declarative Beijing and Temple identity/domain data.
+- `src/cities/beijing/scene.js`: Beijing palette, ground, road, vegetation, Temple geometry, scene layout, and traveler visual composition.
+- `src/papercraft/scene.js`: harness selection, lifecycle, reveal orchestration, movement, pointer input, persistence, events, and debug API.
 
-## Allowed implementation
+## Boundaries preserved
 
-- A lightweight TypeScript lifecycle module and unit tests
-- Minimal Temple integration in `src/papercraft/scene.js`
-- Debug-surface extension and required `.ai/` context updates
-
-## Explicitly not implemented
-
-- City Runtime, City Data Schema, Scene/Landmark factories, or generalized persistence
-- True asset streaming or unloading
-- New reveal animations
-- Nationwide map, GIS, travel routing, journal, account, or backend
-- Papercraft harness/vendor changes or a large `scene.js` refactor
+- `CityDefinition` contains no Three.js objects, Papercraft handles, DOM, storage, callbacks, or mutable runtime state.
+- Geographic coordinates remain optional and are not populated because the repository has no recorded authoritative geography source.
+- Artistic `scenePosition` remains a distinct local coordinate domain.
+- Temple runtime handles are resolved from the Beijing scene result by `temple-of-heaven`.
+- No generic landmark geometry factory, plugin system, City Runtime, new persistence schema, or second city was added.
 
 ## Verification
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; two files and eleven tests.
+- `npm run test`: passed; three files and twenty tests (4 proximity, 7 lifecycle, 9 city definition).
 - `npm run lint`: passed.
-- `npm run build`: passed; 39 modules transformed in 918 ms.
-- Browser scenario A: passed.
-- Browser scenario B: passed.
-- Browser scenario C: passed.
-- Page/console errors: none observed.
-- Mid-rise and settled visual frames: inspected; no regression observed.
-
-## Completion summary
-
-The lifecycle reducer is now the Temple's semantic state source. Its original tier/sign animation, timing, storage key, event bridge, and information-card behavior remain compatible. Discovery persists across reload, leaving, and revisiting. Phase 1 nationwide-map implementation has not started.
+- `npm run build`: passed; final resumed verification transformed 43 modules in 749 ms.
+- Browser initial render, first discovery, reload, leave/revisit, pointer movement, keyboard movement, landmark card, stable debug IDs, and page errors: passed/no errors observed.
+- Overview, mid-reveal, settled, and walking frames inspected. New mid-reveal and settled captures visually match their pre-refactor reference captures.

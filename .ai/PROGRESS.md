@@ -1,10 +1,11 @@
 # Engineering progress
 
-Updated: 2026-12-08
+Updated: 2026-12-09
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
 CT-P1-LIFECYCLE-001 task starting baseline: `9c095b6862e14f8e6e49eeeb485b85645100fe55`
+CT-P2-CITY-ARCH-001 task starting baseline: `55052529d31553b50871f7936dc53b7f1a64251c`
 
 ## Implemented
 
@@ -23,6 +24,12 @@ CT-P1-LIFECYCLE-001 task starting baseline: `9c095b6862e14f8e6e49eeeb485b8564510
 - Hybrid Reveal mechanism identity; Temple integrated as `historical-construction`.
 - Persistent Temple restore mapped to `DISCOVERED + REVEALED` without changing the Phase 0 storage key.
 - Seven Landmark lifecycle unit tests in addition to the four proximity tests.
+- Render-independent CityDefinition and LandmarkDefinition contracts with lightweight validation.
+- Thin stable-ID city registry and Beijing CityDefinition.
+- Stable Beijing and Temple IDs, separate optional geographic data and artistic scene positions.
+- Beijing paper-world composition extracted to `src/cities/beijing/scene.js`.
+- Top-level scene converted toward runtime orchestration and Temple handles resolved by stable landmark ID.
+- Nine CityDefinition tests in addition to the existing eleven tests.
 
 ## Historically verified
 
@@ -77,12 +84,33 @@ Observed on 2026-12-08:
 - Browser leave/revisit: passed; Discovery remained durable, Temple remained settled, no replay, landmark card opened.
 - Console/page errors: none observed. Mid-rise and settled frames were inspected with no visual regression observed.
 
+## City data and Beijing scene boundary — CT-P2-CITY-ARCH-001
+
+- Added the minimal CityDefinition data boundary, validation, Beijing data module, and city registry.
+- Separated Beijing domain data from its Three.js/Papercraft composition.
+- Moved palette, ground/road print, vegetation/layout, Temple geometry, and traveler visual composition into the Beijing scene builder.
+- Kept lifecycle/reveal orchestration, movement, pointer interaction, persistence, CustomEvents, and debug API in the top-level scene.
+- Preserved `crafttravel:temple-built-v11` and extended debug inspection with `cityId` and `landmarkId`.
+- Left geographic coordinates absent because no authoritative source is recorded.
+
+Initial visual browser verification was observed on 2026-12-08; the full browser suite (including keyboard movement) and command suite were rerun after resumption on 2026-12-09:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; three test files and twenty tests (four proximity, seven lifecycle, nine CityDefinition).
+- `npm run lint`: passed.
+- `npm run build`: passed; final resumed verification transformed 43 modules in 749 ms.
+- Main JavaScript output: 1,089.43 kB minified / 314.69 kB gzip; Vite emitted the existing non-blocking chunk-size warning.
+- Browser initial render, first discovery, persistence reload, leave/revisit, pointer movement, keyboard movement, and landmark-card scenarios passed; the final `KeyW` check moved the traveler 5.296 paper units.
+- Debug identity reported `beijing` / `temple-of-heaven`; no page or console errors were observed.
+- Overview, mid-reveal, settled, and walking frames were inspected. Mid-reveal and settled frames visually match the pre-refactor reference captures.
+- `git diff --check`: passed after the final documentation and agent-guide updates.
+
 ## Not implemented
 
 - Nationwide/provincial map and GIS projection.
-- Multiple cities and City Runtime.
+- Multiple cities and a complete City Runtime.
 - City selection, teleport, inter-city walking, route graph, or pathfinding.
-- Structured city/landmark data packages and validation.
+- City content schema and external data loading/versioning.
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
 - Sound system and production persistence schema.
 - True Landmark asset streaming or unloading.
@@ -90,6 +118,6 @@ Observed on 2026-12-08:
 
 ## Deferred
 
-- Scene decomposition and city-data architecture.
+- Further runtime decomposition and generalized City Runtime/factory APIs.
 - Generalized persistence/discovery schema.
 - Nationwide-map Phase 1 planning and implementation.

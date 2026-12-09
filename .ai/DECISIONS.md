@@ -149,3 +149,63 @@
 - Reason: Preserves the accepted paper visual while establishing a reusable semantic boundary.
 - Consequences: `popup-fold` and `layered-unfold` remain unimplemented future options.
 - Source: User + ChatGPT approval in `CT-P1-LIFECYCLE-001`, `src/papercraft/scene.js`.
+
+## DEC-016 — CityDefinition and CityScene are separate
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: Multi-city growth needs domain data without coupling it to rendering handles.
+- Decision: Keep declarative CityDefinition data separate from city-specific Three.js/Papercraft scene composition.
+- Reason: Data can be validated and referenced independently while each city retains a culturally specific paper world.
+- Consequences: Runtime handles are returned by the city scene builder and looked up by stable ID.
+- Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
+
+## DEC-017 — City and Landmark IDs are stable ASCII identifiers
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: Display names can change or localize while persistence and references require durable identity.
+- Decision: Use lowercase kebab-case ASCII identifiers; current values are `beijing` and `temple-of-heaven`.
+- Reason: Stable machine identity must remain separate from user-facing names.
+- Consequences: Lightweight validation rejects empty or malformed IDs and duplicate landmark IDs.
+- Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
+
+## DEC-018 — Geographic and artistic coordinates remain separate
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: Real-world geography and a stylized local paper composition serve different purposes.
+- Decision: Represent optional authoritative latitude/longitude as `geo` and local paper-world placement as `scenePosition`.
+- Reason: Artistic composition must not masquerade as GIS data.
+- Consequences: Beijing `geo` remains absent until an authoritative source is recorded; Temple `scenePosition` is retained.
+- Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
+
+## DEC-019 — City data is render-independent and serializable-ish
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: City definitions need a small reusable domain boundary.
+- Decision: City data may contain identity, names, coordinates, mechanism identity, and radii, but not Three.js objects, Papercraft handles, DOM/storage access, callbacks, or mutable runtime state.
+- Reason: Keeps validation, references, and future content loading independent of a renderer.
+- Consequences: Visual layout details and Reveal handles remain in city scene modules.
+- Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
+
+## DEC-020 — Top-level scene becomes a progressive runtime orchestrator
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: The Phase 0 scene combined Beijing art and application runtime behavior.
+- Decision: Extract Beijing composition first while retaining lifecycle, movement, interaction, persistence, events, and debug wiring in `src/papercraft/scene.js`.
+- Reason: Establishes a useful city boundary without an unsafe all-at-once rewrite.
+- Consequences: Further runtime decomposition remains possible and is not implied complete.
+- Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
+
+## DEC-021 — Do not introduce generic landmark geometry factories yet
+
+- Status: Confirmed
+- Date: 2026-12-08
+- Context: The Temple is the only implemented complex landmark geometry.
+- Decision: Standardize identity, definition, lifecycle, and runtime lookup only; keep Temple construction explicit in the Beijing scene.
+- Reason: A universal geometry/reveal plugin API would be speculative at the current scale.
+- Consequences: Factory abstractions are reconsidered only after another real mechanism or city creates evidence.
+- Source: User + ChatGPT approval in `CT-P2-CITY-ARCH-001`.
