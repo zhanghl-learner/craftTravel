@@ -24,12 +24,13 @@
 
 - Status: Further resolved / Synthetic renderer prototype established
 - Resolution so far: The coordinate and province-pipeline foundations now feed a prototype renderer through processed geography only. Synthetic Polygon holes, MultiPolygon grouping, thick paper extrusion, hover, and selection are browser-verified. `WORLD_MAP` and `CITY_LOCAL` remain separate modes with only a debug query selecting the former.
-- Still pending: an authorized production provider and exact dataset/version, production province geometry and licensing/publication review, authoritative capital coordinates, formal China-map integration, and the world/local transition. A CLI is optional until a real provider adapter requires one.
+- Still pending: an authorized production provider and exact dataset/version, production province geometry and licensing/publication review, authoritative capital coordinates, and formal China-map integration. P5 establishes only a synthetic lifecycle transition prototype. A CLI is optional until a real provider adapter requires one.
 
 ## DISC-006 — Travel and pathfinding architecture
 
 - Status: Pending
 - Question: Route graph, walk field, A*/Dijkstra, regional transitions, blockers, and game-time compression remain undecided.
+- P5 note: FAST_TRAVEL now exists as a lifecycle-test intent. WALK remains intentionally disabled and cannot fall back to teleport.
 
 ## DISC-007 — Persistence and discovery schema
 
@@ -38,6 +39,6 @@
 
 ## DISC-008 — City Runtime and factory APIs
 
-- Status: Foundation established; full City Runtime remains pending
-- Resolution so far: Stable city IDs select validated CityDefinitions; a small explicit Beijing builder returns landmark handles by stable ID. Scene/Landmark factory APIs, asset manifests, asynchronous loading, fallback behavior, and state management remain undecided.
-- P4 note: The minimal query resolver and parallel world-map module do not establish a general City Runtime or SceneManager.
+- Status: Partially resolved / Scene lifecycle foundation established
+- Resolution so far: Stable city IDs select validated CityDefinitions; a small explicit Beijing builder returns landmark handles by stable ID. P5 adds explicit scene mount/dispose, a minimal SceneHost, stale-load protection, and dynamic World Map/Beijing switching.
+- Still pending: multi-city runtime, asset manifests, asynchronous city-loading policy, production fallback behavior, and a broader production city registry. The SceneHost is intentionally not a general SceneManager or factory framework.

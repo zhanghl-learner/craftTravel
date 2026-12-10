@@ -21,6 +21,8 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Keep render-independent city and landmark definitions in `src/cities/`; they must not contain Three.js/Papercraft handles, DOM/storage access, animation callbacks, or mutable runtime state.
 - Keep city-specific visual composition in `src/cities/<cityId>/scene.js`; the top-level `src/papercraft/scene.js` selects a city and resolves runtime handles by stable ASCII IDs.
 - Do not populate optional geographic coordinates without recording an authoritative source; never derive them from artistic `scenePosition` values.
+- Runtime scene modules expose explicit `mount(context) -> instance` and idempotent `dispose()` lifecycles. `SceneHost` owns only the active instance; React owns travel/transition state.
+- Region selection and travel intent are separate. `FAST_TRAVEL` and `WALK` remain distinct intents, and WALK must stay unavailable until cross-city routing is approved.
 
 ## Papercraft visual laws
 
@@ -35,6 +37,7 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Do not claim a test or visual check passed unless it was executed.
 - Validate every registered CityDefinition and add pure unit coverage when city identity, landmark identity, coordinates, mechanisms, or radii change.
 - Capture settled, mid-rise, close, and walking frames after meaningful visual changes.
+- After lifecycle or transition changes, verify repeated scene switching leaves one canvas, one active debug surface, no duplicate input, and no accumulating WebGL contexts.
 - Phase 0 is complete only when click movement, keyboard movement, one-time landmark construction, landmark click card, persistence, build, typecheck, unit tests, and a browser preview have all been verified.
 - Current status is tracked in `docs/ROADMAP.md` and `docs/DEV_LOG.md`.
 

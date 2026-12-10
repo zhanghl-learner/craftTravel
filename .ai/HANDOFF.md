@@ -1,81 +1,82 @@
 # Latest Handoff
 
-- Updated: 2026-12-09
-- Task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
+- Updated: 2026-12-10
+- Task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
 - Branch: `main`
 - Delivery state: Committed and pushed to `origin/main`
-- Task: `CT-P4-WORLD-MAP-001`
+- Task: `CT-P5-SCENE-TRANSITION-001`
 - Status: Completed
 
 The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
-## Prototype entry and data status
+## Scene lifecycle foundation
 
-- Default `/`: Beijing `CITY_LOCAL`, unchanged in intent.
-- Prototype `/?scene=world-map-test`: synthetic `WORLD_MAP` renderer test.
-- Production geography integrated: No.
-- Runtime data is the static `synthetic-world-map-processed` fixture with Fixture North/South only.
-- The overlay prominently states `SYNTHETIC GEOGRAPHY` and `NOT PRODUCTION CHINA MAP`.
-- No real boundary, province name, capital coordinate, external data, API key, or provider call was added.
+- `src/runtime/sceneTypes.ts` defines the small `SceneModule.mount(context) -> MountedScene.dispose()` contract.
+- `SceneHost` owns only the active instance, disposes before replacement, makes disposal idempotent, and rejects stale asynchronous loads.
+- Both World Map and Beijing now mount explicitly instead of executing at import time.
+- A CraftTravel-owned listener scope captures the harness's synchronous `window`, `document`, and canvas registrations without changing the upstream-aligned harness.
+- Scene disposal stops `renderer.setAnimationLoop`, removes captured and scene-owned listeners, removes matching `window.__craftTravel` / `window.__papercraft` references, calls `renderer.dispose()`, and removes the canvas.
+- The stable Three.js mount target is `#scene-root`, separate from React's `#root`.
 
-## World-map architecture
+## Travel state and transition
 
-```text
-ProcessedProvinceDataset
-  → render descriptors / THREE.Shape holes
-  → one logical Region Group per region
-  → thick die-cut paper mesh per Polygon
-  → hover / single selection
-```
+- React owns `ACTIVE WORLD_MAP`, `TRANSITIONING`, and `ACTIVE CITY_LOCAL(beijing)` application state.
+- `FAST_TRAVEL` and `WALK` are distinct intents; only validated Beijing FAST_TRAVEL is executable.
+- WALK remains disabled in code and UI with explanatory copy.
+- The transition is a 320 ms cover plus 350 ms reveal using a cream/kraft DOM paper sheet with fibre, crease, and leading-edge shadow.
+- Duplicate transition requests are locked. Mount failure is visible and attempts to remount the previous scene.
+- `crafttravel:region-select` retains selection-only semantics.
+- The World Map control is explicitly `DEBUG TRANSITION / NOT GEOGRAPHICALLY LINKED TO FIXTURE REGION`; no fixture is mapped to Beijing.
+- `/` remains the normal Beijing entry with no prototype controls. `/?scene=world-map-test` enables the round-trip prototype. In-app switching does not alter URL/history.
 
-- Geography remains renderer-independent; `src/geography/**` was not changed.
-- MultiPolygon child meshes carry and resolve the same stable region ID.
-- Holes use real shape paths and expose the printed paper board below.
-- Region cards are matte 0.26-unit extrusions with printed fibre, cut edge, thickness, and coloured contact/cast shadows.
-- Hover uses damped group translation only; it never scales or rebuilds geometry.
-- Selection emits `crafttravel:region-select`; it never teleports or enters a city.
-- Scene modules are dynamically imported, so the debug scene is isolated from the default Beijing scene chunk.
+## Browser verification
 
-## Browser visual verification
+Observed in an isolated Chrome/SwiftShader session against local Vite on 2026-12-10:
 
-Observed in the in-app browser against the local Vite server:
+- World Map boot: one canvas, `world-map-1`, synthetic warnings, debug control, WALK disabled, no selection.
+- Transition lock: three rapid Enter requests produced only `beijing-1`; two rapid Return requests produced only `world-map-2`.
+- Two complete round trips produced `world-map-1 → beijing-1 → world-map-2 → beijing-2 → world-map-3`.
+- Every settled checkpoint had exactly one `#scene-root canvas` and only the active scene debug surface.
+- World Map selection reset on remount. One programmatic region selection dispatched exactly one event before and after switching.
+- A city pointer click after switching produced one destination.
+- Default `/` had one Beijing canvas, no transition controls, and KeyW moved the hero 0.821 paper units.
+- Temple first discovery reached `BUILT / DISCOVERED + REVEALED`, wrote `crafttravel:temple-built-v11 = built`, and `beijing-2` restored `BUILT / DISCOVERED + REVEALED` without replay.
+- No serious JavaScript exception, WebGL context warning, or `Too many active WebGL contexts` message was observed in the completed run.
+- Visual frames inspected: Beijing after transition, final synthetic World Map after two round trips, and the fully covered paper transition state. The cover was cream/matte with subtle fibre and a central crease, with no black screen, spinner, or neon loader.
 
-- Default Beijing: existing Beijing UI and canvas loaded; no prototype warning and no console errors.
-- World-map overview: both synthetic logical regions and the detached island fully entered the frame.
-- Synthetic warning: both required English warning lines were visible; no China/real-province product label appeared.
-- Hole: the neutral paper board was clearly visible through Fixture North's inner ring.
-- MultiPolygon: Fixture South main polygon and detached island rendered separately with one shared visual state.
-- Hover: moving to Fixture South raised the main polygon and detached island together without selection or scale/gloss effects.
-- Selection: North/South switched exclusively; clicking the detached island selected `fixture-south`; clicking empty board cleared selection.
-- Console errors: none observed in either entry.
+The headless renderer emitted only expected environment/performance warnings (Canvas2D readback, SwiftShader readback, and autoplay-gated audio); none indicated lifecycle accumulation.
 
 ## Tests and build
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; 79 tests across 11 files.
-  - existing tests: 64
-  - new world-map tests: 15
+- `npm run test`: passed; 87 tests across 13 files.
+  - previous tests: 79
+  - new SceneHost tests: 3
+  - new travel-scene-state tests: 5
 - `npm run lint`: passed.
-- `npm run build`: passed; 51 modules transformed in 1.65 s.
-- `git diff --check`: passed.
-- Final split build: index 201.79 kB / 64.85 kB gzip; shared harness 869.71 kB / 241.46 kB gzip; world-map scene 6.63 kB / 2.98 kB gzip; Beijing scene 18.06 kB / 7.93 kB gzip. Existing shared-chunk warning remains.
+- `npm run build`: passed; final run transformed 55 modules in 1.39 s.
+- `git diff --check`: passed after final context edits.
+- Build output: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle adapter 870.43 kB / 241.75 kB gzip; World Map scene 7.10 kB / 3.20 kB gzip; Beijing scene 16.76 kB / 7.47 kB gzip; runtime loader 1.80 kB / 0.87 kB gzip.
+- World Map and Beijing remain separate dynamic scene chunks. The existing shared-chunk warning remains.
 
 ## Files changed
 
-- `src/travel/sceneMode.ts`
-- `src/world-map/syntheticProcessedDataset.ts`
-- `src/world-map/geometry.ts`
-- `src/world-map/interaction.ts`
-- `src/world-map/scene.js`
-- `src/world-map/scene.d.ts`
-- `src/papercraft/scene.d.ts`
+- `AGENTS.md`
+- `src/runtime/sceneTypes.ts`
+- `src/runtime/eventListenerScope.ts`
+- `src/runtime/sceneHost.ts`
+- `src/runtime/sceneLoader.ts`
+- `src/runtime/travelSceneState.ts`
 - `src/main.tsx`
 - `src/app/App.tsx`
 - `src/styles.css`
+- `src/papercraft/scene.js`
+- `src/papercraft/scene.d.ts`
+- `src/world-map/scene.js`
+- `src/world-map/scene.d.ts`
 - `src/vite-env.d.ts`
-- `tests/sceneMode.test.ts`
-- `tests/worldMapGeometry.test.ts`
-- `tests/worldMapInteraction.test.ts`
+- `tests/sceneHost.test.ts`
+- `tests/travelSceneState.test.ts`
 - `.ai/ARCHITECTURE.md`
 - `.ai/DECISIONS.md`
 - `.ai/DISCUSSIONS.md`
@@ -84,15 +85,16 @@ Observed in the in-app browser against the local Vite server:
 - `.ai/PROGRESS.md`
 - `.ai/TASK.md`
 
-No geography foundation, Beijing composition, Landmark, vendor, harness implementation, dependency, or package file changed.
+No geography, Beijing composition, Landmark, harness implementation, vendor, dependency, or package file changed.
 
-## Remaining blockers
+## Remaining issues and pending decisions
 
-- Authorized production province provider/dataset/version and redistribution terms.
-- China-map publication/compliance review and approved processed production asset.
-- Authoritative capital geography.
-- Product design for the future `WORLD_MAP ↔ CITY_LOCAL` transition.
+- WALK and cross-city pathfinding remain intentionally unavailable; route graph, blockers, game-time compression, and travel UX require product/architecture approval.
+- This is a lifecycle debug transition, not production teleport UX or a formal city selector.
+- Multi-city runtime, asset manifests, asynchronous city-loading policy, and production fallbacks remain pending.
+- Production geography authorization, publication/compliance review, and authoritative capital coordinates remain separate blockers.
+- Scene-owned geometry/material/texture disposal is intentionally conservative because Papercraft resource ownership is shared/unclear; renderer, loop, listeners, debug references, and canvas are cleaned and repeated runtime behavior is stable.
 
 ## Recommended next ChatGPT action
 
-Review `CT-P4-WORLD-MAP-001`. If accepted, choose among production geography authorization/intake, capital geography sourcing, or `WORLD_MAP ↔ CITY_LOCAL` transition design. Do not promote the synthetic prototype to the production entry.
+Review `CT-P5-SCENE-TRANSITION-001`. If accepted, decide whether the next priority is travel/pathfinding architecture, production geography authorization, or capital geography sourcing. Do not implement inter-city WALK until its route architecture is approved.

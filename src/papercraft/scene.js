@@ -3,16 +3,20 @@ import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data.ts'
 import { buildBeijingScene, createBeijingHarnessConfig } from '../cities/beijing/scene.js'
 import { getCityDefinition } from '../cities/index.ts'
 import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../landmarks/lifecycle.ts'
+import { EventListenerScope } from '../runtime/eventListenerScope.ts'
 import { nextProximityState, proximityProgress } from '../travel/proximity.ts'
 import { createHarness } from './harness.js'
 
 const BUILD_KEY = 'crafttravel:temple-built-v11'
+let sceneInstanceCount = 0
 const cityDefinition = getCityDefinition(BEIJING_CITY_ID)
 if (!cityDefinition) throw new Error(`Unknown CraftTravel city: ${BEIJING_CITY_ID}`)
 
 const templeDefinition = cityDefinition.landmarks.find(({ id }) => id === TEMPLE_OF_HEAVEN_ID)
 if (!templeDefinition) throw new Error(`Missing landmark: ${TEMPLE_OF_HEAVEN_ID}`)
 
+export function mount({ container }) {
+const instanceId = `beijing-${++sceneInstanceCount}`
 const wasTempleBuilt = (() => {
   try { return localStorage.getItem(BUILD_KEY) === 'built' } catch { return false }
 })()
@@ -24,6 +28,8 @@ let templeLifecycle = createLandmarkLifecycle({
 })
 
 const H = createHarness(createBeijingHarnessConfig(cityDefinition))
+container.appendChild(H.renderer.domElement)
+const listenerScope = new EventListenerScope()
 const cityScene = buildBeijingScene(H, cityDefinition)
 const temple = cityScene.landmarks[templeDefinition.id]
 if (!temple) throw new Error(`Beijing scene did not return landmark: ${templeDefinition.id}`)
@@ -176,7 +182,8 @@ H.onStep((_time, dt) => {
   lastHeroZ = api.heroPos.z
 })
 
-H.start()
+listenerScope.capture([window, document, H.renderer.domElement], () => H.start())
+const papercraftDebug = window.__papercraft
 
 cityScene.ambient.forEach((handle, index) => H.fold(handle, true, Math.min(index * 0.018, 0.45)))
 if (templeLifecycle.revealState === 'REVEALED') {
@@ -198,11 +205,11 @@ const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
 const hitPoint = new THREE.Vector3()
 let pointerStart = null
 
-H.renderer.domElement.addEventListener('pointerdown', (event) => {
+listenerScope.add(H.renderer.domElement, 'pointerdown', (event) => {
   pointerStart = { x: event.clientX, y: event.clientY }
 })
 
-H.renderer.domElement.addEventListener('pointerup', (event) => {
+listenerScope.add(H.renderer.domElement, 'pointerup', (event) => {
   if (!pointerStart || Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 7) return
   pointerStart = null
   const rect = H.renderer.domElement.getBoundingClientRect()
@@ -235,13 +242,15 @@ H.renderer.domElement.addEventListener('pointerup', (event) => {
   }
 })
 
-window.addEventListener('crafttravel:close-card', () => {
+listenerScope.add(window, 'crafttravel:close-card', () => {
   const distance = window.__craftTravel.distance
   emitStatus(distance < 10 ? 'EXPLORING' : 'IDLE', distance, distance < 10 ? '继续探索天坛纸景' : '点击纸面继续旅行')
 })
 
-window.__craftTravel = {
+const debugSurface = {
   ready: true,
+  sceneMode: 'CITY_LOCAL',
+  sceneInstanceId: instanceId,
   cityId: cityDefinition.id,
   landmarkId: templeDefinition.id,
   distance: Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z),
@@ -254,5 +263,22 @@ window.__craftTravel = {
   openLandmark() { window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: templeDefinition.id } })) },
   temple,
 }
+window.__craftTravel = debugSurface
 
 emitStatus('IDLE', window.__craftTravel.distance, wasTempleBuilt ? '祈年殿已经建成，并会一直留在道路左侧' : '道路左侧是祈年殿地基圆环，抵达圆环前就会触发逐层搭建')
+
+let disposed = false
+return {
+  instanceId,
+  dispose() {
+    if (disposed) return
+    disposed = true
+    H.renderer.setAnimationLoop(null)
+    listenerScope.dispose()
+    if (window.__craftTravel === debugSurface) delete window.__craftTravel
+    if (window.__papercraft === papercraftDebug) delete window.__papercraft
+    H.renderer.dispose()
+    H.renderer.domElement.remove()
+  },
+}
+}

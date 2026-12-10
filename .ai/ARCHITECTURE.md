@@ -31,6 +31,26 @@ Travel and proximity logic
 
 React does not enter the render loop. Production UI listens for `crafttravel:status`, `crafttravel:landmark`, and `crafttravel:close-card`. `window.__craftTravel` is a debug and automated-inspection surface, not the production UI data source.
 
+## Scene lifecycle and travel transition
+
+```text
+React TravelSceneState
+   ↓ ACTIVE / TRANSITIONING
+SceneHost
+   ↓ dynamic SceneModule.mount({ container })
+MountedScene
+   ↓ dispose before replacement
+World Map or Beijing runtime
+```
+
+`React` owns the active location, explicit `TRANSITIONING` state, paper-wipe phase, failure message, and prototype controls. `SceneHost` is a small application object that owns only the active mounted scene, disposes it before replacement, and rejects stale asynchronous loads. It is not a global store or scene plugin framework.
+
+Both runtime scene modules now export explicit `mount()` functions and return idempotent `dispose()` instances. CraftTravel's lifecycle adapter captures the harness listeners registered synchronously on `window`, `document`, and the scene canvas; disposal stops `renderer.setAnimationLoop`, removes captured and scene-owned listeners, clears matching debug references, disposes the renderer, and removes the canvas. The upstream-aligned harness and vendor files remain unchanged.
+
+The initial URL still selects only the boot location. `/` mounts Beijing and `/?scene=world-map-test` mounts the synthetic World Map; in-app transitions do not change history or the query. World Map and Beijing remain independent dynamic chunks.
+
+`FAST_TRAVEL` and `WALK` are separate intent vocabulary. Only prototype `FAST_TRAVEL` to the validated Beijing city is executable. `WALK` is disabled in code and UI pending route/pathfinding architecture. `crafttravel:region-select` remains selection-only and has no geographic mapping to Beijing.
+
 ## City boundary
 
 ```text

@@ -1,27 +1,32 @@
 # Current Codex task
 
-- Task ID: `CT-P4-WORLD-MAP-001`
-- Name: Synthetic Papercraft World Map Renderer Prototype
+- Task ID: `CT-P5-SCENE-TRANSITION-001`
+- Name: World Map ↔ City Local Scene Lifecycle + Transition Prototype
 - Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
+- Task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
 
 ## Scope delivered
 
-- Added a minimal scene-mode resolver: `/` remains Beijing and `/?scene=world-map-test` opens the prototype.
-- Added an explicitly synthetic, already-processed two-region runtime fixture without importing preprocessing code.
-- Added the processed-geography render adapter, real polygon holes, MultiPolygon Region Groups, and thick matte paper meshes.
-- Added smooth whole-region hover, single selection, clear selection, stable region IDs, a DOM selection event, and debug state.
-- Added prominent synthetic/non-production UI warnings and no travel, teleport, route, or province content.
+- Added pure TravelSceneState and explicit `FAST_TRAVEL` / unavailable `WALK` intent vocabulary.
+- Added a thin SceneHost with dispose-before-mount, idempotent disposal, and stale async load protection.
+- Converted synthetic World Map and Beijing from import side effects to explicit mount/dispose scene modules.
+- Added an owned listener-capture adapter so the upstream harness remains unchanged while runtime listeners are removable.
+- Added the prototype-only World Map ↔ Beijing debug transition with a matte paper cover/reveal, request lock, and recovery attempt.
+- Preserved default Beijing, dynamic code splitting, Temple persistence key, scene events, pointer/keyboard input, and selection-only region semantics.
+- Added 8 unit tests and completed two-round-trip browser acceptance.
 
 ## Explicitly not implemented
 
-- Production China/province geography, real province names, national outline, or capital coordinates.
-- `WORLD_MAP ↔ CITY_LOCAL` product transition, teleport, pathfinding, formal world-map UI, or a general SceneManager.
+- Production fast-travel UX, inter-city WALK, pathfinding, route graph, city selector, SceneManager/plugin framework, deep links, or history routing.
+- Production China/province geography, real province/capital data, or fixture-region-to-Beijing mapping.
+- Multi-city runtime, asset manifests, or generalized city fallback policy.
 
 ## Verification status
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; 79 tests across 11 files (64 existing, 15 new).
-- Browser verification covered default Beijing, synthetic overview, warning, hole, MultiPolygon, hover, selection switching, child-island selection, clear selection, and console errors.
-- Final lint, build, diff, bundle, Git, and push results are recorded in `.ai/HANDOFF.md`.
+- `npm run test`: passed; 87 tests across 13 files (79 previous, 8 new).
+- `npm run lint`: passed.
+- `npm run build`: passed; separate World Map and Beijing dynamic chunks remain.
+- Browser verification: default Beijing, World Map boot, WALK disabled, transition lock, two complete round trips, one canvas, single input events, Temple persistence, restored discovery, and no serious console/WebGL errors passed.
+- Final command suite and Git checks are recorded in `.ai/HANDOFF.md` after delivery.

@@ -18,6 +18,7 @@
 
 import { makeCard } from 'papercraft/lib/paperkit-3d.js'
 import { createHarness } from '../papercraft/harness.js'
+import { EventListenerScope } from '../runtime/eventListenerScope.ts'
 import { createWorldMapDescriptors, createThreeShape } from './geometry.ts'
 import {
   initialRegionInteractionState,
@@ -34,6 +35,10 @@ const PALETTE = {
 }
 
 const PAPER_THICKNESS = 0.26
+let sceneInstanceCount = 0
+
+export function mount({ container }) {
+const instanceId = `world-map-${++sceneInstanceCount}`
 const H = createHarness({
   ground: PALETTE.board,
   stock: PALETTE.stock,
@@ -52,6 +57,8 @@ const H = createHarness({
   play: false,
   autoOpen: false,
 })
+container.appendChild(H.renderer.domElement)
+const listenerScope = new EventListenerScope()
 
 const { THREE, P2 } = H
 
@@ -167,7 +174,8 @@ H.onStep((_time, dt) => {
   }
 })
 
-H.start()
+listenerScope.capture([window, document, H.renderer.domElement], () => H.start())
+const papercraftDebug = window.__papercraft
 
 const raycaster = new THREE.Raycaster()
 const pointer = new THREE.Vector2()
@@ -183,12 +191,12 @@ function hitRegion(event) {
   return resolveRegionId(raycaster.intersectObjects(regionMeshes, false)[0]?.object ?? null)
 }
 
-H.renderer.domElement.addEventListener('pointermove', (event) => setHover(hitRegion(event)))
-H.renderer.domElement.addEventListener('pointerleave', () => setHover(null))
-H.renderer.domElement.addEventListener('pointerdown', (event) => {
+listenerScope.add(H.renderer.domElement, 'pointermove', (event) => setHover(hitRegion(event)))
+listenerScope.add(H.renderer.domElement, 'pointerleave', () => setHover(null))
+listenerScope.add(H.renderer.domElement, 'pointerdown', (event) => {
   pointerStart = { x: event.clientX, y: event.clientY }
 })
-H.renderer.domElement.addEventListener('pointerup', (event) => {
+listenerScope.add(H.renderer.domElement, 'pointerup', (event) => {
   if (!pointerStart || Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 7) {
     pointerStart = null
     return
@@ -197,9 +205,10 @@ H.renderer.domElement.addEventListener('pointerup', (event) => {
   setSelection(hitRegion(event))
 })
 
-window.__craftTravel = {
+const debugSurface = {
   ready: true,
   sceneMode: 'WORLD_MAP',
+  sceneInstanceId: instanceId,
   regionIds: descriptors.map(({ regionId }) => regionId),
   get hoveredRegionId() { return interaction.hoveredRegionId },
   get selectedRegionId() { return interaction.selectedRegionId },
@@ -207,4 +216,21 @@ window.__craftTravel = {
   selectRegion(regionId) { setSelection(regionGroups.has(regionId) ? regionId : null) },
   clearSelection() { setSelection(null) },
   regionGroups,
+}
+window.__craftTravel = debugSurface
+
+let disposed = false
+return {
+  instanceId,
+  dispose() {
+    if (disposed) return
+    disposed = true
+    H.renderer.setAnimationLoop(null)
+    listenerScope.dispose()
+    if (window.__craftTravel === debugSurface) delete window.__craftTravel
+    if (window.__papercraft === papercraftDebug) delete window.__papercraft
+    H.renderer.dispose()
+    H.renderer.domElement.remove()
+  },
+}
 }

@@ -1,6 +1,6 @@
 # Engineering progress
 
-Updated: 2026-12-09
+Updated: 2026-12-10
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
@@ -9,6 +9,7 @@ CT-P2-CITY-ARCH-001 task starting baseline: `55052529d31553b50871f7936dc53b7f1a6
 CT-P3-GEO-FOUNDATION-001 task starting baseline: `2a812dcbfcb2152dad927bbbe113d6a5fb3694c4`
 CT-P3-GEO-DATA-002 task starting baseline: `06627a243826462d50328e8b760b25c016f6eea1`
 CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
+CT-P5-SCENE-TRANSITION-001 task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
 
 ## Implemented
 
@@ -52,6 +53,12 @@ CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75eb
 - Prototype-only preprocessed synthetic asset with Fixture North/South, one real hole, and a disconnected MultiPolygon island.
 - Thick matte paper-region meshes, Region Group identity, smooth hover elevation, single selection, clear selection, and `crafttravel:region-select`.
 - Fifteen scene-mode, world-map geometry, and interaction tests.
+- Explicit `ACTIVE` / `TRANSITIONING` TravelSceneState with separate `FAST_TRAVEL` and unavailable `WALK` intents.
+- Thin SceneHost with dispose-before-mount and stale asynchronous load protection.
+- Explicit World Map and Beijing `mount()` / idempotent `dispose()` scene lifecycles.
+- Full-screen cream paper transition with fibre, crease, leading-edge shadow, request lock, and accessible busy/status text.
+- Prototype-only World Map ↔ Beijing debug travel flow with no fixture-region geographic mapping.
+- Repeated scene switching with stable canvas, listeners, debug surface, renderer behavior, and Temple persistence.
 
 ## Historically verified
 
@@ -182,6 +189,29 @@ Observed on 2026-12-09:
 - Browser default entry: Beijing UI/canvas loaded, prototype warning absent, no console errors.
 - Browser prototype: overview, warnings, hole, MultiPolygon, hover, exclusive selection, detached-island hit, and empty-board clear passed with no console errors.
 
+## Scene lifecycle and transition prototype — CT-P5-SCENE-TRANSITION-001
+
+- Converted both side-effect scene modules to explicit mount/dispose without changing the upstream-aligned harness or vendor code.
+- Added a minimal SceneHost, pure travel state/intent vocabulary, dynamic loader, code-level WALK rejection, transition locking, and previous-scene recovery attempt on mount failure.
+- Added prototype-only debug controls and a matte paper-sheet cover/swap/reveal transition. Default `/` retains Beijing with no prototype controls.
+- Kept `crafttravel:region-select` selection-only and made the Beijing test destination independent of fixture selection.
+
+Observed on 2026-12-10:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 87 tests across 13 files (79 previous, 8 new).
+- `npm run lint`: passed.
+- `npm run build`: passed; final run transformed 55 modules in 1.39 s.
+- `git diff --check`: passed after final documentation edits.
+- Split build: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle adapter 870.43 kB / 241.75 kB gzip; World Map scene 7.10 kB / 3.20 kB gzip; Beijing scene 16.76 kB / 7.47 kB gzip; runtime loader chunk 1.80 kB / 0.87 kB gzip. Existing shared-chunk warning remains.
+- Browser default Beijing: one canvas, no prototype travel controls, and KeyW moved the traveler 0.821 paper units.
+- Browser prototype: warning and debug controls present; WALK disabled; one selection produced one event.
+- Browser repeated switching: two complete round trips ended at `world-map-3`; every settled checkpoint had exactly one canvas, reset World Map selection, and no serious JavaScript/WebGL message.
+- Transition lock: three rapid Enter clicks produced only `beijing-1`; two rapid Return clicks produced only `world-map-2`.
+- Temple persistence: first Beijing visit reached `BUILT / REVEALED`, wrote `crafttravel:temple-built-v11 = built`, and the second Beijing instance restored `BUILT / REVEALED` without replay.
+- Input after switching: a city pointer click produced one destination; the returned World Map selection produced one event.
+- Visual checks: final World Map and default Beijing frames remained intact; the fully covered transition frame showed a cream matte sheet, subtle fibre, central crease, and no black/spinner/neon surface.
+
 ## Not implemented
 
 - Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
@@ -191,6 +221,7 @@ Observed on 2026-12-09:
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
 - Sound system and production persistence schema.
 - True Landmark asset streaming or unloading.
+- Production fast-travel UX, inter-city WALK, route/pathfinding architecture, deep-link/history updates, and a multi-city runtime.
 - Visual controllers for `popup-fold` and `layered-unfold`.
 - Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.
 - Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.

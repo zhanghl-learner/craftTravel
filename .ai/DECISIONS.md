@@ -409,3 +409,67 @@
 - Decision: P4 selection provides visual/debug state and a DOM event only.
 - Consequences: No city loading, transition, route planning, or travel action occurs.
 - Source: User + ChatGPT approval in `CT-P4-WORLD-MAP-001`.
+
+## DEC-045 — Scene switching uses explicit TRANSITIONING state
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: World Map and city-local switching passes through an explicit `TRANSITIONING` state that locks duplicate requests until cover, swap, and reveal finish.
+- Consequences: React owns application transition state; a scene cannot directly switch another scene.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-046 — Region selection and travel intent remain separate
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: `crafttravel:region-select` changes synthetic selection only; travel requires a separate explicit intent.
+- Consequences: Fixture regions have no implied city destination.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-047 — FAST_TRAVEL and WALK are distinct product intents
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Prototype FAST_TRAVEL may switch scenes; WALK remains unavailable until cross-city routing is approved.
+- Consequences: WALK cannot call FAST_TRAVEL or disguise a timed teleport.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-048 — Runtime scene modules use explicit mount/dispose lifecycle
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Beijing and World Map export `mount(context)` and return an idempotent instance with `dispose()` instead of executing on import.
+- Consequences: Dynamic modules can be reused safely in one SPA session.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-049 — SceneHost owns only the active scene lifecycle
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: A thin SceneHost loads, mounts, disposes, and guards stale async requests; it does not own React state, routing, plugins, or city data.
+- Consequences: A broader SceneManager or global state framework remains unnecessary.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-050 — P5 transitions use a full-screen paper sheet
+
+- Status: Confirmed prototype decision
+- Date: 2026-12-10
+- Decision: Cover scene swaps with a cream/kraft matte sheet carrying subtle fibre, crease, and paper shadow, then reveal the destination.
+- Consequences: No spinner, black flash, generic fade, or origami engine is introduced.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-051 — Synthetic World Map has no geographic link to Beijing
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: The Beijing button is labeled DEBUG TRANSITION and does not read the selected fixture region as a destination.
+- Consequences: The prototype validates lifecycle only and makes no geography claim.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-052 — Scene disposal prevents duplicate runtimes
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Disposal stops the animation loop, removes owned listeners/canvas/debug references, and disposes the renderer before the next scene mounts.
+- Consequences: Repeated switching must be verified for stable canvas, input, and WebGL behavior.
+- Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.

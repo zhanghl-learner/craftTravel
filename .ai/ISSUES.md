@@ -2,9 +2,9 @@
 
 ## ISSUE-001 — `scene.js` owns too many responsibilities
 
-- Status: Mitigated by `CT-P2-CITY-ARCH-001`
+- Status: Further mitigated by `CT-P5-SCENE-TRANSITION-001`
 - Evidence: Beijing palette, ground, vegetation, Temple geometry, and local visual composition now live in `src/cities/beijing/scene.js`; `src/papercraft/scene.js` remains responsible for lifecycle/reveal orchestration, movement, persistence, events, and debug state.
-- Remaining impact: The top-level scene is substantially smaller but still combines several runtime concerns; a complete City Runtime does not yet exist.
+- Remaining impact: Explicit mount/dispose and host ownership are now separate from Beijing orchestration, but the top-level Beijing scene still combines lifecycle, movement, persistence, events, and debug concerns; a complete City Runtime does not yet exist.
 
 ## ISSUE-002 — Proximity and construction lifecycles are semantically detached
 
@@ -39,7 +39,7 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: Seventy-nine Vitest tests cover proximity, Landmark lifecycle, CityDefinition, geography foundations, province processing, scene-mode resolution, world-map geometry, and region interaction. Construction timing, localStorage integration, movement, DOM integration, UI, and visual output are browser-verified but do not have committed automated regression coverage.
+- Evidence: Eighty-seven Vitest tests now also cover TravelSceneState and SceneHost replacement, repeated disposal, and stale async loads. Construction timing, localStorage integration, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
