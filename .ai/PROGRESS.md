@@ -10,6 +10,7 @@ CT-P3-GEO-FOUNDATION-001 task starting baseline: `2a812dcbfcb2152dad927bbbe113d6
 CT-P3-GEO-DATA-002 task starting baseline: `06627a243826462d50328e8b760b25c016f6eea1`
 CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
 CT-P5-SCENE-TRANSITION-001 task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
+CT-P6-TRAVEL-GRAPH-001 task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
 
 ## Implemented
 
@@ -59,6 +60,11 @@ CT-P5-SCENE-TRANSITION-001 task starting baseline: `2fd288d4e7bb2796545dca874658
 - Full-screen cream paper transition with fibre, crease, leading-edge shadow, request lock, and accessible busy/status text.
 - Prototype-only World Map ↔ Beijing debug travel flow with no fixture-region geographic mapping.
 - Repeated scene switching with stable canvas, listeners, debug surface, renderer behavior, and Temple persistence.
+- Renderer-independent TravelGraph with CITY, WAYPOINT, and SCENIC node vocabulary and injected CityDefinition resolution.
+- Curated TravelEdge schema with separate positive distanceKm/paperLength domains and directed/bidirectional traversal.
+- Deterministic distanceKm-based Dijkstra with parallel edges, cycles, stable tie-breaking, origin-equals-destination, and explicit NO_ROUTE.
+- JSON-like TravelRoute, directed JourneySegment, JourneyPlan, and validated JourneyProgress vocabulary.
+- Explicitly synthetic non-production route fixture and thirty-six graph/routing/journey tests.
 
 ## Historically verified
 
@@ -212,6 +218,23 @@ Observed on 2026-12-10:
 - Input after switching: a city pointer click produced one destination; the returned World Map selection produced one event.
 - Visual checks: final World Map and default Beijing frames remained intact; the fully covered transition frame showed a cream matte sheet, subtle fibre, central crease, and no black/spinner/neon surface.
 
+## Travel Graph and regional route planning foundation — CT-P6-TRAVEL-GRAPH-001
+
+- Added pure JSON-like TravelNode, TravelEdge, and TravelGraph contracts with stable ASCII identity, structural validation, and injected city resolution.
+- Added deterministic Dijkstra that minimizes only `distanceKm`, preserves `paperLength` as separate journey metadata, supports directed/bidirectional and parallel edges, and returns explicit `NO_ROUTE` without FAST_TRAVEL fallback.
+- Added TravelRoute → JourneyPlan conversion with actual traversal direction, recomputed/validated totals, empty same-node journeys, and minimal JourneyProgress validation.
+- Added no real route data, geography, runtime scene, renderer, time simulation, UI change, or production WALK behavior.
+
+Observed on 2026-12-10:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 123 tests across 16 files (87 previous, 36 new).
+- `npm run lint`: passed.
+- `npm run build`: passed; final run transformed 55 modules in 784 ms.
+- `git diff --check`: passed after final context edits.
+- Build outputs are byte-for-byte named/sized as P5: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle 870.43 kB / 241.75 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Beijing 16.76 kB / 7.47 kB gzip; loader 1.80 kB / 0.87 kB gzip. Travel Graph modules did not enter runtime chunks.
+- Browser smoke: default Beijing loaded with one canvas and no prototype controls; synthetic World Map loaded with one canvas, WALK disabled, and Enter Beijing available; the transition started and completed into one Beijing canvas with the return control; no page exception was captured.
+
 ## Not implemented
 
 - Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
@@ -221,7 +244,8 @@ Observed on 2026-12-10:
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
 - Sound system and production persistence schema.
 - True Landmark asset streaming or unloading.
-- Production fast-travel UX, inter-city WALK, route/pathfinding architecture, deep-link/history updates, and a multi-city runtime.
+- Production fast-travel UX, executable inter-city WALK, Regional Journey integration, deep-link/history updates, and a multi-city runtime.
+- Production travel graph/content, REGIONAL_JOURNEY runtime, executable WALK gameplay, local NavMesh/pathfinding, journey persistence, scenic encounter lifecycle, and travel-time simulation.
 - Visual controllers for `popup-fold` and `layered-unfold`.
 - Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.
 - Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.

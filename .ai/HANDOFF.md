@@ -1,82 +1,91 @@
 # Latest Handoff
 
 - Updated: 2026-12-10
-- Task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
+- Task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
 - Branch: `main`
 - Delivery state: Committed and pushed to `origin/main`
-- Task: `CT-P5-SCENE-TRANSITION-001`
+- Task: `CT-P6-TRAVEL-GRAPH-001`
 - Status: Completed
 
 The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
-## Scene lifecycle foundation
+## Travel Graph schema
 
-- `src/runtime/sceneTypes.ts` defines the small `SceneModule.mount(context) -> MountedScene.dispose()` contract.
-- `SceneHost` owns only the active instance, disposes before replacement, makes disposal idempotent, and rejects stale asynchronous loads.
-- Both World Map and Beijing now mount explicitly instead of executing at import time.
-- A CraftTravel-owned listener scope captures the harness's synchronous `window`, `document`, and canvas registrations without changing the upstream-aligned harness.
-- Scene disposal stops `renderer.setAnimationLoop`, removes captured and scene-owned listeners, removes matching `window.__craftTravel` / `window.__papercraft` references, calls `renderer.dispose()`, and removes the canvas.
-- The stable Three.js mount target is `#scene-root`, separate from React's `#root`.
+- `TravelGraph` remains a JSON-like pair of readonly node and edge arrays; algorithms build Maps internally only.
+- Node types are exactly `CITY`, `WAYPOINT`, and `SCENIC`.
+- CITY nodes reference a `cityId`; validation resolves it through injected `TravelGraphValidationContext.hasCity`, so synthetic tests do not add fake cities to the production registry.
+- WAYPOINT is topology-only and SCENIC is a future journey-content anchor; neither owns CityDefinition, Landmark lifecycle, geography, scene positions, or render handles.
+- All node and edge IDs reuse the shared stable lowercase ASCII kebab-case rule.
+- Edge fields are `id`, `from`, `to`, positive finite `distanceKm`, positive finite `paperLength`, and boolean `bidirectional`.
+- Parallel edges are valid. Self edges, missing endpoints, duplicate IDs, malformed IDs, invalid numeric values, and invalid city references are reported deterministically.
 
-## Travel state and transition
+## Routing
 
-- React owns `ACTIVE WORLD_MAP`, `TRANSITIONING`, and `ACTIVE CITY_LOCAL(beijing)` application state.
-- `FAST_TRAVEL` and `WALK` are distinct intents; only validated Beijing FAST_TRAVEL is executable.
-- WALK remains disabled in code and UI with explanatory copy.
-- The transition is a 320 ms cover plus 350 ms reveal using a cream/kraft DOM paper sheet with fibre, crease, and leading-edge shadow.
-- Duplicate transition requests are locked. Mount failure is visible and attempts to remount the previous scene.
-- `crafttravel:region-select` retains selection-only semantics.
-- The World Map control is explicitly `DEBUG TRANSITION / NOT GEOGRAPHICALLY LINKED TO FIXTURE REGION`; no fixture is mapped to Beijing.
-- `/` remains the normal Beijing entry with no prototype controls. `/?scene=world-map-test` enables the round-trip prototype. In-app switching does not alter URL/history.
+- `findTravelRoute()` validates the graph and request IDs before running a small deterministic Dijkstra search.
+- Route cost is summed `distanceKm` only. `paperLength` is accumulated after selection and never affects cost.
+- Stable ASCII edge-path lexical order resolves equal-distance ties; repeated searches return identical results.
+- Bidirectional edges can be traversed in either direction while retaining the original edge ID. Directed edges allow only `from → to`.
+- Parallel edges select the lower-distance alternative. Positive edge validation preserves Dijkstra assumptions and cycles terminate normally.
+- Origin equal to destination returns `FOUND` with one node, no edges, and zero totals.
+- A valid disconnected graph returns `{ status: 'NO_ROUTE' }`; it never creates or falls back to FAST_TRAVEL.
+- No A* heuristic is used because authoritative capital geography is unavailable.
 
-## Browser verification
+## Journey planning
 
-Observed in an isolated Chrome/SwiftShader session against local Vite on 2026-12-10:
+- `TravelRoute` stores ordered node IDs, original edge IDs, total distance, and total paper length.
+- `createJourneyPlan()` verifies node/edge relationships and directed traversal, builds `JourneySegment` records with actual from/to direction, recomputes totals from graph edges, and rejects inconsistent route totals.
+- Same-node routes create an empty serializable plan.
+- `JourneyProgress` is only `{ segmentIndex, segmentProgress }`; validation enforces an existing segment and finite progress in `[0, 1]`.
+- No speed, delta-time, animation, camera path, landscape asset, spawn point, or persistence behavior was added.
 
-- World Map boot: one canvas, `world-map-1`, synthetic warnings, debug control, WALK disabled, no selection.
-- Transition lock: three rapid Enter requests produced only `beijing-1`; two rapid Return requests produced only `world-map-2`.
-- Two complete round trips produced `world-map-1 → beijing-1 → world-map-2 → beijing-2 → world-map-3`.
-- Every settled checkpoint had exactly one `#scene-root canvas` and only the active scene debug surface.
-- World Map selection reset on remount. One programmatic region selection dispatched exactly one event before and after switching.
-- A city pointer click after switching produced one destination.
-- Default `/` had one Beijing canvas, no transition controls, and KeyW moved the hero 0.821 paper units.
-- Temple first discovery reached `BUILT / DISCOVERED + REVEALED`, wrote `crafttravel:temple-built-v11 = built`, and `beijing-2` restored `BUILT / DISCOVERED + REVEALED` without replay.
-- No serious JavaScript exception, WebGL context warning, or `Too many active WebGL contexts` message was observed in the completed run.
-- Visual frames inspected: Beijing after transition, final synthetic World Map after two round trips, and the fully covered paper transition state. The cover was cream/matte with subtle fibre and a central crease, with no black screen, spinner, or neon loader.
+## Synthetic fixture and safety
 
-The headless renderer emitted only expected environment/performance warnings (Canvas2D readback, SwiftShader readback, and autoplay-gated audio); none indicated lifecycle accumulation.
+- The fixture is explicitly labeled `SYNTHETIC TRAVEL GRAPH — NOT REAL CHINA ROUTING DATA OR REAL TRAVEL DISTANCE`.
+- Fixture identities use `fixture-city-a`, `fixture-city-b`, waypoint, scenic, and isolated nodes only.
+- It exercises a shorter multi-edge route, a longer direct route with shorter paper length, a cycle, a directed segment, bidirectional segments, and a disconnected destination.
+- No real city route, real distance, production geography, capital coordinate, or GIS road data was added.
+
+## Runtime impact
+
+- No runtime, scene, UI, geography, city, Landmark, Papercraft, vendor, dependency, or package file changed.
+- Travel Graph modules have no production import and did not enter Vite runtime chunks.
+- FAST_TRAVEL prototype behavior is unchanged and does not call route search.
+- WALK remains disabled in code and UI. The route-planning foundation alone is not playable WALK.
+- `REGIONAL_JOURNEY` is documented future vocabulary only; no SceneLocation or SceneHost integration exists.
 
 ## Tests and build
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; 87 tests across 13 files.
-  - previous tests: 79
-  - new SceneHost tests: 3
-  - new travel-scene-state tests: 5
+- `npm run test`: passed; 123 tests across 16 files.
+  - previous tests: 87
+  - new graph validation tests: 17
+  - new routing tests: 11
+  - new journey tests: 8
 - `npm run lint`: passed.
-- `npm run build`: passed; final run transformed 55 modules in 1.39 s.
+- `npm run build`: passed; final run transformed 55 modules in 784 ms.
 - `git diff --check`: passed after final context edits.
-- Build output: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle adapter 870.43 kB / 241.75 kB gzip; World Map scene 7.10 kB / 3.20 kB gzip; Beijing scene 16.76 kB / 7.47 kB gzip; runtime loader 1.80 kB / 0.87 kB gzip.
-- World Map and Beijing remain separate dynamic scene chunks. The existing shared-chunk warning remains.
+- Bundle output is unchanged from P5: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle 870.43 kB / 241.75 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Beijing 16.76 kB / 7.47 kB gzip; loader 1.80 kB / 0.87 kB gzip.
+
+## Runtime smoke
+
+Observed in isolated Chrome/SwiftShader against local Vite on 2026-12-10:
+
+- Default `/`: `CITY_LOCAL`, one canvas, no prototype travel controls.
+- `/?scene=world-map-test`: `WORLD_MAP`, one canvas, WALK disabled, Enter Beijing available.
+- Prototype transition: paper transition entered its busy state and completed to `CITY_LOCAL` with one canvas and the return control.
+- Captured page exceptions: none.
+- No runtime behavior was intentionally changed.
 
 ## Files changed
 
 - `AGENTS.md`
-- `src/runtime/sceneTypes.ts`
-- `src/runtime/eventListenerScope.ts`
-- `src/runtime/sceneHost.ts`
-- `src/runtime/sceneLoader.ts`
-- `src/runtime/travelSceneState.ts`
-- `src/main.tsx`
-- `src/app/App.tsx`
-- `src/styles.css`
-- `src/papercraft/scene.js`
-- `src/papercraft/scene.d.ts`
-- `src/world-map/scene.js`
-- `src/world-map/scene.d.ts`
-- `src/vite-env.d.ts`
-- `tests/sceneHost.test.ts`
-- `tests/travelSceneState.test.ts`
+- `src/travel/graph.ts`
+- `src/travel/routing.ts`
+- `src/travel/journey.ts`
+- `tests/fixtures/syntheticTravelGraph.ts`
+- `tests/travelGraph.test.ts`
+- `tests/travelRouting.test.ts`
+- `tests/journeyPlan.test.ts`
 - `.ai/ARCHITECTURE.md`
 - `.ai/DECISIONS.md`
 - `.ai/DISCUSSIONS.md`
@@ -85,16 +94,18 @@ The headless renderer emitted only expected environment/performance warnings (Ca
 - `.ai/PROGRESS.md`
 - `.ai/TASK.md`
 
-No geography, Beijing composition, Landmark, harness implementation, vendor, dependency, or package file changed.
+Dependencies changed: No.
 
-## Remaining issues and pending decisions
+## Remaining P6-B decisions
 
-- WALK and cross-city pathfinding remain intentionally unavailable; route graph, blockers, game-time compression, and travel UX require product/architecture approval.
-- This is a lifecycle debug transition, not production teleport UX or a formal city selector.
-- Multi-city runtime, asset manifests, asynchronous city-loading policy, and production fallbacks remain pending.
-- Production geography authorization, publication/compliance review, and authoritative capital coordinates remain separate blockers.
-- Scene-owned geometry/material/texture disposal is intentionally conservative because Papercraft resource ownership is shared/unclear; renderer, loop, listeners, debug references, and canvas are cleaned and repeated runtime behavior is stable.
+- Synthetic REGIONAL_JOURNEY scene lifecycle and renderer composition.
+- Journey progression/controller ownership and transition integration.
+- Scenic encounter/discovery semantics and persistence.
+- Game-time compression and paperLength tuning.
+- Production travel graph authoring, provenance, versioning, and validation policy.
+- City-local NavMesh/pathfinding remains a separate future design.
+- WALK must remain unavailable until a Regional Journey runtime is accepted.
 
 ## Recommended next ChatGPT action
 
-Review `CT-P5-SCENE-TRANSITION-001`. If accepted, decide whether the next priority is travel/pathfinding architecture, production geography authorization, or capital geography sourcing. Do not implement inter-city WALK until its route architecture is approved.
+Review `CT-P6-TRAVEL-GRAPH-001`. If accepted, design `CT-P6-JOURNEY-SCENE-002` for a synthetic REGIONAL_JOURNEY renderer and progression prototype. Do not unlock production WALK or add real China travel routes before that design is approved.

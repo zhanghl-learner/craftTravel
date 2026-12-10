@@ -23,6 +23,7 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Do not populate optional geographic coordinates without recording an authoritative source; never derive them from artistic `scenePosition` values.
 - Runtime scene modules expose explicit `mount(context) -> instance` and idempotent `dispose()` lifecycles. `SceneHost` owns only the active instance; React owns travel/transition state.
 - Region selection and travel intent are separate. `FAST_TRAVEL` and `WALK` remain distinct intents, and WALK must stay unavailable until cross-city routing is approved.
+- Regional Travel Graph logic remains renderer-independent and separate from city-local movement. `distanceKm` is routing cost metadata; `paperLength` is artistic journey length and must not be used interchangeably.
 
 ## Papercraft visual laws
 

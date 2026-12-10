@@ -473,3 +473,68 @@
 - Decision: Disposal stops the animation loop, removes owned listeners/canvas/debug references, and disposes the renderer before the next scene mounts.
 - Consequences: Repeated switching must be verified for stable canvas, input, and WebGL behavior.
 - Source: User + ChatGPT approval in `CT-P5-SCENE-TRANSITION-001`.
+
+## DEC-053 — WALK uses a separate REGIONAL_JOURNEY space
+
+- Status: Confirmed foundation
+- Date: 2026-12-10
+- Decision: Future cross-city WALK enters a compressed `REGIONAL_JOURNEY` between World Map and City Local rather than simulating the journey inside either existing space.
+- Consequences: P6 establishes vocabulary and planning only; no Regional Journey scene or executable WALK is added.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-054 — Regional routing and local movement are separate systems
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Curated cross-city Travel Graph routing remains separate from future city-local NavMesh/walk-graph pathfinding.
+- Consequences: Beijing direct steering is unchanged and cannot consume the regional graph.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-055 — Travel Graph nodes use CITY, WAYPOINT, and SCENIC only
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: The first graph vocabulary contains only CITY endpoints, topological WAYPOINT nodes, and future-content SCENIC anchors.
+- Consequences: Hotels, transport, quests, commerce, weather, and Landmark lifecycle are outside this schema.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-056 — distanceKm and paperLength are separate domains
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Every edge stores positive `distanceKm` real-semantic metadata and positive `paperLength` authored game-space length without a global conversion ratio.
+- Consequences: Source distance and paper journey representation cannot substitute for each other.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-057 — P6 routing cost uses distanceKm only
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Initial route choice minimizes summed `distanceKm`; `paperLength` does not influence route selection.
+- Consequences: Scenic/balanced strategies remain future product decisions rather than premature framework code.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-058 — Route search combines curated travel edges
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Algorithms select among authored segments and never derive walking routes from GIS roads or real geography.
+- Consequences: Production graphs require separately approved route content.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-059 — NO_ROUTE never falls back to FAST_TRAVEL
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: A valid disconnected graph returns explicit `NO_ROUTE`; WALK planning cannot silently become FAST_TRAVEL.
+- Consequences: Travel modes preserve distinct product meaning and failure behavior.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-060 — Dijkstra is the initial graph search algorithm
+
+- Status: Confirmed
+- Date: 2026-12-10
+- Decision: Use deterministic Dijkstra with stable ASCII edge-path tie-breaking for the small first graph.
+- Reason: Authoritative capital geography is unavailable, so A* would require a fabricated heuristic.
+- Consequences: A* may be reconsidered only after sourced geography and a demonstrated scale requirement exist.
+- Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.

@@ -34,12 +34,12 @@
 
 - Status: Open
 - Evidence: Click movement is direct steering to a clamped raycast destination.
-- Impact: No route graph or reliable navigation around general blockers, rivers, or cities.
+- Impact: Regional graph routing now has a pure curated-segment foundation, but Beijing local movement still has no NavMesh/pathfinding or reliable navigation around general blockers and rivers. No Regional Journey runtime consumes the graph yet.
 
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: Eighty-seven Vitest tests now also cover TravelSceneState and SceneHost replacement, repeated disposal, and stale async loads. Construction timing, localStorage integration, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: One hundred twenty-three Vitest tests now also cover Travel Graph validation, deterministic routing, directed/bidirectional and parallel edges, NO_ROUTE, JourneyPlan conversion, progress validation, serialization, and immutability. Construction timing, localStorage integration, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size

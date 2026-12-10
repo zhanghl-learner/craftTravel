@@ -51,6 +51,30 @@ The initial URL still selects only the boot location. `/` mounts Beijing and `/?
 
 `FAST_TRAVEL` and `WALK` are separate intent vocabulary. Only prototype `FAST_TRAVEL` to the validated Beijing city is executable. `WALK` is disabled in code and UI pending route/pathfinding architecture. `crafttravel:region-select` remains selection-only and has no geographic mapping to Beijing.
 
+## Regional travel graph foundation
+
+```text
+WORLD_MAP
+   ↓ future WALK intent
+TravelGraph (curated CITY / WAYPOINT / SCENIC nodes and edges)
+   ↓ deterministic distanceKm-based Dijkstra
+TravelRoute
+   ↓ createJourneyPlan
+JourneyPlan (directed segments + paperLength)
+   ↓ future only
+REGIONAL_JOURNEY
+   ↓
+CITY_LOCAL
+```
+
+The Travel Graph is a pure JSON-like domain model in `src/travel/` with no React, DOM, Three.js, Papercraft, storage, SceneHost, or geography dependency. CITY nodes reference CityDefinition IDs through an injected resolver; synthetic tests can therefore use fixture cities without adding fake production registrations.
+
+Each curated edge stores `distanceKm` and `paperLength` as separate domains. P6 route search uses only positive `distanceKm` as cost. `paperLength` represents the authored compressed paper journey and is aggregated only after route selection. No global conversion ratio is defined.
+
+The first route search is deterministic Dijkstra because authoritative capital geography is unavailable and no heuristic may be fabricated. It combines existing curated edges, supports directed/bidirectional and parallel edges, and returns explicit `NO_ROUTE` for disconnected valid graphs without falling back to FAST_TRAVEL.
+
+`REGIONAL_JOURNEY` is vocabulary only: no runtime scene, renderer, progression loop, journey persistence, scenic lifecycle, or WALK gameplay exists. City-local direct steering remains a separate movement system and is not Travel Graph routing.
+
 ## City boundary
 
 ```text
@@ -137,9 +161,9 @@ The runtime fixture is a tiny preprocessed, explicitly synthetic module. It does
 
 `AdministrativeRegion` and `CityDefinition` remain separate domain entities. Future capital anchors derive from authoritative `CityDefinition.geo`, never polygon centroids. Artistic displacement applies only after projection and never mutates source geography.
 
-## Current movement
+## Current local movement
 
-Pointer input is raycast to a ground plane, clamped into the walk area, stored as a destination, and passed to direct steering. Keyboard movement is provided by the harness. There is no pathfinding, route graph, water avoidance, or general obstacle-routing system.
+Pointer input is raycast to a ground plane, clamped into the walk area, stored as a destination, and passed to direct steering. Keyboard movement is provided by the harness. There is no local NavMesh/pathfinding, water avoidance, or general obstacle-routing system. The regional Travel Graph foundation does not change this city-local behavior.
 
 ## Landmark Runtime foundation
 
@@ -174,6 +198,6 @@ Confirmed constraints only:
 - Geographic coordinates and artistic local coordinates remain separate.
 - City content, model construction, persistence, travel, and UI concerns should become separable modules over time.
 
-The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, and offline province processing pipeline now have confirmed foundations. Production datasets, capital geography, a complete City Runtime, factory APIs, streaming, state management, persistence, and pathfinding remain pending decisions.
+The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, offline province processing pipeline, and regional route-planning domain now have confirmed foundations. Production datasets, capital geography, a complete City Runtime, Regional Journey runtime, local pathfinding, streaming, state management, and persistence remain pending decisions.
 
 `popup-fold` and `layered-unfold` are type-level mechanism vocabulary only; their visual controllers are not implemented.

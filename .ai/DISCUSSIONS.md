@@ -28,9 +28,9 @@
 
 ## DISC-006 — Travel and pathfinding architecture
 
-- Status: Pending
-- Question: Route graph, walk field, A*/Dijkstra, regional transitions, blockers, and game-time compression remain undecided.
-- P5 note: FAST_TRAVEL now exists as a lifecycle-test intent. WALK remains intentionally disabled and cannot fall back to teleport.
+- Status: Partially resolved / Regional routing foundation established
+- Resolution so far: WALK has a separate future `REGIONAL_JOURNEY` space. P6 defines pure CITY/WAYPOINT/SCENIC graph data, curated directed/bidirectional edges, separate `distanceKm` and `paperLength`, deterministic distance-based Dijkstra, explicit `NO_ROUTE`, TravelRoute, and JourneyPlan. FAST_TRAVEL remains independent and WALK remains disabled.
+- Still pending: Regional Journey runtime/renderer, city-local NavMesh or walk graph, scenic encounter lifecycle, journey persistence, production travel graph and content, blockers, and game-time compression tuning. A* is not justified without authoritative geography.
 
 ## DISC-007 — Persistence and discovery schema
 
