@@ -30,6 +30,8 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Player progress uses the single versioned `crafttravel:progress` document. Persist stable-ID domain facts only; never store scene, renderer, camera, transform, animation, or journey-midpoint state.
 - Scene code must use `src/progress/` rather than read or parse storage directly. The injected store remains pure/testable; the application runtime owns one authoritative repository snapshot to avoid lost sequential updates.
 - Unknown future progress versions are read-only fallbacks and must never be overwritten by the V1 client. Corrupt or invalid V1 data may be replaced by a later valid mutation, and all storage IO remains best-effort.
+- Keep display copy in render-independent, JSON-like `src/content/` definitions keyed by stable city and landmark IDs. React cards query the content registry and render generic sections; scenes continue to emit IDs only.
+- Content definitions must not contain player progress, lifecycle/reveal state, renderer handles, React components, DOM nodes, or mutable runtime state. Structural definitions, display content, player progress, and scene geometry remain separate domains.
 
 ## Papercraft visual laws
 

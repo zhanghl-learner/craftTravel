@@ -12,8 +12,9 @@
 
 ## DISC-003 — City data schema
 
-- Status: Partially resolved / Foundation confirmed
-- Resolution so far: P2 uses a minimal TypeScript-module CityDefinition, dependency-free validation, stable IDs, optional `geo`, and separate `scenePosition`. Future content fields, schema versioning, and external serialization/loading remain pending.
+- Status: Further resolved / Definition-content boundary confirmed
+- Resolution so far: P2 uses a minimal TypeScript-module CityDefinition with stable IDs, optional `geo`, and separate `scenePosition`. P8 keeps long-form Landmark display copy in a separate validated TypeScript content registry keyed by `cityId` and `landmarkId`; React uses generic lookup/rendering without adding content fields to LandmarkDefinition.
+- Still pending: a second real city to validate reuse, external content loading/versioning, localization, and content citation/provenance policy.
 
 ## DISC-004 — `scene.js` decomposition
 

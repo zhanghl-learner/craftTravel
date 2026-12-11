@@ -15,6 +15,7 @@ Travel and proximity logic
 - `src/cities/index.ts`: thin registry from stable city ID to validated CityDefinition.
 - `src/cities/beijing/data.ts`: Beijing and Temple identity, display names, artistic scene position, mechanism, and radii.
 - `src/cities/beijing/scene.js`: Beijing paper-world composition, Temple geometry/handles, and local artistic layout.
+- `src/content/`: render-independent LandmarkContent schema, validation, production registry, and Beijing display copy.
 - `src/geography/types.ts`: CRS-aware geography, projected-map, national-map, bounds, art-adjustment, and administrative-region vocabulary.
 - `src/geography/projection.ts`: pure spherical Albers equal-area display projection.
 - `src/geography/normalization.ts`: projected-bounds normalization and post-projection artistic adjustment.
@@ -30,6 +31,25 @@ Travel and proximity logic
 - `tests/`: Vitest coverage for proximity, Landmark lifecycle, CityDefinition, projection, normalization, provenance metadata, and administrative vocabulary.
 
 React does not enter the render loop. Production UI listens for `crafttravel:status`, `crafttravel:landmark`, and `crafttravel:close-card`. `window.__craftTravel` is a debug and automated-inspection surface, not the production UI data source.
+
+## Landmark content boundary
+
+```text
+City / Landmark Definitions
+       │ stable cityId + landmarkId
+       ├──────────────────┐
+       ▼                  ▼
+Content Registry     Player Progress
+       │                  │
+       ▼                  ▼
+Generic React Card   Scene Restore
+```
+
+Structural definition, display content, player progress, and renderer composition are separate domains. `LandmarkDefinition` owns identity, local position, reveal mechanism, and interaction radii. `LandmarkContent` owns only JSON-like presentation strings keyed by `cityId` and `landmarkId`. `CraftTravelProgress` owns player facts. City scene modules own Three.js/Papercraft geometry and animation handles.
+
+The first content schema contains a title, summary, ordered sections, and the optional postmark/details/tips required by the existing card. Section/detail IDs use stable ASCII IDs. Content contains no functions, components, DOM nodes, progress state, lifecycle state, or renderer data.
+
+`src/content/registry.ts` validates production content once at module initialization against the CityDefinition registry. Its injected resolver lets tests validate synthetic content without registering a fake production city. Duplicate Landmark content fails fast; unknown lookup returns `undefined`. React stores only the active Landmark ID, looks up content at render time, and does not open a card when content is unavailable. Scenes still dispatch only `crafttravel:landmark` with a stable ID.
 
 ## Scene lifecycle and travel transition
 

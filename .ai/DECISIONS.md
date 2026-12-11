@@ -666,3 +666,51 @@
 - Decision: Encounter discovery persists independently from Landmark content and restores its Scenic visual directly to the revealed state.
 - Consequences: A persisted Encounter emits no repeat first-discovery event or unfold animation, while Journey route progress still restarts at zero.
 - Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-077 — Landmark content is render-independent
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Landmark explanatory copy lives in `src/content/` without React, DOM, Three.js, Papercraft, scene, or runtime-state dependencies.
+- Consequences: Content can be validated and queried independently from UI and scene composition.
+- Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.
+
+## DEC-078 — Content uses stable definition IDs
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Every LandmarkContent associates through stable `cityId` and `landmarkId`; display names are never registry keys.
+- Consequences: Production validation resolves the exact CityDefinition/LandmarkDefinition pair, while tests may inject a synthetic resolver.
+- Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.
+
+## DEC-079 — Content and player progress remain separate
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: LandmarkContent contains no discovered/completed/progress or reveal/runtime state and never imports the progress repository.
+- Consequences: P7 remains the only player-fact source, and content changes cannot mutate discovery state.
+- Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.
+
+## DEC-080 — P8 content stays TypeScript-module based
+
+- Status: Confirmed foundation
+- Date: 2026-12-11
+- Decision: The first content source is a small statically imported TypeScript module.
+- Consequences: P8 adds no CMS, database, remote/runtime JSON loader, Markdown renderer, localization framework, or schema dependency.
+- Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.
+
+## DEC-081 — React landmark cards use generic registry lookup
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: React stores `activeLandmarkId`, queries `getLandmarkContent(id)`, and maps generic sections/details/tips rather than branching on Temple identity.
+- Consequences: Unknown content returns `undefined` and does not open a card; scene events continue to carry stable IDs only.
+- Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.
+
+## DEC-082 — Content schema remains minimal and JSON-like
+
+- Status: Confirmed foundation
+- Date: 2026-12-11
+- Decision: P8 models only title, summary, ordered sections, and the postmark/details/tips already required by the existing Landmark card.
+- Consequences: CityContent, JourneyEncounterContent, citations, rich text, commerce, weather, and tourism-platform metadata remain unimplemented.
+- Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.

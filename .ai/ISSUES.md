@@ -20,9 +20,9 @@
 
 ## ISSUE-004 — Landmark content is hardcoded in React
 
-- Status: Open
-- Evidence: Temple description and history are embedded in `src/app/App.tsx`.
-- Impact: Content cannot yet be independently loaded, validated, cited, or localized.
+- Status: Resolved for the current Landmark content foundation by `CT-P8-CONTENT-001`
+- Resolution: Temple title, summary, architecture/history sections, paper-card details, and travel note now live in validated `src/content/beijing.ts`; React stores an active ID and renders registry content generically.
+- Remaining scope: Temple is the only production Landmark content. External loading, schema versioning, localization, and citation/provenance remain future decisions.
 
 ## ISSUE-005 — Persistence capability remains local-only
 
@@ -39,7 +39,7 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: One hundred fifty-four Vitest tests across twenty-two files now cover progress schema validation, legacy migration, storage failures, unsupported-version protection, immutable/idempotent updates, encounter restore selection, and sequential lost-update prevention in addition to the prior domain coverage. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: One hundred sixty-two Vitest tests across twenty-three files now also cover LandmarkContent validation, injected definition resolution, duplicate detection, synthetic content, deterministic lookup, and unknown-ID behavior. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size

@@ -273,6 +273,29 @@ Observed on 2026-12-11:
 - Browser legacy migration, V1-only Temple restore, three-domain coexistence, Journey replay, and midpoint reset passed.
 - World Map → Journey → World Map → Beijing → World Map settled with one canvas at each checkpoint and no captured page/console error. The replay frame was visually inspected.
 
+## City + Landmark Content Definition Foundation — CT-P8-CONTENT-001
+
+- Added render-independent, readonly, JSON-like LandmarkContent, section, postmark, detail, and tip contracts with stable-ID and non-empty-copy validation.
+- Added a thin production registry with deterministic lookup, duplicate rejection, definition resolution, module-initialization validation, and `undefined` for unknown content.
+- Added an injected validation context so a synthetic content fixture can prove generic behavior without adding a fake or second real CityDefinition.
+- Moved the full Temple interpretation-card copy from React into `src/content/beijing.ts`, including title, summary, three sections, postmark, paper-card details, and travel note.
+- React now stores only `activeLandmarkId`, performs registry lookup, maps generic content arrays, and has no Temple-specific card branch. Unknown content does not open a card.
+- Added no CityDefinition field, CityContent abstraction, second real city, JourneyEncounterContent, CMS/API/database, Markdown/rich text, localization, citation model, dependency, or visual redesign.
+
+Observed on 2026-12-11:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 162 tests across 23 files (154 previous, 8 new content tests).
+- `npm run lint`: passed.
+- `npm run build`: passed; final run transformed 71 modules in 1.61 s.
+- `git diff --check`: passed after documentation closeout.
+- Hardcode audit: no Temple card title/summary/section/tip phrase or Temple-ID card branch remains outside `src/content/`.
+- Dependency audit: content modules contain no Progress, React, DOM, Three.js, Papercraft, geometry, or lifecycle dependency.
+- Browser empty-progress flow: Temple built, opened by an actual scene click, showed the migrated registry copy, and closed correctly; unknown content opened no card.
+- Browser restored flow: Temple loaded `DISCOVERED + REVEALED / BUILT` and opened the same content without construction replay.
+- World Map → Journey → World Map smoke retained one canvas and progress zero at Journey start; captured page/log errors were zero.
+- The registry-driven card frame was captured and visually inspected with no layout regression observed.
+
 ## Not implemented
 
 - Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
@@ -280,6 +303,7 @@ Observed on 2026-12-11:
 - City selection, teleport, inter-city walking, route graph, or pathfinding.
 - City content schema and external data loading/versioning.
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
+- A second real city, CityContent, JourneyEncounterContent, external content loading/versioning, localization, or citation/provenance schema.
 - Sound system and any persistence beyond the local V1 foundation.
 - True Landmark asset streaming or unloading.
 - Production fast-travel UX, production inter-city WALK, destination City Local handoff, deep-link/history updates, and a multi-city runtime.
