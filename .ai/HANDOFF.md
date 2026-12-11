@@ -3,7 +3,7 @@
 - Updated: 2026-12-11
 - Task starting baseline: `bd075048bffde8bd9a18b1ff99e674eb39ae5a11`
 - Branch: `main`
-- Delivery state: Verified; final commit/push recorded after delivery
+- Delivery state: Committed and pushed to `origin/main`
 - Task: `CT-P6-JOURNEY-SCENE-002`
 - Status: Completed
 
