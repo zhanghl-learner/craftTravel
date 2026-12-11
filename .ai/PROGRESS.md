@@ -11,6 +11,7 @@ CT-P3-GEO-DATA-002 task starting baseline: `06627a243826462d50328e8b760b25c016f6
 CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75ebe6165`
 CT-P5-SCENE-TRANSITION-001 task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
 CT-P6-TRAVEL-GRAPH-001 task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
+CT-P6-JOURNEY-SCENE-002 task starting baseline: `bd075048bffde8bd9a18b1ff99e674eb39ae5a11`
 
 ## Implemented
 
@@ -65,6 +66,11 @@ CT-P6-TRAVEL-GRAPH-001 task starting baseline: `10b62acb7cd69647f2cc23ae2f946be8
 - Deterministic distanceKm-based Dijkstra with parallel edges, cycles, stable tie-breaking, origin-equals-destination, and explicit NO_ROUTE.
 - JSON-like TravelRoute, directed JourneySegment, JourneyPlan, and validated JourneyProgress vocabulary.
 - Explicitly synthetic non-production route fixture and thirty-six graph/routing/journey tests.
+- Distinct dynamically loaded `REGIONAL_JOURNEY` scene and immutable synthetic JourneySession.
+- Player-controlled WASD, arrow, and click WALK on a 4.4-unit authored paper corridor.
+- Three unequal segment layouts whose path scale and weighted overall progression use JourneySegment.paperLength.
+- Throttled `crafttravel:journey-progress`, idempotent session-only SCENIC JourneyEncounter reveal, and one-shot completion event.
+- Synthetic World Map → Journey → World Map transition loop with fresh progress and encounter state on re-entry.
 
 ## Historically verified
 
@@ -235,6 +241,18 @@ Observed on 2026-12-10:
 - Build outputs are byte-for-byte named/sized as P5: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle 870.43 kB / 241.75 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Beijing 16.76 kB / 7.47 kB gzip; loader 1.80 kB / 0.87 kB gzip. Travel Graph modules did not enter runtime chunks.
 - Browser smoke: default Beijing loaded with one canvas and no prototype controls; synthetic World Map loaded with one canvas, WALK disabled, and Enter Beijing available; the transition started and completed into one Beijing canvas with the return control; no page exception was captured.
 
+## Synthetic Regional Journey scene — CT-P6-JOURNEY-SCENE-002
+
+- Added `REGIONAL_JOURNEY` as a third SceneLocation while keeping ordinary production `canExecuteTravelIntent(WALK)` false.
+- Added an explicit World Map debug Journey action, typed JourneySession loader closure, and separate dynamic scene chunk without expanding SceneHost responsibilities.
+- Built a synthetic three-segment JourneyPlan through the existing TravelGraph → route → plan domain; no test fixture or real route data enters runtime.
+- Added a long travel-scroll paper scene with segment fold seams, printed route, sparse route tabs, a multi-card traveler, and a scene-local layered scenic unfold.
+- Added pure authored-layout validation, nearest-polyline progress, paperLength-weighted overall progress, corridor clamping, completion threshold, and idempotent encounter helpers.
+- Added session-only runtime state and DOM events for progress, encounter reveal, and completion; no persistence key or reload recovery was added.
+- Browser acceptance on 2026-12-11 observed keyboard, arrow, click movement, runtime corridor blocking, three-segment progression, one encounter event across revisit, one completion event, World Map return, fresh second session, stable single canvas, FastTravel round trip, and no captured page/log errors.
+- Settled, mid-reveal, walking, and close Journey frames were captured and visually inspected.
+- Final verification passed: typecheck, 140 tests across 19 files, lint, build, and `git diff --check`. Bundle sizes are recorded in `.ai/HANDOFF.md`.
+
 ## Not implemented
 
 - Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
@@ -244,8 +262,8 @@ Observed on 2026-12-10:
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
 - Sound system and production persistence schema.
 - True Landmark asset streaming or unloading.
-- Production fast-travel UX, executable inter-city WALK, Regional Journey integration, deep-link/history updates, and a multi-city runtime.
-- Production travel graph/content, REGIONAL_JOURNEY runtime, executable WALK gameplay, local NavMesh/pathfinding, journey persistence, scenic encounter lifecycle, and travel-time simulation.
+- Production fast-travel UX, production inter-city WALK, destination City Local handoff, deep-link/history updates, and a multi-city runtime.
+- Production travel graph/content, real route authoring, local NavMesh/pathfinding, journey persistence, production encounter content, weather/stamina/inventory, and travel-time simulation.
 - Visual controllers for `popup-fold` and `layered-unfold`.
 - Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.
 - Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.

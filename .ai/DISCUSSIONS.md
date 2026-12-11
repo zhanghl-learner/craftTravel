@@ -28,9 +28,9 @@
 
 ## DISC-006 — Travel and pathfinding architecture
 
-- Status: Partially resolved / Regional routing foundation established
-- Resolution so far: WALK has a separate future `REGIONAL_JOURNEY` space. P6 defines pure CITY/WAYPOINT/SCENIC graph data, curated directed/bidirectional edges, separate `distanceKm` and `paperLength`, deterministic distance-based Dijkstra, explicit `NO_ROUTE`, TravelRoute, and JourneyPlan. FAST_TRAVEL remains independent and WALK remains disabled.
-- Still pending: Regional Journey runtime/renderer, city-local NavMesh or walk graph, scenic encounter lifecycle, journey persistence, production travel graph and content, blockers, and game-time compression tuning. A* is not justified without authoritative geography.
+- Status: Partially resolved / Playable synthetic WALK runtime established
+- Resolution so far: WALK has a distinct `REGIONAL_JOURNEY` scene. P6 defines pure graph/routing/planning data and now consumes it in a dynamically split, player-controlled synthetic long-scroll scene. Authored polylines and `paperLength` drive a guided corridor, weighted progression, one session-only SCENIC reveal, and a World Map → Journey → World Map lifecycle. FAST_TRAVEL remains independent, ordinary production WALK remains disabled, and Journey movement is not city-local pathfinding.
+- Still pending: production travel graph/content and provenance, real destination City Local handoff, journey persistence, encounter content schema, game-time compression tuning, route-authoring tools, and city-local NavMesh or walk graph. A* is not justified without authoritative geography.
 
 ## DISC-007 — Persistence and discovery schema
 

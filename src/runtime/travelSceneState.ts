@@ -1,4 +1,5 @@
 import { getCityDefinition } from '../cities'
+import { isStableAsciiId } from '../shared/stableId'
 import type { TravelSceneMode } from '../travel/sceneMode'
 
 export type TravelMode = 'FAST_TRAVEL' | 'WALK'
@@ -6,6 +7,7 @@ export type TravelMode = 'FAST_TRAVEL' | 'WALK'
 export type SceneLocation =
   | { readonly type: 'WORLD_MAP' }
   | { readonly type: 'CITY_LOCAL'; readonly cityId: string }
+  | { readonly type: 'REGIONAL_JOURNEY'; readonly journeyId: string }
 
 export interface TravelIntent {
   readonly mode: TravelMode
@@ -18,7 +20,7 @@ export type TravelSceneState =
       readonly status: 'TRANSITIONING'
       readonly from: SceneLocation
       readonly to: SceneLocation
-      readonly travelMode: 'FAST_TRAVEL'
+      readonly travelMode: TravelMode
     }
 
 export function initialTravelSceneState(mode: TravelSceneMode): TravelSceneState {
@@ -49,6 +51,33 @@ export function requestWorldMapReturn(state: TravelSceneState): TravelSceneState
     from: state.location,
     to: { type: 'WORLD_MAP' },
     travelMode: 'FAST_TRAVEL',
+  }
+}
+
+export function requestSyntheticJourney(
+  state: TravelSceneState,
+  journeyId: string,
+): TravelSceneState {
+  if (
+    state.status === 'TRANSITIONING'
+    || state.location.type !== 'WORLD_MAP'
+    || !isStableAsciiId(journeyId)
+  ) return state
+  return {
+    status: 'TRANSITIONING',
+    from: state.location,
+    to: { type: 'REGIONAL_JOURNEY', journeyId },
+    travelMode: 'WALK',
+  }
+}
+
+export function requestJourneyReturn(state: TravelSceneState): TravelSceneState {
+  if (state.status === 'TRANSITIONING' || state.location.type !== 'REGIONAL_JOURNEY') return state
+  return {
+    status: 'TRANSITIONING',
+    from: state.location,
+    to: { type: 'WORLD_MAP' },
+    travelMode: 'WALK',
   }
 }
 

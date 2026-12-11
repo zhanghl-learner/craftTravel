@@ -1,111 +1,104 @@
 # Latest Handoff
 
-- Updated: 2026-12-10
-- Task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
+- Updated: 2026-12-11
+- Task starting baseline: `bd075048bffde8bd9a18b1ff99e674eb39ae5a11`
 - Branch: `main`
-- Delivery state: Committed and pushed to `origin/main`
-- Task: `CT-P6-TRAVEL-GRAPH-001`
+- Delivery state: Verified; final commit/push recorded after delivery
+- Task: `CT-P6-JOURNEY-SCENE-002`
 - Status: Completed
 
 The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
-## Travel Graph schema
+## Regional Journey lifecycle
 
-- `TravelGraph` remains a JSON-like pair of readonly node and edge arrays; algorithms build Maps internally only.
-- Node types are exactly `CITY`, `WAYPOINT`, and `SCENIC`.
-- CITY nodes reference a `cityId`; validation resolves it through injected `TravelGraphValidationContext.hasCity`, so synthetic tests do not add fake cities to the production registry.
-- WAYPOINT is topology-only and SCENIC is a future journey-content anchor; neither owns CityDefinition, Landmark lifecycle, geography, scene positions, or render handles.
-- All node and edge IDs reuse the shared stable lowercase ASCII kebab-case rule.
-- Edge fields are `id`, `from`, `to`, positive finite `distanceKm`, positive finite `paperLength`, and boolean `bidirectional`.
-- Parallel edges are valid. Self edges, missing endpoints, duplicate IDs, malformed IDs, invalid numeric values, and invalid city references are reported deterministically.
+- `SceneLocation` now includes `{ type: 'REGIONAL_JOURNEY'; journeyId }`; ACTIVE/TRANSITIONING remains the application state model.
+- The prototype-specific `requestSyntheticJourney()` creates a WALK transition without enabling production `TravelIntent` WALK.
+- React holds an immutable JourneySession and passes it through a typed regional loader closure. SceneHost still owns mount/dispose only.
+- The journey scene follows the existing explicit lifecycle and idempotent cleanup: animation loop, captured listeners, debug surface, renderer, and canvas are disposed before replacement.
+- Completion emits once, lingers 750 ms, and transitions back to World Map. No fixture city is mapped to Beijing or another City Local.
 
-## Routing
+## Synthetic plan and layout
 
-- `findTravelRoute()` validates the graph and request IDs before running a small deterministic Dijkstra search.
-- Route cost is summed `distanceKm` only. `paperLength` is accumulated after selection and never affects cost.
-- Stable ASCII edge-path lexical order resolves equal-distance ties; repeated searches return identical results.
-- Bidirectional edges can be traversed in either direction while retaining the original edge ID. Directed edges allow only `from → to`.
-- Parallel edges select the lower-distance alternative. Positive edge validation preserves Dijkstra assumptions and cycles terminate normally.
-- Origin equal to destination returns `FOUND` with one node, no edges, and zero totals.
-- A valid disconnected graph returns `{ status: 'NO_ROUTE' }`; it never creates or falls back to FAST_TRAVEL.
-- No A* heuristic is used because authoritative capital geography is unavailable.
+- Runtime source is explicitly labeled `SYNTHETIC JOURNEY — NOT REAL CHINA ROUTING DATA OR REAL TRAVEL DISTANCE`.
+- It defines separate prototype nodes/edges and builds its plan through TravelGraph validation, deterministic routing, and `createJourneyPlan()`; it does not import `tests/fixtures/**`.
+- The selected plan has three segments with paper lengths 14, 18, and 16, total 48.
+- Authored polylines remain comparable to those lengths and form one continuous long scroll. Fold seams visually mark segment boundaries.
+- Overall progress weights completed/current segment progress by paperLength. `distanceKm` never controls geometry or appears as real travel UI.
 
-## Journey planning
+## Movement and progression
 
-- `TravelRoute` stores ordered node IDs, original edge IDs, total distance, and total paper length.
-- `createJourneyPlan()` verifies node/edge relationships and directed traversal, builds `JourneySegment` records with actual from/to direction, recomputes totals from graph edges, and rejects inconsistent route totals.
-- Same-node routes create an empty serializable plan.
-- `JourneyProgress` is only `{ segmentIndex, segmentProgress }`; validation enforces an existing segment and finite progress in `[0, 1]`.
-- No speed, delta-time, animation, camera path, landscape asset, spawn point, or persistence behavior was added.
+- WASD, arrow keys, and click-to-ground use the existing harness movement semantics.
+- A 4.4-unit corridor envelope is enforced by the walk field, and click destinations are clamped to the same authored path.
+- Pure nearest-polyline projection returns segmentIndex, segmentProgress, overallProgress, point-on-path, and distance from path.
+- Progress may decrease when walking backward. Completion requires actual movement to overall progress >= 0.98 and is never timer-driven.
+- `crafttravel:journey-progress` is rate/delta limited rather than dispatched every render frame.
 
-## Synthetic fixture and safety
+## Encounter and UI
 
-- The fixture is explicitly labeled `SYNTHETIC TRAVEL GRAPH — NOT REAL CHINA ROUTING DATA OR REAL TRAVEL DISTANCE`.
-- Fixture identities use `fixture-city-a`, `fixture-city-b`, waypoint, scenic, and isolated nodes only.
-- It exercises a shorter multi-edge route, a longer direct route with shorter paper length, a cycle, a directed segment, bidirectional segments, and a disconnected destination.
-- No real city route, real distance, production geography, capital coordinate, or GIS road data was added.
+- JourneyEncounter is a separate SCENIC-only model and imports no LandmarkDefinition/lifecycle code.
+- One authored trigger at segment 1 progress 0.55 unfolds four layered paper-hill cards around their real creases.
+- Revealed IDs are idempotent for the mounted session; backward movement and revisit do not replay the encounter.
+- Progress, reveal, and completion are scene-memory only. No storage key or reload recovery was added; re-entry resets them.
+- World Map retains FastTravel and disabled production WALK, plus a separate Journey debug action with explicit synthetic/non-geographic warnings.
+- Journey UI shows Segment X/3, percentage, movement instructions, scenic discovery, and completion; it shows no real km.
 
-## Runtime impact
+## Browser acceptance
 
-- No runtime, scene, UI, geography, city, Landmark, Papercraft, vendor, dependency, or package file changed.
-- Travel Graph modules have no production import and did not enter Vite runtime chunks.
-- FAST_TRAVEL prototype behavior is unchanged and does not call route search.
-- WALK remains disabled in code and UI. The route-planning foundation alone is not playable WALK.
-- `REGIONAL_JOURNEY` is documented future vocabulary only; no SceneLocation or SceneHost integration exists.
+Observed in isolated Chrome/SwiftShader against local Vite on 2026-12-11:
+
+- Default Beijing: `CITY_LOCAL`, one canvas, no Journey UI; KeyW moved the traveler 0.684 paper units.
+- World Map: one canvas; FastTravel and Journey debug buttons present; non-real-geography warning present.
+- Journey start: `regional-journey-1`, one canvas, three segments, total paper length 48, traveler/overlay/warnings visible.
+- Movement: ArrowUp moved 0.936 units. A canvas click produced a clamped destination and direct steering. Sustained sideways input stopped at x -1.57 near the path rather than leaving the corridor.
+- Progress: actual forward input traversed segments 0, 1, and 2; completion was reached by movement.
+- Encounter: exactly one encounter event fired; after walking backward and forward again, count remained one and the revealed ID remained present.
+- Completion: exactly one completion event fired and the scene returned to `world-map-2` with one canvas.
+- Re-entry: `regional-journey-2` started at progress 0 with no revealed encounters and one canvas.
+- FastTravel regression: World Map → `beijing-1` → `world-map-2`, one canvas at each settled state.
+- Captured page/log errors: none. No duplicate event or WebGL-context warning was observed.
+- Settled, mid-reveal, walking, and close frames were captured and visually inspected.
 
 ## Tests and build
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; 123 tests across 16 files.
-  - previous tests: 87
-  - new graph validation tests: 17
-  - new routing tests: 11
-  - new journey tests: 8
+- `npm run test`: passed; 140 tests across 19 files (123 previous, 17 new/expanded).
 - `npm run lint`: passed.
-- `npm run build`: passed; final run transformed 55 modules in 784 ms.
-- `git diff --check`: passed after final context edits.
-- Bundle output is unchanged from P5: index 205.98 kB / 66.29 kB gzip; shared harness/lifecycle 870.43 kB / 241.75 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Beijing 16.76 kB / 7.47 kB gzip; loader 1.80 kB / 0.87 kB gzip.
-
-## Runtime smoke
-
-Observed in isolated Chrome/SwiftShader against local Vite on 2026-12-10:
-
-- Default `/`: `CITY_LOCAL`, one canvas, no prototype travel controls.
-- `/?scene=world-map-test`: `WORLD_MAP`, one canvas, WALK disabled, Enter Beijing available.
-- Prototype transition: paper transition entered its busy state and completed to `CITY_LOCAL` with one canvas and the return control.
-- Captured page exceptions: none.
-- No runtime behavior was intentionally changed.
+- `npm run build`: passed; 63 modules transformed in 1.56 s.
+- `git diff --check`: passed.
+- Outputs: index 210.22 kB / 67.38 kB gzip; shared harness/lifecycle 870.44 kB / 241.68 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Regional Journey scene 8.72 kB / 3.99 kB gzip; synthetic Journey/domain 9.24 kB / 3.21 kB gzip; Beijing 16.79 kB / 7.49 kB gzip; loader 1.78 kB / 0.86 kB gzip. Existing shared-chunk warning remains.
 
 ## Files changed
 
 - `AGENTS.md`
-- `src/travel/graph.ts`
-- `src/travel/routing.ts`
-- `src/travel/journey.ts`
-- `tests/fixtures/syntheticTravelGraph.ts`
-- `tests/travelGraph.test.ts`
-- `tests/travelRouting.test.ts`
-- `tests/journeyPlan.test.ts`
+- `src/regional-journey/**`
+- `src/runtime/travelSceneState.ts`
+- `src/runtime/sceneLoader.ts`
+- `src/app/App.tsx`
+- `src/styles.css`
+- `src/vite-env.d.ts`
+- `tests/journeyProgression.test.ts`
+- `tests/journeyEncounter.test.ts`
+- `tests/travelSceneState.test.ts`
+- `tests/sceneLoader.test.ts`
 - `.ai/ARCHITECTURE.md`
 - `.ai/DECISIONS.md`
 - `.ai/DISCUSSIONS.md`
-- `.ai/HANDOFF.md`
 - `.ai/ISSUES.md`
 - `.ai/PROGRESS.md`
 - `.ai/TASK.md`
+- `.ai/HANDOFF.md`
 
 Dependencies changed: No.
 
-## Remaining P6-B decisions
+## Remaining P6 decisions
 
-- Synthetic REGIONAL_JOURNEY scene lifecycle and renderer composition.
-- Journey progression/controller ownership and transition integration.
-- Scenic encounter/discovery semantics and persistence.
-- Game-time compression and paperLength tuning.
-- Production travel graph authoring, provenance, versioning, and validation policy.
-- City-local NavMesh/pathfinding remains a separate future design.
-- WALK must remain unavailable until a Regional Journey runtime is accepted.
+- Production travel graph/content authoring, provenance, versioning, and validation policy.
+- Real destination City Local handoff and travel content schema.
+- Versioned journey/discovery persistence and reload/deep-link behavior.
+- Production encounter content model and game-time compression tuning.
+- City-local NavMesh/pathfinding remains separate future work.
+- No real China route should be added until geography/content provenance is approved.
 
 ## Recommended next ChatGPT action
 
-Review `CT-P6-TRAVEL-GRAPH-001`. If accepted, design `CT-P6-JOURNEY-SCENE-002` for a synthetic REGIONAL_JOURNEY renderer and progression prototype. Do not unlock production WALK or add real China travel routes before that design is approved.
+Review `CT-P6-JOURNEY-SCENE-002`. If accepted, decide whether to advance toward a production Travel Content schema, unified persistence, or a second real CityDefinition before attempting real inter-city WALK.

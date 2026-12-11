@@ -33,13 +33,13 @@
 ## ISSUE-006 — Movement is not pathfinding
 
 - Status: Open
-- Evidence: Click movement is direct steering to a clamped raycast destination.
-- Impact: Regional graph routing now has a pure curated-segment foundation, but Beijing local movement still has no NavMesh/pathfinding or reliable navigation around general blockers and rivers. No Regional Journey runtime consumes the graph yet.
+- Evidence: Beijing click movement is direct steering to a clamped raycast destination. Regional Journey now consumes a JourneyPlan and constrains the same direct movement to an authored paper corridor.
+- Impact: The guided synthetic corridor prevents off-route wandering but is not NavMesh/pathfinding. Beijing local movement still has no reliable navigation around general blockers and rivers.
 
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: One hundred twenty-three Vitest tests now also cover Travel Graph validation, deterministic routing, directed/bidirectional and parallel edges, NO_ROUTE, JourneyPlan conversion, progress validation, serialization, and immutability. Construction timing, localStorage integration, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: One hundred forty Vitest tests across nineteen files now also cover authored Journey layout validation, paperLength-weighted progression, corridor clamping, completion thresholds, encounter validation/idempotence, prototype scene state, and typed scene loading. Construction timing, localStorage integration, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
+import type { JourneySession } from '../regional-journey/types'
 import { loadSceneModule } from '../runtime/sceneLoader'
 import type { SceneHost } from '../runtime/sceneHost'
 import {
@@ -7,6 +8,8 @@ import {
   completeSceneTransition,
   initialTravelSceneState,
   requestTravel,
+  requestJourneyReturn,
+  requestSyntheticJourney,
   requestWorldMapReturn,
   type SceneLocation,
   type TravelSceneState,
@@ -30,7 +33,11 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms))
 }
 
-function WorldMapPrototypeUi({ transitioning, onFastTravel }: { readonly transitioning: boolean; readonly onFastTravel: () => void }) {
+function WorldMapPrototypeUi({ transitioning, onFastTravel, onSyntheticJourney }: {
+  readonly transitioning: boolean
+  readonly onFastTravel: () => void
+  readonly onSyntheticJourney: () => void
+}) {
   const [selected, setSelected] = useState<CraftTravelRegionSelectDetail>({ regionId: null, name: null })
 
   useEffect(() => {
@@ -63,13 +70,74 @@ function WorldMapPrototypeUi({ transitioning, onFastTravel }: { readonly transit
         <strong>NOT GEOGRAPHICALLY LINKED TO FIXTURE REGION</strong>
         <p>该入口只验证 World Map 与北京局部场景的 mount / dispose 生命周期。</p>
         <button type="button" className="paper-button primary" disabled={transitioning} onClick={onFastTravel}>ENTER BEIJING TEST SCENE</button>
+        <div className="journey-debug-divider" aria-hidden="true" />
+        <p className="eyebrow">DEBUG JOURNEY</p>
+        <strong>NOT LINKED TO FIXTURE REGION SELECTION · NOT REAL GEOGRAPHY</strong>
+        <button type="button" className="paper-button journey-button" disabled={transitioning} onClick={onSyntheticJourney}>START SYNTHETIC WALK</button>
         <button type="button" className="paper-button" disabled title="徒步模式将在跨城路线系统完成后开放">WALK · 暂不可用</button>
-        <small>徒步模式将在跨城路线系统完成后开放</small>
+        <small>上方是独立 synthetic debug 入口；正式跨城 WALK 仍未开放。</small>
       </aside>
 
       <section className="map-status" aria-live="polite">
         <span className="map-status-mark">MAP</span>
         <div><small>HOVER TO LIFT · CLICK TO SELECT</small><strong>{selected.regionId ? `已选择 ${selected.name} · ${selected.regionId}` : '尚未选择合成区域'}</strong></div>
+      </section>
+    </main>
+  )
+}
+
+function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void }) {
+  const [progress, setProgress] = useState<CraftTravelJourneyProgressDetail>({
+    journeyId: 'synthetic-walk-demo', segmentIndex: 0, segmentProgress: 0, overallProgress: 0,
+  })
+  const [scenicRevealed, setScenicRevealed] = useState(false)
+  const [complete, setComplete] = useState(false)
+
+  useEffect(() => {
+    let completionTimer: number | null = null
+    const onProgress = (event: CustomEvent<CraftTravelJourneyProgressDetail>) => setProgress(event.detail)
+    const onEncounter = (event: CustomEvent<CraftTravelJourneyEncounterDetail>) => {
+      if (event.detail.kind === 'SCENIC') setScenicRevealed(true)
+    }
+    const onJourneyComplete = (event: CustomEvent<{ journeyId: string }>) => {
+      if (event.detail.journeyId !== 'synthetic-walk-demo') return
+      setComplete(true)
+      completionTimer = window.setTimeout(onComplete, 750)
+    }
+    window.addEventListener('crafttravel:journey-progress', onProgress)
+    window.addEventListener('crafttravel:journey-encounter', onEncounter)
+    window.addEventListener('crafttravel:journey-complete', onJourneyComplete)
+    return () => {
+      window.removeEventListener('crafttravel:journey-progress', onProgress)
+      window.removeEventListener('crafttravel:journey-encounter', onEncounter)
+      window.removeEventListener('crafttravel:journey-complete', onJourneyComplete)
+      if (completionTimer !== null) window.clearTimeout(completionTimer)
+    }
+  }, [onComplete])
+
+  const percent = Math.round(progress.overallProgress * 100)
+  return (
+    <main className="ui-shell journey-shell">
+      <header className="brand-card journey-brand" aria-label="CraftTravel Synthetic Regional Journey">
+        <span className="brand-stamp">CT</span>
+        <span><strong>CraftTravel</strong><small>Regional Journey Prototype</small></span>
+      </header>
+      <aside className="journey-warning-card">
+        <p className="eyebrow">P6-B · PLAYER-CONTROLLED WALK</p>
+        <h1>合成长卷旅途</h1>
+        <strong>SYNTHETIC JOURNEY</strong>
+        <strong>NOT REAL CHINA ROUTE</strong>
+        <p>使用 WASD / 方向键，或点击纸面沿长卷前进。路线、距离与风景均为交互原型。</p>
+        {scenicRevealed && <small className="journey-discovery">SCENIC PAPER VIEW · 已展开</small>}
+      </aside>
+      <section className={`journey-progress-card ${complete ? 'is-complete' : ''}`} aria-live="polite">
+        <span className="journey-seal">行</span>
+        <div>
+          <small>{complete ? 'JOURNEY COMPLETE' : `SEGMENT ${progress.segmentIndex + 1} / 3`}</small>
+          <strong>{complete ? '长卷旅途完成，正在返回纸艺地图' : '沿纸路继续前行'}</strong>
+        </div>
+        <b>{percent}%</b>
+        <div className="journey-progress-track" aria-label={`旅途进度 ${percent}%`}><i style={{ width: `${percent}%` }} /></div>
       </section>
     </main>
   )
@@ -155,7 +223,11 @@ function CityLocalApp({ transitionPrototype, transitioning, onReturnToWorldMap }
 
 function TransitionOverlay({ phase, destination }: { readonly phase: TransitionPhase; readonly destination: SceneLocation }) {
   if (phase === 'IDLE') return null
-  const destinationLabel = destination.type === 'WORLD_MAP' ? '合成纸艺地图' : '北京纸艺场景'
+  const destinationLabel = destination.type === 'WORLD_MAP'
+    ? '合成纸艺地图'
+    : destination.type === 'REGIONAL_JOURNEY'
+      ? '折页旅行长卷'
+      : '北京纸艺场景'
   return (
     <div className={`paper-transition paper-transition-${phase.toLowerCase()}`} role="status" aria-live="polite">
       <div className="paper-transition-sheet">
@@ -173,6 +245,8 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('IDLE')
   const [transitionError, setTransitionError] = useState<string | null>(null)
   const transitionLock = useRef(false)
+  const journeyStartLock = useRef(false)
+  const journeySession = useRef<JourneySession | null>(null)
   const transitionPrototype = sceneMode.type === 'WORLD_MAP'
 
   const runTransition = async (transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }>) => {
@@ -185,7 +259,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     try {
       await delay(320)
       setTransitionPhase('COVERED')
-      const mounted = await sceneHost.mount(loadSceneModule(transition.to))
+      const mounted = await sceneHost.mount(loadSceneModule(transition.to, journeySession.current ?? undefined))
       if (!mounted) throw new Error('Scene mount was superseded')
       setDisplayLocation(transition.to)
       setTransitionPhase('REVEALING')
@@ -195,7 +269,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown scene transition error'
       try {
-        await sceneHost.mount(loadSceneModule(transition.from))
+        await sceneHost.mount(loadSceneModule(transition.from, journeySession.current ?? undefined))
         setDisplayLocation(transition.from)
       } catch {
         // Keep the error visible if restoring the previous scene also fails.
@@ -220,14 +294,39 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
   }
 
+  const enterSyntheticJourney = () => {
+    if (journeyStartLock.current || transitionLock.current) return
+    journeyStartLock.current = true
+    void (async () => {
+      try {
+        const { createSyntheticJourneySession } = await import('../regional-journey/syntheticJourney')
+        const session = createSyntheticJourneySession()
+        const transition = requestSyntheticJourney(sceneState, session.journeyId)
+        if (transition.status !== 'TRANSITIONING' || transition === sceneState) return
+        journeySession.current = session
+        await runTransition(transition)
+      } finally {
+        journeyStartLock.current = false
+      }
+    })()
+  }
+
+  const completeSyntheticJourney = () => {
+    const transition = requestJourneyReturn(sceneState)
+    if (transition.status !== 'TRANSITIONING' || transition === sceneState) return
+    void runTransition(transition)
+  }
+
   const transitioning = sceneState.status === 'TRANSITIONING'
   const transitionDestination = sceneState.status === 'TRANSITIONING' ? sceneState.to : displayLocation
 
   return (
     <div className="app-runtime" aria-busy={transitioning}>
       {displayLocation.type === 'WORLD_MAP'
-        ? <WorldMapPrototypeUi transitioning={transitioning} onFastTravel={enterBeijing} />
-        : <CityLocalApp transitionPrototype={transitionPrototype} transitioning={transitioning} onReturnToWorldMap={returnToWorldMap} />}
+        ? <WorldMapPrototypeUi transitioning={transitioning} onFastTravel={enterBeijing} onSyntheticJourney={enterSyntheticJourney} />
+        : displayLocation.type === 'REGIONAL_JOURNEY'
+          ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
+          : <CityLocalApp transitionPrototype={transitionPrototype} transitioning={transitioning} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}
     </div>

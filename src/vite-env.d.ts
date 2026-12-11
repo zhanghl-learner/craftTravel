@@ -12,22 +12,43 @@ interface CraftTravelRegionSelectDetail {
   name: string | null
 }
 
+interface CraftTravelJourneyProgressDetail {
+  journeyId: string
+  segmentIndex: number
+  segmentProgress: number
+  overallProgress: number
+}
+
+interface CraftTravelJourneyEncounterDetail {
+  journeyId: string
+  encounterId: string
+  kind: 'SCENIC'
+}
+
 interface WindowEventMap {
   'crafttravel:status': CustomEvent<CraftTravelStatusDetail>
   'crafttravel:landmark': CustomEvent<{ id: string }>
   'crafttravel:close-card': CustomEvent<void>
   'crafttravel:region-select': CustomEvent<CraftTravelRegionSelectDetail>
+  'crafttravel:journey-progress': CustomEvent<CraftTravelJourneyProgressDetail>
+  'crafttravel:journey-encounter': CustomEvent<CraftTravelJourneyEncounterDetail>
+  'crafttravel:journey-complete': CustomEvent<{ journeyId: string }>
 }
 
 interface CraftTravelSceneDebugSurface {
   readonly ready: boolean
-  readonly sceneMode: 'WORLD_MAP' | 'CITY_LOCAL'
+  readonly sceneMode: 'WORLD_MAP' | 'CITY_LOCAL' | 'REGIONAL_JOURNEY'
   readonly sceneInstanceId: string
   readonly cityId?: string
   readonly landmarkId?: string
   readonly regionIds?: readonly string[]
   readonly selectedRegionId?: string | null
   readonly construction?: 'UNBUILT' | 'BUILDING' | 'BUILT'
+  readonly journeyId?: string
+  readonly segmentIndex?: number
+  readonly segmentProgress?: number
+  readonly overallProgress?: number
+  readonly revealedEncounterIds?: readonly string[]
 }
 
 interface Window {

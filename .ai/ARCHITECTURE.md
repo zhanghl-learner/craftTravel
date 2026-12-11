@@ -49,7 +49,7 @@ Both runtime scene modules now export explicit `mount()` functions and return id
 
 The initial URL still selects only the boot location. `/` mounts Beijing and `/?scene=world-map-test` mounts the synthetic World Map; in-app transitions do not change history or the query. World Map and Beijing remain independent dynamic chunks.
 
-`FAST_TRAVEL` and `WALK` are separate intent vocabulary. Only prototype `FAST_TRAVEL` to the validated Beijing city is executable. `WALK` is disabled in code and UI pending route/pathfinding architecture. `crafttravel:region-select` remains selection-only and has no geographic mapping to Beijing.
+`FAST_TRAVEL` and `WALK` are separate intent vocabulary. Prototype `FAST_TRAVEL` to Beijing and the explicit `START SYNTHETIC WALK` debug action are executable; ordinary production `WALK` remains disabled. `crafttravel:region-select` remains selection-only and has no geographic mapping to Beijing or the synthetic journey.
 
 ## Regional travel graph foundation
 
@@ -61,10 +61,10 @@ TravelGraph (curated CITY / WAYPOINT / SCENIC nodes and edges)
 TravelRoute
    ↓ createJourneyPlan
 JourneyPlan (directed segments + paperLength)
-   ↓ future only
-REGIONAL_JOURNEY
-   ↓
-CITY_LOCAL
+   ↓ prototype-specific WALK request
+REGIONAL_JOURNEY (guided paper corridor)
+   ↓ synthetic completion
+WORLD_MAP
 ```
 
 The Travel Graph is a pure JSON-like domain model in `src/travel/` with no React, DOM, Three.js, Papercraft, storage, SceneHost, or geography dependency. CITY nodes reference CityDefinition IDs through an injected resolver; synthetic tests can therefore use fixture cities without adding fake production registrations.
@@ -73,7 +73,11 @@ Each curated edge stores `distanceKm` and `paperLength` as separate domains. P6 
 
 The first route search is deterministic Dijkstra because authoritative capital geography is unavailable and no heuristic may be fabricated. It combines existing curated edges, supports directed/bidirectional and parallel edges, and returns explicit `NO_ROUTE` for disconnected valid graphs without falling back to FAST_TRAVEL.
 
-`REGIONAL_JOURNEY` is vocabulary only: no runtime scene, renderer, progression loop, journey persistence, scenic lifecycle, or WALK gameplay exists. City-local direct steering remains a separate movement system and is not Travel Graph routing.
+`REGIONAL_JOURNEY` is now a third dynamically loaded runtime scene. React holds a lightweight immutable `JourneySession`; a typed scene-loader closure supplies it without expanding `SceneHost`. The synthetic runtime builds its three-segment `JourneyPlan` through the production graph/routing/journey domain, then renders a separate long-scroll papercraft scene.
+
+Authored segment polylines determine visual shape, while each segment's `paperLength` determines its comparable gameplay length and weights overall progress. `distanceKm` is never converted to scene units. Keyboard and click steering use the harness movement semantics, with the walk field and click destinations constrained to a 4.4-unit corridor around the authored centerline. This is direct steering, not NavMesh/pathfinding.
+
+The scene owns position-derived segment/overall progress, one session-only `JourneyEncounter`, reveal idempotence, and completion detection. React owns the progress overlay and the completion transition back to World Map. `JourneyEncounter` is independent from LandmarkDefinition/lifecycle, and no Journey state is persisted. Completing or disposing a journey loses progression/reveal state; re-entry creates a fresh scene session. No real destination City Local mapping exists.
 
 ## City boundary
 
@@ -163,7 +167,7 @@ The runtime fixture is a tiny preprocessed, explicitly synthetic module. It does
 
 ## Current local movement
 
-Pointer input is raycast to a ground plane, clamped into the walk area, stored as a destination, and passed to direct steering. Keyboard movement is provided by the harness. There is no local NavMesh/pathfinding, water avoidance, or general obstacle-routing system. The regional Travel Graph foundation does not change this city-local behavior.
+Beijing pointer input is raycast to a ground plane, clamped into the walk area, stored as a destination, and passed to direct steering. Regional Journey applies the same input semantics inside an authored corridor. Keyboard movement is provided by the harness. Neither scene has local NavMesh/pathfinding, water avoidance, or general obstacle routing.
 
 ## Landmark Runtime foundation
 

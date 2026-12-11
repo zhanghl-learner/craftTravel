@@ -4,6 +4,8 @@ import {
   completeSceneTransition,
   initialTravelSceneState,
   requestTravel,
+  requestJourneyReturn,
+  requestSyntheticJourney,
   requestWorldMapReturn,
 } from '../src/runtime/travelSceneState'
 
@@ -47,11 +49,50 @@ describe('travel scene state', () => {
     expect(canExecuteTravelIntent({ mode: 'FAST_TRAVEL', destinationCityId: 'missing-city' })).toBe(false)
   })
 
+  it('enters the synthetic Regional Journey through a prototype-specific WALK action', () => {
+    const world = initialTravelSceneState({ type: 'WORLD_MAP' })
+    const transitioning = requestSyntheticJourney(world, 'synthetic-walk-demo')
+    expect(transitioning).toEqual({
+      status: 'TRANSITIONING',
+      from: { type: 'WORLD_MAP' },
+      to: { type: 'REGIONAL_JOURNEY', journeyId: 'synthetic-walk-demo' },
+      travelMode: 'WALK',
+    })
+    expect(completeSceneTransition(transitioning)).toEqual({
+      status: 'ACTIVE',
+      location: { type: 'REGIONAL_JOURNEY', journeyId: 'synthetic-walk-demo' },
+    })
+  })
+
+  it('returns a Regional Journey to World Map without creating a City Local mapping', () => {
+    const journey = {
+      status: 'ACTIVE' as const,
+      location: { type: 'REGIONAL_JOURNEY' as const, journeyId: 'synthetic-walk-demo' },
+    }
+    const transitioning = requestJourneyReturn(journey)
+    expect(transitioning).toMatchObject({
+      status: 'TRANSITIONING',
+      to: { type: 'WORLD_MAP' },
+      travelMode: 'WALK',
+    })
+    expect(completeSceneTransition(transitioning)).toEqual({
+      status: 'ACTIVE', location: { type: 'WORLD_MAP' },
+    })
+  })
+
+  it('rejects malformed synthetic journey IDs without unlocking production WALK', () => {
+    const world = initialTravelSceneState({ type: 'WORLD_MAP' })
+    expect(requestSyntheticJourney(world, 'Bad ID')).toBe(world)
+    expect(canExecuteTravelIntent({ mode: 'WALK', destinationCityId: 'beijing' })).toBe(false)
+  })
+
   it('ignores duplicate requests while a transition is active', () => {
     const world = initialTravelSceneState({ type: 'WORLD_MAP' })
     const transitioning = requestTravel(world, { mode: 'FAST_TRAVEL', destinationCityId: 'beijing' })
 
     expect(requestTravel(transitioning, { mode: 'FAST_TRAVEL', destinationCityId: 'beijing' })).toBe(transitioning)
     expect(requestWorldMapReturn(transitioning)).toBe(transitioning)
+    expect(requestSyntheticJourney(transitioning, 'synthetic-walk-demo')).toBe(transitioning)
+    expect(requestJourneyReturn(transitioning)).toBe(transitioning)
   })
 })

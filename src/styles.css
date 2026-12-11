@@ -131,6 +131,42 @@ button { font: inherit; }
 .travel-debug-card > strong { color: #8b332c; font: 700 10px/1.45 Georgia, serif; letter-spacing: .08em; }
 .travel-debug-card > p:not(.eyebrow) { margin: 0 0 2px; font-size: 11px; line-height: 1.65; }
 .travel-debug-card > small { color: #795d42; font-size: 9px; line-height: 1.5; }
+.journey-debug-divider { height: 1px; margin: 2px 0; border-top: 1px dashed #a98760; }
+.travel-debug-card .journey-button { color: #f9eed7; background: #466879; }
+
+.journey-brand { transform: rotate(-.7deg); }
+.journey-warning-card {
+  pointer-events: auto; position: absolute; top: 112px; left: 28px; width: min(318px, calc(100vw - 56px));
+  padding: 24px 24px 21px; color: #4a3327; background: #ead9b6; border: 1px solid #8b684d;
+  box-shadow: inset 1px 1px 0 rgba(255, 249, 232, .65), 2px 3px 1px rgba(74, 44, 34, .38), 13px 17px 30px rgba(74, 44, 34, .2);
+  clip-path: polygon(1% 1%, 99% 0, 100% 97%, 3% 100%, 0 48%); transform: rotate(.35deg);
+}
+.journey-warning-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+  background-image: repeating-linear-gradient(16deg, transparent 0 7px, #6c4a32 8px 9px);
+}
+.journey-warning-card > * { position: relative; z-index: 1; }
+.journey-warning-card h1 { margin: 6px 0 14px; color: #56372c; font-size: 26px; }
+.journey-warning-card > strong { display: block; color: #8b332c; font: 700 11px/1.6 Georgia, serif; letter-spacing: .11em; }
+.journey-warning-card > p:not(.eyebrow) { margin: 13px 0 0; color: #654b37; font-size: 12px; line-height: 1.75; }
+.journey-discovery { display: block; margin-top: 14px; padding-top: 11px; color: #3e625d; border-top: 1px dashed #a98760; font: 700 9px Georgia, serif; letter-spacing: .12em; }
+
+.journey-progress-card {
+  pointer-events: auto; position: absolute; left: 50%; bottom: 27px; transform: translateX(-50%) rotate(-.25deg);
+  width: min(600px, calc(100vw - 40px)); min-height: 70px; display: grid;
+  grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 11px 18px 15px 12px;
+  color: #4a3327; background: #efe1c3; border: 1px solid #9b7654;
+  box-shadow: inset 1px 1px 0 rgba(255, 250, 238, .72), 2px 3px 2px rgba(74, 44, 34, .38), 12px 16px 25px rgba(74, 44, 34, .18);
+  clip-path: polygon(0 7%, 99% 0, 100% 92%, 2% 100%);
+}
+.journey-seal { display: grid; place-items: center; width: 43px; height: 43px; color: #f7ead4; background: #466879; border: 2px solid #304c5b; border-radius: 50%; font-weight: 700; }
+.journey-progress-card > div:nth-child(2) { display: grid; gap: 3px; }
+.journey-progress-card small { color: #805f44; font: 700 9px Georgia, serif; letter-spacing: .14em; }
+.journey-progress-card strong { font-size: 14px; }
+.journey-progress-card > b { color: #a54b3d; font: 700 22px Georgia, serif; }
+.journey-progress-card.is-complete .journey-seal { background: #758266; border-color: #4f6150; }
+.journey-progress-track { position: absolute; left: 63px; right: 20px; bottom: 8px; height: 4px; overflow: hidden; background: #cbb68b; }
+.journey-progress-track i { display: block; height: 100%; background: #a54b3d; transition: width .18s ease; }
 
 .paper-button {
   pointer-events: auto; border: 0; border-radius: 3px 4px 3px 5px; padding: 10px 13px;
@@ -184,6 +220,8 @@ button { font: inherit; }
   .prototype-card { top: 92px; width: 250px; padding: 21px 20px; }
   .prototype-card h1 { font-size: 22px; }
   .travel-debug-card { top: auto; bottom: 104px; right: 16px; width: 235px; padding: 16px; }
+  .journey-warning-card { top: 92px; width: 245px; padding: 20px; }
+  .journey-warning-card h1 { font-size: 21px; }
   .return-map-button { top: 24px; right: 16px; }
 }
 

@@ -1,10 +1,28 @@
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
 import { getCityDefinition } from '../cities'
+import { SYNTHETIC_JOURNEY_ID, type JourneySession } from '../regional-journey/types'
 import type { SceneLocation } from './travelSceneState'
 import type { SceneModuleLoader } from './sceneTypes'
 
-export function loadSceneModule(location: SceneLocation): SceneModuleLoader {
+export function createRegionalJourneyLoader(session: JourneySession): SceneModuleLoader {
+  if (session.journeyId !== SYNTHETIC_JOURNEY_ID) {
+    throw new Error(`Unsupported CraftTravel regional journey: ${session.journeyId}`)
+  }
+  return async () => {
+    const module = await import('../regional-journey/scene.js')
+    return { mount: (context) => module.mount(context, session) }
+  }
+}
+
+export function loadSceneModule(location: SceneLocation, journeySession?: JourneySession): SceneModuleLoader {
   if (location.type === 'WORLD_MAP') return () => import('../world-map/scene.js')
+
+  if (location.type === 'REGIONAL_JOURNEY') {
+    if (!journeySession || journeySession.journeyId !== location.journeyId) {
+      throw new Error(`Regional journey session is unavailable for: ${location.journeyId}`)
+    }
+    return createRegionalJourneyLoader(journeySession)
+  }
 
   const city = getCityDefinition(location.cityId)
   if (!city || city.id !== BEIJING_CITY_ID) {

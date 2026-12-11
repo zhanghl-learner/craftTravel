@@ -24,6 +24,9 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Runtime scene modules expose explicit `mount(context) -> instance` and idempotent `dispose()` lifecycles. `SceneHost` owns only the active instance; React owns travel/transition state.
 - Region selection and travel intent are separate. `FAST_TRAVEL` and `WALK` remain distinct intents, and WALK must stay unavailable until cross-city routing is approved.
 - Regional Travel Graph logic remains renderer-independent and separate from city-local movement. `distanceKm` is routing cost metadata; `paperLength` is artistic journey length and must not be used interchangeably.
+- `REGIONAL_JOURNEY` is a distinct dynamically loaded scene. Pass its immutable `JourneySession` through a typed loader closure; do not add generic payload/service injection or progression ownership to `SceneHost`.
+- Production `WALK` remains unavailable. Synthetic WALK prototypes must use an explicit debug action, a guided authored corridor, session-only progress/encounters, and no real route or fixture-region mapping.
+- Journey encounters are not Landmarks. Keep `JourneyEncounter` independent from `LandmarkDefinition` and the Landmark lifecycle until real cross-domain requirements justify a shared abstraction.
 
 ## Papercraft visual laws
 

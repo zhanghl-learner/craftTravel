@@ -538,3 +538,67 @@
 - Reason: Authoritative capital geography is unavailable, so A* would require a fabricated heuristic.
 - Consequences: A* may be reconsidered only after sourced geography and a demonstrated scale requirement exist.
 - Source: User + ChatGPT approval in `CT-P6-TRAVEL-GRAPH-001`.
+
+## DEC-061 — REGIONAL_JOURNEY is a distinct runtime scene
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Cross-city journey presentation uses a third dynamically mounted scene between World Map and City Local; the synthetic prototype completes back to World Map.
+- Consequences: SceneLocation carries only a stable journey ID, while an immutable JourneySession is supplied through a typed loader closure. SceneHost remains lifecycle-only.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-062 — WALK is player-controlled rather than autoplay
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Journey progression comes from actual WASD, arrow, or click-directed traveler movement.
+- Consequences: Time alone cannot progress or complete a journey; ordinary production WALK remains disabled.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-063 — Regional Journey uses a guided paper corridor
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: The first Regional Journey is a continuous authored long-scroll corridor rather than an open world.
+- Consequences: Movement and click destinations are constrained around the centerline without introducing NavMesh/pathfinding.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-064 — paperLength drives authored gameplay scale
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Authored segment path lengths remain comparable to JourneySegment.paperLength, and overall progress weights each segment by paperLength.
+- Consequences: distanceKm remains route metadata and has no fixed conversion to scene units.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-065 — JourneyEncounter remains separate from LandmarkDefinition
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Synthetic SCENIC discovery uses a minimal JourneyEncounter model and scene-local layered unfold.
+- Consequences: Regional journey content does not import LandmarkDefinition or Landmark lifecycle semantics.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-066 — P6-B journey progress and encounters are session-only
+
+- Status: Confirmed prototype decision
+- Date: 2026-12-11
+- Decision: Progress, completion, and revealed encounter IDs live only in the mounted journey runtime.
+- Consequences: No localStorage, sessionStorage, IndexedDB, reload recovery, or new persistence key is added; re-entry starts at zero.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-067 — Synthetic WALK completes back to World Map
+
+- Status: Confirmed prototype decision
+- Date: 2026-12-11
+- Decision: The synthetic journey emits completion once, lingers briefly, and transitions to World Map.
+- Consequences: Fixture City B is not mapped to Beijing or any real City Local scene.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-068 — Regional Journey remains dynamically split
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Journey data/runtime and scene composition load only after the explicit debug action.
+- Consequences: Default Beijing, World Map, Beijing scene, Regional Journey, and loader remain separate build chunks except for existing shared Papercraft runtime code.
+- Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.

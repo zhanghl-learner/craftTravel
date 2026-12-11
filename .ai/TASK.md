@@ -1,31 +1,31 @@
 # Current Codex task
 
-- Task ID: `CT-P6-TRAVEL-GRAPH-001`
-- Name: Travel Graph + Regional Route Planning Foundation
+- Task ID: `CT-P6-JOURNEY-SCENE-002`
+- Name: Synthetic Regional Journey Scene + WALK Progression Prototype
 - Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
+- Task starting baseline: `bd075048bffde8bd9a18b1ff99e674eb39ae5a11`
 
 ## Scope delivered
 
-- Added pure TravelNode, TravelEdge, and TravelGraph data with only CITY, WAYPOINT, and SCENIC node types.
-- Added stable-ID, endpoint, city-reference, positive distance/paper length, and direction validation using an injected city resolver.
-- Added deterministic distanceKm-only Dijkstra supporting directed/bidirectional edges, cycles, parallel alternatives, stable ties, same-node routes, and explicit NO_ROUTE.
-- Added JSON-like TravelRoute, directed JourneySegment, JourneyPlan, and minimal JourneyProgress validation.
-- Added an explicitly synthetic/non-production fixture and 36 unit tests across graph validation, routing, and journey planning.
-- Preserved P5 FAST_TRAVEL, disabled WALK, scene runtime, UI, geography, dependencies, and runtime bundles.
+- Added a distinct dynamically loaded `REGIONAL_JOURNEY` scene and typed immutable JourneySession loader closure.
+- Added an explicit World Map debug Journey action while keeping production `WALK` unavailable and region selection independent.
+- Generated a three-segment synthetic JourneyPlan through the existing graph/routing/planning domain without importing test fixtures.
+- Added a long-scroll papercraft corridor, multi-card traveler, keyboard/arrow/click movement, authored centerline constraint, and guided follow framing.
+- Added paperLength-driven segment layout validation and weighted runtime progression.
+- Added an independent session-only SCENIC JourneyEncounter with one-time layered paper-hill unfold.
+- Added throttled progress, encounter, and one-shot completion events plus React progress/warning UI.
+- Completed the World Map → Journey → World Map loop with fresh state on re-entry and no real City Local mapping.
+- Added pure progression/encounter tests and expanded scene-state/loader coverage.
 
 ## Explicitly not implemented
 
-- Production travel graph or real China route data.
-- REGIONAL_JOURNEY scene/renderer, executable WALK gameplay, journey progression animation, scenic encounters, or persistence.
-- City-local NavMesh/pathfinding, GIS road generation, A* heuristic, real travel time, or routing strategies.
+- Production WALK, real China routes or distances, production geography, or fixture-region destination mapping.
+- Destination City Local handoff, multi-city runtime, journey persistence, reload recovery, or production encounter content.
+- City-local NavMesh/pathfinding, stamina, weather, inventory, random events, physics, or route-authoring tools.
 
 ## Verification status
 
-- `npm run typecheck`: passed.
-- `npm run test`: passed; 123 tests across 16 files (87 previous, 36 new).
-- `npm run lint`: passed.
-- `npm run build`: passed; runtime chunk names and sizes remain unchanged from P5.
-- Runtime smoke: default Beijing, synthetic World Map, WALK disabled, and World Map → Beijing transition passed with one canvas and no captured page exception.
-- Final command and Git results are recorded in `.ai/HANDOFF.md`.
+- Required command suite passed; exact totals and bundle sizes are recorded in `.ai/HANDOFF.md`.
+- Browser acceptance passed for default Beijing, World Map controls/warnings, Journey movement/progression/reveal/completion/reset/lifecycle, corridor blocking, and FastTravel regression.
+- Settled, mid-reveal, walking, and close Journey frames were captured and visually inspected.
