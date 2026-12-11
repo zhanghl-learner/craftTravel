@@ -54,6 +54,7 @@ Observed in isolated Chrome/SwiftShader against local Vite on 2026-12-11:
 - Encounter: exactly one encounter event fired; after walking backward and forward again, count remained one and the revealed ID remained present.
 - Completion: exactly one completion event fired and the scene returned to `world-map-2` with one canvas.
 - Re-entry: `regional-journey-2` started at progress 0 with no revealed encounters and one canvas.
+- Repeated lifecycle: in one SPA session, two complete scripted walk-field loops settled as `regional-journey-1 → world-map-2 → regional-journey-2 → world-map-3`; every checkpoint had exactly one canvas and no captured exception.
 - FastTravel regression: World Map → `beijing-1` → `world-map-2`, one canvas at each settled state.
 - Captured page/log errors: none. No duplicate event or WebGL-context warning was observed.
 - Settled, mid-reveal, walking, and close frames were captured and visually inspected.
