@@ -253,6 +253,26 @@ Observed on 2026-12-10:
 - Settled, mid-reveal, walking, and close Journey frames were captured and visually inspected.
 - Final verification passed: typecheck, 140 tests across 19 files, lint, build, and `git diff --check`. Bundle sizes are recorded in `.ai/HANDOFF.md`.
 
+## Versioned Player Progress + Discovery Persistence Foundation — CT-P7-PERSISTENCE-001
+
+- Added `CraftTravelProgress` V1 under the single `crafttravel:progress` key with validated stable-ID maps for Landmark discovery, Journey completion, and JourneyEncounter discovery.
+- Added pure normalization, immutable/idempotent domain updaters, an injected storage adapter, and one application repository snapshot that prevents sequential lost updates.
+- Added diagnostics and safe fallback for empty, corrupt, invalid, unavailable-storage, legacy-migrated, and unsupported-version loads. Unsupported future versions block V1 writes; corrupt or invalid V1 can be repaired by a later valid mutation.
+- Migrated `crafttravel:temple-built-v11 = built` only when no current document exists, retained the legacy key, and preserved discovery in memory if migration save fails.
+- Beijing now restores/saves Temple discovery through the repository. Journey completion and Scenic Encounter discovery are durable; replay starts at zero with persisted Scenic visuals already revealed and no repeated first-discovery event.
+- Added no UI, midpoint resume, timestamps, account/cloud/server storage, import/export, reset action, renderer persistence, state framework, or dependency.
+
+Observed on 2026-12-11:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 154 tests across 22 files (140 previous, 14 new).
+- `npm run lint`: passed.
+- `npm run build`: passed; final run transformed 68 modules in 1.50 s.
+- `git diff --check`: passed after documentation closeout.
+- Split build: index 210.25 kB / 67.39 kB gzip; progress runtime 3.72 kB / 1.54 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Regional Journey 9.02 kB / 4.15 kB gzip; Beijing 16.80 kB / 7.49 kB gzip; shared harness 870.44 kB / 241.68 kB gzip. The existing shared-chunk warning remains.
+- Browser legacy migration, V1-only Temple restore, three-domain coexistence, Journey replay, and midpoint reset passed.
+- World Map → Journey → World Map → Beijing → World Map settled with one canvas at each checkpoint and no captured page/console error. The replay frame was visually inspected.
+
 ## Not implemented
 
 - Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
@@ -260,10 +280,10 @@ Observed on 2026-12-10:
 - City selection, teleport, inter-city walking, route graph, or pathfinding.
 - City content schema and external data loading/versioning.
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
-- Sound system and production persistence schema.
+- Sound system and any persistence beyond the local V1 foundation.
 - True Landmark asset streaming or unloading.
 - Production fast-travel UX, production inter-city WALK, destination City Local handoff, deep-link/history updates, and a multi-city runtime.
-- Production travel graph/content, real route authoring, local NavMesh/pathfinding, journey persistence, production encounter content, weather/stamina/inventory, and travel-time simulation.
+- Production travel graph/content, real route authoring, local NavMesh/pathfinding, Journey midpoint resume, production encounter content, weather/stamina/inventory, and travel-time simulation.
 - Visual controllers for `popup-fold` and `layered-unfold`.
 - Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.
 - Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.
@@ -271,5 +291,5 @@ Observed on 2026-12-10:
 ## Deferred
 
 - Further runtime decomposition and generalized City Runtime/factory APIs.
-- Generalized persistence/discovery schema.
+- Future progress versions, timestamps, import/export, and cloud/account sync.
 - Nationwide-map Phase 1 planning and implementation.

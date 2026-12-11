@@ -77,7 +77,7 @@ The first route search is deterministic Dijkstra because authoritative capital g
 
 Authored segment polylines determine visual shape, while each segment's `paperLength` determines its comparable gameplay length and weights overall progress. `distanceKm` is never converted to scene units. Keyboard and click steering use the harness movement semantics, with the walk field and click destinations constrained to a 4.4-unit corridor around the authored centerline. This is direct steering, not NavMesh/pathfinding.
 
-The scene owns position-derived segment/overall progress, one session-only `JourneyEncounter`, reveal idempotence, and completion detection. React owns the progress overlay and the completion transition back to World Map. `JourneyEncounter` is independent from LandmarkDefinition/lifecycle, and no Journey state is persisted. Completing or disposing a journey loses progression/reveal state; re-entry creates a fresh scene session. No real destination City Local mapping exists.
+The scene owns position-derived segment/overall progress, one `JourneyEncounter`, reveal idempotence, and completion detection. React owns the progress overlay and the completion transition back to World Map. `JourneyEncounter` remains independent from LandmarkDefinition/lifecycle. Completion and Encounter discovery are durable domain facts, while segment progress and traveler position remain session-only; every re-entry starts at the route origin, with previously discovered Scenic visuals already revealed. No real destination City Local mapping exists.
 
 ## City boundary
 
@@ -185,9 +185,23 @@ The lifecycle reducer is independent of Three.js, React, and localStorage. Disco
 
 The Temple of Heaven uses the `historical-construction` mechanism. At 18 paper units the scene dispatches the first discovery trigger, then its existing visual controller drops three complete paper volumes and the sign in sequence. Animation elapsed time and status-message stage remain visual-controller details in `scene.js`; lifecycle state is the semantic source of truth. Compatibility debug state maps `RESTING / REVEALING / REVEALED` to `UNBUILT / BUILDING / BUILT`.
 
-## Persistence
+## Player progress persistence
 
-The scene adapts `localStorage` key `crafttravel:temple-built-v11` to the lifecycle: `built` restores `DISCOVERED + REVEALED`, and completed first reveal writes the same key. This is prototype persistence, not a versioned discovery schema.
+```text
+Content Definitions
+        ↓ stable ASCII IDs
+CraftTravelProgress V1
+        ↓ scene restore
+Landmark / Journey / Encounter runtime
+```
+
+Content definitions are not player progress, and player progress is not renderer state. The single `crafttravel:progress` document stores only three V1 facts: Landmark discovery, Journey completion, and JourneyEncounter discovery. It never stores scene selection, route midpoint, traveler position, camera, mesh, transform, hinge, or animation state.
+
+`src/progress/schema.ts` owns dependency-free validation, normalization, immutable updates, and empty fallback creation. `store.ts` owns injected best-effort storage IO and one authoritative repository snapshot; `runtime.ts` is the only browser adapter and creates the application singleton. Scenes consume repository APIs rather than parse localStorage.
+
+The historical `crafttravel:temple-built-v11 = built` flag migrates only when the current document is absent. A valid current document always wins, and the legacy key remains for rollback compatibility. Corrupt or invalid V1 data falls back to empty and may be repaired by a later valid mutation. An unknown future version falls back in memory with writes blocked, so an older V1 client cannot destroy newer data.
+
+Temple discovery restores `DISCOVERED + REVEALED` and still writes the legacy marker best-effort. Journey completion does not lock replay. Persisted Encounter discovery initializes its Scenic handles and revealed-ID set in the completed state without dispatching the first-discovery event. Journey midpoint progress deliberately resets on every mount.
 
 ## Progressive scene decomposition
 
@@ -202,6 +216,6 @@ Confirmed constraints only:
 - Geographic coordinates and artistic local coordinates remain separate.
 - City content, model construction, persistence, travel, and UI concerns should become separable modules over time.
 
-The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, offline province processing pipeline, and regional route-planning domain now have confirmed foundations. Production datasets, capital geography, a complete City Runtime, Regional Journey runtime, local pathfinding, streaming, state management, and persistence remain pending decisions.
+The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, offline province processing pipeline, regional route-planning domain, and local versioned progress foundation now have confirmed foundations. Production datasets, capital geography, a complete City Runtime, local pathfinding, streaming, broader state management, and persistence beyond V1 remain pending decisions.
 
 `popup-fold` and `layered-unfold` are type-level mechanism vocabulary only; their visual controllers are not implemented.

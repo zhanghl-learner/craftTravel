@@ -11,12 +11,14 @@
 // LIFE       Sparse abstract field cards and route tabs only; no real place, weather, city, or landmark content.
 // TYPES      Multi-card T-built traveler; facing route tabs; layered scenic hill cards on individual hinges.
 // SOUND      Harness paper footsteps and flap events only.
-// BANNED     Real geography, km UI, GIS roads, Landmark lifecycle, persistence, NavMesh, physics, glossy materials.
+// BANNED     Real geography, km UI, GIS roads, Landmark lifecycle, midway resume, renderer persistence, NavMesh, physics, glossy materials.
 // QA         Settled, mid-rise, close/walking, corridor clamp, encounter once, completion, two lifecycle loops.
 
 import * as P2 from 'papercraft/lib/paperkit-2d.js'
 import { makeCard } from 'papercraft/lib/paperkit-3d.js'
 import { createHarness } from '../papercraft/harness.js'
+import { progressRepository } from '../progress/runtime.ts'
+import { getDiscoveredEncounterIds } from '../progress/schema.ts'
 import { EventListenerScope } from '../runtime/eventListenerScope.ts'
 import { revealJourneyEncounters } from './encounters.ts'
 import {
@@ -155,6 +157,12 @@ export function mount({ container }, session) {
     throw new Error('Regional Journey requires the supported synthetic session')
   }
   const instanceId = `regional-journey-${++sceneInstanceCount}`
+  const progressAtMount = progressRepository.get()
+  const persistedEncounterIds = getDiscoveredEncounterIds(
+    progressAtMount,
+    SYNTHETIC_JOURNEY_ENCOUNTERS.map(({ id }) => id),
+  )
+  const journeyPreviouslyCompleted = progressAtMount.journeys[session.journeyId]?.completed === true
   const H = createHarness({
     ground: C.table,
     stock: C.stock,
@@ -230,7 +238,7 @@ export function mount({ container }, session) {
   H.walk.block((x, z) => resolveJourneyProgress(session.plan, SYNTHETIC_JOURNEY_LAYOUT, { x, z }).distanceFromPath > SYNTHETIC_JOURNEY_LAYOUT.corridorWidth / 2)
 
   let destination = null
-  let revealedEncounterIds = []
+  let revealedEncounterIds = [...persistedEncounterIds]
   let progress = resolveJourneyProgress(session.plan, SYNTHETIC_JOURNEY_LAYOUT, START)
   let completionSent = false
   let lastProgressEventAt = -Infinity
@@ -252,6 +260,7 @@ export function mount({ container }, session) {
   }
 
   function revealEncounter(encounterId) {
+    progressRepository.markEncounterDiscovered(encounterId)
     scenicHandles.forEach((handle, index) => H.fold(handle, true, index * 0.1))
     window.dispatchEvent(new CustomEvent('crafttravel:journey-encounter', {
       detail: { journeyId: session.journeyId, encounterId, kind: 'SCENIC' },
@@ -281,6 +290,7 @@ export function mount({ container }, session) {
 
     if (!completionSent && isJourneyComplete(progress, 0.98)) {
       completionSent = true
+      progressRepository.markJourneyCompleted(session.journeyId)
       api.steer(null)
       destination = null
       emitProgress(true)
@@ -293,7 +303,7 @@ export function mount({ container }, session) {
   listenerScope.capture([window, document, H.renderer.domElement], () => H.start())
   const papercraftDebug = window.__papercraft
   ambient.forEach((handle, index) => H.fold(handle, true, Math.min(index * 0.025, 0.35)))
-  scenicHandles.forEach((handle) => handle.reset(0))
+  scenicHandles.forEach((handle) => handle.reset(persistedEncounterIds.length ? 1 : 0))
 
   const raycaster = new THREE.Raycaster()
   const pointer = new THREE.Vector2()
@@ -323,6 +333,9 @@ export function mount({ container }, session) {
     sceneMode: 'REGIONAL_JOURNEY',
     sceneInstanceId: instanceId,
     journeyId: session.journeyId,
+    progressVersion: progressRepository.get().version,
+    progressSource: progressRepository.source,
+    journeyPreviouslyCompleted,
     segmentCount: session.plan.segments.length,
     totalPaperLength: session.plan.totalPaperLength,
     get segmentIndex() { return progress.segmentIndex },

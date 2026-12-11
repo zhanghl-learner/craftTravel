@@ -3,11 +3,11 @@ import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data.ts'
 import { buildBeijingScene, createBeijingHarnessConfig } from '../cities/beijing/scene.js'
 import { getCityDefinition } from '../cities/index.ts'
 import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../landmarks/lifecycle.ts'
+import { progressRepository } from '../progress/runtime.ts'
 import { EventListenerScope } from '../runtime/eventListenerScope.ts'
 import { nextProximityState, proximityProgress } from '../travel/proximity.ts'
 import { createHarness } from './harness.js'
 
-const BUILD_KEY = 'crafttravel:temple-built-v11'
 let sceneInstanceCount = 0
 const cityDefinition = getCityDefinition(BEIJING_CITY_ID)
 if (!cityDefinition) throw new Error(`Unknown CraftTravel city: ${BEIJING_CITY_ID}`)
@@ -17,9 +17,7 @@ if (!templeDefinition) throw new Error(`Missing landmark: ${TEMPLE_OF_HEAVEN_ID}
 
 export function mount({ container }) {
 const instanceId = `beijing-${++sceneInstanceCount}`
-const wasTempleBuilt = (() => {
-  try { return localStorage.getItem(BUILD_KEY) === 'built' } catch { return false }
-})()
+const wasTempleBuilt = progressRepository.get().landmarks[templeDefinition.id]?.discovered === true
 let templeLifecycle = createLandmarkLifecycle({
   landmarkId: templeDefinition.id,
   revealMechanism: templeDefinition.revealMechanism,
@@ -134,7 +132,7 @@ H.onStep((_time, dt) => {
     }
     if (constructionElapsed >= 4.85) {
       templeLifecycle = reduceLandmarkLifecycle(templeLifecycle, { type: 'REVEAL_COMPLETED' })
-      try { localStorage.setItem(BUILD_KEY, 'built') } catch { /* storage can be unavailable */ }
+      progressRepository.markLandmarkDiscovered(templeDefinition.id)
       emitStatus('EXPLORING', distance, '祈年殿营建完成，可点击建筑查看介绍')
     }
   }
@@ -253,6 +251,8 @@ const debugSurface = {
   sceneInstanceId: instanceId,
   cityId: cityDefinition.id,
   landmarkId: templeDefinition.id,
+  progressVersion: progressRepository.get().version,
+  progressSource: progressRepository.source,
   distance: Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z),
   proximity: proximityState,
   progress: 0,

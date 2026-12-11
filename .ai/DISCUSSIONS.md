@@ -29,13 +29,14 @@
 ## DISC-006 — Travel and pathfinding architecture
 
 - Status: Partially resolved / Playable synthetic WALK runtime established
-- Resolution so far: WALK has a distinct `REGIONAL_JOURNEY` scene. P6 defines pure graph/routing/planning data and now consumes it in a dynamically split, player-controlled synthetic long-scroll scene. Authored polylines and `paperLength` drive a guided corridor, weighted progression, one session-only SCENIC reveal, and a World Map → Journey → World Map lifecycle. FAST_TRAVEL remains independent, ordinary production WALK remains disabled, and Journey movement is not city-local pathfinding.
-- Still pending: production travel graph/content and provenance, real destination City Local handoff, journey persistence, encounter content schema, game-time compression tuning, route-authoring tools, and city-local NavMesh or walk graph. A* is not justified without authoritative geography.
+- Resolution so far: WALK has a distinct `REGIONAL_JOURNEY` scene. P6 defines pure graph/routing/planning data and now consumes it in a dynamically split, player-controlled synthetic long-scroll scene. Authored polylines and `paperLength` drive a guided corridor and weighted session-only route progress; SCENIC discovery is now durable through P7. FAST_TRAVEL remains independent, ordinary production WALK remains disabled, and Journey movement is not city-local pathfinding.
+- Still pending: production travel graph/content and provenance, real destination City Local handoff, midway journey resume policy, encounter content schema, game-time compression tuning, route-authoring tools, and city-local NavMesh or walk graph. A* is not justified without authoritative geography.
 
 ## DISC-007 — Persistence and discovery schema
 
-- Status: Pending
-- Question: Versioned local schema, migration, journal/stamps, photo/check-in evidence, import/export, privacy, and optional accounts require product and architecture decisions.
+- Status: Partially resolved / Versioned local foundation established
+- Resolution so far: P7 establishes one V1 local document, strict stable-ID validation, Temple legacy migration, durable Landmark/Journey/Encounter facts, best-effort storage failure behavior, corrupt/invalid repair behavior, and read-only fallback for unsupported future versions.
+- Still pending: midway Journey resume, timestamps, journal/stamps, photo/check-in evidence, reset/export/import, account/cloud sync, multi-device conflict handling, and associated privacy/account policy.
 
 ## DISC-008 — City Runtime and factory APIs
 

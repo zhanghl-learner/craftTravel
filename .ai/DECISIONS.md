@@ -581,7 +581,7 @@
 
 ## DEC-066 — P6-B journey progress and encounters are session-only
 
-- Status: Confirmed prototype decision
+- Status: Superseded in part by DEC-071, DEC-072, and DEC-076
 - Date: 2026-12-11
 - Decision: Progress, completion, and revealed encounter IDs live only in the mounted journey runtime.
 - Consequences: No localStorage, sessionStorage, IndexedDB, reload recovery, or new persistence key is added; re-entry starts at zero.
@@ -602,3 +602,67 @@
 - Decision: Journey data/runtime and scene composition load only after the explicit debug action.
 - Consequences: Default Beijing, World Map, Beijing scene, Regional Journey, and loader remain separate build chunks except for existing shared Papercraft runtime code.
 - Source: User + ChatGPT approval in `CT-P6-JOURNEY-SCENE-002`.
+
+## DEC-069 — Player progress uses one versioned local schema
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Local player facts use the single `crafttravel:progress` document with explicit schema version 1 instead of adding suffixed keys for each feature.
+- Consequences: Schema evolution requires an explicit future version/migration policy; no state framework or backend is introduced.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-070 — Persistence stores domain facts, never renderer state
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Persist stable-ID booleans only; never persist Three.js/Papercraft handles, scene/camera state, transforms, animation frames, selection, or traveler position.
+- Consequences: Each scene derives its visual restore state from domain facts on mount.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-071 — V1 stores Landmark, Journey, and Encounter facts
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: V1 contains `landmarks[id].discovered`, `journeys[id].completed`, and `encounters[id].discovered` under stable ASCII IDs.
+- Consequences: Unknown fields are normalized away; partially invalid V1 documents fail closed to an empty V1 fallback.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-072 — Journey midway progress is not persisted in V1
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Segment index/progress, overall progress, and traveler position remain session-only even after a Journey has been completed before.
+- Consequences: Replay is always allowed and begins at progress zero; completion is historical knowledge, not a route lock or resume point.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-073 — Temple legacy key migrates into V1
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: When no current document exists, `crafttravel:temple-built-v11 = built` migrates to discovered `temple-of-heaven`; a valid current schema wins and the legacy key is retained.
+- Consequences: Temple discovery writes both the new source of truth and the compatibility marker best-effort during the prototype transition.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-074 — Unknown future versions must not be overwritten
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: An unsupported progress version returns an empty in-memory fallback with V1 writes blocked.
+- Consequences: Older clients cannot destroy future schema data; corrupt JSON or invalid V1 may instead be repaired by a later valid mutation.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-075 — Progress IO is best-effort and gameplay-safe
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Storage get/set and migration-save failures are caught and reported through diagnostic results rather than thrown into gameplay.
+- Consequences: One application-level repository keeps the authoritative in-memory snapshot and serializes sequential domain updates without lost records.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.
+
+## DEC-076 — JourneyEncounter discovery becomes durable
+
+- Status: Confirmed
+- Date: 2026-12-11
+- Decision: Encounter discovery persists independently from Landmark content and restores its Scenic visual directly to the revealed state.
+- Consequences: A persisted Encounter emits no repeat first-discovery event or unfold animation, while Journey route progress still restarts at zero.
+- Source: User + ChatGPT approval in `CT-P7-PERSISTENCE-001`.

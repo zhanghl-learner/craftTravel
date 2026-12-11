@@ -24,11 +24,11 @@
 - Evidence: Temple description and history are embedded in `src/app/App.tsx`.
 - Impact: Content cannot yet be independently loaded, validated, cited, or localized.
 
-## ISSUE-005 — Persistence is a prototype key
+## ISSUE-005 — Persistence capability remains local-only
 
-- Status: Open
-- Evidence: `crafttravel:temple-built-v11` stores a single built flag.
-- Impact: No schema version, migration, multi-landmark discovery, export/import, or account sync.
+- Status: Mitigated by `CT-P7-PERSISTENCE-001`
+- Evidence: `crafttravel:progress` V1 now validates and preserves Landmark discovery, Journey completion, and Encounter discovery through one best-effort repository; the Temple legacy key migrates without being deleted, and unknown future versions are protected from overwrite.
+- Remaining impact: There is no midway Journey resume, timestamps, reset/import/export, account/cloud sync, server persistence, or multi-device conflict policy.
 
 ## ISSUE-006 — Movement is not pathfinding
 
@@ -39,7 +39,7 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: One hundred forty Vitest tests across nineteen files now also cover authored Journey layout validation, paperLength-weighted progression, corridor clamping, completion thresholds, encounter validation/idempotence, prototype scene state, and typed scene loading. Construction timing, localStorage integration, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: One hundred fifty-four Vitest tests across twenty-two files now cover progress schema validation, legacy migration, storage failures, unsupported-version protection, immutable/idempotent updates, encounter restore selection, and sequential lost-update prevention in addition to the prior domain coverage. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size

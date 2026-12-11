@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { BEIJING_CITY_ID } from '../cities/beijing/data'
+import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data'
+import { progressRepository } from '../progress/runtime'
 import type { JourneySession } from '../regional-journey/types'
 import { loadSceneModule } from '../runtime/sceneLoader'
 import type { SceneHost } from '../runtime/sceneHost'
@@ -16,9 +17,7 @@ import {
 } from '../runtime/travelSceneState'
 import type { TravelSceneMode } from '../travel/sceneMode'
 
-const initialTempleBuilt = (() => {
-  try { return localStorage.getItem('crafttravel:temple-built-v11') === 'built' } catch { return false }
-})()
+const initialTempleBuilt = progressRepository.get().landmarks[TEMPLE_OF_HEAVEN_ID]?.discovered === true
 
 const initialStatus: CraftTravelStatusDetail = {
   mode: 'IDLE',
