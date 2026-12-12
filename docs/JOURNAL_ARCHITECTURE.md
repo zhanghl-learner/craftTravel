@@ -4,7 +4,7 @@
 
 `src/journal/` stores user-authored memories independently of Progress V1. `crafttravel:progress` remains the only source of virtual Landmark discovery, Journey completion and Encounter discovery. Journal entries are never auto-created by scene events. The repository has no React, Three.js, Papercraft, SceneHost, network or localStorage dependency. The production adapter resolves city and Landmark IDs through the existing CityDefinition registry; pure validation accepts an injected lookup context.
 
-Beijing and Guangzhou are the first flagship city templates. Third-city work is deferred. P20-A adds no journal UI, uploads, image editor, AI processing, cloud sync or account identity.
+Beijing and Guangzhou are the first flagship city templates. Third-city work is deferred. P20-B adds a text-only Journal UI in Travel Desk. There is still no photo upload, image editor, AI processing, cloud sync or account identity.
 
 ## Data and validation
 
@@ -31,8 +31,12 @@ The repository exposes `createEntry`, `getEntry`, `listEntries`, `updateEntry`, 
 
 IndexedDB availability and quotas depend on browser policy, private mode and free space. Failed writes are surfaced to callers. This version does not promise persistence against browser data clearing, device loss or quota eviction. Database upgrades must preserve both stores and should add explicit migration tests before raising the version; never use `deleteDatabase()` as error recovery.
 
-P20-B can present an Entry form and local photo picker through the repository's result API, show virtual stamps by separately reading Progress V1, and keep personal `visitedOn` distinct from verified discovery. UI should explain local-only storage and original-photo metadata before any export/sharing feature is added. AI image generation and cloud sync remain separate future decisions.
+The Travel Desk opens `src/app/journal/JournalPanel.tsx` as an in-place paper journal. It uses `createLocalJournalRepository()` directly: the city filter and optional Landmark choices derive from registered CityDefinitions, while entry data stays in IndexedDB. The UI waits for repository success before showing saved or deleted state. New entries can set city and Landmark; edits change only title, note and optional visit date because the V1 update API does not change location. Delete requires a confirmation that associated photos are removed too. Closing the panel restores focus to its Travel Desk opener and does not change product URL/history, canvas count or Progress V1.
+
+The panel reports loading, empty, saving, deleting and storage errors; it keeps draft input on failed writes. It states that IndexedDB is local to this browser, no account or upload exists, and clearing browser data or changing devices may lose entries. It offers no backup, export or restore. A later photo UI must handle original-photo metadata before any export/sharing. AI image generation and cloud sync remain separate future decisions.
 
 ## Verification
 
 Vitest uses dev-only `fake-indexeddb` for validation, CRUD, Blob roundtrip, rapid writes, transaction rollback, storage errors, corrupt rows and future-version handling. `tests/journal/browser-smoke.mjs` uses an isolated Chromium BrowserContext and a strict-port local Vite server to verify real IndexedDB persistence across reloads. It never accesses the developer's normal browser profile.
+
+P20-B adds pure UI-model tests and isolated Playwright tests for create → reload → edit → confirmed delete, Beijing/Guangzhou filters, Progress isolation and scene canvas counts. See `tests/e2e/journal.e2e.ts` and `docs/E2E_TESTING.md` for runner behavior.

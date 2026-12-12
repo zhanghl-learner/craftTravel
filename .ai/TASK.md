@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P20A-JOURNAL-FOUNDATION-001`
-- Name: Local Travel Journal Domain & IndexedDB Foundation
-- Status: Completed.
-- Starting baseline: `cba5776bedcd611038fd63ab588507e83d40c5c2` on `main`.
+- Task ID: `CT-P20B-JOURNAL-UI-001`
+- Name: Local Travel Journal UI — Text Memories
+- Status: Completed, pending ChatGPT acceptance.
+- Starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514` on `main`.
 
-Journal V1 domain, validation, native IndexedDB repository and tests are implemented. Clean install, typecheck, 199 unit tests, lint, build, existing 10 Playwright cases and isolated real-Chromium IndexedDB persistence smoke passed. No P20-B or third-city work has started.
+The Travel Desk now opens a text-only Journal panel for repository-backed entry creation, reload recovery, editing, confirmed deletion and city filtering. P20-A schema and repository are unchanged. No P20-C or third-city work has started. Verification and delivery details are recorded in HANDOFF.

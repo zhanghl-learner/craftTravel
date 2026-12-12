@@ -1,12 +1,21 @@
+import { useRef, useState } from 'react'
 import { listCityDefinitions } from '../cities'
 import { progressRepository } from '../progress/runtime'
 import { buildTravelDeskCities } from '../travel-desk/model'
+import { JournalPanel } from './journal/JournalPanel'
 
 export function TravelDesk({ transitioning, onEnterCity }: {
   readonly transitioning: boolean
   readonly onEnterCity: (cityId: string) => void
 }) {
+  const [journalOpen, setJournalOpen] = useState(false)
+  const journalButton = useRef<HTMLButtonElement>(null)
   const cards = buildTravelDeskCities(listCityDefinitions(), progressRepository.get())
+
+  if (journalOpen) return <JournalPanel onClose={() => {
+    setJournalOpen(false)
+    window.requestAnimationFrame(() => journalButton.current?.focus())
+  }} />
 
   return (
     <main className="travel-desk-shell" aria-labelledby="travel-desk-title">
@@ -35,6 +44,7 @@ export function TravelDesk({ transitioning, onEnterCity }: {
           </article>
         ))}
       </section>
+      <div className="travel-desk-journal-entry"><button ref={journalButton} type="button" className="paper-button primary" disabled={transitioning} onClick={() => setJournalOpen(true)}>我的旅行手帐</button></div>
       <p className="travel-desk-note">旅行册只展示已登记的城市与地标，不代表真实地理位置或城市间距离。</p>
     </main>
   )

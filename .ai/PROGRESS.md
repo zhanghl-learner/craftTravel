@@ -27,6 +27,13 @@ CT-P18-DEPENDENCY-AUDIT-001 task starting baseline: `4c59ef6fd949424dd38a66b88d6
 CT-P19A-CRITICAL-DEPENDENCY-FIX-001 task starting baseline: `888b50161c314dd1c50ee56809b0fd7cf81aa1a6`
 CT-P19B-MODERATE-DEPENDENCY-FIX-001 task starting baseline: `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e`
 CT-P20A-JOURNAL-FOUNDATION-001 task starting baseline: `cba5776bedcd611038fd63ab588507e83d40c5c2`
+CT-P20B-JOURNAL-UI-001 task starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514`
+
+## CT-P20B-JOURNAL-UI-001 — Text Journal in Travel Desk
+
+- Added an in-place paper Journal panel reachable from Travel Desk. Registered CityDefinitions supply filters and optional Landmark choices; entries are created, edited, deleted and reloaded through the existing P20-A IndexedDB repository. Edits keep their original city and Landmark, and deletion requires a warning about associated photos.
+- The panel shows loading, empty, saving, deleting and storage-error states, field-linked validation and local-only data disclosure. It preserves drafts on failed writes and focus returns to the Travel Desk opener. It changes no URL/history, scene, Progress V1, Journal schema or repository API.
+- Added pure UI-model tests and two isolated Playwright Journal cases. Typecheck, 203/203 Vitest cases, lint, build and two complete 12/12 Playwright runs passed; npm audit reported zero vulnerabilities. Photo upload, account/cloud sync, backup/export/recovery and AI features remain unimplemented. ISSUE-015 stays open. Production Geography remains BLOCKED pending P13 written evidence.
 
 ## CT-P20A-JOURNAL-FOUNDATION-001 — Local Travel Journal V1
 

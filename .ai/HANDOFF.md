@@ -1,31 +1,32 @@
 # Latest handoff
 
-Updated: 2026-12-12
-Task: `CT-P20A-JOURNAL-FOUNDATION-001`
-Starting baseline: `cba5776bedcd611038fd63ab588507e83d40c5c2` on `main`, matching `origin/main`; initial worktree clean.
-Delivery state: P20-A implementation and verification complete on `main`. Use `git log -1` for the live delivery SHA and verify `HEAD == origin/main` and a clean worktree after push.
+Updated: 2026-12-12 (Asia/Shanghai)
+Task: `CT-P20B-JOURNAL-UI-001`
+Starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514` on `main`, equal to `origin/main`; initial worktree clean.
+Delivery state: P20-B implementation and verification complete on `main`. Use `git log -1` for the live delivery SHA and verify `HEAD == origin/main` and a clean worktree after push.
 
 ## Delivered
 
-- Added `src/journal/` with Journal V1 types, pure validation, production CityDefinition lookup adapter, and a native IndexedDB repository. Database `crafttravel-journal` version 1 has `entries` and `photos` stores with city, landmark and parent-entry indexes. Entry/photo cross-store writes and deletes use one transaction; success is returned only after transaction completion.
-- Entry IDs and timestamps are injectable; browser defaults use `crypto.randomUUID()` and UTC ISO time. The repository reports validation, missing-record, unavailable-storage, quota, unsupported-version and unknown errors. A future database version is not deleted or downgraded.
-- Photo limits: JPEG/PNG/WebP, 10 MiB each, eight per entry, with MIME, size and signature-prefix checks. Original Blobs remain local and may retain EXIF/GPS; no full decoding/sanitization, upload, cloud or AI processing was added.
-- Added dev-only `fake-indexeddb@6.2.9`, nine Vitest cases in `tests/journal/`, and an isolated Chromium smoke script. Added `docs/JOURNAL_ARCHITECTURE.md`; updated ARCHITECTURE, DECISIONS, PROGRESS, ISSUES, TASK and this handoff.
-- No `src/progress/**`, cities, content, app, runtime, papercraft, vendor, geography or existing Playwright file changed. P20-B and third-city development have not started.
+- `TravelDesk` opens a text-only `JournalPanel` in place without a new URL or history entry. It returns to the same Travel Desk and restores keyboard focus to the opener. The desk and journal have zero canvases; a returned city has one.
+- The panel reads and writes through the existing `createLocalJournalRepository()` API. City filters and optional Landmark choices derive from the registered CityDefinitions. New records require a title; the user may leave visit date and note empty. Edit changes title, note and date only. Save and delete feedback follows repository success, and the draft is kept after a failed write.
+- Delete has a separate confirmation warning that associated saved photos will also be removed and that the operation cannot currently be undone. The UI discloses IndexedDB storage in this browser, no account/upload/cloud sync, and the risk of loss without backup, export or recovery.
+- Loading, empty, saving, deleting and storage-error states are visible; validation messages are associated with their controls. Double submissions are guarded. The panel ignores read/write completion after unmount.
+- Added UI-model Vitest cases and two Playwright Journal cases. The browser tests verify create → reload → edit → confirmed delete, both city filters, unchanged Progress V1, desk/journal zero canvases and city one canvas. `src/journal/**`, Progress, scenes, city definitions, navigation and dependency files are unchanged.
 
 ## Verification
 
-- `npm ci`: passed; 220 packages audited, zero reported vulnerabilities. A separate `npm audit --json` exited 0 with zero findings.
+- `npm ci`: passed; no package or lockfile edit.
 - `npm run typecheck`: passed.
-- `npm run test`: 199/199 tests across 29 files passed, including nine new Journal cases. Tested validation, CRUD, location filters, Blob bytes, rapid writes, photo cap, duplicate-ID transaction rollback, corruption, unsupported future version, unavailable/quota errors and Progress isolation.
-- `npm run lint`: passed after the final test edit.
-- `npm run build`: passed, 82 modules; Journal is not imported by the current product UI. Existing shared harness >500 kB warning remains at 870.44 kB / 241.68 kB gzip.
-- `npm run test:e2e`: existing 10/10 Playwright cases passed in 2.6 minutes, zero retries; no existing browser scenario was changed.
-- `tests/journal/browser-smoke.mjs` against an isolated strict-port Vite server: passed in Chromium BrowserContext. Created an Entry, reloaded, read it, added original PNG Blob, reloaded, read exact bytes, deleted photo and Entry, confirmed zero entries and `NOT_FOUND` for the photo, and confirmed the Progress sentinel was unchanged. The test server was stopped afterward.
-- `git diff --check`: passed. Only allowed Journal files, its dev test dependency, the architecture document and collaboration-context files changed.
+- `npm run test`: 203/203 passed across 30 files (four new UI-model tests).
+- `npm run lint`: passed.
+- `npm run build`: passed, 89 modules; existing shared harness chunk warning remains (870.44 kB / 241.68 kB gzip).
+- `npm run test:e2e`: 12/12 passed on each of two complete runs (2.9 and 3.1 minutes, zero retries), including the existing ten cases. The two Journal cases independently passed once more while fixing the initial panel stacking issue.
+- `npm audit --json`: exited 0, zero reported vulnerabilities after querying the npm registry with network approval. A first sandboxed attempt failed DNS resolution and produced no audit result.
+- `git diff --check`: passed before commit.
+- Playwright screenshots inspected: desktop 1440×900 empty Journal and 1024×768 populated Journal, with no visible overflow or blocked controls. Artifacts are in ignored `test-results/journal.e2e.ts-*/journal-*.png`; tests use isolated BrowserContexts and do not touch the developer browser profile.
 
 ## Remaining limits
 
-- ISSUE-015 records local-only data loss and original-photo metadata risks. No backup, export, EXIF/GPS cleaning, cloud sync or AI feature is implemented. Browser storage can be unavailable or evicted; callers must handle result codes.
-- ISSUE-009 remains RESOLVED for the audited lockfile baseline. ISSUE-014 remains PARTIALLY MITIGATED. Production Geography remains **BLOCKED pending P13 official written evidence**.
-- Return to ChatGPT for P20-A acceptance before any P20-B UI work.
+- ISSUE-015 remains OPEN: no backup/export/recovery or EXIF/GPS sanitization. Photo upload, cloud/account sync and AI are not implemented. Journal records remain local to one browser and can be lost if browser data is cleared.
+- ISSUE-009 remains RESOLVED for the audited dependency baseline. ISSUE-014 remains PARTIALLY MITIGATED. Production Geography remains **BLOCKED pending P13 official written evidence**.
+- Return to ChatGPT for P20-B acceptance. Do not start P20-C automatically.
