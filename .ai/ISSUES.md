@@ -40,7 +40,7 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: P15 runs 188 Vitest tests across 27 files. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: P16 runs 190 Vitest tests across 28 files. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
@@ -90,6 +90,6 @@
 
 ## ISSUE-014 — Summer Palace miniature needs a visual refinement pass
 
-- Status: Open; observed 2026-12-12.
-- Evidence: In the 1440×900 software-WebGL browser capture the lake and hill layers unfold and persist, but their distant silhouette is small. A nearby tree and shrub were moved away from the ring; the final restored view was captured again.
-- Impact: The garden reads as a prototype paper scene rather than a polished landmark miniature. A future visual pass should tune scale, composition and camera visibility without changing the independent lifecycle.
+- Status: PARTIALLY MITIGATED by `CT-P16-SUMMER-VISUAL-001` on 2026-12-12.
+- Evidence: Isolated software-WebGL captures at 1440×900 and 1024×768 show a larger printed lake, staggered hill folds, and two upright folded-volume pavilions at the completed and restored poses. The Summer site stays inside both initial frames after shifting the existing camera subject toward the midpoint of the two Beijing landmarks. The nearby pine and stray ground drift marks no longer overlap the garden ring. The mid-rise view separates lake, hill and pavilion phases; no visible clipping or z-fighting was observed in the captured views.
+- Remaining impact: The far initial view is still small and intentionally softened by the macro depth-of-field lens; the paper site reads clearly only when approached. This is not yet a polished distant landmark silhouette, so the issue remains open for a later visual acceptance pass. Captures: `/private/tmp/crafttravel-p16-final-{initial,mid,revealed,restored}-{1440x900,1024x768}.png`.

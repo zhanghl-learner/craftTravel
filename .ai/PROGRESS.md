@@ -21,6 +21,13 @@ CT-P12-GEO-SOURCE-001 task starting baseline: `842df63a53d789370256aa49b6159a34a
 CT-P13-GEO-INQUIRY-001 task starting baseline: `84d7c1f9479a26341b66db2934012d9873d954de`
 CT-P14-CONTENT-PROVENANCE-001 task starting baseline: `5d28608d62de60e3fb79e6e967ce049e804be268`
 CT-P15-BEIJING-LANDMARK-002 task starting baseline: `1186ac8e415435e700e8e3a08766975d613c721b`
+CT-P16-SUMMER-VISUAL-001 task starting baseline: `db3d3d9153e7e5d8f481eda15296b02bdbf56902`
+
+## CT-P16-SUMMER-VISUAL-001 — Summer Palace papercraft refinement
+
+- Refined the existing five-stage `layered-unfold`: shaped and printed lake cards, three staggered mountain folds, two folded-volume pavilion silhouettes, and bridge/ripple/sign details. Camera subject now includes both Beijing landmarks; nearby pine and printed ground drift marks clear the Summer ring.
+- Kept the independent Temple/Summer lifecycle and V1 progress schema. Pure stage timing tests cover monotonic, deterministic initial-to-final behavior. Software-WebGL captures at 1440×900 and 1024×768 cover initial, mid-rise, complete, and reload-restored poses; true pointer clicks opened both cards.
+- Final typecheck, lint, build, and 190 tests across 28 files passed. Build transformed 82 modules; Beijing chunk 21.27 kB / 8.96 kB gzip and shared harness 870.44 kB / 241.68 kB gzip. The existing >500 kB warning remains. ISSUE-014 is PARTIALLY MITIGATED because the distant initial silhouette remains small/blurred.
 
 ## CT-P15-BEIJING-LANDMARK-002 — Beijing multi-landmark validation
 

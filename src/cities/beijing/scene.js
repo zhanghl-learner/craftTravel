@@ -24,6 +24,8 @@ const SIGN_DROP = { start: 3.35, duration: 0.72, height: 42 }
 export function createBeijingHarnessConfig(cityDefinition) {
   const temple = cityDefinition.landmarks.find(({ id }) => id === TEMPLE_OF_HEAVEN_ID)
   if (!temple) throw new Error(`Beijing scene requires landmark ${TEMPLE_OF_HEAVEN_ID}`)
+  const summer = cityDefinition.landmarks.find(({ id }) => id === SUMMER_PALACE_ID)
+  if (!summer) throw new Error(`Beijing scene requires landmark ${SUMMER_PALACE_ID}`)
   const C = BEIJING_PALETTE
   return {
     ground: C.ground,
@@ -35,7 +37,7 @@ export function createBeijingHarnessConfig(cityDefinition) {
     lens: { maxBlur: 16, haze: '#cfb98e', hazeStart: 38, hazeEnd: 92, hazeAmount: 0.2, greenDesat: 0.1 },
     walkArea: { x0: -21, x1: 19, z0: -27, z1: 14 },
     camBox: { x0: -4, x1: 4, z0: -9, z1: -2 },
-    subject: [temple.scenePosition.x, temple.scenePosition.z],
+    subject: [(temple.scenePosition.x + summer.scenePosition.x) / 2, temple.scenePosition.z],
     play: true,
     autoOpen: false,
   }
@@ -84,6 +86,13 @@ export function buildBeijingScene(H, cityDefinition) {
     g.beginPath()
     g.ellipse(X(SUMMER.x), Z(SUMMER.z), 4.5 * ppu, 3.35 * ppu, -0.15, 0, Math.PI * 2)
     g.stroke()
+    for (const [dx, dz, width] of [[-1.4, 1.1, 1.25], [0.8, 1.75, 1.5], [0.25, 0.45, 0.95]]) {
+      g.strokeStyle = P2.rgba('#5a9291', 0.42)
+      g.lineWidth = 0.08 * ppu
+      g.beginPath()
+      g.ellipse(X(SUMMER.x + dx), Z(SUMMER.z + dz), width * ppu, 0.22 * ppu, 0, 0.12 * Math.PI, 0.88 * Math.PI)
+      g.stroke()
+    }
     for (let i = 0; i < 64; i++) {
       const a = (i / 64) * Math.PI * 2
       const r = 3.45 + (i % 3) * 0.18
@@ -93,6 +102,9 @@ export function buildBeijingScene(H, cityDefinition) {
       g.fill()
     }
     drifts((x, y) => {
+      const summerRingX = (x - X(SUMMER.x)) / (4.9 * ppu)
+      const summerRingZ = (y - Z(SUMMER.z)) / (3.7 * ppu)
+      if (summerRingX * summerRingX + summerRingZ * summerRingZ < 1) return
       if (rnd() < 0.7) {
         g.strokeStyle = P2.rgba('#876f4e', 0.22)
         g.lineWidth = 1
@@ -286,32 +298,62 @@ export function buildBeijingScene(H, cityDefinition) {
   }
 
   const temple = buildTemple()
+  // Paper spec: matte printed lake cardstock (#2f6875/#63a4a9), three stepped olive hills,
+  // two red-and-teal folded pavilions, cream bridge and sign; five hinge phases, no scaling.
+  // The printed ring is a symbolic garden site, not a geographic plan or walkable lake.
   function buildSummerPalace() {
     const handles = []
     const stages = []
-    const add = (pts, paint, x, z, stage, options = {}) => {
-      const handle = H.popup(pts, paint, { x: SUMMER.x + x, z: SUMMER.z + z, yaw: 0, edge: 0.065, ...options })
+    const delays = []
+    const add = (pts, paint, x, z, stage, { delay = 0, lift = 0, ...options } = {}) => {
+      const handle = H.popup(pts, paint, { x: SUMMER.x + x, z: SUMMER.z + z, yaw: 0, edge: 0.095, effects: 1, ...options })
+      handle.group.position.y += lift
       handle.group.traverse((object) => { object.userData.landmarkId = SUMMER_PALACE_ID })
       handles.push(handle)
       stages.push(stage)
+      delays.push(delay)
       return handle
     }
-    // Five separate hinged layers: a water flap, lake leaves, hill folds, then garden silhouettes.
-    add([[-3.5, 0], [3.4, 0], [3.35, 2.55], [2.1, 3.45], [-1.7, 3.25], [-3.4, 2.15]],
-      paintPaper('#2f6875', '#b5d9d4', 'wave'), 0, 2.25, 0, { scale: 0.96, self: true })
-    add([[-2.85, 0], [2.85, 0], [2.65, 1.65], [0.3, 2.65], [-2.65, 1.7]],
-      paintPaper('#63a4a9', '#d8e9dd', 'wave'), -0.25, 1.85, 1, { scale: 0.91, self: true })
-    add([[-1.5, 0], [1.5, 0], [2.45, 1.15], [1.4, 2.55], [0.2, 3.1], [-1.2, 2.3], [-2.4, 1.1]],
-      paintPaper(C.pine, '#c7be78', 'leaf'), 0.5, -1.35, 2, { scale: 0.98 })
-    add([[-1.2, 0], [1.2, 0], [1.85, 0.95], [0.6, 2.1], [-0.65, 1.8], [-1.7, 0.8]],
-      paintPaper('#718665', '#dfc88b', 'leaf'), 0.45, -1.05, 2, { scale: 0.86 })
-    const pavilion = [[-0.85, 0], [0.85, 0], [0.85, 1.25], [1.15, 1.25], [0, 2.05], [-1.15, 1.25], [-0.85, 1.25]]
-    add(pavilion, templePaint(C.red, C.gold), 0.4, -2.05, 3, { cross: 'half-front', scale: 0.75 })
-    add(pavilion, templePaint(C.redDark, C.gold), -2.1, -0.95, 3, { cross: 'half-front', scale: 0.54 })
-    add([[-1.8, 0], [1.8, 0], [1.8, 0.5], [-1.8, 0.5]], paintPaper(C.stone, C.stoneDark, 'brick'), 1.1, 1.55, 4, { scale: 0.65 })
+    const lakePaint = (deep) => (P) => {
+      P.gradient(deep ? '#44818a' : '#8bc6c1', deep ? '#285e70' : '#4c9ca3', 0.48)
+      P.felt(0.52)
+      P.marks('wave', { color: deep ? '#b9ded6' : '#ecedce', alpha: 0.72, size: 0.11, density: 0.8 })
+      P.marks('stripe', { color: '#e6ddab', alpha: 0.18, size: 0.06, density: 0.5 })
+      P.innerShade('#224e5d', { alpha: 0.29, blurPx: 7 })
+    }
+    const hillPaint = (base, accent) => (P) => {
+      P.gradient(P2.shade(base, 0.19), P2.shade(base, -0.19), 0.52)
+      P.felt(0.58)
+      P.marks('leaf', { color: accent, alpha: 0.54, size: 0.085, density: 0.58 })
+      P.marks('hatch', { color: '#e6d09d', alpha: 0.23, size: 0.05, density: 0.45 })
+      P.innerShade('#314934', { alpha: 0.28, blurPx: 8 })
+    }
+    // Water hinges down into the printed site; staggered hills and folded-volume pavilions rise behind it.
+    add([[-3.65, 0], [-2.75, 0.3], [-2.15, 0.12], [-0.9, 0.42], [0.35, 0.18], [1.65, 0.38], [3.45, 0.08], [3.6, 1.65], [2.8, 2.48], [1.65, 2.55], [0.45, 3.4], [-1.35, 3.25], [-2.55, 2.55], [-3.6, 2.15]],
+      lakePaint(true), 0, 2.25, 0, { scale: 0.98, self: true, edge: 0.12 })
+    add([[-2.6, 0], [-1.6, 0.25], [-0.6, 0.12], [1.05, 0.28], [2.75, 0.05], [2.5, 1.45], [1.1, 2.25], [-0.45, 2.65], [-2.5, 1.7]],
+      lakePaint(false), -0.55, 1.55, 1, { scale: 0.9, self: true, edge: 0.1, lift: 0.075 })
+    add([[-2.85, 0], [-2.6, 0.8], [-1.8, 1.9], [-1.1, 2.65], [-0.35, 4.35], [0.3, 4.05], [1.05, 3.05], [1.75, 2.4], [2.65, 0.9], [2.85, 0]],
+      hillPaint('#405b45', '#a9b67b'), -0.3, -2.25, 2, { edge: 0.12 })
+    add([[-2.65, 0], [-2.2, 0.9], [-1.4, 1.3], [-0.7, 2.55], [0.15, 3.05], [0.7, 2.55], [1.7, 1.85], [2.5, 0.55], [2.65, 0]],
+      hillPaint('#678060', '#d3c990'), -0.7, -1.73, 2, { delay: 0.13, edge: 0.1 })
+    add([[-2.2, 0], [-1.8, 0.6], [-1.1, 1.2], [-0.25, 1.8], [0.5, 1.55], [1.35, 0.95], [2.2, 0]],
+      hillPaint('#94a574', '#e9d7a4'), -0.9, -1.18, 2, { delay: 0.22, edge: 0.09 })
+    const pavilion = (radius, wall, roof, seed) => prismFold(polygon(8, radius, 0.82), {
+      h: radius * 1.5, roof: 'pyramid', roofH: radius * 1.16, paper: H.paper, seed,
+      thickness: 0.075, edgeWidth: 0.09, center: true,
+      paints: { wall: templePaint(wall, C.gold), roof: templePaint(roof, '#e3bf6b') },
+      print: { pxPerUnit: 52, effects: 1 },
+    })
+    add(null, null, 1.5, -1.16, 3, { node: pavilion(0.95, C.red, C.tealDark, 913), height: 3, solid: 0.35 })
+    add(null, null, -2.15, -1.3, 3, { node: pavilion(0.59, C.redDark, C.teal, 914), height: 2, delay: 0.12, solid: 0.3 })
+    add([[-1.65, 0], [1.65, 0], [1.65, 0.42], [0.85, 0.56], [-0.95, 0.56], [-1.65, 0.42]],
+      paintPaper(C.stone, C.stoneDark, 'brick'), 0.1, 0.9, 4, { scale: 0.75, edge: 0.08 })
+    add([[-1.2, 0], [1.2, 0], [1.45, 0.17], [-1.45, 0.17]],
+      paintPaper('#c6e1d3', C.tealDark, 'wave'), -0.45, 1.65, 4, { delay: 0.12, scale: 0.86, edge: 0.07 })
     add([[-0.12, 0], [0.12, 0], [0.12, 1.25], [1.1, 1.25], [1.3, 1.65], [-1.3, 1.65], [-1.1, 1.25], [-0.12, 1.25]],
-      (P) => { P.gradient('#ead8ad', '#c99b55', 0.48); P.felt(0.6); P.layer((g) => { g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '700 0.4px serif'; g.fillText('颐和园', 0, 1.48) }, C.ink) }, 3.45, 0.6, 4, { cross: 'half-front', scale: 0.72 })
-    return { definition: summerDefinition, handles, stages }
+      (P) => { P.gradient('#ead8ad', '#c99b55', 0.48); P.felt(0.6); P.layer((g) => { g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '700 0.4px serif'; g.fillText('颐和园', 0, 1.48) }, C.ink) }, 3.55, 0.45, 4, { cross: 'half-front', scale: 0.78, delay: 0.13 })
+    return { definition: summerDefinition, handles, stages, delays }
   }
   const summer = buildSummerPalace()
   if (H.flags.TEST) {
@@ -320,7 +362,7 @@ export function buildBeijingScene(H, cityDefinition) {
   } else {
     const treePlan = [
       [-18, -23, 'pine', 1.15], [-13, -25, 'gingko', 1], [5, -25, 'pine', 1.05], [11, -21, 'gingko', 1.12],
-      [-18, -6, 'gingko', 0.92], [18, -7, 'pine', 1.12], [-15, 8, 'pine', 1.2], [-7, 12, 'gingko', 1.05],
+      [-18, -6, 'gingko', 0.92], [20, -7, 'pine', 1.12], [-15, 8, 'pine', 1.2], [-7, 12, 'gingko', 1.05],
       [15, 9, 'gingko', 1.2], [21, -1, 'pine', 1.25], [-24, -14, 'gingko', 1.18], [2, 14, 'pine', 1.1],
     ]
     for (const [x, z, kind, scale] of treePlan) addTree(x, z, kind, scale)

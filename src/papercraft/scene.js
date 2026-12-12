@@ -2,6 +2,7 @@
 import { BEIJING_CITY_ID, SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data.ts'
 import { buildBeijingScene, createBeijingHarnessConfig } from '../cities/beijing/scene.js'
 import { canOpenLandmark, resolveLandmarkHitId } from '../cities/beijing/landmarkInteraction.ts'
+import { SUMMER_REVEAL_COMPLETE_AT, summerLayerProgress } from '../cities/beijing/summerUnfold.ts'
 import { getCityDefinition } from '../cities/index.ts'
 import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../landmarks/lifecycle.ts'
 import { progressRepository } from '../progress/runtime.ts'
@@ -111,8 +112,7 @@ function updateTempleDrop() {
 function updateSummerUnfold(elapsed) {
   summer.handles.forEach((handle, index) => {
     const stage = summer.stages[index]
-    const local = Math.max(0, Math.min(1, (elapsed - stage * 0.72) / 0.72))
-    const eased = local * local * (3 - 2 * local)
+    const eased = summerLayerProgress(elapsed, stage, summer.delays[index])
     handle.reset(eased)
     if (stage <= 1) handle.pivot.rotation.x = -Math.PI / 2 * eased
   })
@@ -174,13 +174,13 @@ H.onStep((_time, dt) => {
   if (summerRuntime.lifecycle.revealState === 'REVEALING') {
     summerRuntime.elapsed += dt
     updateSummerUnfold(summerRuntime.elapsed)
-    if (summerRuntime.elapsed >= 3.65) {
+    if (summerRuntime.elapsed >= SUMMER_REVEAL_COMPLETE_AT) {
       summerRuntime.lifecycle = reduceLandmarkLifecycle(summerRuntime.lifecycle, { type: 'REVEAL_COMPLETED' })
       progressRepository.markLandmarkDiscovered(SUMMER_PALACE_ID)
       emitStatus('EXPLORING', summerDistance, '颐和园纸艺景观已展开，可点击查看介绍')
     }
   }
-  if (summerRuntime.lifecycle.revealState === 'REVEALED') updateSummerUnfold(4.5)
+  if (summerRuntime.lifecycle.revealState === 'REVEALED') updateSummerUnfold(SUMMER_REVEAL_COMPLETE_AT)
 
   if (destination) {
     const mx = destination.x - api.heroPos.x
