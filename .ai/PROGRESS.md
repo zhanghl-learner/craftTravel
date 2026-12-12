@@ -1,6 +1,6 @@
 # Engineering progress
 
-Updated: 2026-12-10
+Updated: 2026-12-12
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
@@ -12,6 +12,9 @@ CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75eb
 CT-P5-SCENE-TRANSITION-001 task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
 CT-P6-TRAVEL-GRAPH-001 task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
 CT-P6-JOURNEY-SCENE-002 task starting baseline: `bd075048bffde8bd9a18b1ff99e674eb39ae5a11`
+CT-P7-PERSISTENCE-001 task starting baseline: `a93715ce8e2a468be92002242e2bcf89160919cf`
+CT-P8-CONTENT-001 task starting baseline: `0b788f8720cdb21d89dfd62df8883ece010438ea`
+CT-P9-SECOND-CITY-001 task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
 
 ## Implemented
 
@@ -296,17 +299,35 @@ Observed on 2026-12-11:
 - World Map → Journey → World Map smoke retained one canvas and progress zero at Journey start; captured page/log errors were zero.
 - The registry-driven card frame was captured and visually inspected with no layout regression observed.
 
+## Guangzhou + Canton Tower multi-city validation — CT-P9-SECOND-CITY-001
+
+- Added the production `guangzhou` CityDefinition and globally unique `canton-tower` LandmarkDefinition without fabricated geography or schema changes.
+- Added an independent Pearl River waterfront paper scene with muted cyan, pearl white, warm grey, abstract skyline, subtropical greenery, the existing traveler identity, and a Guangzhou-specific walk area.
+- Added `vertical-assembly`: lower frame, narrowing waist, upper frame, crown/antenna, and sign unfold upward on hinges while the generic lifecycle remains unchanged.
+- Added explicit Beijing/Guangzhou dynamic scene loaders, unknown-city rejection, two World Map FAST_TRAVEL debug controls, data-driven city labels, generic guide copy, and destination-aware transition labels.
+- Added Canton Tower content to the generic registry and persisted discovery only through Progress V1. Temple and Canton Tower discoveries coexist and restore independently.
+- Added nine tests across CityDefinition, lifecycle, content, Progress V1/store, scene loader, and FAST_TRAVEL; total is 171 tests across 23 files.
+
+Observed on 2026-12-12:
+
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 171 tests across 23 files (162 previous, 9 new).
+- `npm run lint`: passed.
+- `npm run build`: passed; 74 modules transformed. Index 214.37 kB / 69.03 kB gzip; runtime 3.54 kB / 1.40 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Regional Journey 9.05 kB / 4.17 kB gzip; Guangzhou 13.65 kB / 6.23 kB gzip; Beijing 15.87 kB / 7.21 kB gzip; shared harness 870.44 kB / 241.68 kB gzip.
+- Browser verified World Map entries, Guangzhou keyboard and click movement, first/mid/settled vertical assembly, actual scene-click content card, Progress-V1-only Canton discovery, cross-city coexistence and restore, repeated one-canvas switching, Beijing regression, and Synthetic Journey entry. Captured page/console errors: none.
+- World Map, Guangzhou resting, mid-assembly, settled, and close card frames were captured and visually inspected.
+
 ## Not implemented
 
 - Production nationwide/provincial map integration; the renderer exists only as a synthetic debug prototype.
-- Multiple cities and a complete City Runtime.
+- Production city selection/navigation and a generalized City Runtime/factory.
 - City selection, teleport, inter-city walking, route graph, or pathfinding.
 - City content schema and external data loading/versioning.
 - Travel journal, stamps, photo upload, real-world check-in, account, backend, or database.
-- A second real city, CityContent, JourneyEncounterContent, external content loading/versioning, localization, or citation/provenance schema.
+- A second Guangzhou Landmark, CityContent, JourneyEncounterContent, external content loading/versioning, localization, or citation/provenance schema.
 - Sound system and any persistence beyond the local V1 foundation.
 - True Landmark asset streaming or unloading.
-- Production fast-travel UX, production inter-city WALK, destination City Local handoff, deep-link/history updates, and a multi-city runtime.
+- Production fast-travel UX, production inter-city WALK, destination City Local handoff, and deep-link/history updates.
 - Production travel graph/content, real route authoring, local NavMesh/pathfinding, Journey midpoint resume, production encounter content, weather/stamina/inventory, and travel-time simulation.
 - Visual controllers for `popup-fold` and `layered-unfold`.
 - Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.

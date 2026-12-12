@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TEMPLE_OF_HEAVEN_ID } from '../src/cities/beijing/data'
+import { CANTON_TOWER_ID } from '../src/cities/guangzhou/data'
 import { LEGACY_TEMPLE_BUILT_KEY } from '../src/progress/migration'
 import { createEmptyProgress } from '../src/progress/schema'
 import { createProgressRepository, loadProgress, saveProgress } from '../src/progress/store'
@@ -105,5 +106,21 @@ describe('player progress storage', () => {
       journeys: { 'synthetic-walk-demo': { completed: true } },
     })
     expect(storage.values.get(LEGACY_TEMPLE_BUILT_KEY)).toBe('built')
+  })
+
+  it('persists Temple and Canton Tower independently without a Guangzhou legacy key', () => {
+    const storage = new MemoryStorage()
+    const repository = createProgressRepository(storage)
+    repository.markLandmarkDiscovered(TEMPLE_OF_HEAVEN_ID)
+    repository.markLandmarkDiscovered(CANTON_TOWER_ID)
+
+    expect(loadProgress(storage).progress.landmarks).toEqual({
+      [TEMPLE_OF_HEAVEN_ID]: { discovered: true },
+      [CANTON_TOWER_ID]: { discovered: true },
+    })
+    expect([...storage.values.keys()].sort()).toEqual([
+      CRAFT_TRAVEL_PROGRESS_KEY,
+      LEGACY_TEMPLE_BUILT_KEY,
+    ].sort())
   })
 })

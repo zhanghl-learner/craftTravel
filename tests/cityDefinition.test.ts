@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { cityDefinitions, getCityDefinition, validateCityDefinition } from '../src/cities'
 import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID, beijingCity } from '../src/cities/beijing/data'
+import { CANTON_TOWER_ID, GUANGZHOU_CITY_ID, guangzhouCity } from '../src/cities/guangzhou/data'
 import type { CityDefinition } from '../src/cities/types'
 
 const temple = beijingCity.landmarks.find((landmark) => landmark.id === TEMPLE_OF_HEAVEN_ID)
+const cantonTower = guangzhouCity.landmarks.find((landmark) => landmark.id === CANTON_TOWER_ID)
 
 describe('city definition', () => {
   it('registers Beijing under its stable city id', () => {
@@ -14,6 +16,34 @@ describe('city definition', () => {
   it('keeps the Beijing city id stable', () => {
     expect(BEIJING_CITY_ID).toBe('beijing')
     expect(beijingCity.id).toBe(BEIJING_CITY_ID)
+  })
+
+  it('registers Guangzhou under its stable city id', () => {
+    expect(GUANGZHOU_CITY_ID).toBe('guangzhou')
+    expect(getCityDefinition(GUANGZHOU_CITY_ID)).toBe(guangzhouCity)
+    expect(cityDefinitions.guangzhou).toBe(guangzhouCity)
+  })
+
+  it('registers Canton Tower with vertical assembly and an artistic position', () => {
+    expect(CANTON_TOWER_ID).toBe('canton-tower')
+    expect(cantonTower).toMatchObject({
+      id: CANTON_TOWER_ID,
+      revealMechanism: 'vertical-assembly',
+      scenePosition: { x: -8, z: -10 },
+      discoveryRadius: 20,
+      interactionRadius: 11,
+    })
+  })
+
+  it('leaves unverified Guangzhou geography absent', () => {
+    expect('geo' in guangzhouCity).toBe(false)
+    expect(cantonTower && 'geo' in cantonTower).toBe(false)
+    expect(validateCityDefinition(guangzhouCity)).toEqual([])
+  })
+
+  it('keeps production landmark ids globally unique', () => {
+    const ids = Object.values(cityDefinitions).flatMap((city) => city.landmarks.map(({ id }) => id))
+    expect(new Set(ids).size).toBe(ids.length)
   })
 
   it('contains exactly one Temple of Heaven landmark id', () => {

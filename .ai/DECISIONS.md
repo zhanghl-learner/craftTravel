@@ -714,3 +714,59 @@
 - Decision: P8 models only title, summary, ordered sections, and the postmark/details/tips already required by the existing Landmark card.
 - Consequences: CityContent, JourneyEncounterContent, citations, rich text, commerce, weather, and tourism-platform metadata remain unimplemented.
 - Source: User + ChatGPT approval in `CT-P8-CONTENT-001`.
+
+## DEC-083 — Guangzhou is the second production CityDefinition
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Register `guangzhou` with Canton Tower as its first production Landmark while leaving unsourced city and landmark geography absent.
+- Consequences: The existing CityDefinition schema is validated across two visually distinct cities without schema expansion.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-084 — Canton Tower uses vertical-assembly reveal
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Canton Tower uses `vertical-assembly`; its staged hinged-card controller stays renderer-local and does not add lifecycle states.
+- Consequences: The generic Discovery/Presence/Reveal reducer now supports two production mechanism identities.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-085 — Landmark IDs are globally unique across cities
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Production Landmark IDs are globally unique, including `temple-of-heaven` and `canton-tower`.
+- Consequences: Content and Progress V1 continue to use direct Landmark-ID maps without composite runtime keys.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-086 — Multi-city loading remains a thin explicit loader
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Scene loading maps supported city IDs to independent dynamic imports and explicitly rejects unknown IDs.
+- Consequences: No CityFactory, plugin system, DI container, or silent Beijing fallback is introduced.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-087 — New Landmarks use Progress V1 only
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Canton Tower discovery persists only under `crafttravel:progress` after reveal completion.
+- Consequences: The Temple legacy key remains compatibility-only and is not copied for later Landmarks.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-088 — City Local visual composition is city-specific
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Guangzhou uses a Pearl River waterfront, muted-cyan modern paper-city composition rather than a recoloured Beijing layout.
+- Consequences: Shared domain/runtime contracts do not erase city-specific art direction or reveal controllers.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-089 — World Map debug city entries remain non-geographic
+
+- Status: Confirmed
+- Date: 2026-12-12
+- Decision: Beijing and Guangzhou FAST_TRAVEL buttons are explicit debug actions independent of Fixture North/South selection.
+- Consequences: P9 creates no real map placement, city-region mapping, or Beijing–Guangzhou WALK route.
+- Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.

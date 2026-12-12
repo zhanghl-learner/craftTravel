@@ -66,4 +66,21 @@ describe('landmark lifecycle', () => {
     expect(state.landmarkId).toBe('temple-of-heaven')
     expect(state.revealMechanism).toBe('historical-construction')
   })
+
+  it('supports vertical assembly without adding mechanism-specific lifecycle states', () => {
+    const resting = createLandmarkLifecycle({
+      landmarkId: 'canton-tower',
+      revealMechanism: 'vertical-assembly',
+    })
+    const revealing = reduceLandmarkLifecycle(resting, { type: 'DISCOVERY_TRIGGERED' })
+    const revealed = reduceLandmarkLifecycle(revealing, { type: 'REVEAL_COMPLETED' })
+
+    expect(revealing).toMatchObject({
+      landmarkId: 'canton-tower',
+      revealMechanism: 'vertical-assembly',
+      discoveryState: 'UNDISCOVERED',
+      revealState: 'REVEALING',
+    })
+    expect(revealed).toMatchObject({ discoveryState: 'DISCOVERED', revealState: 'REVEALED' })
+  })
 })

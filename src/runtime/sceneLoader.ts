@@ -1,4 +1,5 @@
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
+import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
 import { getCityDefinition } from '../cities'
 import { SYNTHETIC_JOURNEY_ID, type JourneySession } from '../regional-journey/types'
 import type { SceneLocation } from './travelSceneState'
@@ -25,8 +26,8 @@ export function loadSceneModule(location: SceneLocation, journeySession?: Journe
   }
 
   const city = getCityDefinition(location.cityId)
-  if (!city || city.id !== BEIJING_CITY_ID) {
-    throw new Error(`Unsupported CraftTravel city scene: ${location.cityId}`)
-  }
-  return () => import('../papercraft/scene.js')
+  if (!city) throw new Error(`Unsupported CraftTravel city scene: ${location.cityId}`)
+  if (city.id === BEIJING_CITY_ID) return () => import('../papercraft/scene.js')
+  if (city.id === GUANGZHOU_CITY_ID) return () => import('../cities/guangzhou/scene.js')
+  throw new Error(`Unsupported CraftTravel city scene: ${location.cityId}`)
 }

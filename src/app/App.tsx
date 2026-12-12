@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data'
+import { getCityDefinition } from '../cities'
+import { BEIJING_CITY_ID } from '../cities/beijing/data'
+import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
 import { getLandmarkContent } from '../content/registry'
-import { progressRepository } from '../progress/runtime'
 import type { JourneySession } from '../regional-journey/types'
 import { loadSceneModule } from '../runtime/sceneLoader'
 import type { SceneHost } from '../runtime/sceneHost'
@@ -18,13 +19,13 @@ import {
 } from '../runtime/travelSceneState'
 import type { TravelSceneMode } from '../travel/sceneMode'
 
-const initialTempleBuilt = progressRepository.get().landmarks[TEMPLE_OF_HEAVEN_ID]?.discovered === true
-
-const initialStatus: CraftTravelStatusDetail = {
-  mode: 'IDLE',
-  distance: 21,
-  proximity: 'FOLDED',
-  hint: initialTempleBuilt ? '祈年殿已经建成，并会一直留在道路左侧' : '道路左侧是祈年殿地基圆环，抵达圆环前就会触发逐层搭建',
+function createInitialStatus(): CraftTravelStatusDetail {
+  return {
+    mode: 'IDLE',
+    distance: 24,
+    proximity: 'FOLDED',
+    hint: '点击纸面开始旅行，靠近城市地标观察纸艺展开',
+  }
 }
 
 type TransitionPhase = 'IDLE' | 'COVERING' | 'COVERED' | 'REVEALING'
@@ -33,9 +34,10 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms))
 }
 
-function WorldMapPrototypeUi({ transitioning, onFastTravel, onSyntheticJourney }: {
+function WorldMapPrototypeUi({ transitioning, onEnterBeijing, onEnterGuangzhou, onSyntheticJourney }: {
   readonly transitioning: boolean
-  readonly onFastTravel: () => void
+  readonly onEnterBeijing: () => void
+  readonly onEnterGuangzhou: () => void
   readonly onSyntheticJourney: () => void
 }) {
   const [selected, setSelected] = useState<CraftTravelRegionSelectDetail>({ regionId: null, name: null })
@@ -68,8 +70,9 @@ function WorldMapPrototypeUi({ transitioning, onFastTravel, onSyntheticJourney }
       <aside className="travel-debug-card" aria-label="Debug scene transition controls">
         <p className="eyebrow">DEBUG TRANSITION</p>
         <strong>NOT GEOGRAPHICALLY LINKED TO FIXTURE REGION</strong>
-        <p>该入口只验证 World Map 与北京局部场景的 mount / dispose 生命周期。</p>
-        <button type="button" className="paper-button primary" disabled={transitioning} onClick={onFastTravel}>ENTER BEIJING TEST SCENE</button>
+        <p>这些入口只验证 World Map 与独立城市场景的 mount / dispose 生命周期。</p>
+        <button type="button" className="paper-button primary" disabled={transitioning} onClick={onEnterBeijing}>ENTER BEIJING TEST SCENE</button>
+        <button type="button" className="paper-button" disabled={transitioning} onClick={onEnterGuangzhou}>ENTER GUANGZHOU TEST SCENE</button>
         <div className="journey-debug-divider" aria-hidden="true" />
         <p className="eyebrow">DEBUG JOURNEY</p>
         <strong>NOT LINKED TO FIXTURE REGION SELECTION · NOT REAL GEOGRAPHY</strong>
@@ -143,8 +146,10 @@ function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void })
   )
 }
 
-function CityLocalApp({ transitionPrototype, transitioning, onReturnToWorldMap }: { readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onReturnToWorldMap: () => void }) {
-  const [status, setStatus] = useState(initialStatus)
+function CityLocalApp({ cityId, transitionPrototype, transitioning, onReturnToWorldMap }: { readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onReturnToWorldMap: () => void }) {
+  const city = getCityDefinition(cityId)
+  if (!city) throw new Error(`Unknown CraftTravel city UI: ${cityId}`)
+  const [status, setStatus] = useState(createInitialStatus)
   const [activeLandmarkId, setActiveLandmarkId] = useState<string | null>(null)
   const [aboutOpen, setAboutOpen] = useState(true)
 
@@ -155,11 +160,12 @@ function CityLocalApp({ transitionPrototype, transitioning, onReturnToWorldMap }
     }
     window.addEventListener('crafttravel:status', onStatus)
     window.addEventListener('crafttravel:landmark', onLandmark)
+    window.dispatchEvent(new CustomEvent('crafttravel:request-status'))
     return () => {
       window.removeEventListener('crafttravel:status', onStatus)
       window.removeEventListener('crafttravel:landmark', onLandmark)
     }
-  }, [])
+  }, [cityId])
 
   const closeLandmark = () => {
     setActiveLandmarkId(null)
@@ -173,7 +179,7 @@ function CityLocalApp({ transitionPrototype, transitioning, onReturnToWorldMap }
     <main className="ui-shell">
       <header className="brand-card" aria-label="CraftTravel 纸间旅行">
         <span className="brand-stamp">CT</span>
-        <span><strong>CraftTravel</strong><small>纸间旅行 · 北京试验页</small></span>
+        <span><strong>CraftTravel</strong><small>{`纸间旅行 · ${city.name}试验页`}</small></span>
       </header>
 
       <aside className={`guide-card ${aboutOpen ? '' : 'is-collapsed'}`}>
@@ -182,8 +188,8 @@ function CityLocalApp({ transitionPrototype, transitioning, onReturnToWorldMap }
           <div>
             <p className="eyebrow">PHASE 0 · 纸艺核心验证</p>
             <h1>走近一座城，<br />翻开一页故事。</h1>
-            <p>点击纸面移动旅行者，或使用 WASD / 方向键。祈年殿位于朱砂道路左侧；第一次进入外围营建范围时，三层纸构件会在抵达圆环前快速落下完成叠合，路标最后从空中插入地面。</p>
-            <div className="legend"><span><i className="dot dot-red" /> 点击移动</span><span><i className="dot dot-teal" /> 靠近搭建</span></div>
+            <p>点击纸面移动旅行者，或使用 WASD / 方向键。靠近城市地标，观察它以独特的纸艺机制展开；完成发现后可点击建筑阅读介绍。</p>
+            <div className="legend"><span><i className="dot dot-red" /> 点击移动</span><span><i className="dot dot-teal" /> 靠近发现</span></div>
           </div>
         )}
       </aside>
@@ -193,8 +199,8 @@ function CityLocalApp({ transitionPrototype, transitioning, onReturnToWorldMap }
       )}
 
       <section className="status-ribbon" aria-live="polite">
-        <span className="location-pin">京</span>
-        <div><small>{status.mode === 'WALKING' ? '正在步行' : '北京 · 局部测试地形'}</small><strong>{status.hint}</strong></div>
+        <span className="location-pin">{city.name.slice(0, 1)}</span>
+        <div><small>{status.mode === 'WALKING' ? `正在${city.name}步行` : `${city.name} · 局部测试地形`}</small><strong>{status.hint}</strong></div>
         <div className="distance"><b>{Math.round(status.distance)}</b><span>纸尺单位</span></div>
         <div className="progress" aria-label={`接近进度 ${Math.round(Math.max(0, 100 - status.distance * 5))}%`}><i style={{ width: `${Math.max(4, Math.min(100, 100 - status.distance * 5))}%` }} /></div>
       </section>
@@ -235,7 +241,7 @@ function TransitionOverlay({ phase, destination }: { readonly phase: TransitionP
     ? '合成纸艺地图'
     : destination.type === 'REGIONAL_JOURNEY'
       ? '折页旅行长卷'
-      : '北京纸艺场景'
+      : `${getCityDefinition(destination.cityId)?.name ?? destination.cityId}纸艺场景`
   return (
     <div className={`paper-transition paper-transition-${phase.toLowerCase()}`} role="status" aria-live="polite">
       <div className="paper-transition-sheet">
@@ -297,6 +303,11 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
   }
 
+  const enterGuangzhou = () => {
+    const transition = requestTravel(sceneState, { mode: 'FAST_TRAVEL', destinationCityId: GUANGZHOU_CITY_ID })
+    if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
+  }
+
   const returnToWorldMap = () => {
     const transition = requestWorldMapReturn(sceneState)
     if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
@@ -331,10 +342,10 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
   return (
     <div className="app-runtime" aria-busy={transitioning}>
       {displayLocation.type === 'WORLD_MAP'
-        ? <WorldMapPrototypeUi transitioning={transitioning} onFastTravel={enterBeijing} onSyntheticJourney={enterSyntheticJourney} />
+        ? <WorldMapPrototypeUi transitioning={transitioning} onEnterBeijing={enterBeijing} onEnterGuangzhou={enterGuangzhou} onSyntheticJourney={enterSyntheticJourney} />
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
-          : <CityLocalApp transitionPrototype={transitionPrototype} transitioning={transitioning} onReturnToWorldMap={returnToWorldMap} />}
+          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} transitionPrototype={transitionPrototype} transitioning={transitioning} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}
     </div>

@@ -1,67 +1,84 @@
 # Latest Handoff
 
-- Updated: 2026-12-11
-- Task starting baseline: `0b788f8720cdb21d89dfd62df8883ece010438ea`
+- Updated: 2026-12-12
+- Task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
 - Branch: `main`
-- Delivery state: Committed and pushed to `origin/main`
-- Task: `CT-P8-CONTENT-001`
+- Delivery state: Implementation and acceptance complete; commit/push state must be read from Git
+- Task: `CT-P9-SECOND-CITY-001`
 - Status: Completed
 
 The live repository HEAD must be read from Git or GitHub; this file does not store a self-referential final HEAD.
 
-## Content schema and boundary
+## Cities and runtime loading
 
-- `LandmarkContent` is a readonly, render-independent, JSON-like domain keyed by stable `cityId` and `landmarkId`.
-- Required content is title, summary, and ordered sections with stable IDs. Optional postmark, details, and tips model only the existing interpretation-card needs.
-- Content contains no Progress facts, lifecycle/reveal state, scene position, geometry, renderer handles, React components, DOM nodes, functions, or mutable runtime state.
-- CityDefinition/LandmarkDefinition remain unchanged. Content association is by stable IDs rather than display names or a new `contentId` field.
+- The production registry contains `beijing` and `guangzhou`; CityDefinition schema did not change.
+- Guangzhou owns `src/cities/guangzhou/data.ts` and an independent `scene.js` dynamic chunk. Unknown CITY_LOCAL IDs throw instead of falling back to Beijing.
+- `/` remains Beijing. The synthetic World Map exposes separate non-geographic Beijing and Guangzhou FAST_TRAVEL controls plus the unchanged Synthetic Journey control.
+- React city labels and transition destinations resolve from CityDefinition names; the guide and initial status are city-generic.
+- City runtimes defer their initial status event until the newly selected City UI is mounted, preventing a stale generic hint after in-app transitions.
+- Global Landmark ID uniqueness is now a durable constraint.
 
-## Registry and validation
+## Guangzhou scene and Canton Tower
 
-- `createLandmarkContentRegistry(contents, context)` validates every definition, rejects duplicate Landmark IDs, resolves each city/landmark pair through an injected context, and returns a frozen lookup record.
-- Production validation uses the existing CityDefinition registry once at module initialization. Tests inject a synthetic resolver without registering a fake production city.
-- `getLandmarkContent(landmarkId)` is deterministic and returns `undefined` for unknown content; `listLandmarkContent()` exists for inspection/testing.
-- Validation covers stable IDs, definition resolution, non-empty title/summary, unique stable section/detail IDs, non-empty section/detail/postmark/tip strings, and duplicate registry entries.
+- `canton-tower` uses artistic `scenePosition { x: -8, z: -10 }`, discovery radius 20, interaction radius 11, and no `geo`.
+- The scene uses a Pearl River paper ribbon, pale promenade, abstract modern skyline, restrained subtropical greenery, muted cyan/pearl white/warm grey stock, and a small vermilion accent.
+- The same traveler identity supports WASD, arrows, and click-to-ground direct steering inside a Guangzhou-specific walk area.
+- `vertical-assembly` keeps the generic Discovery/Presence/Reveal states. Lower frame, narrowing waist, upper frame, crown/antenna, and sign rise on hinged creases over a renderer-local sequence; it continues after leaving range.
+- Progress is marked only after `REVEAL_COMPLETED`. A discovered tower mounts directly `DISCOVERED + REVEALED` without replay.
 
-## Temple migration and React integration
+## Content and progress
 
-- `src/content/beijing.ts` is the only formal source for the Temple card title, summary, architecture, timber/symbolism, history, postmark, paper-card details, and travel note.
-- `CityLocalApp` stores `activeLandmarkId`, accepts any event ID with registered content, looks it up during render, and maps generic sections/details/tips.
-- No `if landmarkId === 'temple-of-heaven'` or equivalent card branch remains. Unknown content does not open a card and no fake fallback content is generated.
-- The `crafttravel:landmark` and `crafttravel:close-card` bridge is unchanged. Scene files were not modified.
-- P7 progress/reveal behavior remains independent and unchanged.
+- `src/content/guangzhou.ts` supplies the Canton Tower summary, architecture, waterfront, paper-mechanism sections, postmark, details, and stable travel-information note.
+- The existing generic React card renders both Temple and Canton Tower; there is no Guangzhou-specific card JSX.
+- Canton Tower writes only `crafttravel:progress`; no feature-specific/legacy key was added.
+- Browser acceptance observed both `canton-tower` and `temple-of-heaven` in the same V1 document, with independent revealed restore in Guangzhou and Beijing.
 
 ## Browser acceptance
 
-Observed in isolated Chrome/SwiftShader against local Vite on 2026-12-11:
+Observed in isolated headless Chrome/SwiftShader against local Vite preview on 2026-12-12:
 
-- Empty progress loaded Temple as `UNDISCOVERED + RESTING`; approaching completed construction, and an actual scene click opened the registry-driven card.
-- The card showed the original title/summary, the three ordered headings, both paper-card details, and the existing official-information travel note.
-- Close removed the card and preserved the close event behavior; dispatching an unknown Landmark content ID opened no card.
-- Reload restored Temple as `DISCOVERED + REVEALED / BUILT`; after approaching, the same registry content opened without construction replay.
-- World Map loaded with one canvas and its Journey action. Journey loaded at progress zero with one canvas, completed, and returned to one World Map canvas.
-- The card frame was captured and visually inspected; existing paper-card layout and visual hierarchy remained intact.
-- Captured page/log errors: none.
+- World Map showed Beijing, Guangzhou, and Synthetic Journey debug controls with non-geographic warnings and one canvas.
+- Guangzhou mounted as `guangzhou-1` with `cityId=guangzhou`, `landmarkId=canton-tower`, correct labels, generic guide copy, one canvas, and no Beijing guide leakage.
+- KeyD moved the traveler 0.684 paper units; a real ground click moved it 0.936 units.
+- Canton Tower changed `RESTING -> REVEALING -> REVEALED`; resting, mid-assembly, and settled frames were captured and inspected.
+- A real scene click opened the generic Canton Tower card with architecture, waterfront, and paper-reveal sections.
+- After Canton discovery, localStorage contained only `crafttravel:progress`. After Temple discovery, only the V1 document plus the historical Temple compatibility key existed.
+- World Map -> Guangzhou -> World Map -> Beijing -> World Map -> Guangzhou -> World Map -> Beijing retained one canvas at every checkpoint. `guangzhou-2` and `beijing-2` both mounted already revealed.
+- Synthetic Journey still mounted as `regional-journey-1` with one canvas.
+- Captured page errors: none. Captured console errors: none.
+- Captures: `/tmp/crafttravel-p9-world-map.png`, `/tmp/crafttravel-p9-guangzhou-resting.png`, `/tmp/crafttravel-p9-guangzhou-mid.png`, `/tmp/crafttravel-p9-guangzhou-revealed.png`, `/tmp/crafttravel-p9-canton-card.png`.
 
 ## Tests and build
 
 - `npm run typecheck`: passed.
-- `npm run test`: passed; 162 tests across 23 files (154 previous, 8 new content tests).
+- `npm run test`: passed; 171 tests across 23 files (162 previous, 9 new).
 - `npm run lint`: passed.
-- `npm run build`: passed; final run transformed 71 modules in 1.61 s.
-- `git diff --check`: passed after documentation closeout.
-- Outputs: index 212.33 kB / 68.17 kB gzip; runtime 3.72 kB / 1.54 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Regional Journey 9.02 kB / 4.15 kB gzip; synthetic Journey/domain 9.24 kB / 3.21 kB gzip; Beijing 16.80 kB / 7.49 kB gzip; shared harness 870.44 kB / 241.68 kB gzip.
-- P7 comparison: index increased 2.08 kB minified / 0.78 kB gzip; Beijing and shared harness sizes were unchanged.
+- `npm run build`: passed; 74 modules transformed in 1.55 s on the final run.
+- `git diff --check`: passed before documentation closeout and must be rerun before commit.
+- Outputs: index 214.37 kB / 69.03 kB gzip; runtime 3.54 kB / 1.40 kB gzip; World Map 7.10 kB / 3.20 kB gzip; Regional Journey 9.05 kB / 4.17 kB gzip; synthetic Journey/domain 9.24 kB / 3.21 kB gzip; Guangzhou 13.65 kB / 6.23 kB gzip; Beijing 15.87 kB / 7.21 kB gzip; shared harness 870.44 kB / 241.68 kB gzip.
 - Existing non-blocking shared-chunk warning remains.
 
 ## Files changed
 
 - `AGENTS.md`
-- `src/content/types.ts`
-- `src/content/beijing.ts`
+- `src/cities/guangzhou/data.ts`
+- `src/cities/guangzhou/scene.js`
+- `src/cities/guangzhou/scene.d.ts`
+- `src/cities/index.ts`
+- `src/content/guangzhou.ts`
 - `src/content/registry.ts`
+- `src/landmarks/lifecycle.ts`
+- `src/runtime/sceneLoader.ts`
+- `src/papercraft/scene.js`
 - `src/app/App.tsx`
+- `src/vite-env.d.ts`
+- `tests/cityDefinition.test.ts`
+- `tests/landmarkLifecycle.test.ts`
 - `tests/contentDefinition.test.ts`
+- `tests/progressSchema.test.ts`
+- `tests/progressStore.test.ts`
+- `tests/sceneLoader.test.ts`
+- `tests/travelSceneState.test.ts`
 - `.ai/ARCHITECTURE.md`
 - `.ai/DECISIONS.md`
 - `.ai/DISCUSSIONS.md`
@@ -70,16 +87,16 @@ Observed in isolated Chrome/SwiftShader against local Vite on 2026-12-11:
 - `.ai/TASK.md`
 - `.ai/HANDOFF.md`
 
-Dependencies changed: No.
+Dependencies changed: No. Harness/vendor/geography/travel graph/progress schema changed: No.
 
-## Remaining content decisions
+## Remaining multi-city decisions
 
-- A second real CityDefinition/CityScene to validate production multi-city reuse.
-- Whether and when to add CityContent or JourneyEncounterContent based on actual UI requirements.
-- External content serialization/loading, schema versioning, and authoring workflow.
-- Localization strategy and authoritative historical/travel citation provenance.
-- Content update/version compatibility with future journal or offline features.
+- Production city selection/navigation and deep-link/history policy.
+- Asset manifests, async production content loading, large city-registry scaling, and fallback UX.
+- Authoritative city/Landmark geography and production China-map placement.
+- Production travel-content authoring, citation provenance, and localization.
+- Whether repeated city-runtime code eventually justifies a small shared helper; no general factory is currently warranted.
 
 ## Recommended next ChatGPT action
 
-Review `CT-P8-CONTENT-001`. If accepted, design the second real CityDefinition/CityScene task before expanding toward production travel content.
+Review `CT-P9-SECOND-CITY-001`. If accepted, decide whether the next priority is production city selection/navigation, authoritative geography sourcing, or production travel-content authoring. Do not add real Beijing–Guangzhou WALK routes or production China-map placement until provenance/geography decisions are approved.

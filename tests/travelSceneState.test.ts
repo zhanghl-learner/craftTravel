@@ -34,6 +34,16 @@ describe('travel scene state', () => {
     })
   })
 
+  it('transitions from World Map to Guangzhou through FAST_TRAVEL', () => {
+    const world = initialTravelSceneState({ type: 'WORLD_MAP' })
+    expect(requestTravel(world, { mode: 'FAST_TRAVEL', destinationCityId: 'guangzhou' })).toEqual({
+      status: 'TRANSITIONING',
+      from: { type: 'WORLD_MAP' },
+      to: { type: 'CITY_LOCAL', cityId: 'guangzhou' },
+      travelMode: 'FAST_TRAVEL',
+    })
+  })
+
   it('returns from a city to World Map through the same explicit transition state', () => {
     const city = initialTravelSceneState({ type: 'CITY_LOCAL', cityId: 'beijing' })
     const transitioning = requestWorldMapReturn(city)

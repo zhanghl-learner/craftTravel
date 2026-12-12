@@ -3,9 +3,10 @@ import { loadSceneModule } from '../src/runtime/sceneLoader'
 import { createSyntheticJourneySession } from '../src/regional-journey/syntheticJourney'
 
 describe('scene loader', () => {
-  it('creates loaders for World Map and Beijing', () => {
+  it('creates loaders for World Map, Beijing, and Guangzhou', () => {
     expect(loadSceneModule({ type: 'WORLD_MAP' })).toBeTypeOf('function')
     expect(loadSceneModule({ type: 'CITY_LOCAL', cityId: 'beijing' })).toBeTypeOf('function')
+    expect(loadSceneModule({ type: 'CITY_LOCAL', cityId: 'guangzhou' })).toBeTypeOf('function')
   })
 
   it('creates a typed closure for the supported synthetic Regional Journey', () => {

@@ -2,7 +2,7 @@
 
 ## Product
 
-CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立体纸艺旅行 Web 应用。当前只实施 Phase 0：北京局部测试场景和核心交互验证。
+CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立体纸艺旅行 Web 应用。当前以北京和广州局部场景验证核心交互与多城市架构；世界地图和跨城旅途仍是 synthetic debug prototype。
 
 ## Stack and commands
 
@@ -17,6 +17,8 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Keep `src/papercraft/harness.js` and `src/vendor/papercraft/lib/` identical to upstream. Add behavior in `src/papercraft/scene.js` or adapters.
 - Never import Papercraft countryside example content into CraftTravel.
 - New cities must be data-driven; core travel/rendering logic may not contain city-specific branches.
+- Landmark IDs are globally unique across all registered cities; content and progress use those IDs directly.
+- Multi-city loading stays an explicit thin `cityId -> dynamic import` map until real scale proves a broader runtime abstraction is necessary. Unknown city IDs must fail rather than fall back to Beijing.
 - Geographic coordinates and artistic local scene positions are distinct data domains.
 - Keep render-independent city and landmark definitions in `src/cities/`; they must not contain Three.js/Papercraft handles, DOM/storage access, animation callbacks, or mutable runtime state.
 - Keep city-specific visual composition in `src/cities/<cityId>/scene.js`; the top-level `src/papercraft/scene.js` selects a city and resolves runtime handles by stable ASCII IDs.
@@ -28,6 +30,7 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Production `WALK` remains unavailable. Synthetic WALK prototypes must use an explicit debug action, a guided authored corridor, no persisted midway position, and no real route or fixture-region mapping.
 - Journey encounters are not Landmarks. Keep `JourneyEncounter` independent from `LandmarkDefinition` and the Landmark lifecycle until real cross-domain requirements justify a shared abstraction.
 - Player progress uses the single versioned `crafttravel:progress` document. Persist stable-ID domain facts only; never store scene, renderer, camera, transform, animation, or journey-midpoint state.
+- New landmarks use `crafttravel:progress` only. The Temple key is migration/rollback compatibility and must not be copied for later landmarks.
 - Scene code must use `src/progress/` rather than read or parse storage directly. The injected store remains pure/testable; the application runtime owns one authoritative repository snapshot to avoid lost sequential updates.
 - Unknown future progress versions are read-only fallbacks and must never be overwritten by the V1 client. Corrupt or invalid V1 data may be replaced by a later valid mutation, and all storage IO remains best-effort.
 - Keep display copy in render-independent, JSON-like `src/content/` definitions keyed by stable city and landmark IDs. React cards query the content registry and render generic sections; scenes continue to emit IDs only.

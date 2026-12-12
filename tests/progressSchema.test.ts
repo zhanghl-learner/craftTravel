@@ -65,6 +65,15 @@ describe('player progress schema', () => {
     expect(markJourneyCompleted(complete, 'synthetic-walk-demo')).toBe(complete)
   })
 
+  it('keeps discoveries for two production landmarks in the same V1 document', () => {
+    const temple = markLandmarkDiscovered(createEmptyProgress(), 'temple-of-heaven')
+    const both = markLandmarkDiscovered(temple, 'canton-tower')
+    expect(both.landmarks).toEqual({
+      'temple-of-heaven': { discovered: true },
+      'canton-tower': { discovered: true },
+    })
+  })
+
   it('restores only authored encounter ids that were discovered', () => {
     const progress = markEncounterDiscovered(createEmptyProgress(), 'fixture-scenic-reveal')
     expect(getDiscoveredEncounterIds(progress, ['unknown-scenic', 'fixture-scenic-reveal'])).toEqual([

@@ -1,5 +1,6 @@
 import { cityDefinitions } from '../cities'
 import { templeOfHeavenContent } from './beijing'
+import { cantonTowerContent } from './guangzhou'
 import {
   validateLandmarkContent,
   type ContentValidationContext,
@@ -40,7 +41,7 @@ const productionValidationContext: ContentValidationContext = {
 }
 
 const landmarkContentRegistry = createLandmarkContentRegistry(
-  [templeOfHeavenContent],
+  [templeOfHeavenContent, cantonTowerContent],
   productionValidationContext,
 )
 

@@ -27,6 +27,7 @@ interface CraftTravelJourneyEncounterDetail {
 
 interface WindowEventMap {
   'crafttravel:status': CustomEvent<CraftTravelStatusDetail>
+  'crafttravel:request-status': CustomEvent<void>
   'crafttravel:landmark': CustomEvent<{ id: string }>
   'crafttravel:close-card': CustomEvent<void>
   'crafttravel:region-select': CustomEvent<CraftTravelRegionSelectDetail>
@@ -44,6 +45,7 @@ interface CraftTravelSceneDebugSurface {
   readonly regionIds?: readonly string[]
   readonly selectedRegionId?: string | null
   readonly construction?: 'UNBUILT' | 'BUILDING' | 'BUILT'
+  readonly assembly?: number
   readonly journeyId?: string
   readonly segmentIndex?: number
   readonly segmentProgress?: number

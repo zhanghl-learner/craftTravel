@@ -12,9 +12,9 @@
 
 ## DISC-003 — City data schema
 
-- Status: Further resolved / Definition-content boundary confirmed
-- Resolution so far: P2 uses a minimal TypeScript-module CityDefinition with stable IDs, optional `geo`, and separate `scenePosition`. P8 keeps long-form Landmark display copy in a separate validated TypeScript content registry keyed by `cityId` and `landmarkId`; React uses generic lookup/rendering without adding content fields to LandmarkDefinition.
-- Still pending: a second real city to validate reuse, external content loading/versioning, localization, and content citation/provenance policy.
+- Status: Validated across two production cities
+- Resolution so far: Beijing and Guangzhou use the same minimal CityDefinition with stable IDs, optional `geo`, separate artistic `scenePosition`, mechanism identity, and radii. Temple and Canton Tower content share the validated generic registry and React renderer without adding display copy to LandmarkDefinition.
+- Still pending: external content loading/versioning, localization, authoritative content citation/provenance, and evidence-driven scaling beyond a small static registry.
 
 ## DISC-004 — `scene.js` decomposition
 
@@ -41,6 +41,6 @@
 
 ## DISC-008 — City Runtime and factory APIs
 
-- Status: Partially resolved / Scene lifecycle foundation established
-- Resolution so far: Stable city IDs select validated CityDefinitions; a small explicit Beijing builder returns landmark handles by stable ID. P5 adds explicit scene mount/dispose, a minimal SceneHost, stale-load protection, and dynamic World Map/Beijing switching.
-- Still pending: multi-city runtime, asset manifests, asynchronous city-loading policy, production fallback behavior, and a broader production city registry. The SceneHost is intentionally not a general SceneManager or factory framework.
+- Status: Further resolved / Multi-city runtime validated
+- Resolution so far: Stable city IDs select validated definitions and an explicit thin dynamic loader mounts independent Beijing or Guangzhou chunks. Repeated World Map ↔ Beijing ↔ Guangzhou switching, generic content, progress restore, and scene disposal are browser-validated. Unknown city IDs reject. SceneHost remains lifecycle-only; no CityFactory, plugin manager, or DI layer was needed.
+- Still pending: asset manifests, asynchronous production content loading, large-registry scaling, production fallback UX, and whether real repetition eventually justifies a small shared city-runtime helper.

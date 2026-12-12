@@ -6,6 +6,7 @@ export type LandmarkRevealState = 'RESTING' | 'REVEALING' | 'REVEALED'
 
 export type LandmarkRevealMechanism =
   | 'historical-construction'
+  | 'vertical-assembly'
   | 'popup-fold'
   | 'layered-unfold'
 

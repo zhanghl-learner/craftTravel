@@ -8,26 +8,27 @@
 
 ## ISSUE-002 — Proximity and construction lifecycles are semantically detached
 
-- Status: Mitigated by `CT-P1-LIFECYCLE-001`
-- Evidence: `src/landmarks/lifecycle.ts` now separates durable Discovery, Presence, and Reveal; the Temple uses that lifecycle as its semantic source of truth. The legacy proximity utility remains for generic hysteresis/status compatibility.
-- Remaining impact: Other landmarks and a future streaming/runtime layer do not yet exist, so the abstraction has only one scene integration.
+- Status: Further mitigated by `CT-P9-SECOND-CITY-001`
+- Evidence: Temple `historical-construction` and Canton Tower `vertical-assembly` both use the same durable Discovery/Presence/Reveal reducer while keeping renderer timelines local. Persistence occurs only after reveal completion and restore bypasses first-reveal animation.
+- Remaining impact: Presence remains semantic-only; real asset streaming/unloading is not implemented.
 
 ## ISSUE-003 — City data is not extracted
 
-- Status: Resolved for the P2 foundation
-- Resolution: `CT-P2-CITY-ARCH-001` added render-independent CityDefinition types, validation, a thin registry, and Beijing/Temple data with stable IDs.
-- Remaining scope: The schema is intentionally minimal and has not yet been reproduced by a second city.
+- Status: Resolved for the current two-city foundation
+- Resolution: Beijing/Temple and Guangzhou/Canton Tower use the same render-independent definitions, validation, stable-ID registry, optional geography boundary, and artistic positions without schema changes.
+- Remaining scope: Large-registry loading, asset manifests, and production authoring workflow remain future work.
 
 ## ISSUE-004 — Landmark content is hardcoded in React
 
 - Status: Resolved for the current Landmark content foundation by `CT-P8-CONTENT-001`
-- Resolution: Temple title, summary, architecture/history sections, paper-card details, and travel note now live in validated `src/content/beijing.ts`; React stores an active ID and renders registry content generically.
-- Remaining scope: Temple is the only production Landmark content. External loading, schema versioning, localization, and citation/provenance remain future decisions.
+- Resolution: Temple and Canton Tower copy live in city content modules; React stores an active ID and renders both through the same generic registry path with no Guangzhou-specific JSX.
+- Remaining scope: External loading, schema versioning, localization, and citation/provenance remain future decisions.
 
 ## ISSUE-005 — Persistence capability remains local-only
 
 - Status: Mitigated by `CT-P7-PERSISTENCE-001`
 - Evidence: `crafttravel:progress` V1 now validates and preserves Landmark discovery, Journey completion, and Encounter discovery through one best-effort repository; the Temple legacy key migrates without being deleted, and unknown future versions are protected from overwrite.
+- Evidence added by P9: Temple and Canton Tower discoveries coexist and restore independently; Canton Tower adds no legacy or feature-specific key.
 - Remaining impact: There is no midway Journey resume, timestamps, reset/import/export, account/cloud sync, server persistence, or multi-device conflict policy.
 
 ## ISSUE-006 — Movement is not pathfinding
@@ -39,15 +40,15 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: One hundred sixty-two Vitest tests across twenty-three files now also cover LandmarkContent validation, injected definition resolution, duplicate detection, synthetic content, deterministic lookup, and unknown-ID behavior. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: One hundred seventy-one Vitest tests across twenty-three files cover two CityDefinitions, globally unique Landmark IDs, `vertical-assembly`, two production content records, multi-landmark progress, both city loaders, unknown-city rejection, and Guangzhou FAST_TRAVEL. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
 
-- Status: Open; re-verified 2026-12-09
-- Evidence: `CT-P4-WORLD-MAP-001` dynamically split the build into index 201.79 kB / 64.85 kB gzip, shared harness 869.71 kB / 241.46 kB gzip, Beijing scene 18.06 kB / 7.93 kB gzip, and prototype world-map scene 6.63 kB / 2.98 kB gzip. Vite still warns about the 869.71 kB shared harness chunk.
+- Status: Open; re-verified 2026-12-12
+- Evidence: P9 keeps index 214.37 kB / 69.03 kB gzip, Guangzhou 13.65 kB / 6.23 kB gzip, Beijing 15.87 kB / 7.21 kB gzip, World Map 7.10 kB / 3.20 kB gzip, Regional Journey 9.05 kB / 4.17 kB gzip, and shared harness 870.44 kB / 241.68 kB gzip. Vite still warns about the shared harness chunk.
 - Impact: Future city growth requires code/asset splitting and performance budgets.
-- Current action: The prototype scene is query-loaded rather than added to Beijing's scene chunk. Further shared-runtime splitting remains outside this task.
+- Current action: Both cities, World Map, and Regional Journey remain separate dynamic chunks. Further shared-runtime splitting remains outside this task.
 
 ## ISSUE-009 — Historical npm audit findings
 
@@ -65,7 +66,7 @@
 ## ISSUE-011 — Authoritative city and landmark geography is not sourced
 
 - Status: Open
-- Evidence: `docs/DATA_SOURCES.md` records no authoritative Beijing or Temple latitude/longitude source; P2 therefore leaves optional `geo` fields absent.
+- Evidence: No authoritative Beijing, Guangzhou, Temple, or Canton Tower coordinate source is recorded; their optional `geo` fields remain absent.
 - Impact: Future nationwide projection and map placement cannot rely on CityDefinition geography yet.
 - Current action: The geography foundation and province preprocessing pipeline support explicit CRS, provenance, MultiPolygon data, and dataset-derived bounds, but no authorized production province source or city/capital coordinates are integrated. Do not derive them from artistic `scenePosition`, polygon centroids, random repositories, or unknown-license data.
 

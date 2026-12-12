@@ -1,29 +1,26 @@
 # Current Codex task
 
-- Task ID: `CT-P8-CONTENT-001`
-- Name: City + Landmark Content Definition Foundation
+- Task ID: `CT-P9-SECOND-CITY-001`
+- Name: Guangzhou + Canton Tower Multi-City Architecture Validation
 - Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `0b788f8720cdb21d89dfd62df8883ece010438ea`
+- Task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
 
 ## Scope delivered
 
-- Added a render-independent LandmarkContent schema with stable IDs, ordered sections, current card metadata, and injected definition resolution.
-- Added a thin validated production registry with deterministic lookup, duplicate rejection, and safe unknown-ID behavior.
-- Moved the full Temple interpretation copy out of React into the Beijing content module.
-- Replaced the Temple-specific card branch with active-ID state and generic registry-driven rendering.
-- Added a synthetic fixture and validation/registry coverage without adding a second real city.
-- Completed first-discovery, restored-discovery, unknown-content, close-card, visual, World Map, and Journey browser acceptance.
+- Registered Guangzhou and Canton Tower through the unchanged CityDefinition schema with no unsourced geography.
+- Added the independent Pearl River waterfront scene and hinged `vertical-assembly` reveal while retaining the generic Landmark lifecycle.
+- Added explicit Beijing/Guangzhou dynamic loading, unknown-city rejection, World Map debug entries, and data-driven City Local/transition UI.
+- Added Canton Tower content through the generic P8 registry/card and discovery through the single P7 Progress V1 document.
+- Verified keyboard/click movement, actual scene-click card opening, cross-city persistence/restore, repeated one-canvas scene switching, Beijing behavior, and Synthetic Journey entry in a browser.
 
 ## Explicitly not implemented
 
-- Second real city, CityContent, JourneyEncounterContent, or production travel copy.
-- CMS, database, remote API/runtime JSON loading, Markdown/rich text, localization, or citations.
-- Content schema versioning, external serialization, or changes to CityDefinition/Progress/lifecycle/SceneHost.
-- UI redesign or dependency changes.
+- Real Guangzhou or Canton Tower coordinates, real World Map placement, or a Beijing–Guangzhou WALK route.
+- Production city selection/navigation, deep links, NavMesh/pathfinding, CityFactory/plugin/DI abstractions, or a generalized reveal strategy system.
+- A second Guangzhou Landmark, production travel content, external content loading, citations, localization, CMS/backend, or new dependencies.
 
 ## Verification status
 
-- Required command suite passed; exact totals and bundle sizes are recorded in `.ai/HANDOFF.md`.
-- Browser acceptance passed for undiscovered/restored Temple cards, close and unknown-ID behavior, content equivalence, and World Map/Journey regression.
+- Required command suite passed; exact totals, bundle sizes, browser checkpoints, visual captures, and remaining risks are recorded in `.ai/HANDOFF.md`.
 - No next development task has been started.

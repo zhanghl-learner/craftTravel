@@ -60,16 +60,16 @@ SceneHost
    ↓ dynamic SceneModule.mount({ container })
 MountedScene
    ↓ dispose before replacement
-World Map or Beijing runtime
+World Map, Beijing runtime, Guangzhou runtime, or Regional Journey
 ```
 
 `React` owns the active location, explicit `TRANSITIONING` state, paper-wipe phase, failure message, and prototype controls. `SceneHost` is a small application object that owns only the active mounted scene, disposes it before replacement, and rejects stale asynchronous loads. It is not a global store or scene plugin framework.
 
-Both runtime scene modules now export explicit `mount()` functions and return idempotent `dispose()` instances. CraftTravel's lifecycle adapter captures the harness listeners registered synchronously on `window`, `document`, and the scene canvas; disposal stops `renderer.setAnimationLoop`, removes captured and scene-owned listeners, clears matching debug references, disposes the renderer, and removes the canvas. The upstream-aligned harness and vendor files remain unchanged.
+All runtime scene modules export explicit `mount()` functions and return idempotent `dispose()` instances. CraftTravel's lifecycle adapter captures the harness listeners registered synchronously on `window`, `document`, and the scene canvas; disposal stops `renderer.setAnimationLoop`, removes captured and scene-owned listeners, clears matching debug references, disposes the renderer, and removes the canvas. The upstream-aligned harness and vendor files remain unchanged.
 
-The initial URL still selects only the boot location. `/` mounts Beijing and `/?scene=world-map-test` mounts the synthetic World Map; in-app transitions do not change history or the query. World Map and Beijing remain independent dynamic chunks.
+The initial URL still selects only the boot location. `/` mounts Beijing and `/?scene=world-map-test` mounts the synthetic World Map; in-app transitions do not change history or the query. World Map, Beijing, Guangzhou, and Regional Journey remain independent dynamic chunks.
 
-`FAST_TRAVEL` and `WALK` are separate intent vocabulary. Prototype `FAST_TRAVEL` to Beijing and the explicit `START SYNTHETIC WALK` debug action are executable; ordinary production `WALK` remains disabled. `crafttravel:region-select` remains selection-only and has no geographic mapping to Beijing or the synthetic journey.
+`FAST_TRAVEL` and `WALK` are separate intent vocabulary. Prototype `FAST_TRAVEL` to Beijing or Guangzhou and the explicit `START SYNTHETIC WALK` debug action are executable; ordinary production `WALK` remains disabled. `crafttravel:region-select` remains selection-only and has no geographic mapping to either city or the synthetic journey.
 
 ## Regional travel graph foundation
 
@@ -115,9 +115,11 @@ Landmark Lifecycle
 
 `CityDefinition` and `CityScene` are separate. Domain data may describe stable identity, names, optional authoritative geography, local artistic `scenePosition`, Reveal mechanism identity, and interaction radii. It cannot contain Three.js objects, Papercraft handles, DOM/storage access, animation callbacks, or mutable runtime state.
 
-Geographic coordinates and artistic local coordinates are distinct domains. Beijing and the Temple currently omit `geo` because no authoritative source is recorded in the repository; the artistic Temple position remains `{ x: -11.5, z: -13 }`.
+Geographic coordinates and artistic local coordinates are distinct domains. Beijing, Guangzhou, the Temple, and Canton Tower omit `geo` because no authoritative source is recorded in the repository; their artistic scene positions are not geography.
 
-The registry eagerly validates its small static set and is intentionally not a plugin or dynamic-loading framework. The Beijing builder returns landmark runtime handles keyed by `temple-of-heaven`; the orchestrator never imports Temple geometry internals.
+The registry eagerly validates Beijing and Guangzhou and is intentionally not a plugin or dynamic-loading framework. Landmark IDs are globally unique. A thin explicit loader maps each supported city ID to its own dynamic scene chunk and rejects unknown IDs instead of silently mounting Beijing.
+
+Guangzhou owns an independent Pearl River waterfront composition in `src/cities/guangzhou/scene.js`. Its runtime reuses the shared lifecycle, progress, proximity, harness, event, and SceneHost contracts without introducing CityFactory/plugin/DI abstractions. Beijing remains the default `/` entry.
 
 ## Geography foundation
 
@@ -187,7 +189,7 @@ The runtime fixture is a tiny preprocessed, explicitly synthetic module. It does
 
 ## Current local movement
 
-Beijing pointer input is raycast to a ground plane, clamped into the walk area, stored as a destination, and passed to direct steering. Regional Journey applies the same input semantics inside an authored corridor. Keyboard movement is provided by the harness. Neither scene has local NavMesh/pathfinding, water avoidance, or general obstacle routing.
+Beijing and Guangzhou pointer input is raycast to a ground plane, clamped into each city's own walk area, stored as a destination, and passed to direct steering. Regional Journey applies the same input semantics inside an authored corridor. Keyboard movement is provided by the harness. City scenes have no local NavMesh/pathfinding, water avoidance, or general obstacle routing.
 
 ## Landmark Runtime foundation
 
@@ -205,6 +207,8 @@ The lifecycle reducer is independent of Three.js, React, and localStorage. Disco
 
 The Temple of Heaven uses the `historical-construction` mechanism. At 18 paper units the scene dispatches the first discovery trigger, then its existing visual controller drops three complete paper volumes and the sign in sequence. Animation elapsed time and status-message stage remain visual-controller details in `scene.js`; lifecycle state is the semantic source of truth. Compatibility debug state maps `RESTING / REVEALING / REVEALED` to `UNBUILT / BUILDING / BUILT`.
 
+Canton Tower uses `vertical-assembly` with the same generic lifecycle states. Its renderer-local timeline rotates a lower frame, narrowing waist, upper frame, crown/antenna, and sign upward on paper creases. Leaving the discovery radius does not interrupt the sequence; Progress V1 is marked only after `REVEAL_COMPLETED`, and a later mount restores the tower directly to `DISCOVERED + REVEALED`.
+
 ## Player progress persistence
 
 ```text
@@ -221,11 +225,11 @@ Content definitions are not player progress, and player progress is not renderer
 
 The historical `crafttravel:temple-built-v11 = built` flag migrates only when the current document is absent. A valid current document always wins, and the legacy key remains for rollback compatibility. Corrupt or invalid V1 data falls back to empty and may be repaired by a later valid mutation. An unknown future version falls back in memory with writes blocked, so an older V1 client cannot destroy newer data.
 
-Temple discovery restores `DISCOVERED + REVEALED` and still writes the legacy marker best-effort. Journey completion does not lock replay. Persisted Encounter discovery initializes its Scenic handles and revealed-ID set in the completed state without dispatching the first-discovery event. Journey midpoint progress deliberately resets on every mount.
+Temple and Canton Tower discovery coexist in the same V1 landmark map and restore independently to `DISCOVERED + REVEALED`. Temple still writes the legacy marker best-effort; Canton Tower creates no feature-specific storage key. Journey completion does not lock replay. Persisted Encounter discovery initializes its Scenic handles and revealed-ID set in the completed state without dispatching the first-discovery event. Journey midpoint progress deliberately resets on every mount.
 
 ## Progressive scene decomposition
 
-Beijing palette, ground print, road, environment pieces, Temple construction, traveler visual composition, and local layout now live in `src/cities/beijing/scene.js`. The top-level scene retains runtime orchestration, lifecycle, reveal timing, movement, pointer handling, persistence, CustomEvents, and debug state. This is the first decomposition stage, not a complete City Runtime.
+Beijing palette, ground print, road, environment pieces, Temple construction, traveler visual composition, and local layout live in `src/cities/beijing/scene.js`. Guangzhou's city-specific composition and renderer-local vertical-assembly controller live in `src/cities/guangzhou/scene.js` and load as a separate chunk. The top-level Beijing scene still retains its runtime orchestration; P9 intentionally adds no general CityFactory.
 
 ## Future architecture constraints
 
@@ -236,6 +240,6 @@ Confirmed constraints only:
 - Geographic coordinates and artistic local coordinates remain separate.
 - City content, model construction, persistence, travel, and UI concerns should become separable modules over time.
 
-The first city data form is a TypeScript module with dependency-free validation. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, offline province processing pipeline, regional route-planning domain, and local versioned progress foundation now have confirmed foundations. Production datasets, capital geography, a complete City Runtime, local pathfinding, streaming, broader state management, and persistence beyond V1 remain pending decisions.
+The CityDefinition form and content/progress boundaries are now validated across two production cities and two Landmark mechanisms. Geographic coordinate domains, the display projection family/configuration, normalization boundary, provenance policy, offline province processing pipeline, regional route-planning domain, and local versioned progress foundation have confirmed foundations. Production datasets, capital geography, local pathfinding, streaming, large-registry scaling, broader state management, and persistence beyond V1 remain pending decisions.
 
 `popup-fold` and `layered-unfold` are type-level mechanism vocabulary only; their visual controllers are not implemented.

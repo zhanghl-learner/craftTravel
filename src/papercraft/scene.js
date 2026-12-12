@@ -265,7 +265,20 @@ const debugSurface = {
 }
 window.__craftTravel = debugSurface
 
-emitStatus('IDLE', window.__craftTravel.distance, wasTempleBuilt ? '祈年殿已经建成，并会一直留在道路左侧' : '道路左侧是祈年殿地基圆环，抵达圆环前就会触发逐层搭建')
+function emitCurrentStatus() {
+  const distance = window.__craftTravel?.distance ?? lastReportedDistance
+  const construction = legacyConstructionState()
+  const hint = construction === 'BUILT'
+    ? (distance < templeDefinition.interactionRadius ? '祈年殿就在前方，可点击建筑查看介绍' : '祈年殿已经建成，并会一直留在道路左侧')
+    : construction === 'BUILDING'
+      ? '祈年殿正在逐层落下叠合'
+      : '道路左侧是祈年殿地基圆环，抵达圆环前就会触发逐层搭建'
+  emitStatus(construction === 'BUILDING' ? 'ARRIVING' : distance < templeDefinition.interactionRadius ? 'EXPLORING' : 'IDLE', distance, hint)
+}
+listenerScope.add(window, 'crafttravel:request-status', emitCurrentStatus)
+const initialStatusTimer = window.setTimeout(() => {
+  if (window.__craftTravel === debugSurface) emitCurrentStatus()
+}, 0)
 
 let disposed = false
 return {
@@ -273,6 +286,7 @@ return {
   dispose() {
     if (disposed) return
     disposed = true
+    window.clearTimeout(initialStatusTimer)
     H.renderer.setAnimationLoop(null)
     listenerScope.dispose()
     if (window.__craftTravel === debugSurface) delete window.__craftTravel

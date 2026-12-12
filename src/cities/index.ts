@@ -1,7 +1,8 @@
 import { beijingCity } from './beijing/data'
+import { guangzhouCity } from './guangzhou/data'
 import { assertValidCityDefinition, type CityDefinition } from './types'
 
-const definitions = [beijingCity].map(assertValidCityDefinition)
+const definitions = [beijingCity, guangzhouCity].map(assertValidCityDefinition)
 
 export const cityDefinitions: Readonly<Record<string, CityDefinition>> = Object.freeze(
   Object.fromEntries(definitions.map((city) => [city.id, city])),
