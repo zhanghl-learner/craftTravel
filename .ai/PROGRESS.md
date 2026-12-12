@@ -24,6 +24,13 @@ CT-P15-BEIJING-LANDMARK-002 task starting baseline: `1186ac8e415435e700e8e3a0876
 CT-P16-SUMMER-VISUAL-001 task starting baseline: `db3d3d9153e7e5d8f481eda15296b02bdbf56902`
 CT-P17-E2E-FOUNDATION-001 task starting baseline: `6d6a797ce1553efd088cad809a405f89e12e4d3f`
 CT-P18-DEPENDENCY-AUDIT-001 task starting baseline: `4c59ef6fd949424dd38a66b88d6496eec3d21af4`
+CT-P19A-CRITICAL-DEPENDENCY-FIX-001 task starting baseline: `888b50161c314dd1c50ee56809b0fd7cf81aa1a6`
+
+## CT-P19A-CRITICAL-DEPENDENCY-FIX-001 — Critical / High dependency remediation
+
+- Pinned Vite 7.3.8 and Vitest 4.1.12, resolved `@vitest/mocker@4.1.12`, and moved unchanged `@vitejs/plugin-react@5.1.1` into devDependencies. No product source, tests, Vite config or Playwright config changed.
+- After clean `npm ci`, the full audit changed from 1 Critical / 1 High / 8 Moderate to **0 Critical / 0 High / 7 Moderate**; the production-only audit changed from 1 High to **zero**. The remaining two GHSA IDs are confined to the `typescript-eslint` → `minimatch` development lint chain and are reserved for P19-B. See `docs/DEPENDENCY_SECURITY.md` for versions, caveats and advisory links.
+- Typecheck, 190/190 Vitest cases across 28 files, lint and build passed. Playwright completed two consecutive 10/10 runs (4.3 and 4.4 minutes, zero retries) on strict port 4184; three WebGL scene frames were inspected and the server exited. The prior shared harness chunk-size warning remains. ISSUE-009 stays open; ISSUE-014 remains PARTIALLY MITIGATED; Production Geography remains BLOCKED pending P13 official written evidence. No P19-B work started.
 
 ## CT-P18-DEPENDENCY-AUDIT-001 — Dependency security audit and remediation plan
 

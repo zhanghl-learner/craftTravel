@@ -77,3 +77,25 @@ Do not run `npm audit fix --force` or blindly silence findings. If P19-A's or P1
 - `--omit=dev` is a dependency-tree filter, not a browser-bundle analyzer. It reports Vite because of manifest classification, while actual live product hosting and final browser bundle composition require their own deployment review.
 - Safe versions are published and compatible by declared ranges; they were not installed or tested here. Recheck advisory state and registry metadata at P19 execution time. The two minimatch advisories' common safe candidate is `11.0.8`; merely satisfying the parent's `^11.0.1` declaration does not guarantee it.
 - ISSUE-014 visual quality and the production geography gate are independent of this dependency audit. Production Geography remains **BLOCKED pending P13 official written evidence**.
+
+## 7. P19-A remediation executed (2026-12-12)
+
+Task `CT-P19A-CRITICAL-DEPENDENCY-FIX-001` started from commit `888b50161c314dd1c50ee56809b0fd7cf81aa1a6`. The tables above preserve the **P18 pre-remediation snapshot**; the current lockfile state is below. The registry and live npm audit again offered Vite 7.3.8 and Vitest 4.1.12 as same-major fixes. Published package metadata confirmed the versions, and the existing React plugin 5.1.1 accepts Vite `^7`; Vitest 4.1.12 also accepts Vite `^7`. The linked GHSA records in Section 4 remain the advisory evidence.
+
+| Package | Before | Resolved after | Change |
+| --- | --- | --- | --- |
+| `vite` | 7.2.7 | **7.3.8** | Direct dev dependency; fixes the Vite High/Moderate group reported by npm. |
+| `vitest` | 4.0.15 | **4.1.12** | Direct dev dependency; fixes the Vitest Critical/Moderate group reported by npm. |
+| `@vitest/mocker` | 4.0.15 | **4.1.12** | Transitive via Vitest; no new direct dependency. |
+| `@vitejs/plugin-react` | 5.1.1, `dependencies` | **5.1.1**, `devDependencies` | Classification only. The plugin is imported by `vite.config.ts`; no `src/**` import or repository build instruction using `npm ci --omit=dev` was found. Future deployment builds must install dev dependencies. |
+
+The first combined `npm install` hit an npm 10.9.3 Arborist `edgesOut` null error before changing the worktree. Separate Vite and plugin transactions succeeded; the plain Vitest transaction hit the same npm resolver error. A **one-time** `--legacy-peer-deps` flag allowed the exact Vitest 4.1.12 install; the subsequent `npm ci` **without that flag** succeeded, and `npm ls --depth=0`, `npm ls vite vitest @vitest/mocker`, and `npm explain @vitest/mocker` showed valid installed dependencies. No override was added to the project. The lockfile records Vitest's coordinated `@vitest/*` patches, Vite's `esbuild` 0.25.12 → 0.28.2 platform family, `es-module-lexer` 1.7.0 → 2.3.2 and `std-env` 3.10.0 → 4.3.0. It drops old optional `lightningcss` platform entries and `detect-libc`; moving the plugin marks its shared build-tool chain as dev. No unrelated direct dependency version changed.
+
+| Audit after clean install | Affected nodes | Critical | High | Moderate | Low | Remaining advisory IDs |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Full `npm audit --json` | 7 | **0** | **0** | 7 | 0 | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) |
+| `npm audit --omit=dev --json` | 0 | **0** | **0** | 0 | 0 | None reported |
+
+The full audit still exits 1 for the seven Moderate package nodes in the `typescript-eslint@8.48.1` → `@typescript-eslint/typescript-estree` → `minimatch@9.0.9` chain. The production-only audit exits 0. `npm ls --omit=dev vite @vitejs/plugin-react` shows an empty filtered tree (exit 1 for no matching packages). This is an npm dependency-tree result, not a claim that all deployment or runtime security has been reviewed. The Vitest/Vite/mocker advisories from the P18 audit no longer appear in the live audit. P19-B remains the targeted task for the two minimatch advisories and their seven affected package nodes; it has **not** started.
+
+Verification after `npm ci`: `npm run typecheck` passed; `npm run test` passed **190/190** across 28 files; `npm run lint` passed; `npm run build` passed with 82 modules and the existing shared harness chunk-size warning (870.44 kB / 241.68 kB gzip). Playwright ran twice on strict port 4184 with zero retries: **10/10 in 4.3 minutes**, then **10/10 in 4.4 minutes**. The suite covered city canvas lifecycle, navigation/history, landmark pointer clicks and Progress restore. Port 4184 had no listener after the runs; Beijing, Guangzhou and revealed Summer diagnostic screenshots showed rendered WebGL scenes. The initial unprivileged E2E invocation could not bind localhost (`EPERM`); the two successful runs used the permitted local execution environment without changing Playwright configuration. No product source, test or Vite/Playwright configuration changed.

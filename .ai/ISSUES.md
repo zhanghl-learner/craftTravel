@@ -52,11 +52,11 @@
 
 ## ISSUE-009 — Locked development-tool dependency vulnerabilities
 
-- Status: Open; assessed by `CT-P18-DEPENDENCY-AUDIT-001` on 2026-12-12; remediation remains pending. Prior “10 transitive findings” wording was inaccurate because three affected roots are direct dependencies.
-- Evidence: `npm audit --json` returned 10 affected package nodes (1 Critical, 1 High, 8 Moderate) and 15 distinct GHSA advisories. The Critical node is direct dev dependency `vitest@4.0.15` (UI/API exposure conditions); the High node is direct dev dependency `vite@7.2.7` (including reachable dev-server file-access paths). Both commands returned vulnerability data, not registry or lockfile errors. Detailed ranges, chains, conditions and sources are in `docs/DEPENDENCY_SECURITY.md`.
-- Production-tree nuance: `npm audit --omit=dev --json` returned one High node, Vite. Root `@vitejs/plugin-react` is currently in `dependencies` and pulls the Vite peer into npm's non-dev installation tree. This is not proof that Vite runs in the browser bundle; deployment output was not analyzed. Local binding to `127.0.0.1` reduces exposure but is not a fix.
-- Impact: Development server, test UI/mocker and lint/build tooling have conditional file-access, code-execution or denial-of-service risks. No exploit test or external hosting review was performed; do not classify the findings as safe or production-exploitable without those conditions.
-- Current action: Propose independent P19-A to upgrade Vite to at least 7.3.8 and Vitest/mocker to at least 4.1.12, then P19-B to upgrade typescript-eslint to at least 8.75.0 while verifying nested minimatch >=11.0.8. Validate each with npm audits, clean install, typecheck, Vitest, lint, build and full Playwright E2E. No package upgrade was made in P18.
+- Status: Open; Critical and High fixed by `CT-P19A-CRITICAL-DEPENDENCY-FIX-001` on 2026-12-12; seven Moderate package nodes remain for P19-B. Prior “10 transitive findings” wording was inaccurate because affected roots included direct dependencies.
+- Evidence: Vite 7.2.7 → 7.3.8, Vitest 4.0.15 → 4.1.12 and transitive mocker 4.0.15 → 4.1.12. After an unflagged `npm ci`, full audit returned 0 Critical / 0 High / 7 Moderate, with only two minimatch GHSA IDs inherited through `typescript-eslint@8.48.1`; `--omit=dev` returned zero vulnerabilities. The old P18 snapshot, current results and advisory links are in `docs/DEPENDENCY_SECURITY.md`.
+- Dependency scope: `@vitejs/plugin-react@5.1.1` moved from production to dev dependencies because it is used by `vite.config.ts` and not imported by `src/**`. This corrects the production-tree classification but is not itself a Vite vulnerability fix. Deployment builds must install dev dependencies; no external deployment environment was inspected.
+- Remaining impact: The nested `minimatch@9.0.9` development lint chain has two Moderate advisories. No exploit test or proof of unreachability was performed. P19-A typecheck, 190 Vitest tests, lint, build and two 10/10 Playwright runs passed; these tests do not close the remaining advisory findings.
+- Current action: Review and, if approved, execute P19-B separately: update `typescript-eslint` to at least 8.75.0 and verify nested `minimatch >=11.0.8`, then rerun audits and the complete regression suite. Do not close ISSUE-009 yet.
 
 ## ISSUE-010 — Documentation drift
 
