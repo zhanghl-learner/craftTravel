@@ -866,3 +866,9 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: P15 uses a stable-ID runtime record in the Beijing scene orchestrator for independent Temple and Summer lifecycle, proximity, reveal and interaction. Summer uses the existing `layered-unfold` mechanism without a new lifecycle state or Progress schema.
 - Consequence: The Guangzhou runtime and shared harness remain unchanged; broader city-runtime extraction waits for evidence of repeated need.
+
+## DEC-106 — Browser regressions use isolated Playwright contexts
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: P17 uses Playwright Test with one Chromium worker, a strict-port local Vite server and one fresh BrowserContext per case. Vitest remains the pure logic suite. Scene debug handles may steer and inspect, while the Temple/Summer interaction assertions must use real pointer input.
+- Consequence: Product runtime and Progress V1 remain unchanged. Failure screenshots, traces and logs are local artifacts, not committed golden images or CI automation.

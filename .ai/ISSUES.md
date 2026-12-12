@@ -39,9 +39,9 @@
 
 ## ISSUE-007 — Automated coverage is narrow
 
-- Status: Open
-- Evidence: P16 runs 190 Vitest tests across 28 files. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
-- Impact: Runtime integration and visual regressions can still escape unit tests.
+- Status: Mitigated by `CT-P17-E2E-FOUNDATION-001`; remains open for broader device and performance coverage.
+- Evidence: P17 adds isolated Playwright browser tests for direct links, history, canvas lifecycle, dual Beijing discovery, Progress V1 reload, genuine model pointer clicks, Desk counts, Guangzhou and the synthetic World Map. Vitest retains 190 pure logic tests across 28 files. The E2E runner captures page errors, console errors, unhandled rejections, failed screenshots, traces and runtime diagnostics.
+- Remaining impact: Long-session memory/performance, mobile devices, visual quality across platforms, and all Journey flows are not covered by this first browser suite.
 
 ## ISSUE-008 — Main production chunk size
 
@@ -52,10 +52,10 @@
 
 ## ISSUE-009 — Historical npm audit findings
 
-- Status: Historical record only
-- Evidence: `docs/DEV_LOG.md` recorded 10 transitive findings on 2026-12-07.
-- Impact: Current applicability is unknown.
-- Current action: Do not claim they remain without a fresh audit; no dependency changes in this task.
+- Status: Open; dependency review deferred.
+- Evidence: `docs/DEV_LOG.md` recorded 10 transitive findings on 2026-12-07. During the P17 Playwright development-dependency install, npm's audit summary again reported 10 findings (8 moderate, 1 high, 1 critical). This summary does not identify affected packages or whether the new dependency changed them.
+- Impact: Exact current applicability and remediation cost remain unassessed.
+- Current action: Review detailed audit findings in a separate dependency task; do not run an indiscriminate `npm audit fix` during E2E infrastructure work.
 
 ## ISSUE-010 — Documentation drift
 

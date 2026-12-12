@@ -22,6 +22,14 @@ CT-P13-GEO-INQUIRY-001 task starting baseline: `84d7c1f9479a26341b66db2934012d98
 CT-P14-CONTENT-PROVENANCE-001 task starting baseline: `5d28608d62de60e3fb79e6e967ce049e804be268`
 CT-P15-BEIJING-LANDMARK-002 task starting baseline: `1186ac8e415435e700e8e3a08766975d613c721b`
 CT-P16-SUMMER-VISUAL-001 task starting baseline: `db3d3d9153e7e5d8f481eda15296b02bdbf56902`
+CT-P17-E2E-FOUNDATION-001 task starting baseline: `6d6a797ce1553efd088cad809a405f89e12e4d3f`
+
+## CT-P17-E2E-FOUNDATION-001 — Browser E2E regression foundation
+
+- Added Playwright Test with isolated Chromium contexts, strict-port Vite server, software-WebGL flags, single-worker/zero-retry execution and failure screenshot/trace/runtime diagnostics. E2E files use `.e2e.ts`, outside Vitest's default discovery.
+- Browser suite covers product links/history, scene canvas cleanup, both Beijing landmark reveal orders, four Progress V1 reload states, real Temple/Summer pointer clicks, Desk counts, Guangzhou restore/content and synthetic World Map. Runtime product modules, geography, content and Progress schema were not changed.
+- Execution instructions and failure triage are in `docs/E2E_TESTING.md`. ISSUE-007 is mitigated, while ISSUE-014 remains PARTIALLY MITIGATED and production geography remains BLOCKED pending P13 official written evidence.
+- Final verification: typecheck, lint and build passed (82 modules; existing shared-chunk warning); Vitest stayed at 190/190 across 28 files. Two complete Playwright runs each passed 10/10 with zero retries or failures in 4.3 and 4.4 minutes. Four small diagnostic frames were inspected. No product runtime module changed.
 
 ## CT-P16-SUMMER-VISUAL-001 — Summer Palace papercraft refinement
 

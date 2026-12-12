@@ -1,0 +1,41 @@
+# Browser E2E testing
+
+P17 uses Playwright Test 1.66.0 and its bundled Chromium 160.0.8195.19. Vitest remains the pure logic suite. The Playwright files use `tests/e2e/*.e2e.ts`, which Vitest's default `*.test/spec` discovery does not include.
+
+## Install and run
+
+```bash
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+For a visible browser, run `npm run test:e2e:headed`. To inspect the HTML report, run `npm run test:e2e:report`. Failed runs keep a screenshot, trace, and `runtime-diagnostics.json` under `test-results/`; open a trace with `npx playwright show-trace path/to/trace.zip`. `playwright-report/` and `test-results/` are ignored by Git.
+
+The suite starts Vite at `http://127.0.0.1:4184/` with `--strictPort` and refuses to reuse a process already listening there. Port 4174 was occupied during P17 implementation, so 4184 was chosen without stopping the existing service. Stop the process using 4184 if Playwright reports that the port is occupied. `CT_E2E_BASE_URL` can point at an explicitly managed CraftTravel test server; when set, Playwright does not start Vite, so confirm the URL before running.
+
+Tests run headless Chromium with one worker and zero retries. SwiftShader/ANGLE flags support WebGL on software-rendered hosts. Set `CT_E2E_NO_SOFTWARE_WEBGL=1` to omit those flags if your local Chromium and GPU setup works better without them. Playwright creates a fresh BrowserContext for every test and closes its page/context when the test ends. Before first navigation, each test seeds only the V1 `crafttravel:progress` key in that isolated context, if absent. It does not use a personal Chrome profile or clear existing user storage. The Temple legacy key is absent in the fresh context.
+
+## What the suite checks
+
+- Direct links for default Beijing, explicit Beijing, Guangzhou, Travel Desk, and the synthetic World Map; unknown city normalization.
+- Product navigation with Back/Forward, scene canvas count, and removal of the old debug surface on Desk.
+- Both orders of independent Temple/Summer discovery, with RESTING → REVEALING → REVEALED and V1 writes only after completion.
+- Four Beijing reload combinations, Travel Desk Beijing 0/2–2/2 and Guangzhou 0/1–1/1.
+- Genuine Playwright mouse clicks on the projected Temple and Summer model geometry, with the correct interpretation cards.
+- Guangzhou direct link, discovered restore, content/provenance and Desk count.
+
+The scene debug surface steers the traveler and advances the existing animation clock in bounded steps. It does not dispatch the landmark card event for the two required pointer tests. Playwright waits for `aria-busy=false`, enabled travel buttons, scene readiness, canvas counts and reveal states. This avoids clicking while the transition overlay still owns the screen. The fixed animation advance covers the known 4.85-second Temple and 4.65-second Summer timelines; it is not an arbitrary wall-clock sleep.
+
+Each test records `pageerror`, `console.error`, and unhandled rejections. Failure diagnostics include test name, URL, viewport, scene mode, canvas count, busy state and error text; Playwright retains the screenshot and trace. Warnings remain visible in the test output but are not blanket-suppressed. The suite saves a few diagnostic frames for Beijing initial, Summer revealed, Guangzhou initial and Travel Desk; there are no cross-platform pixel baselines.
+
+## Extending coverage
+
+When a registered city or landmark is added, first add the pure CityDefinition/content/progress tests. Then extend the E2E direct-link and Desk expectations. Add a journey through its real discovery mechanism and a model pointer click if interaction can be projected from the scene debug handles. Keep storage presets in the V1 schema and keep each test independent of prior runs. If a scene lacks suitable debug handles, add only the smallest scene-local read-only handle needed to position the pointer; do not change product behavior for test convenience.
+
+## Common failures
+
+- **Port in use:** The suite intentionally refuses to reuse an unknown listener on 4184. Stop that listener or set `CT_E2E_BASE_URL` to a verified CraftTravel test server.
+- **Button disabled:** Wait for `aria-busy=false` and `toBeEnabled()` before clicking. A mounted scene may appear before its paper transition finishes.
+- **WebGL unavailable:** Install the bundled Chromium and use the default software flags. If a local GPU conflicts with them, try `CT_E2E_NO_SOFTWARE_WEBGL=1`.
+- **Scene not ready:** Wait for `window.__craftTravel.ready`, the expected city/mode and the expected `#scene-root canvas` count. Do not add long fixed sleeps or force-open a landmark card.

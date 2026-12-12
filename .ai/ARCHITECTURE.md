@@ -1,5 +1,9 @@
 # Current architecture
 
+## Browser regression boundary
+
+Playwright Test owns browser E2E checks under `tests/e2e/*.e2e.ts`; Vitest retains pure logic tests under `tests/*.test.ts`. Playwright starts a strict-port Vite server on 4184, runs one software-WebGL Chromium worker, and gives each test a fresh BrowserContext. Tests seed the existing Progress V1 document before first navigation, use the read-only scene debug surface to reach landmarks, and use genuine browser pointer input for the Temple and Summer card checks. Assertions target lifecycle, storage, URLs, cards and canvas ownership rather than pixel baselines. Failure screenshots, traces and runtime diagnostics stay in ignored `test-results/`. See `docs/E2E_TESTING.md`.
+
 ## Landmark editorial provenance
 
 `LandmarkDefinition` identifies scene facts; `LandmarkContent` holds stable display copy; `LandmarkContentEvidence` links the global Landmark ID to one or more `ContentSourceRecord` IDs and a review date. Source/evidence registries are static, renderer-independent definitions. The generic React card resolves both by Landmark ID. See `docs/CONTENT_SOURCES.md`.
