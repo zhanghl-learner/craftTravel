@@ -50,12 +50,13 @@
 - Impact: Future city growth requires code/asset splitting and performance budgets.
 - Current action: Both cities, World Map, and Regional Journey remain separate dynamic chunks. Further shared-runtime splitting remains outside this task.
 
-## ISSUE-009 — Historical npm audit findings
+## ISSUE-009 — Locked development-tool dependency vulnerabilities
 
-- Status: Open; dependency review deferred.
-- Evidence: `docs/DEV_LOG.md` recorded 10 transitive findings on 2026-12-07. During the P17 Playwright development-dependency install, npm's audit summary again reported 10 findings (8 moderate, 1 high, 1 critical). This summary does not identify affected packages or whether the new dependency changed them.
-- Impact: Exact current applicability and remediation cost remain unassessed.
-- Current action: Review detailed audit findings in a separate dependency task; do not run an indiscriminate `npm audit fix` during E2E infrastructure work.
+- Status: Open; assessed by `CT-P18-DEPENDENCY-AUDIT-001` on 2026-12-12; remediation remains pending. Prior “10 transitive findings” wording was inaccurate because three affected roots are direct dependencies.
+- Evidence: `npm audit --json` returned 10 affected package nodes (1 Critical, 1 High, 8 Moderate) and 15 distinct GHSA advisories. The Critical node is direct dev dependency `vitest@4.0.15` (UI/API exposure conditions); the High node is direct dev dependency `vite@7.2.7` (including reachable dev-server file-access paths). Both commands returned vulnerability data, not registry or lockfile errors. Detailed ranges, chains, conditions and sources are in `docs/DEPENDENCY_SECURITY.md`.
+- Production-tree nuance: `npm audit --omit=dev --json` returned one High node, Vite. Root `@vitejs/plugin-react` is currently in `dependencies` and pulls the Vite peer into npm's non-dev installation tree. This is not proof that Vite runs in the browser bundle; deployment output was not analyzed. Local binding to `127.0.0.1` reduces exposure but is not a fix.
+- Impact: Development server, test UI/mocker and lint/build tooling have conditional file-access, code-execution or denial-of-service risks. No exploit test or external hosting review was performed; do not classify the findings as safe or production-exploitable without those conditions.
+- Current action: Propose independent P19-A to upgrade Vite to at least 7.3.8 and Vitest/mocker to at least 4.1.12, then P19-B to upgrade typescript-eslint to at least 8.75.0 while verifying nested minimatch >=11.0.8. Validate each with npm audits, clean install, typecheck, Vitest, lint, build and full Playwright E2E. No package upgrade was made in P18.
 
 ## ISSUE-010 — Documentation drift
 

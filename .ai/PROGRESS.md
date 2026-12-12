@@ -23,6 +23,13 @@ CT-P14-CONTENT-PROVENANCE-001 task starting baseline: `5d28608d62de60e3fb79e6e96
 CT-P15-BEIJING-LANDMARK-002 task starting baseline: `1186ac8e415435e700e8e3a08766975d613c721b`
 CT-P16-SUMMER-VISUAL-001 task starting baseline: `db3d3d9153e7e5d8f481eda15296b02bdbf56902`
 CT-P17-E2E-FOUNDATION-001 task starting baseline: `6d6a797ce1553efd088cad809a405f89e12e4d3f`
+CT-P18-DEPENDENCY-AUDIT-001 task starting baseline: `4c59ef6fd949424dd38a66b88d6496eec3d21af4`
+
+## CT-P18-DEPENDENCY-AUDIT-001 — Dependency security audit and remediation plan
+
+- Audited the existing lockfile without upgrading or installing dependencies. Node v22.20.0 and npm 10.9.3; `npm ls --depth=0` passed. Full npm audit returned 10 affected package nodes (1 Critical Vitest, 1 High Vite, 8 Moderate) across 15 distinct GHSA advisories; `--omit=dev` returned one High Vite node because the root React Vite plugin is classified as a production dependency and pulls its Vite peer into that tree. Both audits returned valid vulnerability JSON, not registry errors.
+- `docs/DEPENDENCY_SECURITY.md` records each affected package, advisory/range, dependency path, exposure condition, published safe candidate, and a proposed P19-A Critical/High update followed by P19-B Moderate cleanup. No upgrade or compatibility regression was tested in P18; product code, tests and manifests remain unchanged.
+- ISSUE-009 remains open pending P19 remediation. ISSUE-014 remains PARTIALLY MITIGATED; Production Geography remains BLOCKED pending P13 official written evidence. No next task was started.
 
 ## CT-P17-E2E-FOUNDATION-001 — Browser E2E regression foundation
 

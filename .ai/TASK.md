@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P17-E2E-FOUNDATION-001`
-- Name: Browser E2E Regression Foundation
+- Task ID: `CT-P18-DEPENDENCY-AUDIT-001`
+- Name: Dependency Security Audit & Remediation Plan
 - Status: Completed.
-- Starting baseline: `6d6a797ce1553efd088cad809a405f89e12e4d3f` on `main`
+- Starting baseline: `4c59ef6fd949424dd38a66b88d6496eec3d21af4` on `main`.
 
-Established a repeatable Playwright Chromium suite for links/history, scene lifecycle, dual-landmark discovery, Progress V1 restore, real pointer hits, Travel Desk, Guangzhou and the synthetic World Map. Two complete 10-case runs passed without retries; full evidence is in HANDOFF and `docs/E2E_TESTING.md`. No product code changed and no next task has started.
+Audited the existing lockfile and documented 10 affected package nodes, 15 distinct advisories, exposure limits, and proposed P19-A/P19-B remediation in `docs/DEPENDENCY_SECURITY.md`. No dependencies, product code, tests or build configuration were changed. The proposed P19 work has not started.
