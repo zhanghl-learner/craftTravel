@@ -3,6 +3,7 @@ import { listCityDefinitions } from '../../cities'
 import { createLocalJournalRepository } from '../../journal'
 import type { JournalEntry } from '../../journal/types'
 import { filterJournalEntries, journalCities, journalErrorMessage, journalLandmarks, JOURNAL_DELETE_WARNING, validateJournalDraft, type JournalDraft } from './model'
+import { JournalPhotoGallery } from './JournalPhotoGallery'
 import './journal.css'
 
 const cities = listCityDefinitions()
@@ -122,7 +123,7 @@ export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
             {journalCities(cities).map((city) => <button type="button" key={city.id} aria-pressed={filter === city.id} onClick={() => setFilter(city.id)}>{city.name}</button>)}
           </nav>
           <button type="button" className="paper-button primary journal-new" onClick={startNew} disabled={busy !== null || loading || !!storageError}>＋ 新建纪念</button>
-          <p className="journal-privacy">旅行手帐由 IndexedDB 保存在当前浏览器中；目前没有账户，也不会上传记录。清理浏览器数据或更换设备可能导致内容丢失。暂不支持云同步、备份导出或恢复。</p>
+          <p className="journal-privacy">旅行手帐与原始照片由 IndexedDB 保存在当前浏览器中，不会自动上传；目前没有账户或云同步。原始照片可能含有设备、拍摄时间或 GPS 元数据。清理浏览器数据、更换设备或存储空间不足可能导致内容丢失。暂不支持备份导出或恢复。</p>
         </aside>
         <section className="journal-main" aria-label="旅行纪念列表" aria-busy={loading || busy !== null}>
           {loading ? <p role="status">正在翻开手帐…</p> : storageError ? <p role="alert" className="journal-error">{storageError}</p> : <>
@@ -149,7 +150,7 @@ export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
               {fieldErrors.note && <span id="journal-note-error" className="journal-error">{fieldErrors.note}</span>}
               <div className="journal-form-actions"><button type="submit" className="paper-button primary" disabled={busy !== null}>{busy === 'saving' ? '正在保存…' : '保存纪念'}</button><button type="button" className="paper-button" onClick={() => { setForm(null); setFieldErrors({}); setFeedback('') }} disabled={busy !== null}>取消</button></div>
             </form>}
-            {!visible.length && !form ? <div className="journal-empty"><span aria-hidden="true">✧</span><h3>还没有旅行纪念</h3><p>从北京或广州开始，记录属于你的纸间故事。</p></div> : <div className="journal-list">{visible.map((entry) => <article className="journal-card" key={entry.id}><div className="journal-card-top"><span className="journal-postmark">{cityName(entry.cityId)}</span><small>{landmarkName(entry) ?? '城市纪念'}</small></div><h3>{entry.title}</h3>{entry.visitedOn && <time dateTime={entry.visitedOn}>旅行日期 · {entry.visitedOn}</time>}<p>{entry.note ? entry.note.slice(0, 120) : '尚未写下笔记'}</p><div className="journal-card-actions"><button type="button" className="paper-button" disabled={busy !== null} onClick={() => startEdit(entry)}>编辑</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(entry.id)}>删除</button></div>{confirmId === entry.id && <div className="journal-confirm" role="group" aria-label="确认删除纪念"><p>{JOURNAL_DELETE_WARNING}</p><button type="button" className="paper-button primary" disabled={busy !== null} onClick={() => void remove(entry.id)}>{busy === 'deleting' ? '正在删除…' : '确认删除'}</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(null)}>取消</button></div>}</article>)}</div>}
+            {!visible.length && !form ? <div className="journal-empty"><span aria-hidden="true">✧</span><h3>还没有旅行纪念</h3><p>从北京或广州开始，记录属于你的纸间故事。</p></div> : <div className="journal-list">{visible.map((entry) => <article className="journal-card" key={entry.id}><div className="journal-card-top"><span className="journal-postmark">{cityName(entry.cityId)}</span><small>{landmarkName(entry) ?? '城市纪念'}</small></div><h3>{entry.title}</h3>{entry.visitedOn && <time dateTime={entry.visitedOn}>旅行日期 · {entry.visitedOn}</time>}<p>{entry.note ? entry.note.slice(0, 120) : '尚未写下笔记'}</p><JournalPhotoGallery entryId={entry.id} repository={repository} /><div className="journal-card-actions"><button type="button" className="paper-button" disabled={busy !== null} onClick={() => startEdit(entry)}>编辑</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(entry.id)}>删除</button></div>{confirmId === entry.id && <div className="journal-confirm" role="group" aria-label="确认删除纪念"><p>{JOURNAL_DELETE_WARNING}</p><button type="button" className="paper-button primary" disabled={busy !== null} onClick={() => void remove(entry.id)}>{busy === 'deleting' ? '正在删除…' : '确认删除'}</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(null)}>取消</button></div>}</article>)}</div>}
           </>}
         </section>
       </div>

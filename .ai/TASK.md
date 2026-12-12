@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P20B-JOURNAL-UI-001`
-- Name: Local Travel Journal UI — Text Memories
+- Task ID: `CT-P20C-LOCAL-PHOTO-001`
+- Name: Local Journal Photo Upload & Management
 - Status: Completed, pending ChatGPT acceptance.
-- Starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514` on `main`.
+- Starting baseline: `32a4e8d7db14dd6ba7bec688f111811b23cf5383` on `main`.
 
-The Travel Desk now opens a text-only Journal panel for repository-backed entry creation, reload recovery, editing, confirmed deletion and city filtering. P20-A schema and repository are unchanged. No P20-C or third-city work has started. Verification and delivery details are recorded in HANDOFF.
+The local Journal UI now supports photo selection, validation, thumbnail and large preview, confirmed deletion and reload recovery through the existing Journal V1 repository. No P20-D work has started. Verification and delivery details are in HANDOFF.

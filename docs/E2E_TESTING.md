@@ -39,3 +39,7 @@ When a registered city or landmark is added, first add the pure CityDefinition/c
 - **Button disabled:** Wait for `aria-busy=false` and `toBeEnabled()` before clicking. A mounted scene may appear before its paper transition finishes.
 - **WebGL unavailable:** Install the bundled Chromium and use the default software flags. If a local GPU conflicts with them, try `CT_E2E_NO_SOFTWARE_WEBGL=1`.
 - **Scene not ready:** Wait for `window.__craftTravel.ready`, the expected city/mode and the expected `#scene-root canvas` count. Do not add long fixed sleeps or force-open a landmark card.
+
+## Local Journal photo checks
+
+`tests/e2e/journalPhoto.e2e.ts` uses an in-memory fixture PNG in Playwright's isolated BrowserContext. It checks add, thumbnail, full preview, Escape, reload persistence, cancel/confirm photo deletion, another reload, invalid type and over-limit size. No personal files or normal browser profile are read. Its screenshots are placed under ignored `test-results/`.

@@ -28,6 +28,13 @@ CT-P19A-CRITICAL-DEPENDENCY-FIX-001 task starting baseline: `888b50161c314dd1c50
 CT-P19B-MODERATE-DEPENDENCY-FIX-001 task starting baseline: `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e`
 CT-P20A-JOURNAL-FOUNDATION-001 task starting baseline: `cba5776bedcd611038fd63ab588507e83d40c5c2`
 CT-P20B-JOURNAL-UI-001 task starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514`
+CT-P20C-LOCAL-PHOTO-001 task starting baseline: `32a4e8d7db14dd6ba7bec688f111811b23cf5383`
+
+## CT-P20C-LOCAL-PHOTO-001 — Local Journal photos
+
+- Saved Entry cards can select one local JPEG, PNG or WebP, show a thumbnail and paper-style large preview, and delete with a separate confirmation. The UI calls the existing Journal Repository photo API; schema, IndexedDB version, Progress and scenes remain unchanged. Browser decoding is checked before storage, while original Blobs and their possible EXIF/GPS metadata remain intact.
+- Gallery object URLs are revoked on list replacement and unmount. IndexedDB failures and per-file validation errors are shown without clearing existing photos. Photo UI states the local-only storage and loss risks. Verification: 206/206 unit tests, typecheck, lint, build, two 15/15 Playwright runs and zero-vulnerability npm audit passed. ISSUE-015 remains OPEN; Production Geography remains BLOCKED pending P13 written evidence.
+
 
 ## CT-P20B-JOURNAL-UI-001 — Text Journal in Travel Desk
 
