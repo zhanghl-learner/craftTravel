@@ -16,13 +16,19 @@ CT-P7-PERSISTENCE-001 task starting baseline: `4c2e0d9795bfa5585d1318fbb61f93bb1
 CT-P8-CONTENT-001 task starting baseline: `0b788f8720cdb21d89dfd62df8883ece010438ea`
 CT-P9-SECOND-CITY-001 task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
 CT-P10-CITY-NAV-001 task starting baseline: `b007632d2fdf6e7c3309fa6fd1509e1d6b364727`
+CT-P11-NAV-HISTORY-001 task starting baseline: `ba44ce8c7d227e65005d7e94883697ca82523eed`
 CT-P12-GEO-SOURCE-001 task starting baseline: `842df63a53d789370256aa49b6159a34af507d9b`
+CT-P13-GEO-INQUIRY-001 task starting baseline: `84d7c1f9479a26341b66db2934012d9873d954de`
+
+## CT-P13-GEO-INQUIRY-001 — Official inquiry package
+
+- Prepared separate Chinese data-provider and map-review inquiries, a short consultation script, technical brief, checklist, and response-evidence record template in `docs/geography-inquiry/`.
+- No inquiry was sent, no account/key was requested, no data downloaded, no authorization obtained, and no map review submitted. Production geography remains BLOCKED pending official written evidence.
 
 ## CT-P12-GEO-SOURCE-001 — Production geography evidence gate
 
 - Reviewed official legal, map-review, standard-map, Tianditu and NGCC material; recorded candidate decisions, provenance contract, capability matrix and independent license/compliance gates in `docs/DATA_SOURCES.md`.
 - Outcome: no production data source approved. No province dataset, provider adapter, real coordinates, production map or official review submission was added.
-CT-P11-NAV-HISTORY-001 task starting baseline: `ba44ce8c7d227e65005d7e94883697ca82523eed`
 
 ## CT-P11-NAV-HISTORY-001 — URL and browser history
 

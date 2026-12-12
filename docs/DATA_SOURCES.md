@@ -28,6 +28,8 @@ Every processed dataset must retain a stable source dataset ID and processing ma
 
 ## P12 production geography assessment — 2026-12-12
 
+P13 follow-up: The unsent official inquiry drafts and reply-record template are in [`geography-inquiry/`](geography-inquiry/README.md). Preparing questions did not change the BLOCKED production decision.
+
 **Decision: NO PRODUCTION DATA SOURCE APPROVED YET.** This assessment did not download or integrate real geography. The synthetic World Map remains synthetic. Publicly accessible maps and APIs do not themselves grant bulk extraction, derivative or redistribution rights.
 
 ### Evidence register

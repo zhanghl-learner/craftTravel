@@ -33,6 +33,7 @@
 - Status: Open / evidence gate established by P12.
 - Resolution so far: Static standard maps are reference material. Online/API access, derivative rights, redistribution rights and map review are independent. No production candidate has a complete evidence chain.
 - Pending: Written provider terms/authorization, exact dataset/version/CRS, topology-safe processing, competent authority guidance for interactive papercraft output, and final map review path.
+- P13: Separate official data-provider and map-review inquiries plus technical brief and reply template are prepared in `docs/geography-inquiry/`; neither channel has been contacted.
 
 ## DISC-006 — Travel and pathfinding architecture
 

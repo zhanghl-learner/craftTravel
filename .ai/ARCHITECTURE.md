@@ -3,6 +3,7 @@
 ## Production geography intake gate
 
 Candidate source → provenance verification → license/authorization gate → map-compliance gate → provider adapter → existing geography pipeline. The provider adapter does not yet exist. Source access, derivative redistribution, and public map review are separate decisions; all must be evidenced before production intake. See `docs/DATA_SOURCES.md`.
+P13 adds an official inquiry package; written provider and map-review responses must be recorded, mapped to the gates, and re-evaluated before an adapter task can begin.
 
 ## Product URL and browser history
 

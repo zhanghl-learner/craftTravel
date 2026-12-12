@@ -70,6 +70,7 @@
 - Impact: Future nationwide projection and map placement cannot rely on CityDefinition geography yet.
 - Current action: The geography foundation and province preprocessing pipeline support explicit CRS, provenance, MultiPolygon data, and dataset-derived bounds, but no authorized production province source or city/capital coordinates are integrated. Do not derive them from artistic `scenePosition`, polygon centroids, random repositories, or unknown-license data.
 - P12 gate: Standard maps are references, not an identified GIS boundary license. Tianditu and official results require exact dataset/CRS plus written derivative, redistribution and commercial rights; a separate map-review path remains unresolved. See `docs/DATA_SOURCES.md`.
+- P13: Inquiry package prepared in `docs/geography-inquiry/`; awaiting external written evidence. Status remains BLOCKED.
 
 ## ISSUE-012 — World Map renderer is synthetic-only
 

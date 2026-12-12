@@ -842,3 +842,9 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: Unknown-source mirrors are excluded. Nonzero independent per-ring RDP and factual boundary offsets are blocked until topology-safe processing and compliance validation.
 - Consequence: Complete islands, holes, disconnected geometry and shared borders must be validated before promotion.
+
+## DEC-102 — Official inquiry evidence remains separate by authority
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Data-provider permissions and competent map-review guidance are collected separately and mapped to the production GEO-GATEs.
+- Consequence: A verbal reply, draft inquiry, or provider access token cannot alone promote a blocked Gate to PASS; written scope and conditions must be recorded.
