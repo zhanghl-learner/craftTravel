@@ -6,6 +6,7 @@ import {
   requestTravel,
   requestJourneyReturn,
   requestSyntheticJourney,
+  requestTravelDeskReturn,
   requestWorldMapReturn,
 } from '../src/runtime/travelSceneState'
 
@@ -52,6 +53,23 @@ describe('travel scene state', () => {
     expect(completeSceneTransition(transitioning)).toEqual({
       status: 'ACTIVE', location: { type: 'WORLD_MAP' },
     })
+  })
+
+  it('supports product navigation between City Local and Travel Desk', () => {
+    const beijing = initialTravelSceneState({ type: 'CITY_LOCAL', cityId: 'beijing' })
+    const toDesk = requestTravelDeskReturn(beijing)
+    expect(toDesk).toEqual({
+      status: 'TRANSITIONING', from: { type: 'CITY_LOCAL', cityId: 'beijing' },
+      to: { type: 'TRAVEL_DESK' }, travelMode: 'FAST_TRAVEL',
+    })
+    const desk = completeSceneTransition(toDesk)
+    expect(requestTravel(desk, { mode: 'FAST_TRAVEL', destinationCityId: 'guangzhou' })).toEqual({
+      status: 'TRANSITIONING', from: { type: 'TRAVEL_DESK' },
+      to: { type: 'CITY_LOCAL', cityId: 'guangzhou' }, travelMode: 'FAST_TRAVEL',
+    })
+    const guangzhouDesk = requestTravelDeskReturn(initialTravelSceneState({ type: 'CITY_LOCAL', cityId: 'guangzhou' }))
+    expect(guangzhouDesk.status).toBe('TRANSITIONING')
+    if (guangzhouDesk.status === 'TRANSITIONING') expect(guangzhouDesk.to.type).toBe('TRAVEL_DESK')
   })
 
   it('keeps WALK unavailable in code and rejects unknown city destinations', () => {
@@ -104,5 +122,6 @@ describe('travel scene state', () => {
     expect(requestWorldMapReturn(transitioning)).toBe(transitioning)
     expect(requestSyntheticJourney(transitioning, 'synthetic-walk-demo')).toBe(transitioning)
     expect(requestJourneyReturn(transitioning)).toBe(transitioning)
+    expect(requestTravelDeskReturn(transitioning)).toBe(transitioning)
   })
 })

@@ -35,6 +35,15 @@ describe('SceneHost', () => {
     expect(host.activeInstanceId).toBeNull()
   })
 
+  it('clears the active scene before a React-only Travel Desk mount', async () => {
+    const host = new SceneHost({} as HTMLElement)
+    const scene = fakeScene('city')
+    await host.mount(loader(scene))
+    host.dispose()
+    expect(scene.dispose).toHaveBeenCalledTimes(1)
+    expect(host.activeInstanceId).toBeNull()
+  })
+
   it('does not allow a stale async module load to replace a newer scene', async () => {
     const host = new SceneHost({} as HTMLElement)
     const staleScene = fakeScene('stale')

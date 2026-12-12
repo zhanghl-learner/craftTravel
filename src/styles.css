@@ -180,6 +180,50 @@ button { font: inherit; }
 .paper-button.primary { color: #fbf3df; background: #934238; }
 .paper-button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
 .return-map-button { position: absolute; top: 28px; right: 28px; z-index: 2; }
+.travel-desk-button { position: absolute; top: 28px; right: 28px; z-index: 2; }
+.travel-desk-button-with-debug { top: 76px; }
+
+.travel-desk-shell {
+  position: fixed; inset: 0; z-index: 10; overflow: auto; padding: 8vh 7vw 10vh;
+  color: #563b2c;
+  background:
+    repeating-linear-gradient(13deg, transparent 0 8px, rgba(103, 73, 45, .045) 9px 10px),
+    radial-gradient(circle at 16% 18%, rgba(255, 247, 224, .5), transparent 28%),
+    #d5bd91;
+}
+.travel-desk-shell::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .22;
+  background: radial-gradient(ellipse at 50% 0, transparent 34%, rgba(75, 45, 25, .2));
+}
+.travel-desk-header, .travel-desk-rack, .travel-desk-note { position: relative; z-index: 1; }
+.travel-desk-header {
+  display: flex; gap: 18px; align-items: center; width: min(760px, 100%); margin: 0 auto 34px;
+  padding: 22px 28px; background: #eee0c2; border: 1px solid #9e7956;
+  box-shadow: 7px 10px 0 rgba(92, 57, 31, .18), 0 18px 30px rgba(72, 42, 22, .18);
+  clip-path: polygon(1% 4%, 99% 0, 100% 94%, 2% 100%); transform: rotate(-.7deg);
+}
+.desk-mark { display: grid; place-items: center; width: 58px; height: 58px; color: #f8ead0; background: #a13c30; border: 3px solid #7c2d27; border-radius: 50%; font: 700 18px Georgia; transform: rotate(7deg); }
+.travel-desk-header h1 { margin: 4px 0 5px; color: #653127; font-size: clamp(26px, 4vw, 40px); }
+.travel-desk-header p:not(.eyebrow) { margin: 0; color: #76563d; font-size: 13px; }
+.travel-desk-rack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: min(760px, 100%); margin: 0 auto; }
+.city-ticket {
+  position: relative; min-height: 230px; display: grid; grid-template-columns: auto 1fr; gap: 15px; align-content: start;
+  padding: 24px 22px 19px; background: #f0e1c3; border: 1px solid #997452;
+  box-shadow: 4px 6px 0 rgba(93, 54, 30, .2), 0 14px 24px rgba(75, 44, 22, .16);
+  clip-path: polygon(1% 2%, 97% 0, 100% 96%, 3% 100%); transform: rotate(-1.2deg);
+}
+.city-ticket:nth-child(2n) { transform: rotate(1deg); }
+.city-ticket::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .1; background: repeating-linear-gradient(17deg, transparent 0 7px, #775136 8px 9px); }
+.city-ticket-teal { background: #e7dfca; }
+.ticket-stamp { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; color: #f8ebd1; background: #a13c30; border: 2px solid #7f2d26; border-radius: 50%; font-size: 23px; transform: rotate(-9deg); }
+.city-ticket-teal .ticket-stamp { background: #4c7772; border-color: #355b58; }
+.ticket-copy { position: relative; z-index: 1; }
+.ticket-overline { margin: 0 0 5px; color: #936344; font: 700 9px Georgia, serif; letter-spacing: .16em; }
+.ticket-copy h2 { margin: 0 0 10px; color: #6f3028; font-size: 28px; }
+.ticket-copy p:not(.ticket-overline) { margin: 0 0 4px; color: #76563d; font-size: 12px; }
+.ticket-copy strong { color: #4d6b62; font-size: 12px; }
+.ticket-enter { grid-column: 1 / -1; justify-self: start; margin-top: 18px; }
+.travel-desk-note { width: min(760px, 100%); margin: 25px auto 0; color: #76563d; text-align: center; font-size: 11px; }
 
 .paper-transition { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: auto; }
 .paper-transition-sheet {
@@ -223,6 +267,11 @@ button { font: inherit; }
   .journey-warning-card { top: 92px; width: 245px; padding: 20px; }
   .journey-warning-card h1 { font-size: 21px; }
   .return-map-button { top: 24px; right: 16px; }
+  .travel-desk-button { top: 24px; right: 16px; }
+  .travel-desk-button-with-debug { top: 70px; }
+  .travel-desk-shell { padding: 5vh 18px 8vh; }
+  .travel-desk-header { margin-bottom: 22px; padding: 18px; }
+  .travel-desk-rack { grid-template-columns: 1fr; gap: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

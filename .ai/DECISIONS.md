@@ -770,3 +770,33 @@
 - Decision: Beijing and Guangzhou FAST_TRAVEL buttons are explicit debug actions independent of Fixture North/South selection.
 - Consequences: P9 creates no real map placement, city-region mapping, or Beijing–Guangzhou WALK route.
 - Source: User + ChatGPT approval in `CT-P9-SECOND-CITY-001`.
+
+## DEC-090 — Travel Desk is a non-geographic product selector
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Production city selection uses a React Travel Desk rather than the synthetic World Map.
+- Consequence: The desk does not imply distance, map placement, or WALK routes.
+
+## DEC-091 — Desk cards use registry and Progress V1
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: City cards are mapped from the CityDefinition registry and compute discovered counts from the existing Progress V1 document.
+- Consequence: No duplicate discovery state or new progress fields are introduced.
+
+## DEC-092 — Desk transitions use FAST_TRAVEL
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Desk-to-city and city-to-desk transitions use FAST_TRAVEL lifecycle state.
+- Consequence: Existing WALK and synthetic journey semantics remain unchanged.
+
+## DEC-093 — Travel Desk is React-only
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Travel Desk is not a SceneModule; SceneHost disposes the active scene before it renders.
+- Consequence: Desk acceptance requires zero scene canvases and city acceptance requires one.
+
+## DEC-094 — Default and debug entry points remain stable
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: `/` still boots Beijing; `/?scene=world-map-test` remains the synthetic debug route.
+- Consequence: P10 does not add URL routing or production geography.

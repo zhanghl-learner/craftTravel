@@ -76,3 +76,10 @@
 - Evidence: `/?scene=world-map-test` consumes `synthetic-world-map-processed`, labels itself `SYNTHETIC GEOGRAPHY / NOT PRODUCTION CHINA MAP`, and contains only Fixture North/South.
 - Impact: Renderer behavior is validated, but the prototype cannot represent or be published as a real China map.
 - Current action: Keep the default entry on Beijing. Require authorized province data, derived-data permission, and compliance review before production promotion.
+
+## ISSUE-013 — Production navigation history is not yet defined
+
+- Status: Open; introduced by P10.
+- Evidence: Travel Desk navigation is session-local React state with no URL, browser-history, deep-link, or last-location persistence.
+- Impact: Reload/back/deep-link behavior is intentionally unspecified for future production use.
+- Current action: Decide navigation policy before adding a router or persistence fields.

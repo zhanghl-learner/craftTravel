@@ -3,6 +3,7 @@ import { getCityDefinition } from '../cities'
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
 import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
 import { getLandmarkContent } from '../content/registry'
+import { TravelDesk } from './TravelDesk'
 import type { JourneySession } from '../regional-journey/types'
 import { loadSceneModule } from '../runtime/sceneLoader'
 import type { SceneHost } from '../runtime/sceneHost'
@@ -13,6 +14,7 @@ import {
   requestTravel,
   requestJourneyReturn,
   requestSyntheticJourney,
+  requestTravelDeskReturn,
   requestWorldMapReturn,
   type SceneLocation,
   type TravelSceneState,
@@ -146,7 +148,7 @@ function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void })
   )
 }
 
-function CityLocalApp({ cityId, transitionPrototype, transitioning, onReturnToWorldMap }: { readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onReturnToWorldMap: () => void }) {
+function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravelDesk, onReturnToWorldMap }: { readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onReturnToWorldMap: () => void }) {
   const city = getCityDefinition(cityId)
   if (!city) throw new Error(`Unknown CraftTravel city UI: ${cityId}`)
   const [status, setStatus] = useState(createInitialStatus)
@@ -197,6 +199,7 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onReturnToWo
       {transitionPrototype && (
         <button className="return-map-button paper-button" type="button" disabled={transitioning} onClick={onReturnToWorldMap}>返回纸艺地图（测试）</button>
       )}
+      <button className={`travel-desk-button paper-button ${transitionPrototype ? 'travel-desk-button-with-debug' : ''}`} type="button" disabled={transitioning} onClick={onOpenTravelDesk}>旅行目的地</button>
 
       <section className="status-ribbon" aria-live="polite">
         <span className="location-pin">{city.name.slice(0, 1)}</span>
@@ -239,7 +242,9 @@ function TransitionOverlay({ phase, destination }: { readonly phase: TransitionP
   if (phase === 'IDLE') return null
   const destinationLabel = destination.type === 'WORLD_MAP'
     ? '合成纸艺地图'
-    : destination.type === 'REGIONAL_JOURNEY'
+    : destination.type === 'TRAVEL_DESK'
+      ? '旅行目的地'
+      : destination.type === 'REGIONAL_JOURNEY'
       ? '折页旅行长卷'
       : `${getCityDefinition(destination.cityId)?.name ?? destination.cityId}纸艺场景`
   return (
@@ -258,6 +263,9 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
   const [displayLocation, setDisplayLocation] = useState<SceneLocation>(sceneMode)
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('IDLE')
   const [transitionError, setTransitionError] = useState<string | null>(null)
+  const [debugPrototypeActive, setDebugPrototypeActive] = useState(sceneMode.type === 'WORLD_MAP')
+  const sceneStateRef = useRef(sceneState)
+  sceneStateRef.current = sceneState
   const transitionLock = useRef(false)
   const journeyStartLock = useRef(false)
   const journeySession = useRef<JourneySession | null>(null)
@@ -273,8 +281,12 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     try {
       await delay(320)
       setTransitionPhase('COVERED')
-      const mounted = await sceneHost.mount(loadSceneModule(transition.to, journeySession.current ?? undefined))
-      if (!mounted) throw new Error('Scene mount was superseded')
+      if (transition.to.type === 'TRAVEL_DESK') {
+        sceneHost.dispose()
+      } else {
+        const mounted = await sceneHost.mount(loadSceneModule(transition.to, journeySession.current ?? undefined))
+        if (!mounted) throw new Error('Scene mount was superseded')
+      }
       setDisplayLocation(transition.to)
       setTransitionPhase('REVEALING')
       await delay(350)
@@ -283,7 +295,11 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown scene transition error'
       try {
-        await sceneHost.mount(loadSceneModule(transition.from, journeySession.current ?? undefined))
+        if (transition.from.type === 'TRAVEL_DESK') {
+          sceneHost.dispose()
+        } else {
+          await sceneHost.mount(loadSceneModule(transition.from, journeySession.current ?? undefined))
+        }
         setDisplayLocation(transition.from)
       } catch {
         // Keep the error visible if restoring the previous scene also fails.
@@ -299,18 +315,36 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
   }
 
   const enterBeijing = () => {
-    const transition = requestTravel(sceneState, { mode: 'FAST_TRAVEL', destinationCityId: BEIJING_CITY_ID })
-    if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
+    const currentState = sceneStateRef.current
+    const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: BEIJING_CITY_ID })
+    if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
   }
 
   const enterGuangzhou = () => {
-    const transition = requestTravel(sceneState, { mode: 'FAST_TRAVEL', destinationCityId: GUANGZHOU_CITY_ID })
-    if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
+    const currentState = sceneStateRef.current
+    const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: GUANGZHOU_CITY_ID })
+    if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
+  }
+
+  const openTravelDesk = () => {
+    const currentState = sceneStateRef.current
+    const transition = requestTravelDeskReturn(currentState)
+    if (transition.status === 'TRANSITIONING' && transition !== currentState) {
+      setDebugPrototypeActive(false)
+      void runTransition(transition)
+    }
+  }
+
+  const enterCityFromDesk = (cityId: string) => {
+    const currentState = sceneStateRef.current
+    const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: cityId })
+    if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
   }
 
   const returnToWorldMap = () => {
-    const transition = requestWorldMapReturn(sceneState)
-    if (transition.status === 'TRANSITIONING' && transition !== sceneState) void runTransition(transition)
+    const currentState = sceneStateRef.current
+    const transition = requestWorldMapReturn(currentState)
+    if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
   }
 
   const enterSyntheticJourney = () => {
@@ -341,11 +375,13 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
 
   return (
     <div className="app-runtime" aria-busy={transitioning}>
-      {displayLocation.type === 'WORLD_MAP'
+      {displayLocation.type === 'TRAVEL_DESK'
+        ? <TravelDesk transitioning={transitioning} onEnterCity={enterCityFromDesk} />
+        : displayLocation.type === 'WORLD_MAP'
         ? <WorldMapPrototypeUi transitioning={transitioning} onEnterBeijing={enterBeijing} onEnterGuangzhou={enterGuangzhou} onSyntheticJourney={enterSyntheticJourney} />
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
-          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} transitionPrototype={transitionPrototype} transitioning={transitioning} onReturnToWorldMap={returnToWorldMap} />}
+          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}
     </div>

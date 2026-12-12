@@ -44,3 +44,9 @@
 - Status: Further resolved / Multi-city runtime validated
 - Resolution so far: Stable city IDs select validated definitions and an explicit thin dynamic loader mounts independent Beijing or Guangzhou chunks. Repeated World Map ↔ Beijing ↔ Guangzhou switching, generic content, progress restore, and scene disposal are browser-validated. Unknown city IDs reject. SceneHost remains lifecycle-only; no CityFactory, plugin manager, or DI layer was needed.
 - Still pending: asset manifests, asynchronous production content loading, large-registry scaling, production fallback UX, and whether real repetition eventually justifies a small shared city-runtime helper.
+
+## DISC-009 — Production city navigation history
+
+- Status: P10 session navigation resolved; product policy still pending.
+- Resolution so far: A React-only Travel Desk provides registry-driven city selection and FAST_TRAVEL transitions without geographic claims. Default Beijing and synthetic World Map debug entry remain stable.
+- Still pending: URL/history/deep-link behavior, startup/last-location policy, browser back semantics, and eventual account/cloud travel state.

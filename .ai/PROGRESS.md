@@ -12,9 +12,17 @@ CT-P4-WORLD-MAP-001 task starting baseline: `6ea7502edc6d6b35301b212e68afa5d75eb
 CT-P5-SCENE-TRANSITION-001 task starting baseline: `2fd288d4e7bb2796545dca8746583430b930569d`
 CT-P6-TRAVEL-GRAPH-001 task starting baseline: `10b62acb7cd69647f2cc23ae2f946be85e700fbb`
 CT-P6-JOURNEY-SCENE-002 task starting baseline: `bd075048bffde8bd9a18b1ff99e674eb39ae5a11`
-CT-P7-PERSISTENCE-001 task starting baseline: `a93715ce8e2a468be92002242e2bcf89160919cf`
+CT-P7-PERSISTENCE-001 task starting baseline: `4c2e0d9795bfa5585d1318fbb61f93bb151b2f9c`
 CT-P8-CONTENT-001 task starting baseline: `0b788f8720cdb21d89dfd62df8883ece010438ea`
 CT-P9-SECOND-CITY-001 task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
+CT-P10-CITY-NAV-001 task starting baseline: `b007632d2fdf6e7c3309fa6fd1509e1d6b364727`
+
+## CT-P10-CITY-NAV-001 — Production City Selection + Travel Desk
+
+- Added a React-only Travel Desk driven by `listCityDefinitions()` and Progress V1 discovery facts; no geographic distance or duplicate discovery state is introduced.
+- Added `TRAVEL_DESK` to the lifecycle state and FAST_TRAVEL transitions. SceneHost disposes the active scene before the desk renders, so the desk has zero canvases; city scenes retain one canvas.
+- City Local now exposes “旅行目的地”. The synthetic World Map remains a debug-only entry at `/?scene=world-map-test`.
+- Added Travel Desk unit coverage and verified 177 tests across 24 files, typecheck, lint, build (76 modules), and local preview navigation. Existing shared-harness chunk warning remains.
 
 ## Implemented
 

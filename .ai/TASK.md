@@ -1,26 +1,26 @@
 # Current Codex task
 
-- Task ID: `CT-P9-SECOND-CITY-001`
-- Name: Guangzhou + Canton Tower Multi-City Architecture Validation
+- Task ID: `CT-P10-CITY-NAV-001`
+- Name: Production City Selection + Travel Desk Foundation
 - Status: Completed
 - Task starting branch: `main`
-- Task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
+- Task starting baseline: `b007632d2fdf6e7c3309fa6fd1509e1d6b364727`
 
-## Scope delivered
+## Delivered
 
-- Registered Guangzhou and Canton Tower through the unchanged CityDefinition schema with no unsourced geography.
-- Added the independent Pearl River waterfront scene and hinged `vertical-assembly` reveal while retaining the generic Landmark lifecycle.
-- Added explicit Beijing/Guangzhou dynamic loading, unknown-city rejection, World Map debug entries, and data-driven City Local/transition UI.
-- Added Canton Tower content through the generic P8 registry/card and discovery through the single P7 Progress V1 document.
-- Verified keyboard/click movement, actual scene-click card opening, cross-city persistence/restore, repeated one-canvas scene switching, Beijing behavior, and Synthetic Journey entry in a browser.
+- Added the React-only Travel Desk, derived from the CityDefinition registry and Progress V1 counts.
+- Added `TRAVEL_DESK` lifecycle transitions using FAST_TRAVEL; entering the desk disposes the active Three.js scene and leaves zero canvases.
+- Added City Local “旅行目的地” navigation while keeping the synthetic World Map debug route unchanged.
+- Added registry/card/navigation/SceneHost tests and corrected the historical P7 baseline in PROGRESS.
 
-## Explicitly not implemented
+## Verification
 
-- Real Guangzhou or Canton Tower coordinates, real World Map placement, or a Beijing–Guangzhou WALK route.
-- Production city selection/navigation, deep links, NavMesh/pathfinding, CityFactory/plugin/DI abstractions, or a generalized reveal strategy system.
-- A second Guangzhou Landmark, production travel content, external content loading, citations, localization, CMS/backend, or new dependencies.
+- `npm run typecheck`: passed.
+- `npm run test`: passed; 177 tests across 24 files.
+- `npm run lint`: passed.
+- `npm run build`: passed; 76 modules transformed. Existing Vite shared-chunk warning remains.
+- Browser preview: Travel Desk rendered with zero canvases; registry cards entered Guangzhou, returned to the desk, and restored Beijing; debug World Map route remained available. No captured page or console errors.
 
-## Verification status
+## Deferred
 
-- Required command suite passed; exact totals, bundle sizes, browser checkpoints, visual captures, and remaining risks are recorded in `.ai/HANDOFF.md`.
-- No next development task has been started.
+- URL/history/deep-link policy, real geographic city placement, production map data, and account/cloud persistence remain outside P10.

@@ -5,6 +5,7 @@ import type { TravelSceneMode } from '../travel/sceneMode'
 export type TravelMode = 'FAST_TRAVEL' | 'WALK'
 
 export type SceneLocation =
+  | { readonly type: 'TRAVEL_DESK' }
   | { readonly type: 'WORLD_MAP' }
   | { readonly type: 'CITY_LOCAL'; readonly cityId: string }
   | { readonly type: 'REGIONAL_JOURNEY'; readonly journeyId: string }
@@ -35,11 +36,21 @@ export function requestTravel(
   state: TravelSceneState,
   intent: TravelIntent,
 ): TravelSceneState {
-  if (state.status === 'TRANSITIONING' || state.location.type !== 'WORLD_MAP' || !canExecuteTravelIntent(intent)) return state
+  if (state.status === 'TRANSITIONING' || !['WORLD_MAP', 'TRAVEL_DESK'].includes(state.location.type) || !canExecuteTravelIntent(intent)) return state
   return {
     status: 'TRANSITIONING',
     from: state.location,
     to: { type: 'CITY_LOCAL', cityId: intent.destinationCityId },
+    travelMode: 'FAST_TRAVEL',
+  }
+}
+
+export function requestTravelDeskReturn(state: TravelSceneState): TravelSceneState {
+  if (state.status === 'TRANSITIONING' || state.location.type !== 'CITY_LOCAL') return state
+  return {
+    status: 'TRANSITIONING',
+    from: state.location,
+    to: { type: 'TRAVEL_DESK' },
     travelMode: 'FAST_TRAVEL',
   }
 }

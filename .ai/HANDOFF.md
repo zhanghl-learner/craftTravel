@@ -100,3 +100,13 @@ Dependencies changed: No. Harness/vendor/geography/travel graph/progress schema 
 ## Recommended next ChatGPT action
 
 Review `CT-P9-SECOND-CITY-001`. If accepted, decide whether the next priority is production city selection/navigation, authoritative geography sourcing, or production travel-content authoring. Do not add real Beijing–Guangzhou WALK routes or production China-map placement until provenance/geography decisions are approved.
+
+## CT-P10-CITY-NAV-001 delivery (2026-12-12)
+
+Starting baseline: `b007632d2fdf6e7c3309fa6fd1509e1d6b364727` on `main`.
+
+Delivered the React-only Travel Desk and registry/Progress-derived cards, `TRAVEL_DESK` FAST_TRAVEL lifecycle transitions, City Local “旅行目的地” navigation, and an explicit SceneLoader boundary. Entering the desk disposes the active SceneHost (zero canvases); city scenes mount one canvas. `/` remains Beijing and `/?scene=world-map-test` remains synthetic debug-only.
+
+Observed verification: typecheck, lint, 177 Vitest tests across 24 files, and build (76 modules) passed. Preview acceptance observed zero-canvas desk rendering, Guangzhou entry, desk return, Beijing restore, and preserved World Map debug controls; no page or console errors were captured. The existing Vite shared-harness chunk warning remains.
+
+Updated `AGENTS.md`, `.ai/PROGRESS.md`, `.ai/TASK.md`, and this handoff. The P7 baseline correction is recorded as `4c2e0d9795bfa5585d1318fbb61f93bb151b2f9c`; other historical baselines are unchanged. Pending: URL/history/deep-link policy, startup/last-location policy, authoritative geography/production map placement, and account/cloud persistence. No next task started.

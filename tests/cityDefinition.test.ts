@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cityDefinitions, getCityDefinition, validateCityDefinition } from '../src/cities'
+import { cityDefinitions, getCityDefinition, listCityDefinitions, validateCityDefinition } from '../src/cities'
 import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID, beijingCity } from '../src/cities/beijing/data'
 import { CANTON_TOWER_ID, GUANGZHOU_CITY_ID, guangzhouCity } from '../src/cities/guangzhou/data'
 import type { CityDefinition } from '../src/cities/types'
@@ -11,6 +11,10 @@ describe('city definition', () => {
   it('registers Beijing under its stable city id', () => {
     expect(getCityDefinition('beijing')).toBe(beijingCity)
     expect(cityDefinitions.beijing).toBe(beijingCity)
+  })
+
+  it('lists registered cities in declaration order', () => {
+    expect(listCityDefinitions().map(({ id }) => id)).toEqual(['beijing', 'guangzhou'])
   })
 
   it('keeps the Beijing city id stable', () => {

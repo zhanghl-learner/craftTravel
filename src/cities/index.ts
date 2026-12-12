@@ -12,5 +12,9 @@ export function getCityDefinition(cityId: string): CityDefinition | undefined {
   return cityDefinitions[cityId]
 }
 
+export function listCityDefinitions(): readonly CityDefinition[] {
+  return definitions
+}
+
 export type { CityDefinition, GeoCoordinate, LandmarkDefinition, ScenePosition } from './types'
 export { validateCityDefinition } from './types'

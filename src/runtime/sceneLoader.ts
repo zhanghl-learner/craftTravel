@@ -25,6 +25,10 @@ export function loadSceneModule(location: SceneLocation, journeySession?: Journe
     return createRegionalJourneyLoader(journeySession)
   }
 
+  if (location.type === 'TRAVEL_DESK') {
+    throw new Error('Travel Desk is a React product surface, not a Three.js scene')
+  }
+
   const city = getCityDefinition(location.cityId)
   if (!city) throw new Error(`Unsupported CraftTravel city scene: ${location.cityId}`)
   if (city.id === BEIJING_CITY_ID) return () => import('../papercraft/scene.js')
