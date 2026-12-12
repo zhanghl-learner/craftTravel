@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P14-CONTENT-PROVENANCE-001`
-- Name: Production Travel Content + Source Provenance Foundation
-- Status: Completed
-- Starting baseline: `5d28608d62de60e3fb79e6e967ce049e804be268` on `main`
+- Task ID: `CT-P15-BEIJING-LANDMARK-002`
+- Name: Beijing Multi-Landmark Validation — Summer Palace
+- Status: Completed.
+- Starting baseline: `1186ac8e415435e700e8e3a08766975d613c721b` on `main`
 
-Delivered source/evidence registries, validation, editorial review dates, generic Landmark card source rendering, source audit and tests for the two existing Landmarks. No new city, geography, CMS or runtime source fetch was added. Verification and limitations are recorded in HANDOFF.
+Delivered independent Temple and Summer Palace runtime, layered-unfold visual, content provenance, by-ID interaction, V1 persistence and Travel Desk counts. The final test/browser evidence and remaining visual issue are in HANDOFF and ISSUE-014. No next task has started.

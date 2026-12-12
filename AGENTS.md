@@ -51,6 +51,7 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 - Do not claim a test or visual check passed unless it was executed.
 - Validate every registered CityDefinition and add pure unit coverage when city identity, landmark identity, coordinates, mechanisms, or radii change.
+- A city with multiple landmarks must keep lifecycle, proximity, reveal timing, hit resolution, and Progress writes independent by stable Landmark ID. Preserve existing debug aliases when extending a scene.
 - Capture settled, mid-rise, close, and walking frames after meaningful visual changes.
 - After lifecycle or transition changes, verify repeated scene switching leaves one canvas, one active debug surface, no duplicate input, and no accumulating WebGL contexts.
 - Phase 0 is complete only when click movement, keyboard movement, one-time landmark construction, landmark click card, persistence, build, typecheck, unit tests, and a browser preview have all been verified.

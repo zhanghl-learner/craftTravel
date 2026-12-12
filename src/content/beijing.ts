@@ -1,4 +1,4 @@
-import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data'
+import { BEIJING_CITY_ID, SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data'
 import type { LandmarkContent } from './types'
 
 export const templeOfHeavenContent = {
@@ -37,4 +37,22 @@ export const templeOfHeavenContent = {
     },
   ],
   tips: ['靠近建筑后，可从不同角度观察层层叠起的纸艺结构。'],
+} as const satisfies LandmarkContent
+
+export const summerPalaceContent = {
+  cityId: BEIJING_CITY_ID,
+  landmarkId: SUMMER_PALACE_ID,
+  title: '颐和园',
+  summary: '颐和园是清代皇家园林，以昆明湖和万寿山构成山水骨架。湖面、山体和亭台楼阁相互映衬，展现了中国古典园林将建筑与自然景观结合的方式。',
+  sections: [
+    { id: 'landscape', heading: '湖山格局', body: '昆明湖与万寿山是颐和园的主体框架。湖面广阔，山前和山上分布着寺庙、轩堂与楼阁；游览时，建筑与水岸、山势共同构成连续的景观。' },
+    { id: 'history', heading: '历史沿革', body: '颐和园原名清漪园，始建于清乾隆时期。园林曾在十九世纪遭到破坏，后经修复并于 1888 年改名颐和园。1998 年列入《世界遗产名录》。' },
+    { id: 'paper-art', heading: '纸间园景', body: '这里以纸质湖面、折层山体与小型亭台概括园林层次。纸艺缩景是艺术化表达，不对应真实园区的尺寸、方位或游览路线。' },
+  ],
+  postmark: { overline: 'BEIJING', label: '颐和园' },
+  details: [
+    { id: 'landscape-elements', term: '园林要素', description: '昆明湖、万寿山、亭台楼阁' },
+    { id: 'prototype-scope', term: '本页定位', description: '艺术化纸艺缩景，不代表真实地理布局' },
+  ],
+  tips: ['观察湖面与山体的纸层如何依次展开。'],
 } as const satisfies LandmarkContent

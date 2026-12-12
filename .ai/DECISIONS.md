@@ -860,3 +860,9 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: Current cards retain stable historical/architectural facts and in-scene tips; prices, schedules, reservations and live travel data require a future update policy.
 - Consequence: Source review is editorial and manual, with no automatic refresh or CMS.
+
+## DEC-105 — Beijing multi-landmark runtime stays local
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: P15 uses a stable-ID runtime record in the Beijing scene orchestrator for independent Temple and Summer lifecycle, proximity, reveal and interaction. Summer uses the existing `layered-unfold` mechanism without a new lifecycle state or Progress schema.
+- Consequence: The Guangzhou runtime and shared harness remain unchanged; broader city-runtime extraction waits for evidence of repeated need.

@@ -52,6 +52,7 @@
 - Status: Further resolved / Multi-city runtime validated
 - Resolution so far: Stable city IDs select validated definitions and an explicit thin dynamic loader mounts independent Beijing or Guangzhou chunks. Repeated World Map ↔ Beijing ↔ Guangzhou switching, generic content, progress restore, and scene disposal are browser-validated. Unknown city IDs reject. SceneHost remains lifecycle-only; no CityFactory, plugin manager, or DI layer was needed.
 - Still pending: asset manifests, asynchronous production content loading, large-registry scaling, production fallback UX, and whether real repetition eventually justifies a small shared city-runtime helper.
+- P15 update: Beijing now has two independent landmark runtime records. This is local orchestration, not a new shared engine. Reassess extraction after another multi-landmark city and performance evidence.
 
 ## DISC-009 — Production city navigation history
 

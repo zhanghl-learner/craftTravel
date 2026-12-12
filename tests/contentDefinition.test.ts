@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { TEMPLE_OF_HEAVEN_ID } from '../src/cities/beijing/data'
+import { SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID } from '../src/cities/beijing/data'
 import { CANTON_TOWER_ID } from '../src/cities/guangzhou/data'
-import { templeOfHeavenContent } from '../src/content/beijing'
+import { summerPalaceContent, templeOfHeavenContent } from '../src/content/beijing'
 import { cantonTowerContent } from '../src/content/guangzhou'
 import {
   createLandmarkContentRegistry,
@@ -26,7 +26,8 @@ const fixtureContent: LandmarkContent = {
 describe('landmark content definition', () => {
   it('registers valid Temple content under its stable landmark id', () => {
     expect(getLandmarkContent(TEMPLE_OF_HEAVEN_ID)).toBe(templeOfHeavenContent)
-    expect(listLandmarkContent()).toEqual([templeOfHeavenContent, cantonTowerContent])
+    expect(listLandmarkContent()).toEqual([templeOfHeavenContent, summerPalaceContent, cantonTowerContent])
+    expect(getLandmarkContent(SUMMER_PALACE_ID)).toBe(summerPalaceContent)
     expect(templeOfHeavenContent.sections.map(({ id }) => id)).toEqual([
       'architecture', 'timber-symbolism', 'history',
     ])

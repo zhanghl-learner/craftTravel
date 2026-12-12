@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { cityDefinitions, getCityDefinition, listCityDefinitions, validateCityDefinition } from '../src/cities'
-import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID, beijingCity } from '../src/cities/beijing/data'
+import { BEIJING_CITY_ID, SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID, beijingCity } from '../src/cities/beijing/data'
 import { CANTON_TOWER_ID, GUANGZHOU_CITY_ID, guangzhouCity } from '../src/cities/guangzhou/data'
 import type { CityDefinition } from '../src/cities/types'
 
 const temple = beijingCity.landmarks.find((landmark) => landmark.id === TEMPLE_OF_HEAVEN_ID)
+const summer = beijingCity.landmarks.find((landmark) => landmark.id === SUMMER_PALACE_ID)
 const cantonTower = guangzhouCity.landmarks.find((landmark) => landmark.id === CANTON_TOWER_ID)
 
 describe('city definition', () => {
@@ -52,6 +53,14 @@ describe('city definition', () => {
 
   it('contains exactly one Temple of Heaven landmark id', () => {
     expect(beijingCity.landmarks.filter((landmark) => landmark.id === TEMPLE_OF_HEAVEN_ID)).toHaveLength(1)
+  })
+  it('registers two independent Beijing landmarks with valid artistic positions', () => {
+    expect(beijingCity.landmarks).toHaveLength(2)
+    expect(summer?.revealMechanism).toBe('layered-unfold')
+    expect(summer?.scenePosition).toEqual({ x: 12.5, z: -13 })
+    expect(summer?.discoveryRadius).toBeGreaterThan(summer?.interactionRadius ?? 0)
+    expect(temple?.scenePosition.x).not.toBe(summer?.scenePosition.x)
+    expect(validateCityDefinition(beijingCity)).toEqual([])
   })
 
   it('declares the Temple historical construction mechanism', () => {

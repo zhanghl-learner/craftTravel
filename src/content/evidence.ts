@@ -35,6 +35,7 @@ export function validateLandmarkEvidenceRegistry(records: readonly LandmarkConte
 
 const evidenceRecords: readonly LandmarkContentEvidence[] = [
   { landmarkId: 'temple-of-heaven', sourceIds: ['temple-beijing-parks', 'temple-unesco'], reviewedAt: '2026-12-12' },
+  { landmarkId: 'summer-palace', sourceIds: ['summer-beijing-parks'], reviewedAt: '2026-12-12' },
   { landmarkId: 'canton-tower', sourceIds: ['canton-guangzhou-culture'], reviewedAt: '2026-12-12' },
 ]
 

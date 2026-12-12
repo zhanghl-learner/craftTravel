@@ -40,7 +40,7 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: 180 Vitest tests across 25 files were recorded by P11. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: P15 runs 188 Vitest tests across 27 files. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
@@ -87,3 +87,9 @@
 - Impact: Reload/back/deep-link behavior is intentionally unspecified for future production use.
 - Current action: Decide navigation policy before adding a router or persistence fields.
 - P11 update: Mitigated by native product URL/history support. Future startup landing policy, account-aware restore, and route syntax remain open.
+
+## ISSUE-014 — Summer Palace miniature needs a visual refinement pass
+
+- Status: Open; observed 2026-12-12.
+- Evidence: In the 1440×900 software-WebGL browser capture the lake and hill layers unfold and persist, but their distant silhouette is small. A nearby tree and shrub were moved away from the ring; the final restored view was captured again.
+- Impact: The garden reads as a prototype paper scene rather than a polished landmark miniature. A future visual pass should tune scale, composition and camera visibility without changing the independent lifecycle.

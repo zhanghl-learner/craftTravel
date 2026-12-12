@@ -1,7 +1,7 @@
 // Beijing-specific paper composition. Runtime lifecycle and interaction remain in papercraft/scene.js.
 import * as P2 from 'papercraft/lib/paperkit-2d.js'
 import { hinge, makeCard, prismFold } from 'papercraft/lib/paperkit-3d.js'
-import { TEMPLE_OF_HEAVEN_ID } from './data.ts'
+import { SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID } from './data.ts'
 
 export const BEIJING_PALETTE = {
   page: '#f5ead2', ground: '#d9c89e', groundDark: '#c8b783', road: '#a93b2f', roadDark: '#7a2825',
@@ -44,9 +44,12 @@ export function createBeijingHarnessConfig(cityDefinition) {
 export function buildBeijingScene(H, cityDefinition) {
   const definition = cityDefinition.landmarks.find(({ id }) => id === TEMPLE_OF_HEAVEN_ID)
   if (!definition) throw new Error(`Beijing scene requires landmark ${TEMPLE_OF_HEAVEN_ID}`)
+  const summerDefinition = cityDefinition.landmarks.find(({ id }) => id === SUMMER_PALACE_ID)
+  if (!summerDefinition) throw new Error(`Beijing scene requires landmark ${SUMMER_PALACE_ID}`)
 
   const C = BEIJING_PALETTE
   const TEMPLE = definition.scenePosition
+  const SUMMER = summerDefinition.scenePosition
   const SITE = { signX: TEMPLE.x + 4.1, signZ: TEMPLE.z + 2.2 }
   const { THREE } = H
   const ambient = []
@@ -76,6 +79,11 @@ export function buildBeijingScene(H, cityDefinition) {
       g.ellipse(X(TEMPLE.x), Z(TEMPLE.z), (4 - ring * 0.36) * ppu, (3.08 - ring * 0.27) * ppu, 0, 0, Math.PI * 2)
       g.stroke()
     }
+    g.strokeStyle = P2.rgba(C.tealDark, 0.7)
+    g.lineWidth = 0.24 * ppu
+    g.beginPath()
+    g.ellipse(X(SUMMER.x), Z(SUMMER.z), 4.5 * ppu, 3.35 * ppu, -0.15, 0, Math.PI * 2)
+    g.stroke()
     for (let i = 0; i < 64; i++) {
       const a = (i / 64) * Math.PI * 2
       const r = 3.45 + (i % 3) * 0.18
@@ -278,18 +286,46 @@ export function buildBeijingScene(H, cityDefinition) {
   }
 
   const temple = buildTemple()
+  function buildSummerPalace() {
+    const handles = []
+    const stages = []
+    const add = (pts, paint, x, z, stage, options = {}) => {
+      const handle = H.popup(pts, paint, { x: SUMMER.x + x, z: SUMMER.z + z, yaw: 0, edge: 0.065, ...options })
+      handle.group.traverse((object) => { object.userData.landmarkId = SUMMER_PALACE_ID })
+      handles.push(handle)
+      stages.push(stage)
+      return handle
+    }
+    // Five separate hinged layers: a water flap, lake leaves, hill folds, then garden silhouettes.
+    add([[-3.5, 0], [3.4, 0], [3.35, 2.55], [2.1, 3.45], [-1.7, 3.25], [-3.4, 2.15]],
+      paintPaper('#2f6875', '#b5d9d4', 'wave'), 0, 2.25, 0, { scale: 0.96, self: true })
+    add([[-2.85, 0], [2.85, 0], [2.65, 1.65], [0.3, 2.65], [-2.65, 1.7]],
+      paintPaper('#63a4a9', '#d8e9dd', 'wave'), -0.25, 1.85, 1, { scale: 0.91, self: true })
+    add([[-1.5, 0], [1.5, 0], [2.45, 1.15], [1.4, 2.55], [0.2, 3.1], [-1.2, 2.3], [-2.4, 1.1]],
+      paintPaper(C.pine, '#c7be78', 'leaf'), 0.5, -1.35, 2, { scale: 0.98 })
+    add([[-1.2, 0], [1.2, 0], [1.85, 0.95], [0.6, 2.1], [-0.65, 1.8], [-1.7, 0.8]],
+      paintPaper('#718665', '#dfc88b', 'leaf'), 0.45, -1.05, 2, { scale: 0.86 })
+    const pavilion = [[-0.85, 0], [0.85, 0], [0.85, 1.25], [1.15, 1.25], [0, 2.05], [-1.15, 1.25], [-0.85, 1.25]]
+    add(pavilion, templePaint(C.red, C.gold), 0.4, -2.05, 3, { cross: 'half-front', scale: 0.75 })
+    add(pavilion, templePaint(C.redDark, C.gold), -2.1, -0.95, 3, { cross: 'half-front', scale: 0.54 })
+    add([[-1.8, 0], [1.8, 0], [1.8, 0.5], [-1.8, 0.5]], paintPaper(C.stone, C.stoneDark, 'brick'), 1.1, 1.55, 4, { scale: 0.65 })
+    add([[-0.12, 0], [0.12, 0], [0.12, 1.25], [1.1, 1.25], [1.3, 1.65], [-1.3, 1.65], [-1.1, 1.25], [-0.12, 1.25]],
+      (P) => { P.gradient('#ead8ad', '#c99b55', 0.48); P.felt(0.6); P.layer((g) => { g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '700 0.4px serif'; g.fillText('颐和园', 0, 1.48) }, C.ink) }, 3.45, 0.6, 4, { cross: 'half-front', scale: 0.72 })
+    return { definition: summerDefinition, handles, stages }
+  }
+  const summer = buildSummerPalace()
   if (H.flags.TEST) {
     addTree(5, -7, 'gingko', 0.85)
     addShrub(-4.5, -4, C.pine, 0.9)
   } else {
     const treePlan = [
       [-18, -23, 'pine', 1.15], [-13, -25, 'gingko', 1], [5, -25, 'pine', 1.05], [11, -21, 'gingko', 1.12],
-      [-18, -6, 'gingko', 0.92], [15, -8, 'pine', 1.12], [-15, 8, 'pine', 1.2], [-7, 12, 'gingko', 1.05],
+      [-18, -6, 'gingko', 0.92], [18, -7, 'pine', 1.12], [-15, 8, 'pine', 1.2], [-7, 12, 'gingko', 1.05],
       [15, 9, 'gingko', 1.2], [21, -1, 'pine', 1.25], [-24, -14, 'gingko', 1.18], [2, 14, 'pine', 1.1],
     ]
     for (const [x, z, kind, scale] of treePlan) addTree(x, z, kind, scale)
     for (const [x, z, color, scale] of [
-      [-18, -17, C.pine, 1], [2, -18, C.gingko, 0.8], [8, -12, C.pine, 1], [-3, -3, C.gingko, 0.9],
+      [-18, -17, C.pine, 1], [2, -18, C.gingko, 0.8], [6, -10, C.pine, 1], [-3, -3, C.gingko, 0.9],
       [12, 2, C.pine, 1.1], [-11, 2, C.pine, 0.92], [5, 8, C.gingko, 0.85], [-18, 12, C.gingko, 1.15],
     ]) addShrub(x, z, color, scale)
     for (const [x, z, scale] of [[-18, -12, 0.9], [1, -13, 0.82], [-2, -5, 0.76], [8, -2, 0.74]]) addStoneLantern(x, z, scale)
@@ -304,6 +340,6 @@ export function buildBeijingScene(H, cityDefinition) {
     cityId: cityDefinition.id,
     hero: { handle: heroHandle, stride: doll.userData.stride, start: heroStart },
     ambient,
-    landmarks: { [definition.id]: temple },
+    landmarks: { [definition.id]: temple, [summerDefinition.id]: summer },
   }
 }

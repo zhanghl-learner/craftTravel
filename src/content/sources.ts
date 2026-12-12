@@ -41,6 +41,7 @@ export function validateContentSources(sources: readonly ContentSourceRecord[]):
 const sources: readonly ContentSourceRecord[] = [
   { id: 'temple-beijing-parks', authority: '北京市公园管理中心', title: '祈年殿', sourceType: 'OFFICIAL', reference: 'https://gygl.beijing.gov.cn/mlgy/mlgy_gyjg01/201912/t20191211_1048233.html', publishedOrUpdatedAt: '2019-12-11', accessedAt: '2026-12-12' },
   { id: 'temple-unesco', authority: '联合国教科文组织世界遗产中心', title: 'Temple of Heaven: an Imperial Sacrificial Altar in Beijing', sourceType: 'AUTHORITATIVE_INSTITUTION', reference: 'https://whc.unesco.org/en/list/881/', accessedAt: '2026-12-12' },
+  { id: 'summer-beijing-parks', authority: '北京市公园管理中心', title: '颐和园', sourceType: 'OFFICIAL', reference: 'https://gygl.beijing.gov.cn/mlgy/mlgy_lsmy/201911/t20191129_732237.html', publishedOrUpdatedAt: '2019-11-29', accessedAt: '2026-12-12' },
   { id: 'canton-guangzhou-culture', authority: '广州市文化广电旅游局', title: '广州塔', sourceType: 'OFFICIAL', reference: 'https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8928935.html', publishedOrUpdatedAt: '2023-04-18', accessedAt: '2026-12-12' },
 ]
 

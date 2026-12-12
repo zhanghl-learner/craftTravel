@@ -9,9 +9,10 @@ const hasSource = (id: string) => id === 'fixture-source'
 
 describe('content provenance', () => {
   it('registers sources and evidence for every production content record', () => {
-    expect(listContentSources()).toHaveLength(3)
+    expect(listContentSources()).toHaveLength(4)
     expect(getContentSource('temple-unesco')?.authority).toContain('联合国教科文组织')
-    expect(listLandmarkContentEvidence()).toHaveLength(2)
+    expect(listLandmarkContentEvidence()).toHaveLength(3)
+    expect(getLandmarkContentEvidence('summer-palace')?.sourceIds).toEqual(['summer-beijing-parks'])
     for (const content of listLandmarkContent()) {
       const evidence = getLandmarkContentEvidence(content.landmarkId)
       expect(evidence?.sourceIds.length).toBeGreaterThan(0)

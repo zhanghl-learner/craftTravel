@@ -20,6 +20,13 @@ CT-P11-NAV-HISTORY-001 task starting baseline: `ba44ce8c7d227e65005d7e94883697ca
 CT-P12-GEO-SOURCE-001 task starting baseline: `842df63a53d789370256aa49b6159a34af507d9b`
 CT-P13-GEO-INQUIRY-001 task starting baseline: `84d7c1f9479a26341b66db2934012d9873d954de`
 CT-P14-CONTENT-PROVENANCE-001 task starting baseline: `5d28608d62de60e3fb79e6e967ce049e804be268`
+CT-P15-BEIJING-LANDMARK-002 task starting baseline: `1186ac8e415435e700e8e3a08766975d613c721b`
+
+## CT-P15-BEIJING-LANDMARK-002 — Beijing multi-landmark validation
+
+- Registered Summer Palace with a distinct artistic scene position and `layered-unfold` mechanism. Beijing now has two independent landmark runtime records; the existing Temple reveal and legacy debug compatibility remain.
+- Added lake, hill, pavilion and detail paper hinges, separate reveal timing, by-ID raycast interaction, V1 discovery restore, content and official provenance. Travel Desk derives Beijing 0/2–2/2 from definitions and progress.
+- Final typecheck, lint, build and 188 tests across 27 files passed. Browser checks observed both discovery orders, all four restore combinations, separate V1 writes, true Summer and Temple pointer hits opening their respective cards, Desk counts 0/2–2/2, Beijing–Desk–Guangzhou–Desk–Beijing navigation after settling, and synthetic World Map. Visual refinement remains ISSUE-014.
 
 ## CT-P14-CONTENT-PROVENANCE-001 — Landmark content provenance
 
@@ -362,7 +369,7 @@ Observed on 2026-12-12:
 - True Landmark asset streaming or unloading.
 - Production fast-travel UX, production inter-city WALK, destination City Local handoff, and deep-link/history updates.
 - Production travel graph/content, real route authoring, local NavMesh/pathfinding, Journey midpoint resume, production encounter content, weather/stamina/inventory, and travel-time simulation.
-- Visual controllers for `popup-fold` and `layered-unfold`.
+- A visual controller for `popup-fold`; `layered-unfold` is implemented for Summer Palace in Beijing.
 - Authorized production province boundaries, national outline, capital anchors, world-map scene, or transitions.
 - Precise EPSG:4490/EPSG:4326 datum conversion or projection preprocessing CLI.
 

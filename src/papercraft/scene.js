@@ -1,6 +1,7 @@
 // CraftTravel runtime orchestrator. City-specific paper composition lives under src/cities/.
-import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data.ts'
+import { BEIJING_CITY_ID, SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data.ts'
 import { buildBeijingScene, createBeijingHarnessConfig } from '../cities/beijing/scene.js'
+import { canOpenLandmark, resolveLandmarkHitId } from '../cities/beijing/landmarkInteraction.ts'
 import { getCityDefinition } from '../cities/index.ts'
 import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../landmarks/lifecycle.ts'
 import { progressRepository } from '../progress/runtime.ts'
@@ -14,6 +15,8 @@ if (!cityDefinition) throw new Error(`Unknown CraftTravel city: ${BEIJING_CITY_I
 
 const templeDefinition = cityDefinition.landmarks.find(({ id }) => id === TEMPLE_OF_HEAVEN_ID)
 if (!templeDefinition) throw new Error(`Missing landmark: ${TEMPLE_OF_HEAVEN_ID}`)
+const summerDefinition = cityDefinition.landmarks.find(({ id }) => id === SUMMER_PALACE_ID)
+if (!summerDefinition) throw new Error(`Missing landmark: ${SUMMER_PALACE_ID}`)
 
 export function mount({ container }) {
 const instanceId = `beijing-${++sceneInstanceCount}`
@@ -31,6 +34,14 @@ const listenerScope = new EventListenerScope()
 const cityScene = buildBeijingScene(H, cityDefinition)
 const temple = cityScene.landmarks[templeDefinition.id]
 if (!temple) throw new Error(`Beijing scene did not return landmark: ${templeDefinition.id}`)
+const summer = cityScene.landmarks[summerDefinition.id]
+if (!summer) throw new Error(`Beijing scene did not return landmark: ${summerDefinition.id}`)
+const summerWasDiscovered = progressRepository.get().landmarks[SUMMER_PALACE_ID]?.discovered === true
+const landmarkRuntimeById = {
+  [TEMPLE_OF_HEAVEN_ID]: { definition: templeDefinition, get lifecycle() { return templeLifecycle }, set lifecycle(value) { templeLifecycle = value }, proximity: 'UNLOADED', elapsed: 0, scene: temple },
+  [SUMMER_PALACE_ID]: { definition: summerDefinition, lifecycle: createLandmarkLifecycle({ landmarkId: SUMMER_PALACE_ID, revealMechanism: summerDefinition.revealMechanism, discovered: summerWasDiscovered }), proximity: 'UNLOADED', elapsed: 0, scene: summer },
+}
+const landmarkIds = new Set(Object.keys(landmarkRuntimeById))
 
 const { THREE } = H
 const TEMPLE = templeDefinition.scenePosition
@@ -45,6 +56,7 @@ let proximityState = 'UNLOADED'
 let destination = null
 let lastStatusAt = -1
 let lastReportedDistance = Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z)
+let lastReportedLandmarkId = TEMPLE_OF_HEAVEN_ID
 let constructionElapsed = wasTempleBuilt ? 8 : 0
 let constructionMessageStage = -1
 let blockedFor = 0
@@ -96,6 +108,16 @@ function updateTempleDrop() {
   temple.sign.group.position.y = temple.sign.groundY + insertOffset(constructionElapsed, SIGN_DROP)
 }
 
+function updateSummerUnfold(elapsed) {
+  summer.handles.forEach((handle, index) => {
+    const stage = summer.stages[index]
+    const local = Math.max(0, Math.min(1, (elapsed - stage * 0.72) / 0.72))
+    const eased = local * local * (3 - 2 * local)
+    handle.reset(eased)
+    if (stage <= 1) handle.pivot.rotation.x = -Math.PI / 2 * eased
+  })
+}
+
 function beginConstruction(distance) {
   const nextLifecycle = reduceLandmarkLifecycle(templeLifecycle, { type: 'DISCOVERY_TRIGGERED' })
   if (nextLifecycle === templeLifecycle) return
@@ -111,6 +133,13 @@ H.onStep((_time, dt) => {
   const dx = TEMPLE.x - api.heroPos.x
   const dz = TEMPLE.z - api.heroPos.z
   const distance = Math.hypot(dx, dz)
+  const summerDistance = Math.hypot(summerDefinition.scenePosition.x - api.heroPos.x, summerDefinition.scenePosition.z - api.heroPos.z)
+  const nearest = summerDistance < distance ? landmarkRuntimeById[SUMMER_PALACE_ID] : landmarkRuntimeById[TEMPLE_OF_HEAVEN_ID]
+  const nearestDistance = nearest.definition.id === SUMMER_PALACE_ID ? summerDistance : distance
+  for (const runtime of Object.values(landmarkRuntimeById)) {
+    const d = runtime === landmarkRuntimeById[SUMMER_PALACE_ID] ? summerDistance : distance
+    runtime.proximity = nextProximityState(runtime.proximity, d)
+  }
   proximityState = nextProximityState(proximityState, distance)
 
   if (templeLifecycle.revealState === 'RESTING' && distance <= templeDefinition.discoveryRadius) beginConstruction(distance)
@@ -136,6 +165,22 @@ H.onStep((_time, dt) => {
       emitStatus('EXPLORING', distance, '祈年殿营建完成，可点击建筑查看介绍')
     }
   }
+  const summerRuntime = landmarkRuntimeById[SUMMER_PALACE_ID]
+  if (summerRuntime.lifecycle.revealState === 'RESTING' && summerDistance <= summerDefinition.discoveryRadius) {
+    summerRuntime.lifecycle = reduceLandmarkLifecycle(summerRuntime.lifecycle, { type: 'DISCOVERY_TRIGGERED' })
+    summerRuntime.elapsed = 0
+    emitStatus('ARRIVING', summerDistance, '颐和园的湖面纸层正在展开')
+  }
+  if (summerRuntime.lifecycle.revealState === 'REVEALING') {
+    summerRuntime.elapsed += dt
+    updateSummerUnfold(summerRuntime.elapsed)
+    if (summerRuntime.elapsed >= 3.65) {
+      summerRuntime.lifecycle = reduceLandmarkLifecycle(summerRuntime.lifecycle, { type: 'REVEAL_COMPLETED' })
+      progressRepository.markLandmarkDiscovered(SUMMER_PALACE_ID)
+      emitStatus('EXPLORING', summerDistance, '颐和园纸艺景观已展开，可点击查看介绍')
+    }
+  }
+  if (summerRuntime.lifecycle.revealState === 'REVEALED') updateSummerUnfold(4.5)
 
   if (destination) {
     const mx = destination.x - api.heroPos.x
@@ -147,7 +192,7 @@ H.onStep((_time, dt) => {
       api.steer(null)
       destination = null
       blockedFor = 0
-      emitStatus(distance <= 9 ? 'EXPLORING' : 'IDLE', distance, distance <= 9 ? '已到达天坛，可点击建筑查看介绍' : '已到达纸面目的地')
+      emitStatus(nearestDistance <= nearest.definition.interactionRadius ? 'EXPLORING' : 'IDLE', nearestDistance, nearestDistance <= nearest.definition.interactionRadius ? `已到达${nearest.definition.name}，可点击景观查看介绍` : '已到达纸面目的地')
     } else if (blockedFor > 0.65) {
       api.steer(null)
       destination = null
@@ -155,26 +200,22 @@ H.onStep((_time, dt) => {
       emitStatus('IDLE', distance, '已停在最近可达位置，点击其他纸面继续旅行')
     } else {
       api.steer(mx, mz)
-      const constructionState = legacyConstructionState()
-      const hint = constructionState === 'BUILDING'
-        ? '沿朱砂纸路靠近施工中的祈年殿'
-        : constructionState === 'BUILT'
-          ? '沿朱砂纸路前往已经建成的祈年殿'
-          : distance < templeDefinition.discoveryRadius + 1 ? '已进入营建范围，第一层构件即将落下…' : '沿朱砂纸路前往道路左侧的天坛地基'
-      emitStatus('WALKING', distance, hint)
+      emitStatus('WALKING', nearestDistance, `正沿纸路前往${nearest.definition.name}`)
     }
-  } else if (templeLifecycle.revealState !== 'REVEALING' && Math.abs(distance - lastReportedDistance) > 0.35) {
-    const constructionState = legacyConstructionState()
-    const hint = constructionState === 'BUILT'
-      ? (distance < templeDefinition.interactionRadius ? '祈年殿就在前方，可点击建筑查看介绍' : '已建成的祈年殿会一直留在地图上')
-      : (distance < templeDefinition.discoveryRadius + 1 ? '已接近营建范围，三层构件即将依次落下' : '点击纸质地面，前往道路左侧的天坛地基')
-    emitStatus('IDLE', distance, hint)
+  } else if (nearest.lifecycle.revealState !== 'REVEALING' && (Math.abs(nearestDistance - lastReportedDistance) > 0.35 || nearest.definition.id !== lastReportedLandmarkId)) {
+    const hint = nearest.lifecycle.revealState === 'REVEALED'
+      ? `${nearest.definition.name}已经展开，靠近后点击景观可查看介绍`
+      : `靠近${nearest.definition.name}，观察纸艺景观展开`
+    emitStatus('IDLE', nearestDistance, hint)
   }
+  lastReportedLandmarkId = nearest.definition.id
 
   if (window.__craftTravel) {
     window.__craftTravel.distance = distance
     window.__craftTravel.proximity = proximityState
     window.__craftTravel.progress = proximityProgress(distance, 8, 22)
+    window.__craftTravel.nearestLandmarkId = nearest.definition.id
+    window.__craftTravel.landmarkDistances = { [TEMPLE_OF_HEAVEN_ID]: distance, [SUMMER_PALACE_ID]: summerDistance }
   }
   lastHeroX = api.heroPos.x
   lastHeroZ = api.heroPos.z
@@ -196,6 +237,10 @@ if (templeLifecycle.revealState === 'REVEALED') {
   temple.sign.reset(1)
   temple.sign.group.position.y = temple.sign.groundY + SIGN_DROP.height
 }
+summer.handles.forEach((handle, index) => {
+  handle.reset(summerWasDiscovered ? 1 : 0)
+  if (summer.stages[index] <= 1) handle.pivot.rotation.x = summerWasDiscovered ? -Math.PI / 2 : 0
+})
 
 const raycaster = new THREE.Raycaster()
 const pointer = new THREE.Vector2()
@@ -214,16 +259,17 @@ listenerScope.add(H.renderer.domElement, 'pointerup', (event) => {
   pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1)
   raycaster.setFromCamera(pointer, H.camera)
 
-  const landmarkHit = raycaster.intersectObjects(H.scene.children, true).find((hit) => {
-    for (let object = hit.object; object; object = object.parent) if (object.userData.landmarkId === templeDefinition.id) return true
-    return false
-  })
-  if (landmarkHit && window.__craftTravel.distance < templeDefinition.interactionRadius) {
-    if (templeLifecycle.revealState === 'REVEALED') {
-      window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: templeDefinition.id } }))
-      emitStatus('EXPLORING', window.__craftTravel.distance, '正在阅读天坛纸艺卡片')
+  const landmarkHit = raycaster.intersectObjects(H.scene.children, true).map((hit) => {
+    const id = resolveLandmarkHitId(hit.object, landmarkIds)
+    return id ? landmarkRuntimeById[id] : null
+  }).find(Boolean)
+  if (landmarkHit) {
+    const d = window.__craftTravel.landmarkDistances[landmarkHit.definition.id]
+    if (canOpenLandmark(landmarkHit.definition, landmarkHit.lifecycle, d)) {
+      window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: landmarkHit.definition.id } }))
+      emitStatus('EXPLORING', d, `正在阅读${landmarkHit.definition.name}纸艺卡片`)
     } else {
-      emitStatus('ARRIVING', window.__craftTravel.distance, templeLifecycle.revealState === 'REVEALING' ? '祈年殿正在逐层落下叠合，请稍候片刻' : '这里目前只有地基圆环，再靠近一些触发搭建')
+      emitStatus('ARRIVING', d, d >= landmarkHit.definition.interactionRadius ? `靠近${landmarkHit.definition.name}后可查看介绍` : `${landmarkHit.definition.name}正在展开，请稍候片刻`)
     }
     return
   }
@@ -254,26 +300,41 @@ const debugSurface = {
   progressVersion: progressRepository.get().version,
   progressSource: progressRepository.source,
   distance: Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z),
+  landmarkDistances: {
+    [TEMPLE_OF_HEAVEN_ID]: Math.hypot(HERO_AT.x - TEMPLE.x, HERO_AT.z - TEMPLE.z),
+    [SUMMER_PALACE_ID]: Math.hypot(HERO_AT.x - summerDefinition.scenePosition.x, HERO_AT.z - summerDefinition.scenePosition.z),
+  },
+  nearestLandmarkId: SUMMER_PALACE_ID,
   proximity: proximityState,
   progress: 0,
   get construction() { return legacyConstructionState() },
   get landmarkState() { return templeLifecycle },
   get destination() { return destination },
   goToTemple() { destination = { x: TEMPLE.x + 4.5, z: TEMPLE.z + 4 } },
+  goToLandmark(id) {
+    const definition = landmarkRuntimeById[id]?.definition
+    if (!definition) return false
+    destination = { x: definition.scenePosition.x + (id === TEMPLE_OF_HEAVEN_ID ? 4.5 : -4), z: definition.scenePosition.z + 4 }
+    return true
+  },
+  getLandmarkState(id) { return landmarkRuntimeById[id]?.lifecycle },
+  getLandmarkProximity(id) { return landmarkRuntimeById[id]?.proximity },
+  summer,
   openLandmark() { window.dispatchEvent(new CustomEvent('crafttravel:landmark', { detail: { id: templeDefinition.id } })) },
   temple,
 }
 window.__craftTravel = debugSurface
 
 function emitCurrentStatus() {
-  const distance = window.__craftTravel?.distance ?? lastReportedDistance
-  const construction = legacyConstructionState()
-  const hint = construction === 'BUILT'
-    ? (distance < templeDefinition.interactionRadius ? '祈年殿就在前方，可点击建筑查看介绍' : '祈年殿已经建成，并会一直留在道路左侧')
-    : construction === 'BUILDING'
-      ? '祈年殿正在逐层落下叠合'
-      : '道路左侧是祈年殿地基圆环，抵达圆环前就会触发逐层搭建'
-  emitStatus(construction === 'BUILDING' ? 'ARRIVING' : distance < templeDefinition.interactionRadius ? 'EXPLORING' : 'IDLE', distance, hint)
+  const id = window.__craftTravel?.nearestLandmarkId ?? TEMPLE_OF_HEAVEN_ID
+  const runtime = landmarkRuntimeById[id]
+  const distance = window.__craftTravel?.landmarkDistances?.[id] ?? lastReportedDistance
+  const hint = runtime.lifecycle.revealState === 'REVEALING'
+    ? `${runtime.definition.name}正在逐层展开`
+    : runtime.lifecycle.revealState === 'REVEALED'
+      ? `${runtime.definition.name}已经展开，靠近后点击景观可查看介绍`
+      : `靠近${runtime.definition.name}，观察纸艺景观展开`
+  emitStatus(runtime.lifecycle.revealState === 'REVEALING' ? 'ARRIVING' : distance < runtime.definition.interactionRadius ? 'EXPLORING' : 'IDLE', distance, hint)
 }
 listenerScope.add(window, 'crafttravel:request-status', emitCurrentStatus)
 const initialStatusTimer = window.setTimeout(() => {
