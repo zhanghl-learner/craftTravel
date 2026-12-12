@@ -1,5 +1,9 @@
 # Current architecture
 
+## Landmark editorial provenance
+
+`LandmarkDefinition` identifies scene facts; `LandmarkContent` holds stable display copy; `LandmarkContentEvidence` links the global Landmark ID to one or more `ContentSourceRecord` IDs and a review date. Source/evidence registries are static, renderer-independent definitions. The generic React card resolves both by Landmark ID. See `docs/CONTENT_SOURCES.md`.
+
 ## Production geography intake gate
 
 Candidate source → provenance verification → license/authorization gate → map-compliance gate → provider adapter → existing geography pipeline. The provider adapter does not yet exist. Source access, derivative redistribution, and public map review are separate decisions; all must be evidenced before production intake. See `docs/DATA_SOURCES.md`.

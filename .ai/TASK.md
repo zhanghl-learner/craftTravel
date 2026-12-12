@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P13-GEO-INQUIRY-001`
-- Name: Official Geography Authorization Inquiry Package
-- Status: Completed as inquiry preparation; external action pending user direction
-- Starting baseline: `84d7c1f9479a26341b66db2934012d9873d954de` on `main`
+- Task ID: `CT-P14-CONTENT-PROVENANCE-001`
+- Name: Production Travel Content + Source Provenance Foundation
+- Status: Completed
+- Starting baseline: `5d28608d62de60e3fb79e6e967ce049e804be268` on `main`
 
-Delivered two separate formal Chinese inquiry drafts, a phone/online script, technical brief, material checklist and response-evidence template under `docs/geography-inquiry/`. No inquiries were sent or authorizations obtained. Production geography remains BLOCKED.
+Delivered source/evidence registries, validation, editorial review dates, generic Landmark card source rendering, source audit and tests for the two existing Landmarks. No new city, geography, CMS or runtime source fetch was added. Verification and limitations are recorded in HANDOFF.

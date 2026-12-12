@@ -22,7 +22,7 @@
 
 - Status: Resolved for the current Landmark content foundation by `CT-P8-CONTENT-001`
 - Resolution: Temple and Canton Tower copy live in city content modules; React stores an active ID and renders both through the same generic registry path with no Guangzhou-specific JSX.
-- Remaining scope: External loading, schema versioning, localization, and citation/provenance remain future decisions.
+- P14: Source/evidence records and generic provenance display now cover the two current Landmarks. External loading, schema versioning, localization and time-sensitive travel content remain future decisions.
 
 ## ISSUE-005 — Persistence capability remains local-only
 

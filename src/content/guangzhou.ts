@@ -28,5 +28,5 @@ export const cantonTowerContent = {
     { id: 'papercraft-structure', term: '纸艺结构', description: '地面圆环 + 多层竖向卡纸 + 顺序折起装配 + 地标路牌' },
     { id: 'prototype-scope', term: '本页定位', description: '艺术化多城市架构验证，不代表真实比例或地理位置' },
   ],
-  tips: ['实际游览信息可能变化，出行前请以地标运营方发布的官方信息为准。'],
+  tips: ['绕塔观察收腰轮廓与纸艺装配的层次。'],
 } as const satisfies LandmarkContent

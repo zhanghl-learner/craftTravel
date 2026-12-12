@@ -3,6 +3,8 @@ import { getCityDefinition } from '../cities'
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
 import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
 import { getLandmarkContent } from '../content/registry'
+import { getLandmarkContentEvidence } from '../content/evidence'
+import { getContentSource } from '../content/sources'
 import { TravelDesk } from './TravelDesk'
 import { listenToHistory, pushProductLocation, replaceProductLocation } from '../navigation/browserHistory'
 import { needsProductNormalization, parseProductLocation, resolveInitialLocation, type ProductLocation } from '../navigation/productLocation'
@@ -177,6 +179,7 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
   const activeLandmarkContent = activeLandmarkId
     ? getLandmarkContent(activeLandmarkId)
     : undefined
+  const activeEvidence = activeLandmarkId ? getLandmarkContentEvidence(activeLandmarkId) : undefined
 
   return (
     <main className="ui-shell">
@@ -233,6 +236,18 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
             </dl>
           ) : null}
           {activeLandmarkContent.tips?.map((tip) => <p className="source-note" key={tip}>{tip}</p>)}
+          {activeEvidence && (
+            <div className="content-provenance">
+              <strong>资料来源 · {activeEvidence.sourceIds.length}</strong>
+              <ul>{activeEvidence.sourceIds.map((sourceId) => {
+                const source = getContentSource(sourceId)
+                if (!source) return null
+                const label = `${source.authority} · ${source.title}`
+                return <li key={sourceId}>{/^https?:\/\//.test(source.reference) ? <a href={source.reference} target="_blank" rel="noreferrer">{label} ↗</a> : <span>{label} · {source.reference}</span>}</li>
+              })}</ul>
+              <small>最后核对：{activeEvidence.reviewedAt}</small>
+            </div>
+          )}
         </section>
       )}
     </main>

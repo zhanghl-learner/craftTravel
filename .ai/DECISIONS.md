@@ -848,3 +848,15 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: Data-provider permissions and competent map-review guidance are collected separately and mapped to the production GEO-GATEs.
 - Consequence: A verbal reply, draft inquiry, or provider access token cannot alone promote a blocked Gate to PASS; written scope and conditions must be recorded.
+
+## DEC-103 — Landmark copy and editorial evidence stay separate
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Static LandmarkContentEvidence links globally unique Landmark IDs to one or more stable ContentSourceRecord IDs and a review date; the generic card resolves sources separately.
+- Consequence: Scene definitions, progress and display copy do not embed source objects or fetching logic.
+
+## DEC-104 — Static Landmark copy excludes time-sensitive travel facts
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Current cards retain stable historical/architectural facts and in-scene tips; prices, schedules, reservations and live travel data require a future update policy.
+- Consequence: Source review is editorial and manual, with no automatic refresh or CMS.

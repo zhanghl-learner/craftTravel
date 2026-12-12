@@ -10,7 +10,7 @@ export const templeOfHeavenContent = {
     {
       id: 'architecture',
       heading: '建筑特点',
-      body: '大殿采用圆形平面和三重檐攒尖顶，通高约三十八米。屋顶由深浅有别的蓝色琉璃瓦覆盖，以蓝色象征苍天；鎏金宝顶位于圆心上方，使层层收分的屋檐形成鲜明的向心秩序。',
+      body: '大殿采用圆形平面和三重檐攒尖顶。屋顶覆盖蓝色琉璃瓦，以蓝色象征苍天；鎏金宝顶位于圆心上方，使层层收分的屋檐形成鲜明的向心秩序。',
     },
     {
       id: 'timber-symbolism',
@@ -20,7 +20,7 @@ export const templeOfHeavenContent = {
     {
       id: 'history',
       heading: '历史沿革',
-      body: '天坛始建于明永乐十八年（1420），明嘉靖时期经过扩建并形成分别祭天、祈谷的格局。祈年殿前身曾称“大祀殿”，清乾隆时期改建为今天所熟悉的形制。1889 年殿宇遭雷火焚毁，数年后依原有形制重建。1998 年，天坛被列入《世界遗产名录》。',
+      body: '天坛始建于明永乐十八年（1420）。明嘉靖时期，祭天与祭地礼仪分开，天坛逐步形成今天的空间格局；此后建筑群经历重建与修缮。1998 年，天坛被列入《世界遗产名录》。',
     },
   ],
   postmark: { overline: 'BEIJING', label: '天坛' },
@@ -36,5 +36,5 @@ export const templeOfHeavenContent = {
       description: '艺术化技术验证，不代表真实比例',
     },
   ],
-  tips: ['开放时间、票务与预约规则可能变化，请以出行前官方信息为准。'],
+  tips: ['靠近建筑后，可从不同角度观察层层叠起的纸艺结构。'],
 } as const satisfies LandmarkContent

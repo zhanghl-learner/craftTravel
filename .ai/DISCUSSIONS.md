@@ -14,7 +14,7 @@
 
 - Status: Validated across two production cities
 - Resolution so far: Beijing and Guangzhou use the same minimal CityDefinition with stable IDs, optional `geo`, separate artistic `scenePosition`, mechanism identity, and radii. Temple and Canton Tower content share the validated generic registry and React renderer without adding display copy to LandmarkDefinition.
-- Still pending: external content loading/versioning, localization, authoritative content citation/provenance, and evidence-driven scaling beyond a small static registry.
+- P14: Static source/evidence registries and generic review-date display establish editorial provenance for the two current Landmarks. Still pending: external loading/versioning, localization, time-sensitive travel information and evidence-driven scaling.
 
 ## DISC-004 — `scene.js` decomposition
 

@@ -19,6 +19,12 @@ CT-P10-CITY-NAV-001 task starting baseline: `b007632d2fdf6e7c3309fa6fd1509e1d6b3
 CT-P11-NAV-HISTORY-001 task starting baseline: `ba44ce8c7d227e65005d7e94883697ca82523eed`
 CT-P12-GEO-SOURCE-001 task starting baseline: `842df63a53d789370256aa49b6159a34af507d9b`
 CT-P13-GEO-INQUIRY-001 task starting baseline: `84d7c1f9479a26341b66db2934012d9873d954de`
+CT-P14-CONTENT-PROVENANCE-001 task starting baseline: `5d28608d62de60e3fb79e6e967ce049e804be268`
+
+## CT-P14-CONTENT-PROVENANCE-001 — Landmark content provenance
+
+- Added static content source and evidence registries, pure validation, review dates and generic source display for Temple of Heaven and Canton Tower.
+- Audited both cards against official/institutional references; removed disputed Temple height and time-sensitive visitor tips. Geography remains blocked independently.
 
 ## CT-P13-GEO-INQUIRY-001 — Official inquiry package
 

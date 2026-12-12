@@ -277,3 +277,8 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+.content-provenance { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(76, 52, 32, .25); font-size: 12px; }
+.content-provenance ul { margin: 7px 0; padding-left: 17px; }
+.content-provenance li { margin: 4px 0; overflow-wrap: anywhere; }
+.content-provenance a { color: #65412d; text-decoration: underline; }
+.content-provenance small { color: #765f4c; }
