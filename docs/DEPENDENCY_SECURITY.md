@@ -99,3 +99,26 @@ The first combined `npm install` hit an npm 10.9.3 Arborist `edgesOut` null erro
 The full audit still exits 1 for the seven Moderate package nodes in the `typescript-eslint@8.48.1` → `@typescript-eslint/typescript-estree` → `minimatch@9.0.9` chain. The production-only audit exits 0. `npm ls --omit=dev vite @vitejs/plugin-react` shows an empty filtered tree (exit 1 for no matching packages). This is an npm dependency-tree result, not a claim that all deployment or runtime security has been reviewed. The Vitest/Vite/mocker advisories from the P18 audit no longer appear in the live audit. P19-B remains the targeted task for the two minimatch advisories and their seven affected package nodes; it has **not** started.
 
 Verification after `npm ci`: `npm run typecheck` passed; `npm run test` passed **190/190** across 28 files; `npm run lint` passed; `npm run build` passed with 82 modules and the existing shared harness chunk-size warning (870.44 kB / 241.68 kB gzip). Playwright ran twice on strict port 4184 with zero retries: **10/10 in 4.3 minutes**, then **10/10 in 4.4 minutes**. The suite covered city canvas lifecycle, navigation/history, landmark pointer clicks and Progress restore. Port 4184 had no listener after the runs; Beijing, Guangzhou and revealed Summer diagnostic screenshots showed rendered WebGL scenes. The initial unprivileged E2E invocation could not bind localhost (`EPERM`); the two successful runs used the permitted local execution environment without changing Playwright configuration. No product source, test or Vite/Playwright configuration changed.
+
+## 8. P19-B remediation executed (2026-12-12)
+
+Task `CT-P19B-MODERATE-DEPENDENCY-FIX-001` started from commit `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e`. The earlier sections retain the P18/P19-A historical snapshots. Before this update, a fresh full audit reproduced **7 Moderate package nodes** and a production-only audit reported zero. The two remaining advisories were [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) (patched at minimatch 11.0.1) and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (patched at 11.0.8); the latter sets their common safe minimum. Published `typescript-eslint@8.75.0` supports the current ESLint 9 and TypeScript 5 ranges, and its `@typescript-eslint/typescript-estree@8.75.0` child declares `minimatch ^11.0.1`.
+
+| Dependency | Before | Resolved after |
+| --- | --- | --- |
+| Direct `typescript-eslint` | 8.48.1 | **8.75.0**, exact devDependency |
+| `@typescript-eslint/*` children | 8.48.1 | **8.75.0** for plugin, parser, type-utils, typescript-estree, utils and their matching support modules |
+| Risk-chain `typescript-estree` → `minimatch` | 9.0.9 | **11.0.12**, above the common 11.0.8 fix floor |
+| ESLint's separate `minimatch` | 3.1.5 | 3.1.5; outside both reported affected ranges |
+| Vite / Vitest | 7.3.8 / 4.1.12 | Unchanged |
+
+The one approved direct-dependency update succeeded without resolver flags or overrides. Lockfile changes consist of the matching `@typescript-eslint/*` family, the nested minimatch 11.0.12 and its `brace-expansion` 5.1.4, new transitive `@isaacs/nonrecursive-glob-match`, `balanced-match` and `eslint-visitor-keys` nodes, and removal of `graphemer`. No other direct dependency version changed. A normal `npm ci` succeeded; `npm ls --depth=0`, the targeted dependency trees and `npm ls --all --json` reported no invalid, missing or extraneous dependency. The flat ESLint config file was unchanged; `eslint --print-config src/app/App.tsx` still showed `@typescript-eslint/no-unused-vars`, React Hooks and React Refresh rules active, and `npm run lint` passed.
+
+| Audit after clean install | Critical | High | Moderate | Low | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full `npm audit --json` | **0** | **0** | **0** | **0** | **0** |
+| `npm audit --omit=dev --json` | **0** | **0** | **0** | **0** | **0** |
+
+Both audit commands exited 0 with valid JSON and no affected package nodes. The seven Moderate nodes and their two GHSA IDs no longer appear in the audited lockfile. This resolves ISSUE-009 **for this audited dependency baseline**; it does not prove future releases, hosting environments or all runtime behavior are free of security risk. Re-audit when the lockfile changes or new advisories are published.
+
+After clean install, typecheck, 190/190 Vitest cases across 28 files, lint and production build passed. Build transformed 82 modules and retained the existing shared harness >500 kB warning (870.44 kB / 241.68 kB gzip); the city and debug-scene chunks remained present. Two consecutive Playwright runs passed **10/10 in 4.3 minutes** and **10/10 in 4.4 minutes**, both with zero retries. They covered Beijing discovery and real pointer hits, Guangzhou and Travel Desk navigation, History, Progress reload and canvas lifecycle. Strict test port 4184 had no listener afterward, and the second-run Beijing/Guangzhou diagnostic frames showed populated WebGL scenes. No product, test, ESLint configuration, Vite configuration or Playwright configuration file changed.

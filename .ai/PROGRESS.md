@@ -25,6 +25,13 @@ CT-P16-SUMMER-VISUAL-001 task starting baseline: `db3d3d9153e7e5d8f481eda15296b0
 CT-P17-E2E-FOUNDATION-001 task starting baseline: `6d6a797ce1553efd088cad809a405f89e12e4d3f`
 CT-P18-DEPENDENCY-AUDIT-001 task starting baseline: `4c59ef6fd949424dd38a66b88d6496eec3d21af4`
 CT-P19A-CRITICAL-DEPENDENCY-FIX-001 task starting baseline: `888b50161c314dd1c50ee56809b0fd7cf81aa1a6`
+CT-P19B-MODERATE-DEPENDENCY-FIX-001 task starting baseline: `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e`
+
+## CT-P19B-MODERATE-DEPENDENCY-FIX-001 — Remaining ESLint dependency advisories
+
+- Updated only the direct `typescript-eslint` dependency from 8.48.1 to 8.75.0. Matching `@typescript-eslint/*` children resolved to 8.75.0; the affected nested minimatch moved from 9.0.9 to **11.0.12**, above both GHSA fix floors. Vite 7.3.8, Vitest 4.1.12 and other direct dependencies remained unchanged.
+- Normal `npm ci` and full dependency-tree checks passed. Both full and production-only npm audits report **0 Critical / 0 High / 0 Moderate / 0 Low**. ISSUE-009 is resolved for this audited lockfile baseline; future dependency changes and advisories require re-audit.
+- ESLint Flat Config retained TypeScript, React Hooks and React Refresh rules. Typecheck, 190/190 Vitest tests across 28 files, lint and build passed. Two consecutive Playwright runs passed 10/10 in 4.3 and 4.4 minutes with zero retries; WebGL screenshots were inspected and strict port 4184 exited. The existing shared harness chunk warning remains. ISSUE-014 remains PARTIALLY MITIGATED; Production Geography remains BLOCKED pending P13 official written evidence. No third-city development started.
 
 ## CT-P19A-CRITICAL-DEPENDENCY-FIX-001 — Critical / High dependency remediation
 

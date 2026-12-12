@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P19A-CRITICAL-DEPENDENCY-FIX-001`
-- Name: Critical / High Dependency Security Remediation
+- Task ID: `CT-P19B-MODERATE-DEPENDENCY-FIX-001`
+- Name: Remaining TypeScript ESLint / Minimatch Security Remediation
 - Status: Completed.
-- Starting baseline: `888b50161c314dd1c50ee56809b0fd7cf81aa1a6` on `main`.
+- Starting baseline: `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e` on `main`.
 
-Upgraded Vite/Vitest within their approved major versions, verified mocker 4.1.12, and moved the React Vite plugin to devDependencies. Clean install, typecheck, 190 unit tests, lint, build, and two full 10/10 Playwright runs passed. Full audit has 0 Critical / 0 High / 7 Moderate; production-only audit has zero. ISSUE-009 remains open for a separately approved P19-B task; no P19-B work has started.
+Updated `typescript-eslint` to 8.75.0 and verified the affected nested minimatch at 11.0.12. Normal clean install, full and production-only audits (both zero findings), typecheck, 190 unit tests, lint, build and two full 10/10 Playwright runs passed. ISSUE-009 is resolved for this audited dependency baseline. No product or test code changed, and no third-city task has started.

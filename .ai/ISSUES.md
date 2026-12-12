@@ -52,11 +52,10 @@
 
 ## ISSUE-009 — Locked development-tool dependency vulnerabilities
 
-- Status: Open; Critical and High fixed by `CT-P19A-CRITICAL-DEPENDENCY-FIX-001` on 2026-12-12; seven Moderate package nodes remain for P19-B. Prior “10 transitive findings” wording was inaccurate because affected roots included direct dependencies.
-- Evidence: Vite 7.2.7 → 7.3.8, Vitest 4.0.15 → 4.1.12 and transitive mocker 4.0.15 → 4.1.12. After an unflagged `npm ci`, full audit returned 0 Critical / 0 High / 7 Moderate, with only two minimatch GHSA IDs inherited through `typescript-eslint@8.48.1`; `--omit=dev` returned zero vulnerabilities. The old P18 snapshot, current results and advisory links are in `docs/DEPENDENCY_SECURITY.md`.
-- Dependency scope: `@vitejs/plugin-react@5.1.1` moved from production to dev dependencies because it is used by `vite.config.ts` and not imported by `src/**`. This corrects the production-tree classification but is not itself a Vite vulnerability fix. Deployment builds must install dev dependencies; no external deployment environment was inspected.
-- Remaining impact: The nested `minimatch@9.0.9` development lint chain has two Moderate advisories. No exploit test or proof of unreachability was performed. P19-A typecheck, 190 Vitest tests, lint, build and two 10/10 Playwright runs passed; these tests do not close the remaining advisory findings.
-- Current action: Review and, if approved, execute P19-B separately: update `typescript-eslint` to at least 8.75.0 and verify nested `minimatch >=11.0.8`, then rerun audits and the complete regression suite. Do not close ISSUE-009 yet.
+- Status: **RESOLVED for the audited dependency baseline** by P19-A and `CT-P19B-MODERATE-DEPENDENCY-FIX-001` on 2026-12-12. This status is scoped to the current lockfile and current advisory data.
+- Evidence: P19-A updated Vite/Vitest/mocker and fixed the Critical/High findings. P19-B updated the sole direct lint dependency `typescript-eslint` 8.48.1 → 8.75.0, its matching `@typescript-eslint/*` children, and the affected nested `minimatch` 9.0.9 → **11.0.12**, above the common 11.0.8 fix floor. After normal `npm ci`, full and production-only `npm audit --json` both exited 0 with **zero Critical, High, Moderate or Low package nodes**. The seven previous Moderate nodes and two minimatch GHSA IDs are absent. See `docs/DEPENDENCY_SECURITY.md` for the before/after evidence.
+- Compatibility: `npm ls --all` reported no dependency problems. ESLint Flat Config retained TypeScript, React Hooks and React Refresh rules; typecheck, 190 Vitest tests, lint, build and two 10/10 Playwright runs passed. No business, test or tooling-config file changed.
+- Residual scope: Zero reported npm advisories does not establish absolute safety or cover future advisories, deployment configurations or unscanned artifacts. Re-audit after lockfile changes and when new advisories appear. Deployment builds still need dev dependencies for the Vite React plugin; external deployment environments were not inspected.
 
 ## ISSUE-010 — Documentation drift
 

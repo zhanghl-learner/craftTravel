@@ -1,30 +1,32 @@
 # Latest handoff
 
 Updated: 2026-12-12
-Task: `CT-P19A-CRITICAL-DEPENDENCY-FIX-001`
-Starting baseline: `888b50161c314dd1c50ee56809b0fd7cf81aa1a6` on `main`, matching `origin/main`; initial worktree clean.
-Delivery state: P19-A dependency patch and verification complete on `main`. Use `git log -1` for the live delivery SHA; verify `HEAD == origin/main` and a clean worktree after push.
+Task: `CT-P19B-MODERATE-DEPENDENCY-FIX-001`
+Starting baseline: `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e` on `main`, matching `origin/main`; initial worktree clean.
+Delivery state: P19-B dependency patch and verification complete on `main`. Use `git log -1` to determine the live delivery SHA; confirm `HEAD == origin/main` and a clean worktree after push.
 
 ## Delivered
 
-- `package.json` and lockfile pin `vite@7.3.8` (from 7.2.7) and `vitest@4.1.12` (from 4.0.15); transitive `@vitest/mocker@4.1.12` (from 4.0.15) resolves through Vitest. Unchanged `@vitejs/plugin-react@5.1.1` moved from dependencies to devDependencies after confirming use only in `vite.config.ts`; no repository build instruction uses `npm ci --omit=dev` before building. Future deployment builds must install dev dependencies; external deployment was not inspected.
-- Lockfile also updates Vitest's matching `@vitest/*` modules, Vite's `esbuild` platform family 0.25.12 → 0.28.2, `es-module-lexer` 1.7.0 → 2.3.2 and `std-env` 3.10.0 → 4.3.0. Old optional `lightningcss` platform entries and `detect-libc` disappear. The plugin move marks its shared tooling chain as dev. No unrelated direct dependency version changed.
-- Updated `docs/DEPENDENCY_SECURITY.md`, ISSUE-009, PROGRESS, TASK and this handoff. No `src/**`, `tests/**`, Vite config or Playwright config changed. P19-B has not started.
+- Updated the sole direct dependency `typescript-eslint` 8.48.1 → **8.75.0**, exact devDependency. Its `@typescript-eslint/*` child family resolved to 8.75.0, and the affected `@typescript-eslint/typescript-estree` → `minimatch` node moved 9.0.9 → **11.0.12** (the two GHSA advisories have a common fix floor of 11.0.8). ESLint's separate minimatch 3.1.5 remains and was outside the reported affected ranges.
+- Lockfile changes match the parent update: nested `brace-expansion` 2.1.8 → 5.1.4, added `@isaacs/nonrecursive-glob-match`, nested `balanced-match` and `eslint-visitor-keys`, and removed `graphemer`. Vite 7.3.8, Vitest 4.1.12, React, TypeScript, ESLint and all other direct versions remained unchanged. No override or resolver flag was added.
+- Updated `docs/DEPENDENCY_SECURITY.md`, ISSUE-009, PROGRESS, TASK and this handoff. No `src/**`, `tests/**`, ESLint/Vite/Playwright config, geography or product behavior file changed. No third-city task started.
 
-## Resolver and clean-install evidence
+## Security and dependency evidence
 
-- Environment: Node v22.20.0, npm 10.9.3, npmjs registry. `npm view` confirmed exact candidate versions and peer ranges: the plugin accepts Vite ^7; Vitest 4.1.12 accepts Vite ^7.
-- A combined install and a plain Vitest-only install failed inside npm 10.9.3 Arborist with `Cannot read properties of null (reading 'edgesOut')`; neither failed attempt modified the worktree. Vite and the plugin installed separately. A one-time `--legacy-peer-deps` resolved the exact Vitest version; there is no project override or resolver flag in the manifest. A subsequent **plain `npm ci` without that flag** succeeded, followed by successful `npm ls --depth=0`, `npm ls vite vitest @vitest/mocker`, and `npm explain @vitest/mocker`; no invalid/missing/extraneous packages were reported.
+- Environment: Node v22.20.0, npm 10.9.3, npmjs registry. Published `typescript-eslint@8.75.0` declares compatibility with ESLint ^9 and TypeScript 5; its `typescript-estree@8.75.0` child declares minimatch ^11.0.1. The actual resolved 11.0.12 exceeds both GHSA-g3hv-75wg-m249 (patched 11.0.1) and GHSA-c859-jr93-m5j4 (patched 11.0.8).
+- Before: full audit 0 Critical / 0 High / 7 Moderate / 0 Low, production-only audit zero. After **normal `npm ci`**, both `npm audit --json` and `npm audit --omit=dev --json` exited 0 with **zero affected package nodes at every severity**. The previous seven nodes and two GHSA IDs no longer appear. This resolves ISSUE-009 for the current audited lockfile, not for all future releases or deployment environments.
+- Normal `npm ci` passed without `legacy-peer-deps`; `npm ls --depth=0`, targeted tree commands and `npm ls --all --json` passed with no `invalid`, `missing` or `extraneous` problems. `eslint --print-config src/app/App.tsx` showed TypeScript no-unused-vars, React Hooks and React Refresh rules active under the unchanged Flat Config.
 
-## Security and regression results
+## Regression results
 
-- Before: full audit 1 Critical / 1 High / 8 Moderate, 10 affected nodes; production-only audit 1 High Vite node.
-- After clean install: full `npm audit --json` returns 0 Critical / 0 High / 7 Moderate (exit 1 for remaining Moderate findings); production-only audit returns **zero findings** (exit 0). The remaining seven nodes inherit two minimatch advisories through `typescript-eslint@8.48.1` → `@typescript-eslint/typescript-estree` → `minimatch@9.0.9`: GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. Vite/Vitest/mocker advisories from P18 no longer appear. `npm ls --omit=dev vite @vitejs/plugin-react` is empty (exit 1 for no selected packages).
-- `npm run typecheck`: passed. `npm run test`: 190/190 across 28 files. `npm run lint`: passed. `npm run build`: passed, 82 modules; shared harness 870.44 kB / 241.68 kB gzip retains the existing >500 kB warning. Beijing 21.27 kB / 8.96 kB gzip; Guangzhou 13.63 kB / 6.22 kB gzip; World Map and Regional Journey remain separate chunks.
-- `npm run test:e2e` run 1: 10/10 passed in 4.3 minutes, zero retries. Run 2: 10/10 passed in 4.4 minutes, zero retries. The strict-port 4184 test server started both times and had no listener after completion. Beijing initial, Guangzhou initial and revealed Summer screenshots from the second run were inspected; they show populated WebGL scenes. The suite covered URL/history, Desk, canvas ownership, genuine pointer hits and Progress reload. The first unprivileged attempt failed to bind localhost with sandbox `EPERM`; the two successful runs used permitted local execution without changing config.
-- `git diff --check` and final scope/Git checks are required before commit. No product behavior was intentionally changed.
+- `npm run typecheck`: passed.
+- `npm run test`: 190/190 Vitest tests passed across 28 files.
+- `npm run lint`: passed.
+- `npm run build`: passed, 82 modules. Beijing 21.27 kB / 8.96 kB gzip; Guangzhou 13.63 kB / 6.22 kB gzip; World Map/Journey remain separate chunks. Existing shared harness >500 kB warning remains at 870.44 kB / 241.68 kB gzip.
+- `npm run test:e2e` run 1: 10/10 passed in 4.3 minutes, zero retries. Run 2: 10/10 passed in 4.4 minutes, zero retries. Strict port 4184 had no listener afterward. The suite exercised genuine landmark pointer clicks, both Beijing discovery orders, Progress reload, Guangzhou/Desk navigation, Back/Forward and canvas lifecycle. Second-run Beijing and Guangzhou diagnostic frames were inspected and show rendered WebGL scenes.
+- `git diff --check` passed. Pre-commit status showed only the seven allowed files: `package.json`, `package-lock.json`, `docs/DEPENDENCY_SECURITY.md` and the four `.ai/` context files. Manifest diff changes only `typescript-eslint`; lockfile diff tracks its transitive dependency family.
 
-## Remaining work and project gates
+## Remaining limits and project gates
 
-- ISSUE-009 remains open for a separately approved P19-B targeted typescript-eslint/minimatch remediation. The remaining seven Moderate nodes are not waived or marked resolved. No P19-B upgrade was performed.
-- ISSUE-014 remains PARTIALLY MITIGATED. Production Geography remains **BLOCKED pending P13 official written evidence**. No next development task has started.
+- ISSUE-009 is **RESOLVED for the audited dependency baseline**. Zero npm findings is not proof of absolute safety; repeat audit when dependencies or advisory data change. No external deployment environment was inspected.
+- ISSUE-014 remains PARTIALLY MITIGATED. Production Geography remains **BLOCKED pending P13 official written evidence**. Return to ChatGPT for P19-B acceptance before any new product phase.
