@@ -50,3 +50,4 @@
 - Status: P10 session navigation resolved; product policy still pending.
 - Resolution so far: A React-only Travel Desk provides registry-driven city selection and FAST_TRAVEL transitions without geographic claims. Default Beijing and synthetic World Map debug entry remain stable.
 - Still pending: URL/history/deep-link behavior, startup/last-location policy, browser back semantics, and eventual account/cloud travel state.
+- P11 resolution: URL deep links and native Back/Forward now navigate Desk and registered cities; `/` remains Beijing. Pending: future default landing policy, account-aware last location, route syntax evolution, and navigation analytics.

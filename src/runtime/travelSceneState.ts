@@ -1,6 +1,5 @@
 import { getCityDefinition } from '../cities'
 import { isStableAsciiId } from '../shared/stableId'
-import type { TravelSceneMode } from '../travel/sceneMode'
 
 export type TravelMode = 'FAST_TRAVEL' | 'WALK'
 
@@ -24,7 +23,7 @@ export type TravelSceneState =
       readonly travelMode: TravelMode
     }
 
-export function initialTravelSceneState(mode: TravelSceneMode): TravelSceneState {
+export function initialTravelSceneState(mode: SceneLocation): TravelSceneState {
   return { status: 'ACTIVE', location: mode }
 }
 

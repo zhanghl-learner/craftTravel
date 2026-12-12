@@ -4,6 +4,8 @@ import { BEIJING_CITY_ID } from '../cities/beijing/data'
 import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
 import { getLandmarkContent } from '../content/registry'
 import { TravelDesk } from './TravelDesk'
+import { listenToHistory, pushProductLocation, replaceProductLocation } from '../navigation/browserHistory'
+import { needsProductNormalization, parseProductLocation, resolveInitialLocation, type ProductLocation } from '../navigation/productLocation'
 import type { JourneySession } from '../regional-journey/types'
 import { loadSceneModule } from '../runtime/sceneLoader'
 import type { SceneHost } from '../runtime/sceneHost'
@@ -19,7 +21,6 @@ import {
   type SceneLocation,
   type TravelSceneState,
 } from '../runtime/travelSceneState'
-import type { TravelSceneMode } from '../travel/sceneMode'
 
 function createInitialStatus(): CraftTravelStatusDetail {
   return {
@@ -258,7 +259,7 @@ function TransitionOverlay({ phase, destination }: { readonly phase: TransitionP
   )
 }
 
-export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneMode; readonly sceneHost: SceneHost }) {
+export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocation; readonly sceneHost: SceneHost }) {
   const [sceneState, setSceneState] = useState<TravelSceneState>(() => initialTravelSceneState(sceneMode))
   const [displayLocation, setDisplayLocation] = useState<SceneLocation>(sceneMode)
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('IDLE')
@@ -267,11 +268,13 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
   const sceneStateRef = useRef(sceneState)
   sceneStateRef.current = sceneState
   const transitionLock = useRef(false)
+  const pendingHistoryLocation = useRef<SceneLocation | null>(null)
+  const navigateHistoryRef = useRef<(target: SceneLocation) => void>(() => {})
   const journeyStartLock = useRef(false)
   const journeySession = useRef<JourneySession | null>(null)
   const transitionPrototype = sceneMode.type === 'WORLD_MAP'
 
-  const runTransition = async (transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }>) => {
+  const runTransition = async (transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }>, source: 'USER' | 'HISTORY' | 'DEBUG' = 'DEBUG') => {
     if (transitionLock.current) return
     transitionLock.current = true
     setTransitionError(null)
@@ -290,7 +293,9 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
       setDisplayLocation(transition.to)
       setTransitionPhase('REVEALING')
       await delay(350)
-      setSceneState(completeSceneTransition(transition))
+      sceneStateRef.current = completeSceneTransition(transition)
+      setSceneState(sceneStateRef.current)
+      if (source === 'USER') pushProductLocation(transition.to as ProductLocation)
       setTransitionPhase('IDLE')
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown scene transition error'
@@ -304,15 +309,40 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
       } catch {
         // Keep the error visible if restoring the previous scene also fails.
       }
-      setSceneState(cancelSceneTransition(transition))
+      sceneStateRef.current = cancelSceneTransition(transition)
+      setSceneState(sceneStateRef.current)
+      if (source === 'HISTORY') {
+        if (transition.from.type === 'WORLD_MAP') window.history.replaceState(null, '', `${window.location.pathname}?scene=world-map-test${window.location.hash}`)
+        else replaceProductLocation(transition.from as ProductLocation)
+      }
       setTransitionError(`场景切换失败：${message}`)
       setTransitionPhase('REVEALING')
       await delay(350)
       setTransitionPhase('IDLE')
     } finally {
       transitionLock.current = false
+      const pending = pendingHistoryLocation.current
+      pendingHistoryLocation.current = null
+      if (pending) queueMicrotask(() => navigateHistory(pending))
     }
   }
+
+  const navigateHistory = (target: SceneLocation) => {
+    if (transitionLock.current) { pendingHistoryLocation.current = target; return }
+    const current = sceneStateRef.current
+    if (current.status !== 'ACTIVE') { pendingHistoryLocation.current = target; return }
+    if (current.location.type === target.type && (target.type !== 'CITY_LOCAL' || (current.location.type === 'CITY_LOCAL' && current.location.cityId === target.cityId))) return
+    if (target.type === 'WORLD_MAP') setDebugPrototypeActive(true)
+    const transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }> = { status: 'TRANSITIONING', from: current.location, to: target, travelMode: 'FAST_TRAVEL' }
+    void runTransition(transition, 'HISTORY')
+  }
+  navigateHistoryRef.current = navigateHistory
+
+  useEffect(() => listenToHistory(() => {
+    const target = resolveInitialLocation(window.location.search)
+    if (target.type !== 'WORLD_MAP' && needsProductNormalization(window.location.search)) replaceProductLocation(parseProductLocation(window.location.search))
+    navigateHistoryRef.current(target)
+  }), [])
 
   const enterBeijing = () => {
     const currentState = sceneStateRef.current
@@ -331,14 +361,14 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: TravelSceneM
     const transition = requestTravelDeskReturn(currentState)
     if (transition.status === 'TRANSITIONING' && transition !== currentState) {
       setDebugPrototypeActive(false)
-      void runTransition(transition)
+      void runTransition(transition, 'USER')
     }
   }
 
   const enterCityFromDesk = (cityId: string) => {
     const currentState = sceneStateRef.current
     const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: cityId })
-    if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
+    if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition, 'USER')
   }
 
   const returnToWorldMap = () => {

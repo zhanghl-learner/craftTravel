@@ -83,3 +83,4 @@
 - Evidence: Travel Desk navigation is session-local React state with no URL, browser-history, deep-link, or last-location persistence.
 - Impact: Reload/back/deep-link behavior is intentionally unspecified for future production use.
 - Current action: Decide navigation policy before adding a router or persistence fields.
+- P11 update: Mitigated by native product URL/history support. Future startup landing policy, account-aware restore, and route syntax remain open.

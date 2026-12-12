@@ -16,6 +16,13 @@ CT-P7-PERSISTENCE-001 task starting baseline: `4c2e0d9795bfa5585d1318fbb61f93bb1
 CT-P8-CONTENT-001 task starting baseline: `0b788f8720cdb21d89dfd62df8883ece010438ea`
 CT-P9-SECOND-CITY-001 task starting baseline: `e0edd39373df70b9e8b72b5d8ab9ff679ee06fbb`
 CT-P10-CITY-NAV-001 task starting baseline: `b007632d2fdf6e7c3309fa6fd1509e1d6b364727`
+CT-P11-NAV-HISTORY-001 task starting baseline: `ba44ce8c7d227e65005d7e94883697ca82523eed`
+
+## CT-P11-NAV-HISTORY-001 — URL and browser history
+
+- Added pure product URL parsing/serialization and native push/replace/popstate integration. Desk and registered city deep links boot directly; invalid product queries normalize to the Desk.
+- Product transitions push history after success; Back/Forward reuse scene transitions. A single pending target records rapid history events during a transition.
+- Synthetic World Map retains its debug URL. Gameplay progress remains independent of URL navigation.
 
 ## CT-P10-CITY-NAV-001 — Production City Selection + Travel Desk
 

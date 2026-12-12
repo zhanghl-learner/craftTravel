@@ -800,3 +800,21 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: `/` still boots Beijing; `/?scene=world-map-test` remains the synthetic debug route.
 - Consequence: P10 does not add URL routing or production geography.
+
+## DEC-095 — Native product URL and history
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Desk and registered cities use native query URLs and pushState/popstate, without a router dependency.
+- Consequence: `/` remains Beijing; `?view=desk` and `?city=<id>` are canonical product URLs.
+
+## DEC-096 — Invalid URLs normalize safely
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Invalid city or view queries replace the current URL with `?view=desk`; a valid city query wins over view.
+- Consequence: Unknown cities never silently mount Beijing.
+
+## DEC-097 — Debug and gameplay state stay outside product URLs
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: `?scene=world-map-test` overrides product queries on boot; debug travel does not push product history. URL stores only product location.
+- Consequence: Progress, movement, reveal state, and journey state remain in their existing domains.

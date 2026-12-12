@@ -24,6 +24,7 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Keep city-specific visual composition in `src/cities/<cityId>/scene.js`; the top-level `src/papercraft/scene.js` selects a city and resolves runtime handles by stable ASCII IDs.
 - Travel Desk is a React product surface, not a Three.js SceneModule; entering it must dispose the active SceneHost and render with zero canvases.
 - Travel Desk city cards derive from the CityDefinition registry and Progress V1 only. Do not add a second navigation/discovery store or infer geography from the desk.
+- Product URLs represent only Travel Desk or a registered City Local location. Native browser history drives product navigation; synthetic debug scenes remain outside product URL state.
 - Do not populate optional geographic coordinates without recording an authoritative source; never derive them from artistic `scenePosition` values.
 - Runtime scene modules expose explicit `mount(context) -> instance` and idempotent `dispose()` lifecycles. `SceneHost` owns only the active instance; React owns travel/transition state.
 - Region selection and travel intent are separate. `FAST_TRAVEL` and `WALK` remain distinct intents, and WALK must stay unavailable until cross-city routing is approved.

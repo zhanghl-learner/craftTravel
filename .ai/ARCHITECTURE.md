@@ -1,5 +1,9 @@
 # Current architecture
 
+## Product URL and browser history
+
+The product URL parses to `ProductLocation` (Travel Desk or a registered City Local), then feeds `TravelSceneState`, React, and SceneHost. Native `popstate` drives Back/Forward through the same transition path. URL navigation contains no player progress or synthetic debug scene state.
+
 ## Runtime boundary
 
 ```text
