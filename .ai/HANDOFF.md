@@ -1,22 +1,24 @@
 # Latest handoff
 
 Updated: 2026-12-12
-Task: `CT-P11-NAV-HISTORY-001`
-Starting baseline: `ba44ce8c7d227e65005d7e94883697ca82523eed` on `main`
-Status: Implementation complete; verification details below.
+Task: `CT-P12-GEO-SOURCE-001`
+Starting baseline: `842df63a53d789370256aa49b6159a34af507d9b` on `main`
+Status: Research and evidence gate complete; production geography remains blocked.
 
-## Navigation model
+## Research and evidence
 
-Pure `src/navigation/productLocation.ts` parses Desk and registered City Local URLs. `src/navigation/browserHistory.ts` handles native push, replace, and popstate. `TravelSceneState` remains runtime authority; SceneHost mounts cities and disposes for Desk. A single pending target follows the final URL during rapid Back/Forward.
+Reviewed the State Council Map Management Regulation, Ministry of Justice Map Review Management Provisions, 2024 MNR/MIIT App notice, authority guidance on standard maps, Tianditu official node and NGCC platform/copyright/results pages. `docs/DATA_SOURCES.md` records page links, dates, evidence IDs, candidate decisions, capability matrix, provenance contract, independent data-license/map-review gates and unsent official inquiry.
 
-## Canonical URLs and boot
+## Candidate result
 
-`/` boots Beijing, `?view=desk` boots the Desk with zero canvases, and `?city=beijing` / `?city=guangzhou` boot their scenes directly. Invalid city/view queries replace to `?view=desk`. `?scene=world-map-test` retains debug precedence and does not enter product history until the user opens the Desk.
+No production source approved. Standard maps are visual/compliance references, not a proven machine-readable boundary license. Tianditu and official-results channels warrant provider inquiry but lack demonstrated bulk, derivative and redistribution rights. Natural Earth is development/test only; unknown-origin third-party GeoJSON is excluded.
 
-## Verification
+## Blocking unknowns and next action
 
-Typecheck, lint, and build passed; 180 tests across 25 files passed. Vite still warns about the pre-existing shared harness chunk. Headless Chrome preview verified `/` Beijing (one canvas), Desk (zero), Guangzhou (one), Back twice, Forward twice, rapid Back twice, direct Desk/Guangzhou URLs, invalid city replacement to Desk, and debug query precedence (one canvas). No page exceptions were captured. Progress restoration and duplicate input listeners were not explicitly rechecked in this P11 browser run.
+Need an exact dataset/version/CRS, written rights for storage/transformation/papercraft/public distribution, attribution requirements, and competent authority confirmation of map review for transformed interactive output. Shared-border topology and required islands/regions must be validated. Do not obtain credentials, send inquiries or integrate real data without a separate approved task.
 
-## Remaining decisions
+## Files and verification
 
-Future default landing policy, account-aware last location, long-term route syntax, and navigation analytics. Geography, WALK routes, and progress schema are unchanged. No next development task started.
+Only `docs/DATA_SOURCES.md` and `.ai/{ARCHITECTURE,DECISIONS,DISCUSSIONS,ISSUES,PROGRESS,TASK,HANDOFF}.md` changed. No `src/`, tests, dependency or bundled geography changes. Documentation links were researched online; Git diff checks are recorded at closeout. No application tests or browser checks were required or claimed for this documentation-only task.
+
+Recommended next ChatGPT action: review the evidence and authorize a specific provider inquiry or licensed-data acquisition path; do not begin production map integration yet.

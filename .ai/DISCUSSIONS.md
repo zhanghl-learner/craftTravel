@@ -26,6 +26,13 @@
 - Status: Further resolved / Synthetic renderer prototype established
 - Resolution so far: The coordinate and province-pipeline foundations now feed a prototype renderer through processed geography only. Synthetic Polygon holes, MultiPolygon grouping, thick paper extrusion, hover, and selection are browser-verified. `WORLD_MAP` and `CITY_LOCAL` remain separate modes with only a debug query selecting the former.
 - Still pending: an authorized production provider and exact dataset/version, production province geometry and licensing/publication review, authoritative capital coordinates, and formal China-map integration. P5 establishes only a synthetic lifecycle transition prototype. A CLI is optional until a real provider adapter requires one.
+- P12: Technical coordinate/projection foundation is resolved. Production source and map-compliance gates remain blocked; `docs/DATA_SOURCES.md` records evidence and missing permissions.
+
+## DISC-010 — Production geography authorization and compliance
+
+- Status: Open / evidence gate established by P12.
+- Resolution so far: Static standard maps are reference material. Online/API access, derivative rights, redistribution rights and map review are independent. No production candidate has a complete evidence chain.
+- Pending: Written provider terms/authorization, exact dataset/version/CRS, topology-safe processing, competent authority guidance for interactive papercraft output, and final map review path.
 
 ## DISC-006 — Travel and pathfinding architecture
 

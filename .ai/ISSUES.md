@@ -40,7 +40,7 @@
 ## ISSUE-007 — Automated coverage is narrow
 
 - Status: Open
-- Evidence: One hundred seventy-one Vitest tests across twenty-three files cover two CityDefinitions, globally unique Landmark IDs, `vertical-assembly`, two production content records, multi-landmark progress, both city loaders, unknown-city rejection, and Guangzhou FAST_TRAVEL. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
+- Evidence: 180 Vitest tests across 25 files were recorded by P11. Full scene/localStorage integration, construction timing, listener cleanup, movement, DOM integration, UI, and visual output remain browser-verified rather than committed end-to-end automation.
 - Impact: Runtime integration and visual regressions can still escape unit tests.
 
 ## ISSUE-008 — Main production chunk size
@@ -65,10 +65,11 @@
 
 ## ISSUE-011 — Authoritative city and landmark geography is not sourced
 
-- Status: Open
+- Status: BLOCKED / source authorization unresolved
 - Evidence: No authoritative Beijing, Guangzhou, Temple, or Canton Tower coordinate source is recorded; their optional `geo` fields remain absent.
 - Impact: Future nationwide projection and map placement cannot rely on CityDefinition geography yet.
 - Current action: The geography foundation and province preprocessing pipeline support explicit CRS, provenance, MultiPolygon data, and dataset-derived bounds, but no authorized production province source or city/capital coordinates are integrated. Do not derive them from artistic `scenePosition`, polygon centroids, random repositories, or unknown-license data.
+- P12 gate: Standard maps are references, not an identified GIS boundary license. Tianditu and official results require exact dataset/CRS plus written derivative, redistribution and commercial rights; a separate map-review path remains unresolved. See `docs/DATA_SOURCES.md`.
 
 ## ISSUE-012 — World Map renderer is synthetic-only
 
@@ -76,6 +77,7 @@
 - Evidence: `/?scene=world-map-test` consumes `synthetic-world-map-processed`, labels itself `SYNTHETIC GEOGRAPHY / NOT PRODUCTION CHINA MAP`, and contains only Fixture North/South.
 - Impact: Renderer behavior is validated, but the prototype cannot represent or be published as a real China map.
 - Current action: Keep the default entry on Beijing. Require authorized province data, derived-data permission, and compliance review before production promotion.
+- P12: Synthetic renderer cannot be promoted until all production GEO-GATE conditions pass.
 
 ## ISSUE-013 — Production navigation history is not yet defined
 

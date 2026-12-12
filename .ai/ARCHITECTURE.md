@@ -1,5 +1,9 @@
 # Current architecture
 
+## Production geography intake gate
+
+Candidate source → provenance verification → license/authorization gate → map-compliance gate → provider adapter → existing geography pipeline. The provider adapter does not yet exist. Source access, derivative redistribution, and public map review are separate decisions; all must be evidenced before production intake. See `docs/DATA_SOURCES.md`.
+
 ## Product URL and browser history
 
 The product URL parses to `ProductLocation` (Travel Desk or a registered City Local), then feeds `TravelSceneState`, React, and SceneHost. Native `popstate` drives Back/Forward through the same transition path. URL navigation contains no player progress or synthetic debug scene state.

@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P11-NAV-HISTORY-001`
-- Name: URL + Browser History Navigation Foundation
-- Status: Completed
-- Starting baseline: `ba44ce8c7d227e65005d7e94883697ca82523eed` on `main`
+- Task ID: `CT-P12-GEO-SOURCE-001`
+- Name: Production Geography Source + Provenance + Compliance Gate
+- Status: Completed as research/evidence gate; production geography BLOCKED
+- Starting baseline: `842df63a53d789370256aa49b6159a34af507d9b` on `main`
 
-Delivered pure product location parsing, canonical query URLs, direct Desk/city boot, native history navigation, safe invalid-query normalization, and preservation of the synthetic debug route. Verification: typecheck, lint, build, and 180 unit tests across 25 files passed. Browser history, rapid Back, direct links, and canvas counts are recorded in HANDOFF.
+Delivered official-source evidence, candidate capability and decision matrices, provenance contract, independent license/review gates, and official inquiry checklist in `docs/DATA_SOURCES.md`. No source has a complete permission/review chain. No production data or runtime code was added.

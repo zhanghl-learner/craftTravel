@@ -818,3 +818,27 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: `?scene=world-map-test` overrides product queries on boot; debug travel does not push product history. URL stores only product location.
 - Consequence: Progress, movement, reveal state, and journey state remain in their existing domains.
+
+## DEC-098 — Production geography requires an explicit authorization chain
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Exact official source/version/CRS, access, derivative use, redistribution and attribution must be evidenced before intake. API access alone is insufficient.
+- Consequence: No candidate is currently approved for production.
+
+## DEC-099 — Standard maps are compliance references
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Standard-map images can guide visual QA but do not establish machine-readable boundary extraction or redistribution rights.
+- Consequence: No vectorization of a standard map as the production dataset without separate authorization.
+
+## DEC-100 — Data license and map approval are independent gates
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: A licensed dataset does not automatically approve a transformed public papercraft map; map review and final display must be resolved separately.
+- Consequence: Synthetic World Map remains the only map renderer in the product.
+
+## DEC-101 — Production topology and provenance gate
+
+- Status: Confirmed; Date: 2026-12-12
+- Decision: Unknown-source mirrors are excluded. Nonzero independent per-ring RDP and factual boundary offsets are blocked until topology-safe processing and compliance validation.
+- Consequence: Complete islands, holes, disconnected geometry and shared borders must be validated before promotion.
