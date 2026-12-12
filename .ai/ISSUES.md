@@ -1,5 +1,12 @@
 # Known issues and risks
 
+## ISSUE-015 — Local Journal data has no backup or metadata sanitization
+
+- Status: Open by P20-A design.
+- Evidence: Journal V1 stores original photo Blobs in browser IndexedDB. It performs MIME, size and signature checks but no full decode, EXIF/GPS removal, export, backup or cloud sync.
+- Impact: Browser data clearing, quota eviction or device loss can remove memories; any later share/export path could expose embedded metadata unless separately handled.
+- Current action: P20-B must present local-only storage honestly. Design backup/export and metadata treatment before adding sharing or cloud features.
+
 ## ISSUE-001 — `scene.js` owns too many responsibilities
 
 - Status: Further mitigated by `CT-P5-SCENE-TRANSITION-001`

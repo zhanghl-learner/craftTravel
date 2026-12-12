@@ -26,6 +26,14 @@ CT-P17-E2E-FOUNDATION-001 task starting baseline: `6d6a797ce1553efd088cad809a405
 CT-P18-DEPENDENCY-AUDIT-001 task starting baseline: `4c59ef6fd949424dd38a66b88d6496eec3d21af4`
 CT-P19A-CRITICAL-DEPENDENCY-FIX-001 task starting baseline: `888b50161c314dd1c50ee56809b0fd7cf81aa1a6`
 CT-P19B-MODERATE-DEPENDENCY-FIX-001 task starting baseline: `0e313bf16573bd7cb0b88d8ceac0c8f17316c25e`
+CT-P20A-JOURNAL-FOUNDATION-001 task starting baseline: `cba5776bedcd611038fd63ab588507e83d40c5c2`
+
+## CT-P20A-JOURNAL-FOUNDATION-001 — Local Travel Journal V1
+
+- Added a separate Journal domain and native IndexedDB repository for personal entries and original photo Blobs. City/Landmark identity is validated against the registry; Progress V1 and all product UI/scene modules remain unchanged. Beijing and Guangzhou remain flagship city templates; third-city work is deferred.
+- Entry and photo writes use transaction completion as the success boundary. Cross-store add/delete operations keep Blob rows and Entry references atomic; errors are explicit. Original photos remain local and may retain EXIF/GPS metadata. No UI, upload, cloud or AI features were added.
+- See `docs/JOURNAL_ARCHITECTURE.md` for contracts, storage layout, limits and future P20-B interface guidance. Verification results are in HANDOFF.
+- Verification: normal `npm ci`, typecheck, lint and build passed; Vitest 199/199 across 29 files (9 new Journal tests); existing Playwright 10/10 passed. A separate isolated Chromium smoke checked real IndexedDB create → reload → photo Blob → reload → delete → no orphans, with Progress unchanged. npm audit reported zero. The existing shared harness chunk warning remains.
 
 ## CT-P19B-MODERATE-DEPENDENCY-FIX-001 — Remaining ESLint dependency advisories
 

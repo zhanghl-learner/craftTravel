@@ -1,5 +1,13 @@
 # Confirmed decisions
 
+## DEC-020 — Journal V1 is local and separate from Progress
+
+- Status: Confirmed by `CT-P20A-JOURNAL-FOUNDATION-001` task.
+- Date: 2026-12-12.
+- Decision: Keep personal entries and original photo Blobs in a versioned IndexedDB Journal domain. Keep virtual discovery in Progress V1. No automatic Journal creation, account, upload, AI processing or third-city work in P20-A.
+- Consequences: UI and future sync/export need explicit follow-up tasks; original photos may retain EXIF/GPS metadata.
+- Source: `docs/JOURNAL_ARCHITECTURE.md`.
+
 ## DEC-001 — React/scene event boundary
 
 - Status: Confirmed

@@ -1,5 +1,9 @@
 # Current architecture
 
+## Local Journal V1 boundary
+
+`src/journal/` is a separate local-first personal-memory domain. Native IndexedDB `crafttravel-journal` v1 stores entries and original photo Blobs in two object stores with atomic cross-store transactions. Pure validation uses injected city/landmark lookups; the production adapter reads existing CityDefinitions. Journal does not own virtual discovery, touch `crafttravel:progress`, or depend on React/Three.js/SceneHost. P20-A has no UI, cloud or AI processing. See `docs/JOURNAL_ARCHITECTURE.md`.
+
 ## Browser regression boundary
 
 Playwright Test owns browser E2E checks under `tests/e2e/*.e2e.ts`; Vitest retains pure logic tests under `tests/*.test.ts`. Playwright starts a strict-port Vite server on 4184, runs one software-WebGL Chromium worker, and gives each test a fresh BrowserContext. Tests seed the existing Progress V1 document before first navigation, use the read-only scene debug surface to reach landmarks, and use genuine browser pointer input for the Temple and Summer card checks. Assertions target lifecycle, storage, URLs, cards and canvas ownership rather than pixel baselines. Failure screenshots, traces and runtime diagnostics stay in ignored `test-results/`. See `docs/E2E_TESTING.md`.
