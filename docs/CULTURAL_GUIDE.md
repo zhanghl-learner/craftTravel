@@ -27,3 +27,9 @@ All Guide data is static, readonly, serializable and detached from renderers. Ru
 P21-B may consume the optional Guide API in a separately approved generic booklet UI. P21-C may associate stable observation IDs with separately authored scene details only after its mapping design is approved. Those detailed designs are not implemented here. P21-D remains a later cultural/visual closeout. P22 dual-city Landmark expansion requires design; third city remains deferred. These P task numbers are not claims that the historical nationwide-map Phase 1 is complete. Production Geography stays blocked pending P13 written evidence.
 
 Old source/content/evidence contracts, CityDefinition, Progress V1, Journal/Backup V1, photo/PNG/ZIP features and current interaction/UI remain unchanged. No new dependency or runtime network call exists. The source registry's new metadata can appear in the bundle because old cards already import that registry, but the Guide chapter content itself stays outside the production app graph until a later UI task.
+
+## P21-B integration audit — blocked (2026-12-13)
+
+P21-A has received static ChatGPT engineering acceptance. During P21-B's mandatory input audit, the existing click destination continued to drive the hero while a native modal and keyboard barrier were active. A deterministic reproduction lives in tests/e2e/culturalGuide.e2e.ts; it is a diagnostic of an unmet requirement, not a shipped reader. See ISSUE-017/HANDOFF for code anchors and numeric evidence.
+
+The approved React-only scope cannot cancel/suspend closed-over scene destinations and harness steering, or guarantee stationary camera/construction behavior without a scene suspension contract. No production UI, new event, Guide data or scene change was made. A separately approved owned-adapter suspension/resume design or an explicit revision of the stationary-scene requirement is needed before continuing P21-B. P21-C/D and P22 remain unstarted.

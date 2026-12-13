@@ -78,3 +78,7 @@
 ## 2026-12-13 — CT-P21A-CULTURAL-GUIDE-DATA-001
 
 Starting baseline 306cedccf87e6079a937ee3f8f39c1b61a49729f. P20-F static ChatGPT acceptance is now recorded. Added a renderer-independent optional cultural Guide domain with pure real-calendar/source/identity/text validation and immutable Map queries. Production covers Temple, Summer Palace and Canton Tower in nine ordered chapters and fifteen observations. Four source records are retained; two primary-source alternatives are appended after actual paragraph reads. The editorial evidence table records inaccessible original pages and conservative replacements; no search snippet or generated legend substitutes for verified text. User UI, old content/evidence, scene behavior, Progress, Journal/Backup and dependencies remain unchanged. Typecheck, 268 Vitest cases, lint and build passed; complete browser/audit results are in .ai/HANDOFF.md. No P21-B/C/D or P22 work was started.
+
+## 2026-12-13 — P21-B input audit stopped at architecture gate
+
+CT-P21B-CULTURAL-GUIDE-UI-001 baseline 81b14c0ebdf27137b77b0d70108d205f86b06047. Native modal plus capture key barrier does not stop an existing destination; the actual scene step/harness steering persists. Diagnostic reproduced twice via actual model pointer input. No production UI or input-protocol change made. ISSUE-017 needs an approved suspension contract or explicit product acceptance revision. Typecheck/lint/targeted diagnostic passed; these are not Guide feature acceptance. Full suites/audits/build were not rerun after the stop condition.
