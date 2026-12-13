@@ -7,6 +7,7 @@ import { getCityDefinition } from '../cities/index.ts'
 import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../landmarks/lifecycle.ts'
 import { progressRepository } from '../progress/runtime.ts'
 import { EventListenerScope } from '../runtime/eventListenerScope.ts'
+import { createCityInteractionLifecycle } from '../runtime/cityInteractionLifecycle.ts'
 import { nextProximityState, proximityProgress } from '../travel/proximity.ts'
 import { createHarness } from './harness.js'
 
@@ -221,7 +222,10 @@ H.onStep((_time, dt) => {
   lastHeroZ = api.heroPos.z
 })
 
-listenerScope.capture([window, document, H.renderer.domElement], () => H.start())
+const interaction = createCityInteractionLifecycle(
+  listenerScope.capture([window, document, H.renderer.domElement], () => H.start()),
+  () => { destination = null; blockedFor = 0; pointerStart = null },
+)
 const papercraftDebug = window.__papercraft
 
 cityScene.ambient.forEach((handle, index) => H.fold(handle, true, Math.min(index * 0.018, 0.45)))
@@ -249,10 +253,12 @@ const hitPoint = new THREE.Vector3()
 let pointerStart = null
 
 listenerScope.add(H.renderer.domElement, 'pointerdown', (event) => {
+  if (interaction?.state !== 'ACTIVE') return
   pointerStart = { x: event.clientX, y: event.clientY }
 })
 
 listenerScope.add(H.renderer.domElement, 'pointerup', (event) => {
+  if (interaction?.state !== 'ACTIVE') return
   if (!pointerStart || Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 7) return
   pointerStart = null
   const rect = H.renderer.domElement.getBoundingClientRect()
@@ -290,6 +296,9 @@ listenerScope.add(window, 'crafttravel:close-card', () => {
   const distance = window.__craftTravel.distance
   emitStatus(distance < 10 ? 'EXPLORING' : 'IDLE', distance, distance < 10 ? '继续探索天坛纸景' : '点击纸面继续旅行')
 })
+listenerScope.add(H.renderer.domElement, 'pointercancel', () => { pointerStart = null })
+listenerScope.add(window, 'blur', () => { pointerStart = null })
+listenerScope.add(document, 'visibilitychange', () => { if (document.hidden) pointerStart = null })
 
 const debugSurface = {
   ready: true,
@@ -344,9 +353,11 @@ const initialStatusTimer = window.setTimeout(() => {
 let disposed = false
 return {
   instanceId,
+  interaction,
   dispose() {
     if (disposed) return
     disposed = true
+    interaction?.dispose()
     window.clearTimeout(initialStatusTimer)
     H.renderer.setAnimationLoop(null)
     listenerScope.dispose()

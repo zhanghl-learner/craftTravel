@@ -1,10 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P21B0-SCENE-SUSPENSION-001`
-- Name: Scene Suspension & Resume Foundation
-- Starting baseline: `3481488396560b195d503c11a50e87a57b7c64ca`; main initially clean and equal to origin/main.
-- Status: **BLOCKED at gate 6.1 — no lawful public reset of private harness steering/velocity/input/camera state.**
+- Task ID: CT-P21B1-PAPERCRAFT-LIFECYCLE-001
+- Name: Papercraft Controlled Lifecycle Extension
+- Baseline: dce97f9334e2433534203e4d0db7b984f45b52d0 (main initially clean, equal to origin/main).
+- Status: **COMPLETE pending ChatGPT acceptance** — Gates0/1/2 verified;274unit and two35/35 complete browser suites passed (8.1/8.3m, zero retries), both audits zero.
 
-Dual-city real-auto-loop diagnostic: callback freezing works, but after owned destination cancellation the hero moves 0.916560–1.348164 paper units during the resume observation. Four final opt-in diagnostics passed because they reproduce the failed gate, not feature acceptance. Production adapter experiments were fully reverted; no capability/controller/lease/UI shipped. See docs/SCENE_SUSPENSION.md and HANDOFF for evidence, reproduction and unexecuted gates.
-
-P21-A remains accepted. ISSUE-017 remains OPEN/BLOCKED; P21-B awaits actual UI after a separately approved resolution. Recommend upstream supported reset/suspension extension; fork or changed settling semantics require an explicit decision. Do not start P21-B/C/D/P22, third city or geography work automatically.
+User explicitly authorizes minimal local harness lifecycle patch and the corresponding single AGENTS protection clause. Vendor and all other scope protections remain. Source/permission/hash and offline reconstruction record: docs/PAPERCRAFT_EXTENSION.md and patches/papercraft/provenance.json. No Host lease/UI integration or next task. ISSUE-017 remains partially mitigated/pending integration. See HANDOFF for exact results, initial failures, manual visibility limitations and Git delivery.

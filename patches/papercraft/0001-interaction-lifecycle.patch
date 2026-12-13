@@ -1,0 +1,76 @@
+--- a/src/papercraft/harness.js
++++ b/src/papercraft/harness.js
+@@ -479,0 +480 @@
++  let interactionLifecycle = null; // CraftTravel controlled extension; see patches/papercraft/.
+@@ -492,0 +494,2 @@
++    if (interactionLifecycle) return interactionLifecycle;
++    let interactionState = 'ACTIVE', pendingResize = false;
+@@ -598,2 +601,2 @@
+-    renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; sound.unlock(); });
+-    addEventListener('keydown', () => sound.unlock());     // a player on the keys alone hears it too
++    renderer.domElement.addEventListener('pointerdown', (e) => { if (interactionState !== 'ACTIVE') return; drag = { x: e.clientX, y: e.clientY, moved: 0 }; sound.unlock(); });
++    addEventListener('keydown', () => { if (interactionState === 'ACTIVE') sound.unlock(); });     // a player on the keys alone hears it too
+@@ -601 +604 @@
+-      if (!drag || H.cameraController) return;
++      if (interactionState !== 'ACTIVE' || !drag || H.cameraController) return;
+@@ -606 +609,2 @@
+-    addEventListener('pointerup', () => { if (drag && drag.moved < 6 && autoOpen && !H.cameraController) setOpen(!up); drag = null; });
++    addEventListener('pointerup', () => { if (interactionState === 'ACTIVE' && drag && drag.moved < 6 && autoOpen && !H.cameraController) setOpen(!up); drag = null; });
++    addEventListener('pointercancel', () => { drag = null; });
+@@ -626 +630,2 @@
+-      addEventListener('keydown', (e) => { if (!KEYS[e.code] || e.metaKey || e.ctrlKey || e.altKey) return; keys.add(e.code); e.preventDefault(); });
++      // A held key cannot re-enter after suspension/blur: only a fresh physical keydown starts intent.
++      addEventListener('keydown', (e) => { if (interactionState !== 'ACTIVE' || !KEYS[e.code] || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; keys.add(e.code); e.preventDefault(); });
+@@ -628,2 +633,2 @@
+-      addEventListener('blur', () => keys.clear());
+-      document.addEventListener('visibilitychange', () => { if (document.hidden) keys.clear(); });
++      addEventListener('blur', () => { keys.clear(); drag = null; });
++      document.addEventListener('visibilitychange', () => { if (document.hidden) { keys.clear(); drag = null; } });
+@@ -639 +644 @@
+-    let walkT = 0, zoneLive = false;
++    let walkT = 0, zoneLive = false, followHeld = false;
+@@ -685,0 +691,2 @@
++      // Keep the current framing reference until fresh movement; natural lens drift still runs.
++      if (followHeld) { if (vel.lengthSq() === 0) return; followHeld = false; zoneLive = false; }
+@@ -858,0 +866,2 @@
++      if (interactionState === 'DISPOSED') return;
++      if (interactionState === 'SUSPENDED') { pendingResize = true; return; }
+@@ -888 +897,30 @@
+-    renderer.setAnimationLoop((now) => { if (!auto) return; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
++    renderer.setAnimationLoop((now) => { if (interactionState !== 'ACTIVE' || !auto) return; if (last === null) last = now; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
++    interactionLifecycle = Object.freeze({
++      get state() { return interactionState; },
++      isSuspended() { return interactionState === 'SUSPENDED'; },
++      suspend() {
++        if (interactionState === 'DISPOSED') return false;
++        if (interactionState === 'SUSPENDED') return true;
++        interactionState = 'SUSPENDED';
++        steering = null; vel.set(0, 0, 0); keys.clear(); drag = null; yawRate = 0; leanV = 0;
++        view.tyaw = view.yaw; view.tpitch = view.pitch;
++        tVel.set(0, 0, 0); zPrev.copy(heroPos); zDir.set(0, 0); walkT = 0; zoneLive = false;
++        goal.copy(target); prevGoal.copy(target); followHeld = true;
++        aYawV = aPitchV = 0; gYaw = aYaw; gPitch = aPitch;
++        occT = clearT = checkT = heldT = 0; blockers = null;
++        return true;
++      },
++      resume() {
++        if (interactionState === 'DISPOSED') return false;
++        if (interactionState === 'ACTIVE') return true;
++        interactionState = 'ACTIVE'; last = null; // First actual RAF timestamp is the new clock origin.
++        if (pendingResize) { pendingResize = false; resize(); }
++        return true;
++      },
++      dispose() {
++        if (interactionState === 'DISPOSED') return;
++        interactionState = 'DISPOSED'; pendingResize = false;
++        steering = null; vel.set(0, 0, 0); keys.clear(); drag = null;
++        renderer.setAnimationLoop(null);
++      },
++    });
+@@ -963,2 +1001,2 @@
+-    window.__papercraft = { step(sec, fps = 60) { auto = false; const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
+-      resume() { last = performance.now(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
++    window.__papercraft = { step(sec, fps = 60) { if (interactionState !== 'ACTIVE') return time; auto = false; const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
++      resume() { if (interactionState !== 'ACTIVE') return false; last = performance.now(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
+@@ -1005,0 +1044 @@
++    return interactionLifecycle;

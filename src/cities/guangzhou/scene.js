@@ -15,6 +15,7 @@ import { makeCard } from 'papercraft/lib/paperkit-3d.js'
 import { createLandmarkLifecycle, reduceLandmarkLifecycle } from '../../landmarks/lifecycle.ts'
 import { progressRepository } from '../../progress/runtime.ts'
 import { EventListenerScope } from '../../runtime/eventListenerScope.ts'
+import { createCityInteractionLifecycle } from '../../runtime/cityInteractionLifecycle.ts'
 import { nextProximityState, proximityProgress } from '../../travel/proximity.ts'
 import { createHarness } from '../../papercraft/harness.js'
 import { getCityDefinition } from '../index.ts'
@@ -289,14 +290,18 @@ export function mount({ container }) {
     lastHeroX = api.heroPos.x; lastHeroZ = api.heroPos.z
   })
 
-  listenerScope.capture([window, document, H.renderer.domElement], () => H.start())
+  const interaction = createCityInteractionLifecycle(
+    listenerScope.capture([window, document, H.renderer.domElement], () => H.start()),
+    () => { destination = null; blockedFor = 0; pointerStart = null },
+  )
   const papercraftDebug = window.__papercraft
   cityScene.ambient.forEach((handle, index) => H.fold(handle, true, Math.min(index * 0.025, 0.5)))
   cityScene.tower.handles.forEach((handle) => handle.reset(restored ? 1 : 0))
 
   const raycaster = new THREE.Raycaster(); const pointer = new THREE.Vector2(); const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); const hitPoint = new THREE.Vector3(); let pointerStart = null
-  listenerScope.add(H.renderer.domElement, 'pointerdown', (event) => { pointerStart = { x: event.clientX, y: event.clientY } })
+  listenerScope.add(H.renderer.domElement, 'pointerdown', (event) => { if (interaction?.state === 'ACTIVE') pointerStart = { x: event.clientX, y: event.clientY } })
   listenerScope.add(H.renderer.domElement, 'pointerup', (event) => {
+    if (interaction?.state !== 'ACTIVE') return
     if (!pointerStart || Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 7) return
     pointerStart = null; const rect = H.renderer.domElement.getBoundingClientRect(); pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1); raycaster.setFromCamera(pointer, H.camera)
     const hit = raycaster.intersectObjects(H.scene.children, true).find(({ object }) => { for (let current = object; current; current = current.parent) if (current.userData.landmarkId === towerDefinition.id) return true; return false })
@@ -308,6 +313,9 @@ export function mount({ container }) {
     if (raycaster.ray.intersectPlane(groundPlane, hitPoint)) { const area = H.walkArea; const margin = 0.72; destination = { x: Math.max(area.x0 + margin, Math.min(area.x1 - margin, hitPoint.x)), z: Math.max(area.z0 + margin, Math.min(area.z1 - margin, hitPoint.z)) }; blockedFor = 0; emitStatus('WALKING', window.__craftTravel.distance, '旅行者正在滨水纸面上步行') }
   })
   listenerScope.add(window, 'crafttravel:close-card', () => { const distance = window.__craftTravel.distance; emitStatus(distance < 10 ? 'EXPLORING' : 'IDLE', distance, distance < 10 ? '继续探索珠江滨水纸景' : '点击纸面继续旅行') })
+  listenerScope.add(H.renderer.domElement, 'pointercancel', () => { pointerStart = null })
+  listenerScope.add(window, 'blur', () => { pointerStart = null })
+  listenerScope.add(document, 'visibilitychange', () => { if (document.hidden) pointerStart = null })
 
   const debugSurface = {
     ready: true, sceneMode: 'CITY_LOCAL', sceneInstanceId: instanceId, cityId: cityDefinition.id, landmarkId: towerDefinition.id,
@@ -334,5 +342,5 @@ export function mount({ container }) {
   }, 0)
 
   let disposed = false
-  return { instanceId, dispose() { if (disposed) return; disposed = true; window.clearTimeout(initialStatusTimer); H.renderer.setAnimationLoop(null); listenerScope.dispose(); if (window.__craftTravel === debugSurface) delete window.__craftTravel; if (window.__papercraft === papercraftDebug) delete window.__papercraft; H.renderer.dispose(); H.renderer.domElement.remove() } }
+  return { instanceId, interaction, dispose() { if (disposed) return; disposed = true; interaction?.dispose(); window.clearTimeout(initialStatusTimer); H.renderer.setAnimationLoop(null); listenerScope.dispose(); if (window.__craftTravel === debugSurface) delete window.__craftTravel; if (window.__papercraft === papercraftDebug) delete window.__papercraft; H.renderer.dispose(); H.renderer.domElement.remove() } }
 }

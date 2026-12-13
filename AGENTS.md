@@ -14,7 +14,7 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 ## Architecture constraints
 
 - React UI and Three.js scene stay separate. React communicates through DOM `crafttravel:*` events and the read-only `window.__craftTravel` debug surface.
-- Keep `src/papercraft/harness.js` and `src/vendor/papercraft/lib/` identical to upstream. Add behavior in `src/papercraft/scene.js` or adapters.
+- Keep `src/vendor/papercraft/lib/` identical to upstream. Protect `src/papercraft/harness.js` by default; explicitly approved minimal lifecycle extensions require a verified upstream baseline, independent patch, license/provenance record and regression tests (see `docs/PAPERCRAFT_EXTENSION.md`). All other behavior belongs in `src/papercraft/scene.js` or adapters.
 - Never import Papercraft countryside example content into CraftTravel.
 - New cities must be data-driven; core travel/rendering logic may not contain city-specific branches.
 - Landmark IDs are globally unique across all registered cities; content and progress use those IDs directly.

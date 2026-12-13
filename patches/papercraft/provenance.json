@@ -1,0 +1,53 @@
+{
+  "upstream": "https://github.com/xikhar/papercraft",
+  "commit": "30e9aaff8aa244e2237f3ea8921952dcd2e8cda8",
+  "version": "0.7.0",
+  "extension": "0.7.0+crafttravel.1",
+  "verifiedDate": "2026-12-13",
+  "originalRepositoryCommit": "dce97f9334e2433534203e4d0db7b984f45b52d0",
+  "upstreamHarnessPath": "skills/papercraft/assets/templates/popup-3d/harness.js",
+  "harnessPath": "src/papercraft/harness.js",
+  "originalGitBlob": "fa353d43b5537cbb293e08bbb36a10c4ac9d064b",
+  "originalSha256": "bc5973f8907c0cba2e685a24929ca5306b66a2188530eb1a8a1d6e2988c0cfdd",
+  "patchedSha256": "737c3d9091a0e2f908ef485a3417663bac630177bc8e3ee1f459e1482522678b",
+  "patchSha256": "2cc0dbd3bacbeedc714642a62367f631422fc6d2740bbdba18c457468682a720",
+  "licenseSha256": "af6de1c2f8b64543f158327a80eb008c195825b4400331296b51e1f9f686506c",
+  "vendor": [
+    {
+      "path": "src/vendor/papercraft/lib/paper-life.js",
+      "upstreamPath": "skills/papercraft/assets/lib/paper-life.js",
+      "gitBlob": "5c068af83a44f11c96397ee474ce021849e40176",
+      "sha256": "25e5527552998ea9dc2fe8a65b07df53517a782393f2d526434d279ec2e449ec"
+    },
+    {
+      "path": "src/vendor/papercraft/lib/paper-motion.js",
+      "upstreamPath": "skills/papercraft/assets/lib/paper-motion.js",
+      "gitBlob": "53e2aecf19b62452e1c46794ca054e44cbe4f40a",
+      "sha256": "84f18bbae23a47123f823d76fe6f58de1b83fd8dcece6477015fa03c95a0e6c6"
+    },
+    {
+      "path": "src/vendor/papercraft/lib/paper-music.js",
+      "upstreamPath": "skills/papercraft/assets/lib/paper-music.js",
+      "gitBlob": "da57a081151722a00af2dc4f7d3dd2eb3ddc6623",
+      "sha256": "ce4b4368c8253efd69e47ea7a4bb7ad76f526992dc3fe1ee911680bacb3498fa"
+    },
+    {
+      "path": "src/vendor/papercraft/lib/paper-sound.js",
+      "upstreamPath": "skills/papercraft/assets/lib/paper-sound.js",
+      "gitBlob": "af3adbb8a1b171c2fb4d7842ac9a5bf19a6da958",
+      "sha256": "2a4250df384062c74b66c32dfc0b4e361035b6c6dddb6b8543d362231334087c"
+    },
+    {
+      "path": "src/vendor/papercraft/lib/paperkit-2d.js",
+      "upstreamPath": "skills/papercraft/assets/lib/paperkit-2d.js",
+      "gitBlob": "480d3ad149141f46824ba6062bdbc915d163a229",
+      "sha256": "877df515aa0a284d0af8c8b7b3f11bf778343732e00d921b5f7deb6fddd98bf1"
+    },
+    {
+      "path": "src/vendor/papercraft/lib/paperkit-3d.js",
+      "upstreamPath": "skills/papercraft/assets/lib/paperkit-3d.js",
+      "gitBlob": "4327681f332ba49ef811db558f2d05ed8df10ed9",
+      "sha256": "62c4d63a053b888cf5b2c343007b3eb13614e976da719ff7fca74e34d243e9a0"
+    }
+  ]
+}

@@ -1,4 +1,8 @@
-# Scene suspension feasibility — P21-B0
+# Scene suspension — historical B0 and controlled B1
+
+Current direction: P21-B1 explicitly approves a minimal verified local harness lifecycle extension. The B0 evidence below is historical; see [PAPERCRAFT_EXTENSION.md](PAPERCRAFT_EXTENSION.md) for the supported controller/city capability. Reader UI and Host leases remain pending.
+
+## Historical B0 feasibility report
 
 Task: `CT-P21B0-SCENE-SUSPENSION-001`. Date: 2026-12-13 Asia/Shanghai.
 Starting baseline: `3481488396560b195d503c11a50e87a57b7c64ca` (main == origin/main, clean).
@@ -35,6 +39,8 @@ Minimum candidate change was just one test-only import and one attachment before
 
 ## Reproduce the opt-in diagnostic
 
+These are **historical B0 commands**, requiring a separate checkout at B0 delivery `dce97f9`. Do not apply this old integration patch to the current B1 adapters. Current B1 regression uses `npm run test:e2e -- tests/e2e/cityLifecycle.e2e.ts tests/e2e/harnessLifecycle.e2e.ts` directly, without any temporary production integration.
+
 The test-only registry/probe and spec live under `tests/diagnostics/`, outside normal Playwright testDir. They are not imported by production and are not feature acceptance. A saved patch adds temporary calls only in owned adapters; it does not replace harness source strings. Run on a clean matching checkout, without another Vite test process on 4184:
 
 ```bash
@@ -68,3 +74,26 @@ The old `tests/e2e/culturalGuide.e2e.ts` asserted the original bug and has been 
 Recommended: approve a narrowly scoped upstream extension exposing a supported interaction suspension/reset API for steering, velocity, held keys, drag and camera-follow state while preserving the current root, rendered view and construction clock. It should be tested upstream before the owned lease/clock layer is implemented. An explicitly approved local fork can expose that capability sooner but changes the upstream-identity policy and adds maintenance. Alternatively revise product semantics to permit settling/delayed opening with an authoritative stopped signal; this changes acceptance and cannot be silently selected. No option has been adopted. Future P21-B must not open its reader under a false success result or drive debug APIs. Existing ordinary cards keep their current behavior.
 
 ISSUE-008/016 remain OPEN, ISSUE-014/015 PARTIALLY MITIGATED, ISSUE-009 unchanged for its prior audited baseline, Production Geography BLOCKED pending P13 written evidence; third city deferred. Stop this iteration; no P21-B UI/C/D/P22 work.
+
+## Current P21-B1 integration boundary
+
+The explicitly approved extension replaces the historical missing-private-reset blocker with a supported H.start controller. Source/license and reversible patch provenance, state/input/clock/follow semantics are in PAPERCRAFT_EXTENSION.md. City instances now expose `interaction?: CityInteractionLifecycle` with readonly `state` and synchronous `suspend(): boolean`, `resume(): boolean`, `isSuspended(): boolean`. The same helper serves Beijing/GZ; it validates the raw controller, freezes before owned destination/blockedFor/pointerStart cleanup, returns false on refusal and fails closed on unexpected cancellation/resume exceptions. Scene disposal invalidates it before original cleanup. No production debug API or event is involved.
+
+This is not shared ownership: repeated suspend is idempotent and one resume returns ACTIVE. The next separately approved Host task must reject unsupported/inactive/transitioning requests, bind leases to the active instanceId, count owners and resume only at final release; actual reader UI must wait for success and release through that owner. No such Host/UI code is implemented here. Ordinary cards remain nonmodal. Synthetic scenes expose no capability and retain their normal loops. ISSUE-017 is only partially mitigated pending integration/acceptance; B0 evidence above remains historical and reproducible at its recorded baseline.
+
+New browser tests assert the opposite of the old blocker: no root drift after0.8wall seconds and at least0.8simulation seconds; real input repetition/cross-pause gestures cannot restart old intent, and fresh click/key/drag works. They freeze state during both city construction mechanisms, defer resize, finish a single discovery and invalidate controls across native history/Desk/city switching. Exact callback/raw-time testing is in a minimal actual-harness fixture, separate from the city observer RAF. Numeric final results are recorded in HANDOFF. Genuine OS blur/hidden-page events could not be induced by the headless new-tab attempt (empty trusted-event logs); those need manual verification and are not claimed passed. Already-started short sounds may finish; no full audio pause is promised. GPU/heap profiling and reader accessibility await their appropriate integration scope.
+
+## Final B1 measured matrix (second complete run)
+
+All paused root/camera/quaternion/target/time/lifecycle/Progress differences are exactly zero. Resume is observed after0.8wall seconds and then at least0.8simulation seconds, without input; no Progress writes or retained destination appear. Camera movement below is allowed natural micro-drift, with target fixed. Paired actual no-old-input camera reference errors were ≤4.45e-16 paper units.
+
+| City | Viewport | Pause wait (s) | Resume root / target error | Camera displacement | Simulation advance (s) | Resume observer RAF frames | First observed time delta (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| beijing | 1440×900 | 0.8 | 0 / 0 | 0.077763155 | 0.9001 | 21 | 0.0000 |
+| beijing | 1024×768 | 2 | 0 / 0 | 0.082133204 | 0.9500 | 22 | 0.0000 |
+| guangzhou | 1440×900 | 0.8 | 0 / 0 | 0.071942901 | 0.8001 | 19 | 0.0000 |
+| guangzhou | 1024×768 | 2 | 0 / 0 | 0.089192584 | 1.0001 | 23 | 0.0000 |
+
+Observer RAF counts are explicitly browser observations, not an injected physics loop. The actual renderer/onStep fixture separately measured callbacks14→141→181, steps14→14→54 and a2149.9ms raw first-resume gap with dt=0; this demonstrates rebasing rather than relying on the cap. Beijing partial construction paused at simulation1.7334 and completed at4.9334, Guangzhou at1.7833→3.8834; each discovery changed Progress once and did not repeat after continued simulation. Remaining animation resumed naturally without skipped time or rebuilt geometry.
+
+Final verification:274/274 Vitest (37files), typecheck/lint/build/list passed; two full35/35 Chromium runs passed in8.1/8.3minutes, zero retries. Both audits have zero findings. Initial attempts, one repaired new-test readiness failure, deliberate middle-frame refinement/interruption and strict-port cleanup are retained in HANDOFF; none count as these two final passes. See test-results/cityLifecycle*/lifecycle.json/construction.json and paused/resumed/fresh-movement/mid-construction PNGs; exact callback/camera reference JSONs are under harnessLifecycle*. First complete run is archived at /tmp/crafttravel-p21b1-complete-1-{results,report}. Git delivery metadata can be appended to ignored measurement JSON after commit without changing measured values.

@@ -37,3 +37,7 @@ The approved React-only scope cannot cancel/suspend closed-over scene destinatio
 ## P21-B0 feasibility result
 
 The approved owned-adapter suspension task stopped BLOCKED at gate 6.1: real dual-city callback freezing works, but restoring the automatic loop retains private motion after clearing owned destination. No supported production reset exists; no reader UI, capability or lease API was delivered. See SCENE_SUSPENSION.md for 4-case measured evidence and proposed decisions. P21-A remains accepted, P21-B actual UI pending.
+
+## P21-B1 controlled lifecycle foundation
+
+User explicitly approved a verified minimal local harness lifecycle extension. It now exposes a synchronous instance controller and shared optional city interaction capability, with private/owned intent cancellation and no-time-catch-up resume. This supersedes B0's missing-API blocker at the bottom layer only. No production Guide reader or Host lease integration is included; ordinary cards remain unchanged. See PAPERCRAFT_EXTENSION.md and HANDOFF. ISSUE-017 remains partially mitigated/pending integration and acceptance; P21-A accepted, later tasks unstarted.

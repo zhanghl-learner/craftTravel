@@ -477,6 +477,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
   /** A group whose printed panes glow (P.glow): dim by day, lit at dusk and night. */
   const glowing = (group) => { glowers.push(group); group.traverse((o) => o.userData.setGlow?.(0.35)); };
 
+  let interactionLifecycle = null; // CraftTravel controlled extension; see patches/papercraft/.
   const H = { THREE, P2, flags, renderer, scene, camera, paper, view, target, walk, hinges, spots, bounds, frame, heroHeight, groundAt, stack, dome,
     printGround, popup, printed, cardOpts, inFrame, inReach, walkArea, sharpAt, lamp, glowing, hero: null, heroStride: null, stepHooks: [], onStep: (fn) => H.stepHooks.push(fn), restartHooks: [], onRestart: (fn) => H.restartHooks.push(fn), heroTurn: 'yaw',
     setHero: (h, { stride = null, turn = 'yaw', step = null, surface = null, steps = true } = {}) => { H.hero = h; H.heroStride = stride; H.heroTurn = turn; H.heroStep = step || heroHeight / 3; H.heroSurface = surface; H.heroSteps = steps; },
@@ -490,6 +491,8 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
 
   // ---- start: light, lens, choreography, input, walking, the loop and the capture hook -------------------------------
   function start() {
+    if (interactionLifecycle) return interactionLifecycle;
+    let interactionState = 'ACTIVE', pendingResize = false;
     const hero = H.hero;   // optional: place-only dioramas, scrolling worlds & orbital films need no walking hero
     const L = { target: new THREE.Vector3(-1, 0, -12), keyDir: [-0.8, 0.95, 0.55], key: '#ffdcb2', keyIntensity: 3.0, fill: '#f2dcc2', fillIntensity: 0.8,
       fillDir: [0.45, 0.5, 1.0], sky: '#fff0da', ground: '#b39a78', skyIntensity: 0.42, shadowExtent: 50, distance: 100, mapSize: 4096, leak: '#a0602c', softness: 0.26, maxPenumbra: 1.4, ...light };
@@ -595,15 +598,16 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     H.fold = fold; H.setOpen = setOpen;
     // camera: looking down into the world (40-55 deg), long lens, gentle drift; drag to look around
     let drag = null;
-    renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; sound.unlock(); });
-    addEventListener('keydown', () => sound.unlock());     // a player on the keys alone hears it too
+    renderer.domElement.addEventListener('pointerdown', (e) => { if (interactionState !== 'ACTIVE') return; drag = { x: e.clientX, y: e.clientY, moved: 0 }; sound.unlock(); });
+    addEventListener('keydown', () => { if (interactionState === 'ACTIVE') sound.unlock(); });     // a player on the keys alone hears it too
     addEventListener('pointermove', (e) => {
-      if (!drag || H.cameraController) return;
+      if (interactionState !== 'ACTIVE' || !drag || H.cameraController) return;
       drag.moved += Math.abs(e.movementX) + Math.abs(e.movementY);
       view.tyaw = THREE.MathUtils.clamp(view.tyaw - e.movementX * 0.15, -12, 12);      // the world is filled where the camera
       view.tpitch = THREE.MathUtils.clamp(view.tpitch + e.movementY * 0.12, 40, 55);  // looks; never so low the far edge shows
     });
-    addEventListener('pointerup', () => { if (drag && drag.moved < 6 && autoOpen && !H.cameraController) setOpen(!up); drag = null; });
+    addEventListener('pointerup', () => { if (interactionState === 'ACTIVE' && drag && drag.moved < 6 && autoOpen && !H.cameraController) setOpen(!up); drag = null; });
+    addEventListener('pointercancel', () => { drag = null; });
 
     // walking (?walk): WASD / arrows move the hero over the walk field; the camera follows and refits the shadow map.
     // Movement as the source game moves its player: velocity approaches the wanted one at a constant rate (a snappy
@@ -623,10 +627,11 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     if (flags.WALK && hero) {
       // physical keys (e.code: any layout, caps lock or shift), no modifier chords, all released when the page loses
       // focus (a key let go in another window never sticks)
-      addEventListener('keydown', (e) => { if (!KEYS[e.code] || e.metaKey || e.ctrlKey || e.altKey) return; keys.add(e.code); e.preventDefault(); });
+      // A held key cannot re-enter after suspension/blur: only a fresh physical keydown starts intent.
+      addEventListener('keydown', (e) => { if (interactionState !== 'ACTIVE' || !KEYS[e.code] || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; keys.add(e.code); e.preventDefault(); });
       addEventListener('keyup', (e) => keys.delete(e.code));
-      addEventListener('blur', () => keys.clear());
-      document.addEventListener('visibilitychange', () => { if (document.hidden) keys.clear(); });
+      addEventListener('blur', () => { keys.clear(); drag = null; });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) { keys.clear(); drag = null; } });
     }
     // camera window (as the source game frames its player): a STILL zone round the hero where the camera does not move
     // at all (short moves and stops leave the frame dead still: no glide after the keys are let go), a soft zone where
@@ -636,7 +641,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // on the frame rate. Sizes: the source game's, in its units at its distance, scaled with view.dist.
     const ZN = { stillR: 1.0, stillUp: 0.4, stillDown: 0.6, hardR: 2.2, hardUp: 1.1, hardDown: 1.4, leadAfter: [0.35, 1.1], leadTau: 0.7, leadRate: 1.2, smoothTime: 0.28, lookAhead: 1.0, lookAheadSouth: 2.4 };
     const zc = new THREE.Vector3(), zPrev = new THREE.Vector3(), zDir = new THREE.Vector2(), goal = new THREE.Vector3(), prevGoal = new THREE.Vector3(), tVel = new THREE.Vector3();
-    let walkT = 0, zoneLive = false;
+    let walkT = 0, zoneLive = false, followHeld = false;
     const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const frameAt = (cx, cz) => {
       const kd = view.dist / 66; goal.set(cx + FO[0] * kd, 1.5 + heroPos.y * 0.5, cz + FO[1] * kd);
@@ -683,6 +688,8 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     }
     const damp = (ax, g, omega, e, dt) => { const d = target[ax] - g, tmp = (tVel[ax] + omega * d) * dt; tVel[ax] = (tVel[ax] - omega * tmp) * e; target[ax] = g + (d + tmp) * e; };
     function camFollow(dt) {
+      // Keep the current framing reference until fresh movement; natural lens drift still runs.
+      if (followHeld) { if (vel.lengthSq() === 0) return; followHeld = false; zoneLive = false; }
       const fresh = !zoneLive, gl = zoneStep(dt);
       if (fresh) prevGoal.copy(gl);
       const omega = 2 / ZN.smoothTime, e = Math.exp(-omega * dt);
@@ -856,6 +863,8 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // the frame: drawing size and letterbox, the lens for its shape (the short side keeps it), the overview swung toward
     // the subject, the follow offset, and the lens's blur band
     function resize() {
+      if (interactionState === 'DISPOSED') return;
+      if (interactionState === 'SUSPENDED') { pendingResize = true; return; }
       const b = frameBox(), el = renderer.domElement;
       renderer.setPixelRatio(b.pr);
       renderer.setSize(b.w, b.h, false);
@@ -885,7 +894,36 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       camera.updateMatrixWorld();
     }
     let last = performance.now(), auto = true;
-    renderer.setAnimationLoop((now) => { if (!auto) return; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
+    renderer.setAnimationLoop((now) => { if (interactionState !== 'ACTIVE' || !auto) return; if (last === null) last = now; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
+    interactionLifecycle = Object.freeze({
+      get state() { return interactionState; },
+      isSuspended() { return interactionState === 'SUSPENDED'; },
+      suspend() {
+        if (interactionState === 'DISPOSED') return false;
+        if (interactionState === 'SUSPENDED') return true;
+        interactionState = 'SUSPENDED';
+        steering = null; vel.set(0, 0, 0); keys.clear(); drag = null; yawRate = 0; leanV = 0;
+        view.tyaw = view.yaw; view.tpitch = view.pitch;
+        tVel.set(0, 0, 0); zPrev.copy(heroPos); zDir.set(0, 0); walkT = 0; zoneLive = false;
+        goal.copy(target); prevGoal.copy(target); followHeld = true;
+        aYawV = aPitchV = 0; gYaw = aYaw; gPitch = aPitch;
+        occT = clearT = checkT = heldT = 0; blockers = null;
+        return true;
+      },
+      resume() {
+        if (interactionState === 'DISPOSED') return false;
+        if (interactionState === 'ACTIVE') return true;
+        interactionState = 'ACTIVE'; last = null; // First actual RAF timestamp is the new clock origin.
+        if (pendingResize) { pendingResize = false; resize(); }
+        return true;
+      },
+      dispose() {
+        if (interactionState === 'DISPOSED') return;
+        interactionState = 'DISPOSED'; pendingResize = false;
+        steering = null; vel.set(0, 0, 0); keys.clear(); drag = null;
+        renderer.setAnimationLoop(null);
+      },
+    });
     function restart() { // a full reset: hinges flat, the hero back at his start, the camera on its first view
       time = 0; flapEvents.length = 0; for (const h of hinges) h.reset(0);
       for (const c of H.cues) c.done = false;
@@ -960,8 +998,8 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     };
     // capture hook: restart() folds everything flat and replays from t = 0, so step(0.8) is a true mid-rise frame;
     // step(sec) advances a fixed clock (stops the real-time loop) and renders
-    window.__papercraft = { step(sec, fps = 60) { auto = false; const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
-      resume() { last = performance.now(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
+    window.__papercraft = { step(sec, fps = 60) { if (interactionState !== 'ACTIVE') return time; auto = false; const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
+      resume() { if (interactionState !== 'ACTIVE') return false; last = performance.now(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
       get time() { return time; },
       get flapEvents() { return flapEvents; },
       /** Offline audio render for capture.py --audio: synthesises recorded paper flaps + optional H.setMusicRenderer() score into base64 16-bit WAVs. */
@@ -1003,6 +1041,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
           if (o.geometry && o.geometry.type === 'PlaneGeometry' && o.parent === scene) return;   // the ground sheets
           v.setFromMatrixPosition(o.matrixWorld).project(camera); if (Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1) n++; });
         return n; } };
+    return interactionLifecycle;
   }
   return H;
 }

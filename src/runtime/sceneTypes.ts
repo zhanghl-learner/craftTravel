@@ -1,9 +1,12 @@
+import type { CityInteractionLifecycle } from './cityInteractionLifecycle'
+
 export interface SceneMountContext {
   readonly container: HTMLElement
 }
 
 export interface MountedScene {
   readonly instanceId: string
+  readonly interaction?: CityInteractionLifecycle
   dispose(): void
 }
 

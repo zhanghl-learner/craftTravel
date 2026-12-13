@@ -900,3 +900,7 @@
 ## P21-B0 — Confirmed feasibility gate and stop policy
 
 Source: user-approved CT-P21B0-SCENE-SUSPENSION-001. Preserve harness/vendor byte identity; prove dual-city automatic-loop freezing and zero-residual resume before production capability. Debug mutation APIs, synthetic key/blur events, transform rollback and settling/relaxed tolerances are prohibited implementations. If no supported internal-state reset exists, stop BLOCKED with evidence. This gate failed; no upstream extension, fork, product semantic change or production controller was approved implicitly. See docs/SCENE_SUSPENSION.md; proposals there remain proposals.
+
+## P21-B1 — Explicitly approved controlled harness lifecycle extension
+
+Source: user-approved CT-P21B1-PAPERCRAFT-LIFECYCLE-001. After exact upstream commit/LICENSE/original-byte verification, allow only the minimal local harness lifecycle patch and corresponding AGENTS protection clause; retain vendor byte identity and independent offline-rebuildable diff. Document local identifier 0.7.0+crafttravel.1 without changing upstream/package versions. Supported per-instance start controller and optional city interaction capability are authorized; SceneHost leases, production UI, navigation, geometry/physics/art/data/persistence changes are not. Suspend cancels private motion/input momentum, preserves current root/view/build/time, and resume rebases from its first real RAF rather than debug controls or catch-up. ISSUE-017 remains pending ownership/reader integration; no future task auto-starts.
