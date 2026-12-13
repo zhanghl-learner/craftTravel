@@ -1,3 +1,4 @@
+import { JournalCompositionPanel } from './JournalCompositionPanel'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { listCityDefinitions } from '../../cities'
 import { createLocalJournalRepository } from '../../journal'
@@ -12,6 +13,9 @@ const emptyDraft = (): JournalDraft => ({ cityId: cities[0]?.id ?? '', landmarkI
 type FormState = { mode: 'new' | 'edit'; entryId?: string }
 
 export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
+  const [compositionId, setCompositionId] = useState<string | null>(null)
+  const compositionOpener = useRef<HTMLButtonElement | null>(null)
+  const closeComposition = useMemo(() => () => { setCompositionId(null); requestAnimationFrame(() => compositionOpener.current?.focus()) }, [])
   const repository = useMemo(() => createLocalJournalRepository(), [])
   const [entries, setEntries] = useState<readonly JournalEntry[]>([])
   const [loading, setLoading] = useState(true)
@@ -150,10 +154,11 @@ export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
               {fieldErrors.note && <span id="journal-note-error" className="journal-error">{fieldErrors.note}</span>}
               <div className="journal-form-actions"><button type="submit" className="paper-button primary" disabled={busy !== null}>{busy === 'saving' ? '正在保存…' : '保存纪念'}</button><button type="button" className="paper-button" onClick={() => { setForm(null); setFieldErrors({}); setFeedback('') }} disabled={busy !== null}>取消</button></div>
             </form>}
-            {!visible.length && !form ? <div className="journal-empty"><span aria-hidden="true">✧</span><h3>还没有旅行纪念</h3><p>从北京或广州开始，记录属于你的纸间故事。</p></div> : <div className="journal-list">{visible.map((entry) => <article className="journal-card" key={entry.id}><div className="journal-card-top"><span className="journal-postmark">{cityName(entry.cityId)}</span><small>{landmarkName(entry) ?? '城市纪念'}</small></div><h3>{entry.title}</h3>{entry.visitedOn && <time dateTime={entry.visitedOn}>旅行日期 · {entry.visitedOn}</time>}<p>{entry.note ? entry.note.slice(0, 120) : '尚未写下笔记'}</p><JournalPhotoGallery entryId={entry.id} repository={repository} /><div className="journal-card-actions"><button type="button" className="paper-button" disabled={busy !== null} onClick={() => startEdit(entry)}>编辑</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(entry.id)}>删除</button></div>{confirmId === entry.id && <div className="journal-confirm" role="group" aria-label="确认删除纪念"><p>{JOURNAL_DELETE_WARNING}</p><button type="button" className="paper-button primary" disabled={busy !== null} onClick={() => void remove(entry.id)}>{busy === 'deleting' ? '正在删除…' : '确认删除'}</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(null)}>取消</button></div>}</article>)}</div>}
+            {!visible.length && !form ? <div className="journal-empty"><span aria-hidden="true">✧</span><h3>还没有旅行纪念</h3><p>从北京或广州开始，记录属于你的纸间故事。</p></div> : <div className="journal-list">{visible.map((entry) => <article className="journal-card" key={entry.id}><div className="journal-card-top"><span className="journal-postmark">{cityName(entry.cityId)}</span><small>{landmarkName(entry) ?? '城市纪念'}</small></div><h3>{entry.title}</h3>{entry.visitedOn && <time dateTime={entry.visitedOn}>旅行日期 · {entry.visitedOn}</time>}<p>{entry.note ? entry.note.slice(0, 120) : '尚未写下笔记'}</p><JournalPhotoGallery entryId={entry.id} repository={repository} /><button type="button" className="paper-button" onClick={(event) => { compositionOpener.current = event.currentTarget; setCompositionId(entry.id) }}>制作纸艺纪念页</button><div className="journal-card-actions"><button type="button" className="paper-button" disabled={busy !== null} onClick={() => startEdit(entry)}>编辑</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(entry.id)}>删除</button></div>{confirmId === entry.id && <div className="journal-confirm" role="group" aria-label="确认删除纪念"><p>{JOURNAL_DELETE_WARNING}</p><button type="button" className="paper-button primary" disabled={busy !== null} onClick={() => void remove(entry.id)}>{busy === 'deleting' ? '正在删除…' : '确认删除'}</button><button type="button" className="paper-button" disabled={busy !== null} onClick={() => setConfirmId(null)}>取消</button></div>}</article>)}</div>}
           </>}
         </section>
       </div>
+      {compositionId && <JournalCompositionPanel entryId={compositionId} repository={repository} onClose={closeComposition} />}
     </main>
   )
 }

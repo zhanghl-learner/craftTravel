@@ -436,3 +436,7 @@ Observed on 2026-12-12:
 - Further runtime decomposition and generalized City Runtime/factory APIs.
 - Future progress versions, timestamps, import/export, and cloud/account sync.
 - Nationwide-map Phase 1 planning and implementation.
+
+## CT-P20D-JOURNAL-COMPOSITION-001
+
+Starting baseline: `d4f158afd21781954d257251aa27bffc9ce5f9bb`. Added fixed paper composition preview and local 1200×1600 PNG download for saved entries, with stable first-four photo selection, Chinese/Latin wrapping, explicit long-text overflow errors, local Canvas redraw and resource cleanup. Schema, Repository, Progress, city/runtime and dependencies are unchanged. Verification results are in HANDOFF. No next iteration started.

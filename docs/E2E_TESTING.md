@@ -43,3 +43,5 @@ When a registered city or landmark is added, first add the pure CityDefinition/c
 ## Local Journal photo checks
 
 `tests/e2e/journalPhoto.e2e.ts` uses an in-memory fixture PNG in Playwright's isolated BrowserContext. It checks add, thumbnail, full preview, Escape, reload persistence, cancel/confirm photo deletion, another reload, invalid type and over-limit size. No personal files or normal browser profile are read. Its screenshots are placed under ignored `test-results/`.
+
+P20-D `composition.e2e.ts` checks actual PNG downloads, 1200×1600 IHDR dimensions, local Blob preservation, Progress isolation, zero/four/eight-photo layouts, repeated downloads, long text, and encoding failures. Screenshots show the same Blob used by download at desktop and narrow viewports.

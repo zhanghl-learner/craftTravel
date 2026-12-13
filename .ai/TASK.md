@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P20C-LOCAL-PHOTO-001`
-- Name: Local Journal Photo Upload & Management
-- Status: Completed, pending ChatGPT acceptance.
-- Starting baseline: `32a4e8d7db14dd6ba7bec688f111811b23cf5383` on `main`.
+- Task ID: `CT-P20D-JOURNAL-COMPOSITION-001`
+- Name: Paper Journal Composition & Local PNG Export
+- Starting baseline: `d4f158afd21781954d257251aa27bffc9ce5f9bb`
+- Status: Completed, pending ChatGPT acceptance. Verification and Git delivery recorded in HANDOFF.
 
-The local Journal UI now supports photo selection, validation, thumbnail and large preview, confirmed deletion and reload recovery through the existing Journal V1 repository. No P20-D work has started. Verification and delivery details are in HANDOFF.
+Return to ChatGPT for acceptance. Do not start the next iteration automatically.

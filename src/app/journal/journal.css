@@ -59,3 +59,9 @@
 .journal-photo-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: #251b17cf; }
 .journal-photo-dialog { display: grid; gap: 12px; justify-items: end; max-width: 94vw; max-height: 94vh; padding: 12px; border: 1px solid #bfa47d; background: #f4e7ce; box-shadow: 12px 14px 0 #130e0a66; }
 .journal-photo-dialog img { display: block; max-width: min(90vw, 1000px); max-height: calc(94vh - 95px); object-fit: contain; }
+.composition-overlay { position: fixed; inset: 0; z-index: 40; background: #33261cdc; padding: 24px; overflow: auto; }
+.composition-panel { width: min(780px, 100%); margin: auto; padding: 24px; color: #503929; background: #f8edcf; box-shadow: 9px 10px #160e0966; }
+.composition-panel > img { display: block; width: 100%; height: auto; margin: 20px 0; }
+.composition-panel > p { font-size: 14px; line-height: 1.7; }
+.composition-panel > img { width: auto; max-width: 100%; max-height: 65vh; margin: 18px auto; object-fit: contain; }
+.composition-panel > button:first-child { position: sticky; top: 0; z-index: 1; }

@@ -1,31 +1,24 @@
 # Latest handoff
 
-Updated: 2026-12-13 (Asia/Shanghai)
-Task: `CT-P20C-LOCAL-PHOTO-001`
-Starting baseline: `32a4e8d7db14dd6ba7bec688f111811b23cf5383` on `main`, equal to `origin/main`; initial worktree clean.
-Delivery state: P20-C implementation on `main`; use `git log -1` for the live delivery SHA and verify `HEAD == origin/main` and a clean worktree after push.
+Task: `CT-P20D-JOURNAL-COMPOSITION-001`
+Updated: 2026-12-13 Asia/Shanghai
+Starting baseline: `d4f158afd21781954d257251aa27bffc9ce5f9bb` on main, initially clean and equal to origin/main.
+Delivery: implementation complete; resolve the live delivery SHA with `git log -1` and compare origin/main after push.
 
-## Delivered
+## Changes
 
-- Added `JournalPhotoGallery` to saved Journal cards. It accepts one locally selected JPEG/PNG/WebP photo at a time; type, 10 MiB size, eight-photo cap, Repository signature check and browser decoding are checked before `addPhoto`. The Repository remains the authoritative transaction boundary. Invalid or failed files show an error, and existing photos remain visible.
-- Loaded IndexedDB Blobs receive temporary object URLs for thumbnails and a large paper-photo preview. Escape and a visible button close the preview. Object URLs are revoked whenever the list is replaced or the gallery unmounts. New uploads wait for the initial photo read to finish. No object URL is persisted.
-- Each photo has its own delete confirmation with an irreversible-loss warning. The list updates only after `deletePhoto` succeeds and a fresh read succeeds. The panel discloses local-only storage, original-photo EXIF/GPS risk and data-loss risk. No upload, backup/export, account, cloud, AI or P20-D composition was added.
-- Journal V1 schema, database version, repository, Progress V1, cities, scenes, navigation and dependencies remain unchanged.
+Added pure composition layout and browser Canvas renderer in `src/journal/composition/`, and `JournalCompositionPanel` opened from saved Journal cards. The fixed 1200×1600 PNG draws original city/landmark labels, optional actual user date, title and note, plus up to four photos ordered by Entry.photoIds. Additional photos remain untouched and a notice explains the display cap. Pictures use contain scaling; text overflow produces an explicit error. Preview and download share one encoded Blob. Keyboard Escape closes, focus returns to the opener, and temporary URLs and ImageBitmaps are released. No schema, Repository, Progress, scenes or dependency changes.
 
 ## Verification
 
-- `npm ci`: passed with unchanged lockfile.
-- `npm run typecheck`: passed after fixing a test-only TypeScript cast.
-- `npm run test`: 206/206 across 31 files passed (three new photo-input tests).
-- `npm run lint`: passed.
-- `npm run build`: passed; the existing shared harness chunk warning remains (870.44 kB / 241.68 kB gzip).
-- Photo-specific Playwright: 3/3 passed in isolated Chromium. Verified add, preview, Escape, reload persistence, cancel/confirm delete, reload removal, invalid type, oversize, corrupt image rejection, and object URL revocation on unmount. Two complete Playwright runs passed 15/15 in 3.3 and 3.4 minutes with zero retries, including the existing 12 cases.
-- `npm audit --json`: exited 0 with zero reported vulnerabilities.
-- Visual inspection: 1440×900 photo preview and 1024×768 thumbnail/delete confirmation screenshots in ignored `test-results/journalPhoto.e2e.ts-*/`. The narrow confirmation was widened after inspection and rechecked.
-- `git diff --check`: run before commit.
+- npm ci, typecheck, lint and build passed. Existing shared harness >500 kB warning remains.
+- Vitest: 209/209 across 32 files, including pure geometry, wrapping, overflow, filenames and invalid-input checks.
+- Composition E2E: zero-photo export, photo export, actual PNG signature and 1200×1600 dimensions, no eXIf block, original photo Blob-byte equality, unchanged Progress, four/eight-photo notices, repeated downloads, long-text rejection and simulated Canvas PNG encoding failure passed in isolated Chromium.
+- Full Playwright E2E: two complete runs passed 17/17 in 3.3 and 3.4 minutes, zero retries. All 15 existing cases and two new composition cases passed.
+- npm audit --json: exit 0, zero findings.
+- Visual captures at 1440×900 and 1024×768 inspected under ignored `test-results/composition.e2e.ts-*/composition-*.png`. Chinese and emoji displayed, photos preserved aspect ratio, buttons accessible and full page preview visible.
+- git diff --check run before commit.
 
-## Remaining limits
+## Remaining scope
 
-- ISSUE-015 remains OPEN: original Blobs may retain EXIF/GPS; there is no backup, export, recovery or cross-device sync. Browser storage can be cleared or evicted.
-- ISSUE-009 remains RESOLVED for the audited dependency baseline. ISSUE-014 remains PARTIALLY MITIGATED. Production Geography remains BLOCKED pending P13 official written evidence.
-- Return to ChatGPT for P20-C acceptance; do not start P20-D automatically.
+PNG is flattened artwork, not complete Journal backup/recovery. Original IndexedDB Blobs may still carry EXIF/GPS. ISSUE-015 remains OPEN. ISSUE-009 remains RESOLVED for audited baseline; ISSUE-014 remains PARTIALLY MITIGATED. Production Geography remains BLOCKED pending P13 official written evidence. No subsequent iteration started; return to ChatGPT for acceptance.
