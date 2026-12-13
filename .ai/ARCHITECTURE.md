@@ -272,3 +272,7 @@ P20-D uses pure geometry/text layout in `src/journal/composition/layout.ts`, a b
 ## Landmark-to-Journal intent
 
 P20-E passes a React-only, one-time validated city/Landmark intent through the existing successful Desk transition. Transition locks and a generation token invalidate duplicates/history cancellation; TravelDesk consumes the intent and JournalPanel opens an unsaved draft. The Journal stamp list is a generic read-only projection of the Progress snapshot, separate from personal memories. No URL, scene event, SceneHost, Progress or Journal schema changes.
+
+## Journal Backup V1
+
+P20-F adds an independent strict STORE ZIP format under src/journal/backup, one pinned archive dependency and a lazy React data-management panel. JournalRepository adds a consistent two-store snapshot and add-only atomic restore. Preflight compares full normalized record fields and Blob SHA-256. Commit rechecks all local data/evidence inside a bounded native IDB transaction with a count-request keep-alive (10s/100000 requests), rejecting any concurrent change and reporting success only on oncomplete. Database/Progress schema and navigation stay unchanged. See docs/JOURNAL_BACKUP.md for exact resource/profile limits and residual risks.

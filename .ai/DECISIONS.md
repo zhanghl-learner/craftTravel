@@ -880,3 +880,11 @@
 - Status: Confirmed; Date: 2026-12-12
 - Decision: P17 uses Playwright Test with one Chromium worker, a strict-port local Vite server and one fresh BrowserContext per case. Vitest remains the pure logic suite. Scene debug handles may steer and inspect, while the Temple/Summer interaction assertions must use real pointer input.
 - Consequence: Product runtime and Progress V1 remain unchanged. Failure screenshots, traces and logs are local artifacts, not committed golden images or CI automation.
+
+## P20-F — Confirmed Journal backup/restore scope
+
+- Source: user-approved CT-P20F-JOURNAL-BACKUP-001; P20-E already accepted by ChatGPT (static acceptance).
+- Backup V1 is independent from IndexedDB V1: ZIP + strict manifest + original photo Blobs, SHA-256 integrity, no encryption or EXIF/GPS cleaning, no Progress.
+- Non-destructive add-only merge: exact same IDs/content skip, any same-ID difference rejects the whole restore. Preserve all original fields/order/bytes; never replace, rename or pick a timestamp winner.
+- Local engineering choice: fflate 0.8.4 MIT, STORE-only strict canonical archive validation before bounded copying; 64 MiB ZIP/content, 8 MiB JSON, 2000 entries, 4000 photos and 16M-pixel/8192-side photo budget. This conservative in-memory profile is narrower than the suggested 256 MiB budget; over-limit datasets fail explicitly and remain a residual backup gap.
+- Commit holds a bounded two-store native IDB transaction while hashing immutable Blobs. A count-request chain with explicit 10s/100000-request abort limits keeps it active. The complete preflight-local evidence must still match; any change, even unrelated, requires fresh preflight. Real Chromium rollback, second-connection serialization and actual cross-tab stale-plan tests substantiate this design. No user-confirmation time is spent holding the transaction.

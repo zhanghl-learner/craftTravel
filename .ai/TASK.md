@@ -1,8 +1,9 @@
 # Current Codex task
 
-- Task ID: `CT-P20E-LANDMARK-JOURNAL-001`
-- Name: Landmark Check-in & Journal Integration
-- Starting baseline: `415737a02ce64c27518e13aafa59c3af3ee689be`
-- Status: Completed, pending ChatGPT acceptance. Verification and Git delivery recorded in HANDOFF.
+- Task ID: `CT-P20F-JOURNAL-BACKUP-001`
+- Name: Journal Backup & Non-destructive Restore
+- Starting baseline: `47cd7ae5ef3564a6470aa1f3b935f6c6afcd22e1`
+- P20-E: accepted by ChatGPT, static engineering acceptance.
+- Status: Completed, pending ChatGPT acceptance. Final verification and Git delivery in HANDOFF.
 
-Return to ChatGPT for acceptance. Do not start another iteration automatically.
+Return to ChatGPT for P20-F acceptance. Do not start P21/P22 or another iteration automatically.

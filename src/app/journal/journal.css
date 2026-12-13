@@ -75,3 +75,7 @@
 .exploration-stamps ul { list-style: none; padding: 0; margin: 0; }
 .exploration-stamps li { margin: 6px 0; padding: 6px; border: 1px dashed #ac936f; color: #6e6153; }
 .exploration-stamps .stamp-discovered { border-color: #a84433; color: #963f32; background: #f3dfbc; }
+.backup-panel .backup-privacy { padding: 14px; border: 1px dashed #9b4535; background: #f4dfbc; }
+.backup-panel .backup-preview { margin: 18px 0; padding: 16px; border: 1px solid #ad8a61; background: #fff4d9; }
+.backup-panel .backup-picker { display: grid; gap: 10px; margin: 26px 0; }
+.backup-panel button { margin-right: 12px; margin-bottom: 8px; }

@@ -1,3 +1,4 @@
+import type { BackupSnapshot, RestorePlan } from './backup/model'
 export const JOURNAL_DB_NAME = 'crafttravel-journal'
 export const JOURNAL_DB_VERSION = 1
 export const JOURNAL_MAX_TITLE = 100
@@ -58,6 +59,8 @@ export interface JournalDependencies {
 }
 
 export interface JournalRepository {
+  readBackupSnapshot(): Promise<JournalResult<BackupSnapshot>>
+  restoreBackup(plan: RestorePlan): Promise<JournalResult<{ added: number; skipped: number }>>
   createEntry(input: JournalEntryInput): Promise<JournalResult<JournalEntry>>
   getEntry(id: string): Promise<JournalResult<JournalEntry>>
   listEntries(filter?: { readonly cityId?: string; readonly landmarkId?: string }): Promise<JournalResult<readonly JournalEntry[]>>

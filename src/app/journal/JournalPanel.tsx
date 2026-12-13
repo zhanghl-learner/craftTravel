@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { progressRepository } from '../../progress/runtime'
 import { explorationStamps, landmarkJournalDraft, type LandmarkJournalIntent } from './landmarkJournal'
 import { JournalCompositionPanel } from './JournalCompositionPanel'
@@ -9,12 +10,15 @@ import { filterJournalEntries, journalCities, journalErrorMessage, journalLandma
 import { JournalPhotoGallery } from './JournalPhotoGallery'
 import './journal.css'
 
+const JournalBackupPanel = lazy(() => import('./JournalBackupPanel').then((m) => ({ default: m.JournalBackupPanel })))
 const cities = listCityDefinitions()
 const emptyDraft = (): JournalDraft => ({ cityId: cities[0]?.id ?? '', landmarkId: '', title: '', note: '', visitedOn: '' })
 
 type FormState = { mode: 'new' | 'edit'; entryId?: string }
 
 export function JournalPanel({ onClose, initialIntent }: { readonly onClose: () => void; readonly initialIntent?: LandmarkJournalIntent }) {
+  const [backupOpen, setBackupOpen] = useState(false)
+  const backupButton = useRef<HTMLButtonElement>(null)
   const [initialDraft] = useState(() => initialIntent ? landmarkJournalDraft(cities, initialIntent) : null)
   const stamps = explorationStamps(cities, progressRepository.get())
   const [compositionId, setCompositionId] = useState<string | null>(null)
@@ -131,11 +135,16 @@ export function JournalPanel({ onClose, initialIntent }: { readonly onClose: () 
             {journalCities(cities).map((city) => <button type="button" key={city.id} aria-pressed={filter === city.id} onClick={() => setFilter(city.id)}>{city.name}</button>)}
           </nav>
           <button type="button" className="paper-button primary journal-new" onClick={startNew} disabled={busy !== null || loading || !!storageError}>＋ 新建纪念</button>
+          <button ref={backupButton} className="paper-button journal-new" type="button" disabled={!!form || busy !== null || loading} onClick={() => {
+            if (document.querySelector('.journal-photos[aria-busy="true"]')) { setFeedback('照片仍在处理，请稍后打开数据管理。'); return }
+            setBackupOpen(true)
+          }}>手帐数据管理</button>
+          {form && <p className="journal-memory-note">请先保存或取消草稿，再打开数据管理。</p>}
           <section className="exploration-stamps" aria-label="虚拟探索印章">
             <h2>虚拟探索印章</h2><p>来自游戏中的地标发现，不代表实地到访或官方认证。</p>
             {stamps.map((city) => <div key={city.cityId}><h3>{city.name}</h3><ul>{city.stamps.map((stamp) => <li key={stamp.landmarkId} className={stamp.discovered ? 'stamp-discovered' : ''}>{stamp.name} · {stamp.discovered ? '已发现' : '未发现'}</li>)}</ul></div>)}
           </section>
-          <p className="journal-privacy">旅行手帐与原始照片由 IndexedDB 保存在当前浏览器中，不会自动上传；目前没有账户或云同步。原始照片可能含有设备、拍摄时间或 GPS 元数据。清理浏览器数据、更换设备或存储空间不足可能导致内容丢失。支持 PNG 作品导出，暂不支持完整数据备份或恢复。</p>
+          <p className="journal-privacy">旅行手帐与原始照片由 IndexedDB 保存在当前浏览器中，不会自动上传；目前没有账户或云同步。原始照片可能含有设备、拍摄时间或 GPS 元数据。清理浏览器数据、更换设备或存储空间不足可能导致内容丢失。支持 PNG 作品导出及本地 ZIP 完整备份恢复；请自行保管未加密备份，暂不支持云同步。</p>
         </aside>
         <section className="journal-main" aria-label="旅行纪念列表" aria-busy={loading || busy !== null}>
           {loading ? <p role="status">正在翻开手帐…</p> : storageError ? <p role="alert" className="journal-error">{storageError}</p> : <>
@@ -166,6 +175,9 @@ export function JournalPanel({ onClose, initialIntent }: { readonly onClose: () 
           </>}
         </section>
       </div>
+      {backupOpen && <Suspense fallback={<div className="composition-overlay" role="status">正在打开数据管理…</div>}><JournalBackupPanel repository={repository} onClose={() => { setBackupOpen(false); requestAnimationFrame(() => backupButton.current?.focus()) }} onRestored={async () => {
+        try { const result = await repository.listEntries(); if (!alive.current || !result.ok) return false; setEntries(result.value); return true } catch { return false }
+      }} /></Suspense>}
       {compositionId && <JournalCompositionPanel entryId={compositionId} repository={repository} onClose={closeComposition} />}
     </main>
   )

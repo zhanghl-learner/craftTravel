@@ -1,11 +1,11 @@
 # Known issues and risks
 
-## ISSUE-015 — Local Journal data has no backup or metadata sanitization
+## ISSUE-015 — Local Journal recovery and photo privacy remain limited
 
-- Status: Open by P20-A design.
-- Evidence: Journal V1 stores original photo Blobs in browser IndexedDB. The Repository checks MIME, size and signature, and the photo UI additionally checks browser decoding. Original Blobs retain EXIF/GPS. PNG artwork export exists, but complete Journal backup/recovery and cloud sync are absent.
+- Status: PARTIALLY MITIGATED by P20-F complete Journal backup/restore within its supported budget.
+- Evidence: Journal V1 stores original photo Blobs in browser IndexedDB. The Repository checks MIME, size and signature, and the photo UI additionally checks browser decoding. Original Blobs retain EXIF/GPS. P20-F adds complete Journal ZIP backup and non-destructive atomic restore for supported datasets, with original-byte and Chromium transaction evidence. ZIP is unencrypted; cloud sync and metadata sanitization remain absent.
 - Impact: Browser data clearing, quota eviction or device loss can remove memories; any later share/export path could expose embedded metadata unless separately handled.
-- Current action: P20-C presents local-only IndexedDB photo storage, metadata and loss risks in the Journal UI. Design complete backup/recovery and metadata treatment before adding sharing or cloud features.
+- Current action: P20-C presents local-only IndexedDB photo storage, metadata and loss risks in the Journal UI. The user must save and safeguard the ZIP; the 64 MiB archive/content and 8 MiB JSON budgets, photo pixel/format restrictions, future-version refusal and transaction verification deadline may reject larger datasets. No automatic recovery or privacy sanitization is promised.
 
 ## ISSUE-001 — `scene.js` owns too many responsibilities
 
@@ -102,3 +102,7 @@
 - Remaining impact: The far initial view is still small and intentionally softened by the macro depth-of-field lens; the paper site reads clearly only when approached. This is not yet a polished distant landmark silhouette, so the issue remains open for a later visual acceptance pass. Captures: `/private/tmp/crafttravel-p16-final-{initial,mid,revealed,restored}-{1440x900,1024x768}.png`.
 
 P20-D note for ISSUE-015: Canvas PNG export is flattened artwork, not full Journal backup/recovery. Original stored photo metadata is untouched. ISSUE-015 remains OPEN; ISSUE-009 remains RESOLVED for audited baseline, ISSUE-014 PARTIALLY MITIGATED, and Production Geography BLOCKED pending P13 written evidence.
+
+P20-F supersedes earlier historical statements that full Journal backup/recovery is absent: bounded ZIP recovery is now implemented and tested. ISSUE-015 remains only PARTIALLY MITIGATED because custody, unencrypted original metadata and unsupported/over-limit datasets remain risks.
+
+P20-F ISSUE-009 re-audit: fflate 0.8.4 is now a pinned direct runtime dependency at its pre-existing locked version. Full and production-only audit both returned zero findings on 2026-12-13; status remains RESOLVED for this audited baseline.

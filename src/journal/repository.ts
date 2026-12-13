@@ -1,3 +1,4 @@
+import { LIMITS, mergePlan, snapshotEvidence, validateSnapshot, validatePhotoBytes, type BackupSnapshot, type RestorePlan } from './backup/model'
 import {
   JOURNAL_DB_NAME,
   JOURNAL_DB_VERSION,
@@ -154,6 +155,61 @@ export function createJournalRepository(dependencies: JournalDependencies): Jour
   }
 
   return {
+    async readBackupSnapshot() {
+      return run<BackupSnapshot>([ENTRIES, PHOTOS], 'readonly', (tx, tools) => {
+        const er = tx.objectStore(ENTRIES).getAll(), pr = tx.objectStore(PHOTOS).getAll()
+        pr.onsuccess = () => {
+          try {
+            const snapshot = { entries: er.result, photos: pr.result } as BackupSnapshot
+            validateSnapshot(snapshot, locations)
+            tools.set(snapshot)
+          } catch { tools.abort('VALIDATION_ERROR', '手帐数据无效，未生成部分备份。') }
+        }
+      })
+    },
+    async restoreBackup(plan: RestorePlan) {
+      // Detach caller-owned arrays before validation or acquiring a transaction lock.
+      let incoming: BackupSnapshot
+      try { incoming = structuredClone(plan.incoming); validateSnapshot(incoming, locations); await validatePhotoBytes(incoming) }
+      catch { return failure('VALIDATION_ERROR', '备份数据无效，未写入任何记录。') }
+      return run<{ added: number; skipped: number }>([ENTRIES, PHOTOS], 'readwrite', (tx, tools) => {
+        const entries = tx.objectStore(ENTRIES), photos = tx.objectStore(PHOTOS)
+        const er = entries.getAll(), pr = photos.getAll()
+        let done = false, ready = false, error = false, requests = 0
+        let merged: RestorePlan | undefined
+        let local: BackupSnapshot
+        const timer = setTimeout(() => { if (!done) tools.abort('VALIDATION_ERROR', '恢复核对超时，请重新预检。') }, LIMITS.transactionMs)
+        const finish = () => { done = true; clearTimeout(timer) }
+        tx.addEventListener('abort', finish); tx.addEventListener('complete', finish)
+        pr.onsuccess = () => {
+          local = { entries: er.result, photos: pr.result } as BackupSnapshot
+          try { validateSnapshot(local, locations) } catch { tools.abort('VALIDATION_ERROR', '本地数据引用无效，恢复已取消。'); return }
+          // Bounded IDB request chain keeps this transaction active while Blob hashes run.
+          // Writes are scheduled only from a live IDB request callback, never a Promise callback.
+          const pump = () => {
+            if (done) return
+            if (++requests > LIMITS.requests) { tools.abort('VALIDATION_ERROR', '恢复核对超时，请重试。'); return }
+            entries.count().onsuccess = () => {
+              if (done) return
+              if (error) { tools.abort('VALIDATION_ERROR', '本地数据已变化或存在冲突，请重新预检。'); return }
+              if (!ready) { pump(); return }
+              try {
+                const existingEntries = new Set(local.entries.map((e) => e.id)), existingPhotos = new Set(local.photos.map((p) => p.id))
+                for (const e of incoming.entries) if (!existingEntries.has(e.id)) entries.add(e)
+                for (const p of incoming.photos) if (!existingPhotos.has(p.id)) photos.add(p)
+                tools.set({ added: merged!.added, skipped: merged!.skipped })
+              } catch (error) { const failed = fromException(error); tools.abort(failed.code, '恢复写入失败，整次操作已回滚。') }
+            }
+          }
+          void (async () => {
+            if (await snapshotEvidence(local) !== plan.baseline) throw new Error('stale')
+            merged = await mergePlan(local, incoming)
+            ready = true
+          })().catch(() => { error = true })
+          pump()
+        }
+      })
+    },
     async createEntry(input: JournalEntryInput) {
       const generated = identity()
       if (!generated.ok) return generated
