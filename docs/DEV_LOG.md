@@ -74,3 +74,7 @@
 - Reduced the environment baseline from 78% to 62% and removed the duplicated per-tree outline scaling that had made larger variants appear almost unchanged.
 - Extended the approach progress range and updated the guide copy to describe the earlier trigger.
 
+
+## 2026-12-13 — CT-P21A-CULTURAL-GUIDE-DATA-001
+
+Starting baseline 306cedccf87e6079a937ee3f8f39c1b61a49729f. P20-F static ChatGPT acceptance is now recorded. Added a renderer-independent optional cultural Guide domain with pure real-calendar/source/identity/text validation and immutable Map queries. Production covers Temple, Summer Palace and Canton Tower in nine ordered chapters and fifteen observations. Four source records are retained; two primary-source alternatives are appended after actual paragraph reads. The editorial evidence table records inaccessible original pages and conservative replacements; no search snippet or generated legend substitutes for verified text. User UI, old content/evidence, scene behavior, Progress, Journal/Backup and dependencies remain unchanged. Typecheck, 268 Vitest cases, lint and build passed; complete browser/audit results are in .ai/HANDOFF.md. No P21-B/C/D or P22 work was started.

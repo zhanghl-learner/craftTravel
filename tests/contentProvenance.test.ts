@@ -9,7 +9,8 @@ const hasSource = (id: string) => id === 'fixture-source'
 
 describe('content provenance', () => {
   it('registers sources and evidence for every production content record', () => {
-    expect(listContentSources()).toHaveLength(4)
+    expect(listContentSources()).toHaveLength(6)
+    expect(listContentSources().map((s) => s.id)).toEqual(expect.arrayContaining(['temple-beijing-parks', 'temple-unesco', 'summer-beijing-parks', 'canton-guangzhou-culture']))
     expect(getContentSource('temple-unesco')?.authority).toContain('联合国教科文组织')
     expect(listLandmarkContentEvidence()).toHaveLength(3)
     expect(getLandmarkContentEvidence('summer-palace')?.sourceIds).toEqual(['summer-beijing-parks'])

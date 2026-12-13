@@ -43,6 +43,8 @@ const sources: readonly ContentSourceRecord[] = [
   { id: 'temple-unesco', authority: '联合国教科文组织世界遗产中心', title: 'Temple of Heaven: an Imperial Sacrificial Altar in Beijing', sourceType: 'AUTHORITATIVE_INSTITUTION', reference: 'https://whc.unesco.org/en/list/881/', accessedAt: '2026-12-12' },
   { id: 'summer-beijing-parks', authority: '北京市公园管理中心', title: '颐和园', sourceType: 'OFFICIAL', reference: 'https://gygl.beijing.gov.cn/mlgy/mlgy_lsmy/201911/t20191129_732237.html', publishedOrUpdatedAt: '2019-11-29', accessedAt: '2026-12-12' },
   { id: 'canton-guangzhou-culture', authority: '广州市文化广电旅游局', title: '广州塔', sourceType: 'OFFICIAL', reference: 'https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8928935.html', publishedOrUpdatedAt: '2023-04-18', accessedAt: '2026-12-12' },
+  { id: 'canton-arup-innovation', authority: '奥雅纳（Arup）', title: '奥雅纳持续创新之旅（广州塔章节）', sourceType: 'AUTHORITATIVE_INSTITUTION', reference: 'https://www.arup.com/globalassets/downloads/insights/a/arups-innovation-legacy/arup-innovation-legacy-chinese.pdf', accessedAt: '2026-12-13' },
+  { id: 'canton-haizhu-lightning', authority: '广州市海珠区气象局', title: '海珠区气象局开展广州塔“小蛮腰”防雷科技服务', sourceType: 'OFFICIAL', reference: 'https://www.haizhu.gov.cn/gzhzqx/gkmlpt/content/6/6551/post_6551443.html', publishedOrUpdatedAt: '2020-09-22', accessedAt: '2026-12-13' },
 ]
 
 const errors = validateContentSources(sources)

@@ -21,3 +21,13 @@ Phase 0 validates the original Beijing local paper scene, traveler movement, one
 - Phase 4: structured guide, discovery, and travel journal.
 
 Phase 1 has not started. Detailed architecture and implementation plans require user + ChatGPT approval before Codex execution.
+
+## 2026-12-13 — Actual P-task delivery track (distinct from macro Phases)
+
+The Phase sections above are historical scope/vision records, not a claim that production nationwide-map work is approved or complete. Current implemented flagship scenes remain Beijing (Temple of Heaven and Summer Palace) and Guangzhou (Canton Tower). World Map and regional journeys are synthetic debug prototypes; Production Geography remains BLOCKED pending P13 official written evidence.
+
+- P20-A through P20-F: local Journal foundation, text/photo UI, PNG artwork, Landmark integration and bounded ZIP backup/restore delivered and accepted by ChatGPT. P20-F acceptance was static; testing/screenshot evidence came from Codex, not an independent ChatGPT rerun.
+- P21-A: this task delivers optional renderer-independent cultural Guide data, validators/queries, three Landmarks × three chapters and editorial evidence. No new interface or runtime state.
+- P21-B/C/D: staged direction confirmed (generic paper Guide UI, 3D detail associations, cultural/visual closeout), but their detailed design and implementation await separate acceptance/tasks. They are not implemented by P21-A.
+- P22: dual-city Landmark expansion awaits design; no new Landmark is approved in this iteration.
+- Third city: deferred. P23 remains a historical proposal and is not an approved task. No automatic next iteration.

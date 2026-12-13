@@ -106,3 +106,10 @@ P20-D note for ISSUE-015: Canvas PNG export is flattened artwork, not full Journ
 P20-F supersedes earlier historical statements that full Journal backup/recovery is absent: bounded ZIP recovery is now implemented and tested. ISSUE-015 remains only PARTIALLY MITIGATED because custody, unencrypted original metadata and unsupported/over-limit datasets remain risks.
 
 P20-F ISSUE-009 re-audit: fflate 0.8.4 is now a pinned direct runtime dependency at its pre-existing locked version. Full and production-only audit both returned zero findings on 2026-12-13; status remains RESOLVED for this audited baseline.
+
+## ISSUE-016 — Editorial sources may be inaccessible; old lookup edges remain
+
+- Status: Open for later old-card/source maintenance; P21-A new Guide evidence is supported by accessible alternatives.
+- P21-A 2026-12-13: old UNESCO Temple page could not be opened and system curl returned a JS/cookie challenge; old Guangzhou culture page failed web open and curl returned a 404 body. Search summaries were not used as supporting full text. Beijing parks bodies and official Arup Chinese PDF/Haizhu government maintenance page were actually read; new data uses those supported facts. See docs/CULTURAL_GUIDE_EVIDENCE.md for locators, failed attempts and conservative history coverage.
+- Read-only audit also noted old object-registry lookup prototype keys and old Temple column-symbolism language. Those pre-existing APIs/copy are outside P21-A permission and were not changed or copied as evidence. New Guide uses a private Map plus source membership Set. A separate approved task is needed for old lookup/copy changes.
+- No new history gap is concealed as a verified claim. ISSUE-008 stays OPEN (shared harness size); ISSUE-009 RESOLVED for audited baseline; ISSUE-014 and ISSUE-015 PARTIALLY MITIGATED. P20-F's 64 MiB/image limits, unencrypted original metadata and user-custody risk remain. Production Geography BLOCKED; third city deferred.

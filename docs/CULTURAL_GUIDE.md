@@ -1,0 +1,29 @@
+# Cultural Guide data foundation — P21-A
+
+This iteration adds data, pure validation, source-backed editorial content and queries. Three existing Landmarks have nine ordered chapters and fifteen observations (nine cultural, six papercraft). It adds no UI, scene hotspot, model binding, navigation, learning/discovery state or persistence. Guide modules are not imported by App; current cards still consume the original LandmarkContent and LandmarkContentEvidence.
+
+## Contract and APIs
+
+`src/content/guide/types.ts` defines LandmarkGuide → ordered GuideChapter → GuideObservation. Stable cityId/landmarkId resolve through the existing CityDefinition registry. A registered Landmark may have zero or one Guide; missing or unknown IDs return undefined without a fallback. Chapters appear exactly once in architecture → history → details order. Chapter IDs are unique within their Guide; observation IDs are unique across all chapters of that Landmark. IDs identify content, not existing meshes, world positions or interactive hotspots.
+
+`validateLandmarkGuide(value, context)` is pure: city/Landmark membership, source membership and the maximum review date are injected. It validates required fields, order/counts/categories, uniqueness, code-point limits and evidence. Calendar dates include leap-year/month/day checks. It never reads the system clock; the production context is explicitly capped at the actual editorial review date 2026-12-13. Future edits must update their evidence and the reference date together after review. Existing isContentDate and old content-validation semantics remain unchanged.
+
+Title/observation title ≤40 Unicode code points; introduction ≤120; chapter body ≤350; observation body ≤180; one to three observations per chapter. Non-empty text is required and nothing is truncated. Each chapter and every cultural observation has nonempty, unique, resolvable source IDs and a valid review date. Papercraft observations describe only the project's artistic representation. The structural validator does not decide whether sources actually support a sentence: the separately reviewed evidence table is mandatory.
+
+`createLandmarkGuideRegistry(guides, context)` accepts empty and partial sets; it throws an explicit Invalid LandmarkGuide error on invalid/duplicate records. It clones JSON-like input and deeply freezes returned Guides and their list. The private Map prevents prototype-key lookup surprises. Repeated queries return stable immutable references. Production APIs are `getLandmarkGuide(landmarkId)` and `listLandmarkGuides()`, exported from `src/content/guide/registry.ts`. Production coverage is an independent test, not a city-specific rule in the factory.
+
+All Guide data is static, readonly, serializable and detached from renderers. Runtime handles, accessors, callbacks, cycles, nonplain objects and unknown fields are rejected. Existing ContentSourceRecord is the sole source registry; two verified Guangzhou alternatives were appended without replacing the four previous source records or changing any old LandmarkContentEvidence link.
+
+## Editorial scope
+
+- Temple: overall round form/tiers, Qing grain-prayer use, roof colour and column-supported eaves. The history chapter stays with verified ritual context; it does not infer a building chronology from inaccessible UNESCO material or attach unsupported colour/column symbolism.
+- Summer Palace: lake/hill relationship, old name and nineteenth-century repair/1888 renaming, corridor/hillside layers.
+- Canton Tower: rotating/narrowing form, a conservative account of the 2010 project and digital design tools, and documented lightning-protection maintenance. Project-year metadata is not an opening date. No world-record, visitor-service, price, booking, transport, current-ranking or geolocation claims are included.
+
+`CULTURAL_GUIDE_EVIDENCE.md` records successful primary-source reads, failures/replacement paths, each chapter/cultural observation claim and every papercraft observation's project-code anchor. Source pages were actually opened/read; search snippets were used only to find alternatives and never accepted as the supporting body. No external images/fonts/audio/maps or full webpage copies are committed.
+
+## Future connection points and boundaries
+
+P21-B may consume the optional Guide API in a separately approved generic booklet UI. P21-C may associate stable observation IDs with separately authored scene details only after its mapping design is approved. Those detailed designs are not implemented here. P21-D remains a later cultural/visual closeout. P22 dual-city Landmark expansion requires design; third city remains deferred. These P task numbers are not claims that the historical nationwide-map Phase 1 is complete. Production Geography stays blocked pending P13 written evidence.
+
+Old source/content/evidence contracts, CityDefinition, Progress V1, Journal/Backup V1, photo/PNG/ZIP features and current interaction/UI remain unchanged. No new dependency or runtime network call exists. The source registry's new metadata can appear in the bundle because old cards already import that registry, but the Guide chapter content itself stays outside the production app graph until a later UI task.
