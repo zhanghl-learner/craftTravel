@@ -1,8 +1,15 @@
+import { createSceneSuspension, type SceneSuspensionAccess } from './sceneSuspension'
 import type { MountedScene, SceneModuleLoader, SceneMountContext } from './sceneTypes'
+
+interface ActiveRecord {
+  readonly scene: MountedScene
+  readonly identity: object
+  readonly suspension: ReturnType<typeof createSceneSuspension>
+}
 
 export class SceneHost {
   readonly #context: SceneMountContext
-  #activeScene: MountedScene | null = null
+  #activeScene: ActiveRecord | null = null
   #requestId = 0
 
   constructor(container: HTMLElement) {
@@ -10,14 +17,19 @@ export class SceneHost {
   }
 
   get activeInstanceId(): string | null {
-    return this.#activeScene?.instanceId ?? null
+    return this.#activeScene?.suspension.access.instanceId ?? null
+  }
+
+  getSuspensionAccess(): SceneSuspensionAccess | undefined {
+    return this.#activeScene?.suspension.access
   }
 
   async mount(loader: SceneModuleLoader): Promise<boolean> {
     const requestId = ++this.#requestId
     const previous = this.#activeScene
     this.#activeScene = null
-    previous?.dispose()
+    previous?.suspension.invalidate()
+    previous?.scene.dispose()
 
     const module = await loader()
     if (requestId !== this.#requestId) return false
@@ -28,7 +40,23 @@ export class SceneHost {
       return false
     }
 
-    this.#activeScene = scene
+    let instanceId: string
+    let interaction: MountedScene['interaction']
+    try {
+      instanceId = scene.instanceId
+      if (requestId === this.#requestId) interaction = scene.interaction
+    } catch (error) {
+      try { scene.dispose() } catch { /* Preserve the original metadata failure. */ }
+      throw error
+    }
+    if (requestId !== this.#requestId) {
+      scene.dispose()
+      return false
+    }
+
+    const identity = {}
+    const suspension = createSceneSuspension(instanceId, interaction, () => this.#activeScene?.identity === identity)
+    this.#activeScene = { scene, identity, suspension }
     return true
   }
 
@@ -36,6 +64,7 @@ export class SceneHost {
     this.#requestId += 1
     const active = this.#activeScene
     this.#activeScene = null
-    active?.dispose()
+    active?.suspension.invalidate()
+    active?.scene.dispose()
   }
 }

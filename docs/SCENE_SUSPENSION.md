@@ -1,6 +1,6 @@
 # Scene suspension — historical B0 and controlled B1
 
-Current direction: P21-B1 explicitly approves a minimal verified local harness lifecycle extension. The B0 evidence below is historical; see [PAPERCRAFT_EXTENSION.md](PAPERCRAFT_EXTENSION.md) for the supported controller/city capability. Reader UI and Host leases remain pending.
+Current direction: P21-B1 explicitly approves a minimal verified local harness lifecycle extension. The B0 evidence below is historical; see [PAPERCRAFT_EXTENSION.md](PAPERCRAFT_EXTENSION.md) for the supported controller/city capability. Reader UI remains pending; the B2 section below records Host lease ownership.
 
 ## Historical B0 feasibility report
 
@@ -75,7 +75,7 @@ Recommended: approve a narrowly scoped upstream extension exposing a supported i
 
 ISSUE-008/016 remain OPEN, ISSUE-014/015 PARTIALLY MITIGATED, ISSUE-009 unchanged for its prior audited baseline, Production Geography BLOCKED pending P13 written evidence; third city deferred. Stop this iteration; no P21-B UI/C/D/P22 work.
 
-## Current P21-B1 integration boundary
+## Historical P21-B1 integration boundary (accepted; extended by B2 below)
 
 The explicitly approved extension replaces the historical missing-private-reset blocker with a supported H.start controller. Source/license and reversible patch provenance, state/input/clock/follow semantics are in PAPERCRAFT_EXTENSION.md. City instances now expose `interaction?: CityInteractionLifecycle` with readonly `state` and synchronous `suspend(): boolean`, `resume(): boolean`, `isSuspended(): boolean`. The same helper serves Beijing/GZ; it validates the raw controller, freezes before owned destination/blockedFor/pointerStart cleanup, returns false on refusal and fails closed on unexpected cancellation/resume exceptions. Scene disposal invalidates it before original cleanup. No production debug API or event is involved.
 
@@ -97,3 +97,60 @@ All paused root/camera/quaternion/target/time/lifecycle/Progress differences are
 Observer RAF counts are explicitly browser observations, not an injected physics loop. The actual renderer/onStep fixture separately measured callbacks14→141→181, steps14→14→54 and a2149.9ms raw first-resume gap with dt=0; this demonstrates rebasing rather than relying on the cap. Beijing partial construction paused at simulation1.7334 and completed at4.9334, Guangzhou at1.7833→3.8834; each discovery changed Progress once and did not repeat after continued simulation. Remaining animation resumed naturally without skipped time or rebuilt geometry.
 
 Final verification:274/274 Vitest (37files), typecheck/lint/build/list passed; two full35/35 Chromium runs passed in8.1/8.3minutes, zero retries. Both audits have zero findings. Initial attempts, one repaired new-test readiness failure, deliberate middle-frame refinement/interruption and strict-port cleanup are retained in HANDOFF; none count as these two final passes. See test-results/cityLifecycle*/lifecycle.json/construction.json and paused/resumed/fresh-movement/mid-construction PNGs; exact callback/camera reference JSONs are under harnessLifecycle*. First complete run is archived at /tmp/crafttravel-p21b1-complete-1-{results,report}. Git delivery metadata can be appended to ignored measurement JSON after commit without changing measured values.
+
+## P21-B2 — Host ownership and application binding
+
+P21-B1 has been accepted by ChatGPT static engineering review using Codex's historical verification evidence. B2 adds ownership above that frozen capability; it does not change harness, patch/vendor, city adapters, input physics, App/navigation state or persistence. Reader UI remains unimplemented.
+
+`SceneHost.getSuspensionAccess(): SceneSuspensionAccess | undefined` returns a cached frozen facade for the current committed record. No active/pending candidate means undefined. A facade contains only readonly instanceId and synchronous `acquire(): SuspensionAcquireResult`; it captures a private record identity, not merely the ID string and not a function that later resolves the current city. Same-ID remount/rollback creates a new facade. Neither MountedScene nor its raw interaction is passed to React. Unsupported active synthetic scenes have a facade that returns UNSUPPORTED, never invokes a native control and leaves their clocks running.
+
+Successful acquire returns a frozen `SuspensionLease` with readonly instanceId, dynamic readonly valid, and `release(): SuspensionReleaseResult`. Each request gets a private Symbol token; no owner-string deduplication, public token, singleton, persisted state, event, timer or second simulation loop. First acquire observes ACTIVE/non-suspended, invokes suspend and confirms true/SUSPENDED/isSuspended. Later owners only verify the existing suspension, never suspend again. External unowned SUSPENDED is rejected, not adopted; a later external return to ACTIVE permits a new first request. Still-live normal false/still-ACTIVE refusal may be retried by a new user request.
+
+Last valid release alone invokes resume, requiring true/ACTIVE/non-suspended before RESUMED. Other owners yield STILL_SUSPENDED. A completed release takes precedence over subsequent invalidation (ALREADY_RELEASED forever). An outstanding invalidated token is STALE on every call. If release fails before removing its token, repeat is STALE; if it fails after removing it, repeat is ALREADY_RELEASED. Neither retries resume. The valid getter only observes the narrow readonly state/isSuspended contract, catches failure and invalidates ownership; it never suspends/resumes. A busy guard prevents synchronous recursive first acquisition, recursive restore and token issuance after a Host change. Every external observer/method boundary rechecks liveness/record identity. Invalidation/fault clears tokens and drops the controller's raw reference; this is not a claim of heap/GPU profiling.
+
+| Result/code | Meaning and action |
+| --- | --- |
+| NO_ACTIVE_SCENE | App binding captured no committed record; obtain a fresh binding only when a new instance is attached. |
+| STALE_INSTANCE | Bound record no longer active, including same-ID remount; old facade never follows the new scene. |
+| UNSUPPORTED | Active record has no B1 city capability; do not open a stationary reader. |
+| TRANSITIONING | App's synchronous transition lock is set; no underlying acquire is attempted. |
+| UNAVAILABLE | Unowned external suspension, busy acquire, disposed/inconsistent/throwing observation, or faulted record. No blind re-suspend. |
+| SUSPEND_FAILED | Actual first suspend refused/threw/failed its postcondition. Retry is allowed only for confirmed false/still-ACTIVE; uncertainty faults the record. |
+| RESUME_FAILED | Release observer/resume failure, refusal or wrong postcondition. Invalidate ownership and stop retries; normal Host exit remains available. |
+
+At mount request start, before any await, Host clears active, invalidates old ownership, then disposes the outgoing scene. It never releases old tokens through resume. The original requestId gates, candidate cleanup and error propagation stay in place. B2 additionally rechecks request identity after reading candidate instanceId/interaction metadata, before publication; accessor reentry cannot publish a superseded candidate. Metadata failure disposes the unpublished candidate exactly once and propagates the original error. activeInstanceId uses the committed ID snapshot rather than rereading candidate metadata. A stale late candidate is disposed once and cannot publish access or overwrite current ownership. Host.dispose uses the same ordering and remains reusable; it is not a permanent shutdown. Loader/mount rejection leaves no active access; a normal App rollback remount is a new generation. Fault does not secretly navigate or alter app-wide error UX.
+
+### Minimal App-side contract; no Reader or hook shipped
+
+`bindSceneSuspension(host, isTransitioning)` in src/app/sceneSuspensionAccess.ts captures the current Host facade once. Its acquire checks a **live synchronous callback**, then delegates to that generation. Use the existing App transitionLock.current, not a possibly stale rendered `transitioning` prop. Host committed-record availability is the ready check. App already owns the Host/ref, so no App.tsx/main change, unused auto-acquire effect, hidden button, hook or Provider is necessary without a consumer. The exact helper is exercised in browser and pure tests.
+
+Future Reader pseudocode (not implemented UI):
+
+```tsx
+// Bind when this consumer attaches to a ready record; memoize by facade identity, never cityId.
+const instanceAccess = sceneHost.getSuspensionAccess()
+const binding = useMemo(
+  () => bindSceneSuspension(sceneHost, () => transitionLock.current),
+  [sceneHost, instanceAccess],
+)
+function onUserOpen() {
+  const result = binding.acquire() // Do not rebind Host from an old event closure here.
+  if (!result.ok) { reportFailure(result.code); return }
+  ownLease(result.lease)
+  openReader()
+}
+function onOrdinaryClose() {
+  if (transitionLock.current) { closeReader(); return } // Host will invalidate; do not resume outgoing scene.
+  const result = ownedLease.release()
+  if (!result.ok) reportFailure(result.code)
+  closeReader()
+}
+```
+
+COVERING sets the existing ref before the320ms wait: newly requested ownership is rejected immediately, independent of React commit. Existing leases stay suspended until actual Host mount/dispose invalidates them. Navigation-driven Reader hiding/cleanup must not early-release the outgoing scene during COVERING; discard its stale handle after invalidation instead. If a transition fails and rolls back, bind the remounted record even when cityId matches. Actual Reader unmount/focus/scroll/source-link UX and its navigation-close strategy are the next separately approved integration, not B2 acceptance. There is no render-time or effect-time acquire to replay under StrictMode.
+
+### B2 test and evidence boundaries
+
+Unit tests use the actual Host with controlled fake modules/controls to prove ownership, refusal/throw/wrong-state, recursive calls, same-ID generations, deferred loading/mounting, precise candidate cleanup and rollback. Browser tests use actual Host/loadSceneModule plus the same app binding, real ground/model pointer hits, a native test-only dialog, multiple owners/reverse release order, real automatic clocks, fresh input, same-city/other-city/Desk replacement, deferred real loader supersession, unsupported WorldMap/Journey and Summer Palace partial construction. All B1 tests remain unchanged. Test fixture observes raw state only for evidence; suspension is never driven through raw handles/debug clock or renderer patches.
+
+The new fixture is a Host path, not the production Reader/history integration. Existing actual App Desk/history tests remain part of the full suite. Browser forced raw faults are not manufactured: those branches use unit fakes. Real browser deferral is at the loader boundary; async module.mount that allocates DOM before its Promise resolves retains its pre-existing cleanup/possible overlapping-canvas contract. No access is issued to an uncommitted candidate and old lease ownership cannot reach the new instance; this task does not redesign that unrelated lifecycle contract. True OS blur/background, full audio pause and heap/GPU profiling remain B1's disclosed limits. Exact final counts/timings, numeric cycles, screenshots and all attempts are in HANDOFF.

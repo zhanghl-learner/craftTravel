@@ -41,3 +41,7 @@ The approved owned-adapter suspension task stopped BLOCKED at gate 6.1: real dua
 ## P21-B1 controlled lifecycle foundation
 
 User explicitly approved a verified minimal local harness lifecycle extension. It now exposes a synchronous instance controller and shared optional city interaction capability, with private/owned intent cancellation and no-time-catch-up resume. This supersedes B0's missing-API blocker at the bottom layer only. No production Guide reader or Host lease integration is included; ordinary cards remain unchanged. See PAPERCRAFT_EXTENSION.md and HANDOFF. ISSUE-017 remains partially mitigated/pending integration and acceptance; P21-A accepted, later tasks unstarted.
+
+## P21-B2 Host ownership foundation
+
+B1 is accepted through ChatGPT static engineering review; its test evidence was Codex-executed. B2 adds generation-bound Host facade/independent leases above the unchanged B1 capability and a synchronous app-side transition binding contract. A future Reader must hold only its lease, acquire successfully before opening, and avoid early-resuming an outgoing instance during navigation. No production Reader, focus trap, chapter/source UI or hotspot is implemented; ordinary cards remain unchanged. ISSUE-017 remains partially mitigated until that real integration and acceptance. Ownership API/errors/close pseudocode are in SCENE_SUSPENSION.md; actual verification state is in HANDOFF.

@@ -116,7 +116,7 @@ P20-F ISSUE-009 re-audit: fflate 0.8.4 is now a pinned direct runtime dependency
 
 ## ISSUE-017 — Cultural Guide cannot suspend an existing scene movement destination
 
-- Status: OPEN / PARTIALLY MITIGATED by P21-B1 lower-level lifecycle; pending SceneHost ownership and real reader integration/acceptance.
+- Status: OPEN / PARTIALLY MITIGATED by P21-B1 lower-level lifecycle; Host ownership is now implemented in B2 (pending acceptance); real Reader integration/acceptance remains.
 - Historical evidence: isolated Chromium diagnostic at commit 3481488:tests/e2e/culturalGuide.e2e.ts (now migrated to docs/SCENE_SUSPENSION.md). Real ground→Temple model pointer clicks leave an autonomous destination active after the card opens. A native modal, window-capture movement-key barrier and released key states still allow 5.3736 paper units of hero-root movement in 0.8 fixed seconds. This is not idle animation or a missing pointer overlay.
 - Cause: Beijing/GZ step callbacks continue destination→api.steer; harness walking gives steering priority over keys. No existing UI pause contract stops this destination, residual movement, camera follow or construction. Native modal inertness and stopPropagation do not pause the animation loop.
 - Historical B/B0 decision request is superseded by explicit P21-B1 permission for a controlled minimal harness extension. Lower-level control now exists; Host lease ownership/reader integration remain separate, unimplemented work. Production UI must not mutate debug handles.
@@ -131,3 +131,10 @@ P21-B1 update (2026-12-13): user explicitly approved the minimal local lifecycle
 - Status: OPEN maintenance constraint introduced by explicitly approved P21-B1, not a known runtime failure.
 - Only the documented 0.7.0+crafttravel.1 lifecycle diff is approved. Future upstream upgrades or new harness behavior must reverify exact source/license, update the independent patch/hash manifest and pass reconstruction plus lifecycle/full regressions; vendor remains byte-identical. No automatic upstream sync or broader fork scope is authorized.
 - Current evidence and offline checks are in docs/PAPERCRAFT_EXTENSION.md and patches/papercraft/. Reader ownership/integration remains ISSUE-017.
+
+P21-B2 ISSUE-017 update: B1 accepted via static engineering review. Host generation-bound ownership and app-side synchronous transition gate are implemented; full task verification is in HANDOFF. Do not mark RESOLVED: actual Reader opening/closing, StrictMode consumer cleanup, navigation-driven hiding/focus/scroll/source links are not implemented or accepted. ISSUE-018 patch-maintenance boundary unchanged.
+
+## ISSUE-019 — Pre-existing asynchronous candidate DOM boundary
+
+- Status: OPEN separate architecture boundary, not a new browser-reproduced regression. Existing module.mount may allocate DOM before resolving its Promise; original Host disposes a superseded candidate only after it resolves. B2 intentionally preserves that loading/cleanup contract.
+- Evidence: original/current SceneHost requestId gates and controlled deferred-mount unit cleanup tests. Real browser supersession is tested at deferred loader boundary, not a forced partially mounted DOM candidate. No ownership access exists before commit, and stale leases cannot affect a replacement. Fixing potential temporary overlapping canvases would require a separately approved loading/adapter contract; no such redesign was performed or claimed.
