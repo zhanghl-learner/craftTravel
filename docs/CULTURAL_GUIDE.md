@@ -30,6 +30,10 @@ Old source/content/evidence contracts, CityDefinition, Progress V1, Journal/Back
 
 ## P21-B integration audit — blocked (2026-12-13)
 
-P21-A has received static ChatGPT engineering acceptance. During P21-B's mandatory input audit, the existing click destination continued to drive the hero while a native modal and keyboard barrier were active. A deterministic reproduction lives in tests/e2e/culturalGuide.e2e.ts; it is a diagnostic of an unmet requirement, not a shipped reader. See ISSUE-017/HANDOFF for code anchors and numeric evidence.
+P21-A has received static ChatGPT engineering acceptance. During P21-B's mandatory input audit, the existing click destination continued to drive the hero while a native modal and keyboard barrier were active. The historical deterministic reproduction is documented in SCENE_SUSPENSION.md (original source at commit 3481488); it is a diagnostic of an unmet requirement, not a shipped reader. See ISSUE-017/HANDOFF for code anchors and numeric evidence.
 
 The approved React-only scope cannot cancel/suspend closed-over scene destinations and harness steering, or guarantee stationary camera/construction behavior without a scene suspension contract. No production UI, new event, Guide data or scene change was made. A separately approved owned-adapter suspension/resume design or an explicit revision of the stationary-scene requirement is needed before continuing P21-B. P21-C/D and P22 remain unstarted.
+
+## P21-B0 feasibility result
+
+The approved owned-adapter suspension task stopped BLOCKED at gate 6.1: real dual-city callback freezing works, but restoring the automatic loop retains private motion after clearing owned destination. No supported production reset exists; no reader UI, capability or lease API was delivered. See SCENE_SUSPENSION.md for 4-case measured evidence and proposed decisions. P21-A remains accepted, P21-B actual UI pending.

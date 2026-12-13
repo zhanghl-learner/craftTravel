@@ -1,0 +1,14 @@
+--- a/src/papercraft/scene.js
++++ b/src/papercraft/scene.js
+@@ -0,0 +1 @@
++import { attachSuspensionProbe, probes } from '../../tests/diagnostics/suspensionProbe.ts'
+@@ -223,0 +225 @@
++probes.set('beijing', attachSuspensionProbe(H, () => { destination = null; blockedFor = 0; pointerStart = null }))
+--- a/src/cities/guangzhou/scene.js
++++ b/src/cities/guangzhou/scene.js
+@@ -0,0 +1 @@
++import { attachSuspensionProbe, probes } from '../../../tests/diagnostics/suspensionProbe.ts'
+@@ -292 +293,2 @@
+-  listenerScope.capture([window, document, H.renderer.domElement], () => H.start())
++  probes.set('guangzhou', attachSuspensionProbe(H, () => { destination = null; blockedFor = 0; pointerStart = null }))
++listenerScope.capture([window, document, H.renderer.domElement], () => H.start())

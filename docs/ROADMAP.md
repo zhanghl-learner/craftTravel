@@ -30,3 +30,5 @@ The Phase sections above are historical scope/vision records, not a claim that p
 - Third city: deferred. P23 remains a historical proposal and is not an approved task. No automatic next iteration.
 
 P21-B audit update (2026-12-13): BLOCKED on ISSUE-017. Native modal/input capture does not stop a pre-existing scene movement destination. No reader UI shipped; scene/modal suspension or an explicit acceptance revision requires ChatGPT decision. P21-A remains accepted; later tasks and geography gates unchanged.
+
+P21-B0 (2026-12-13): scene suspension feasibility BLOCKED. Four dual-city auto-loop diagnostics freeze state during pause but prove retained motion after release. No production capability/reader delivered. ISSUE-017 requires a separately approved supported reset API or explicit policy change; see SCENE_SUSPENSION.md. No later iteration started.

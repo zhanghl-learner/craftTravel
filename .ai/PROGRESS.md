@@ -462,3 +462,7 @@ P21-A observed verification: npm ci, typecheck, 268/268 Vitest (35 files, +33 Gu
 ## CT-P21B-CULTURAL-GUIDE-UI-001 — blocked input audit
 
 Baseline 81b14c0ebdf27137b77b0d70108d205f86b06047. P21-A static acceptance inherited. Added a browser diagnostic proving that pending click movement continues under a native modal plus capture keyboard barrier (5.3736 units/0.8 fixed seconds). This triggers the task stop condition; no production reader or forbidden scene/protocol change implemented. Typecheck/lint passed and the diagnostic reproduced twice (1/1 each). Full feature verification was not run or claimed. Details, code anchors, decision options and artifacts in HANDOFF/ISSUE-017.
+
+## CT-P21B0-SCENE-SUSPENSION-001 — feasibility BLOCKED
+
+Baseline 3481488396560b195d503c11a50e87a57b7c64ca. Dual-city actual renderer instance wrappers freeze hero/camera/time/Progress exactly during 0.8/2 s wall-clock observations, but clearing owned destination does not clear private steering/velocity: root still moves 0.916560–1.348164 after resume. Four opt-in final diagnostics reproduce this blocker (49.7 s, zero retries); no production capability or Guide UI shipped. Temporary adapter changes fully reverted; upstream/vendor unchanged. Original default blocker test migrated to historical documentation, retaining all 23 normal E2E. Typecheck/lint pass; full suites/build/install/audits not rerun. See SCENE_SUSPENSION/HANDOFF for initial preparation failure, evidence and limits. ISSUE-017 OPEN/BLOCKED. No next task.

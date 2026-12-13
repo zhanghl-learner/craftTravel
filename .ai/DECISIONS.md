@@ -896,3 +896,7 @@
 - Keep the optional Guide domain outside CityDefinition, old LandmarkContent/evidence, Progress, Journal and scenes. Stable IDs, exactly ordered architecture/history/details chapters, static serializable readonly data, explicit code-point budgets and separate cultural vs papercraft observations.
 - Reuse ContentSourceRecord. Chapters and cultural observations carry independent evidence with actual review dates. Real calendar validation and an injected fixed maximum date apply only to Guide; do not change the legacy regex date contract. Pure registry allows missing Guides, uses Map-safe lookup, validates on creation and returns deeply frozen detached data.
 - Original official-source reads that failed are not counted as verification; use actually read authoritative alternatives and document editorial claim-to-paragraph mapping. No runtime network, content/learning state, extra source system or hidden 3D binding.
+
+## P21-B0 — Confirmed feasibility gate and stop policy
+
+Source: user-approved CT-P21B0-SCENE-SUSPENSION-001. Preserve harness/vendor byte identity; prove dual-city automatic-loop freezing and zero-residual resume before production capability. Debug mutation APIs, synthetic key/blur events, transform rollback and settling/relaxed tolerances are prohibited implementations. If no supported internal-state reset exists, stop BLOCKED with evidence. This gate failed; no upstream extension, fork, product semantic change or production controller was approved implicitly. See docs/SCENE_SUSPENSION.md; proposals there remain proposals.

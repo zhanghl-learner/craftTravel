@@ -1,43 +1,49 @@
 # Latest handoff
 
-Task: `CT-P21B-CULTURAL-GUIDE-UI-001`
+Task: `CT-P21B0-SCENE-SUSPENSION-001`
 Updated: 2026-12-13 Asia/Shanghai
-Starting baseline: `81b14c0ebdf27137b77b0d70108d205f86b06047` on main, initially clean and equal to origin/main.
-P21-A: accepted by ChatGPT through static engineering review; its prior 268-unit/two 23-E2E results were Codex evidence, not independent ChatGPT executions.
-Delivery state: **BLOCKED at the task's input-isolation stop condition**. No production Guide UI or prohibited module changes. This delivery records a deterministic browser reproduction and the architecture decision needed; resolve live diagnostic-delivery SHA with git log after push.
+Starting baseline: `3481488396560b195d503c11a50e87a57b7c64ca` (main, clean, equal to origin/main after fetch).
+Delivery state: **BLOCKED at feasibility gate 6.1**; diagnostic/tests/docs only, no production suspension feature. Delivery commit uses `test: document scene suspension feasibility blocker`; resolve its SHA with git log after push, not a self-referential current HEAD.
 
-## Blocker and reproduction
+## What was established
 
-The scene does not pause its previous click-movement destination when a Landmark card opens. Native modal/inert DOM and keyboard capture cannot cancel that autonomous movement.
+Test-only probe attached immediately before actual H.start in Beijing and Guangzhou owned adapters. It wraps only each renderer instance's setAnimationLoop, preserves receiver/frame arguments, forwards the original callback on a monotonic virtual timestamp, drops it while paused and rebases wall time on release. No source patch of harness/vendor, private state mutation, debug clock/resume/steer operation, position/camera rollback or second physics loop implements suspension. Owned destination/blockedFor/pointerStart are cancelled.
 
-`tests/e2e/culturalGuide.e2e.ts` uses isolated Progress fixtures, the existing debug handle to approach Temple, then real pointer clicks on ground and the actual Temple model. After the original card opens, a **test-only native dialog** and capture barrier are installed, and all WASD/arrow key-up states released. No further scene input occurs. Advancing the existing fixed clock 0.8 s moves the hero by 5.3736 paper units while the modal is still open, from (-6.8181675, -8.8203663) to (-2.5078663, -5.6114910). The pending click destination is (1.0000007, -3.0000011). This is root-position movement, not idle/gait animation. Camera values are retained as diagnostics but their natural follow/drift is not used as separate proof of input penetration.
+Four final real-Chromium cases (both cities × 1440×900/1024×768) use existing debug initial placement only, then real automatic movement and actual ground→landmark model pointer clicks. During 0.8/2-second pause observations, hero/camera/quaternion/time/lifecycle/Progress are identical and renderer callbacks continue without forwarding. After 0.8 seconds real no-input release observation with null destination:
 
-Code anchors:
-- `src/papercraft/scene.js:185`: retained destination drives api.steer every step; model-hit branch around line 266 opens the card without clearing it.
-- `src/cities/guangzhou/scene.js:279`: same destination→steer design; pointer hit branch around line 303 does not pause it.
-- `src/papercraft/harness.js:764`: existing steering overrides keyboard direction. Key-up/blur clears only keyboard state (lines 626–629), not scripted steering/destination.
-- Existing crafttravel:close-card only updates status and is not a pause contract. Guide open/close must not misuse it. Production UI cannot mutate debug APIs to hide this problem.
+- Beijing desktop: root 1.056780, camera 0.013518 paper units; simulation +0.1545 s; first resume virtual delta 4.6 ms.
+- Beijing narrow: root 0.963756, camera 0.012285; simulation +0.1409 s; first delta 7.6 ms.
+- Guangzhou desktop: root 0.916560, camera 0.012148; simulation +0.1340 s; first delta 0.6 ms.
+- Guangzhou narrow: root 1.348164, camera 0.017848; simulation +0.1971 s; first delta 13.9 ms.
 
-The passing diagnostic test **asserts the blocker exists**, not that P21-B input isolation passed. No production API or new scene event was introduced. Artifacts under ignored test-results/culturalGuide.e2e.ts-P21-B-*/: guide-input-blocker.json (numeric evidence) and guide-input-blocker.png (native diagnostic modal, not a Guide UI mock).
+Slow software WebGL plus harness's existing 50-ms frame cap explains smaller simulation advancement than wall time. Camera measurements include natural time-based movement; root motion independently fails ≤1e-4. These observations do not prove all clock/resize/visibility edge cases.
 
-## Decision required before implementation
+## Missing legal API and scope stopped
 
-Recommend a separately approved UI-modal/scene suspension contract in owned adapters, with explicit behavior for autonomous destinations, held keyboard keys, residual motion/camera follow, construction and resume/disposal. The current task forbids edits to scene modules, runtime and harness/input protocol, so this was not implemented. Preserve the upstream harness requirement. Its precise suspension mechanism needs review; do not assume clearing keys alone freezes steering or camera state.
+Public H keys and harness read-only inspection show no stop/resetVelocity/resetSteering/resetInput or supported suspension controller. H.start returns no controller. Private steering overrides keys (harness 762–779); velocity, keys, camera springs and drag are inaccessible inside start. Blur/visibility only clear keys. Debug steer/place/restart are not authorized production lifecycle controls; full restart also resets construction/scene. onStep runs after walkStep. Therefore legal owned-intent cleanup plus freezing is insufficient; no production implementation follows gate failure.
 
-Alternative: explicitly revise product acceptance to permit prior movement to settle or delay Guide opening until an authoritative stopped state is available. This changes the approved interaction/acceptance conditions and cannot be chosen implicitly. React event suppression alone cannot guarantee the stated stationary-scene requirement.
+Both actual adapter files were restored byte-for-byte. All src/, package/config/dependency and vendor changes are empty. No controller/lease or new global/event/app hook remains. Ordinary cards retain original behavior. The saved test-side integration patch is explicitly opt-in and must be removed after diagnosis; it is not production code.
 
-## Verification executed this task
+## Delivered files and artifacts
 
-- git fetch / branch / status / HEAD / origin: baseline matched, initial worktree clean.
-- npm run typecheck: exit 0.
-- npm run lint: exit 0.
-- Targeted `npm run test:e2e -- tests/e2e/culturalGuide.e2e.ts`: twice exit 0, 1/1 diagnostic, 10.5 and 10.8 seconds, zero retries. Real Chromium rendered the scene and the actual card pointer path succeeded; pageerror/console-error/unhandled-rejection capture reported none.
-- Screenshot and numeric JSON inspected.
-- git diff --check: run before diagnostic commit.
-- npm ci, full Vitest, build, two full E2E suites and audits: **not run this task**, because production implementation stopped at the explicit architecture gate. Prior P21-A results are not relabelled as current verification. No feature/readability/keyboard-isolation/reduced-motion acceptance is claimed.
+- docs/SCENE_SUSPENSION.md: public API/code anchors, four numeric cases, exact reproduction, limits and undecided options.
+- tests/diagnostics/suspensionProbe.ts, sceneSuspension.e2e.ts and sceneSuspension.integration.patch: isolated test probe and opt-in real-scene reproduction outside default Playwright discovery.
+- Removed default tests/e2e/culturalGuide.e2e.ts blocker assertion, migrated its actual pointer path, original 5.3736 displacement and exact source locator at starting commit into SCENE_SUSPENSION.md. All 23 normal baseline tests remain intact.
+- Updated .ai/ context, CULTURAL_GUIDE/E2E_TESTING/ROADMAP/DEV_LOG notes. No AGENTS rule change is needed or authorized by this implementation scope.
+- Ignored final test-results/sceneSuspension.probe.e2e.-*/ contain suspension-feasibility.json plus paused.png/resumed.png for each case. Full transforms, time, lifecycle, serialized Progress, instanceId, loop counters and H keys retained. Beijing desktop and Guangzhou narrow pause/resume images inspected for visible retained canvas, not Guide UI acceptance. Initial failed-attempt artifacts in /tmp/crafttravel-b0-initial-results.
 
-## Delivered scope and unchanged risks
+## Verification observed
 
-Only the reproduction test and related context/guide/E2E/roadmap/development notes change. Existing product source, Guide data/source evidence, scene/vendor/runtime, navigation, Progress, Journal/photo/PNG/ZIP and dependencies remain untouched. Future implementation must replace/extend the diagnostic with correct stationary-Guide assertions rather than count it as a UI success.
+- Fetch/branch/status/HEAD/origin: baseline matched; initial worktree clean. Sandbox fetch and test server needed approved execution permissions; neither was an automatic-review rejection.
+- Initial browser matrix: 3 passed, 1 failed on a 25-second initial automatic approach wait (before suspension). Changed only initial arrangement to task-permitted debug placement, not pause/resume tolerances, retries or timing assertions.
+- Final opt-in matrix: **4/4 diagnostics, 49.7 s, zero retries**, no captured pageerror/console.error/unhandled rejection. Passing means failed resume behavior was reproduced.
+- An intermediate typecheck found probe this typing and copied-spec type import; both corrected. Typecheck/lint passed again after removing temporary adapter integration.
+- Final `npm run test:e2e -- --list`: 23 normal tests in 8 files, exit 0; listing is not execution. `git diff --check` and saved integration patch applicability check passed. All src/, dependency/config and upstream/vendor diffs are empty.
+- npm ci, full Vitest, production build, two full E2E suites and both audits: **not executed this task** due to gate failure. Prior 268 units/23 normal E2E and zero audits remain historical results only.
+- No lease/ownership/acquire-failure/dispose semantics implemented/tested, no construction-midpoint/held-repeat/drag/touch/input isolation/resize/visibility/history acceptance claimed. No new Progress-write suppression proven (fixtures use discovered/restored buildings).
 
-ISSUE-017 is OPEN for this blocker. ISSUE-016/008 remain OPEN; ISSUE-009 retains its previously audited status (no new audit claimed); ISSUE-014/015 PARTIALLY MITIGATED. Production Geography BLOCKED pending P13 written evidence; third city deferred. Stop and return to ChatGPT for the P21-B input/lifecycle decision. No P21-C/D, P22 or other work started.
+## Decision and unchanged risks
+
+Recommend separately approving a supported upstream interaction reset/suspension API preserving root/view/build clock, then implement owned typed lease/clock capability. Approved local fork or revised settling/delayed-open product semantics are alternatives, not adopted decisions. Do not freeze callbacks and return false success to future P21-B.
+
+P21-A accepted; P21-B actual reader UI pending. ISSUE-017 OPEN/BLOCKED; ISSUE-008/016 OPEN; ISSUE-014/015 PARTIALLY MITIGATED; ISSUE-009 unchanged for prior audited baseline. Production Geography BLOCKED pending P13 written evidence; third city deferred. Stop this iteration without automatically starting later tasks.
