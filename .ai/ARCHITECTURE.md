@@ -268,3 +268,7 @@ P15 implements `layered-unfold` for Summer Palace in Beijing only. The Beijing o
 ## Journal composition
 
 P20-D uses pure geometry/text layout in `src/journal/composition/layout.ts`, a browser Canvas renderer, and a repository-reading React preview panel. One 1200×1600 template draws up to four original-photo Blobs with contain scaling. The same encoded Blob drives preview and PNG download; no Journal or Progress state is written. Overflow is an explicit error; object URLs and ImageBitmaps are released.
+
+## Landmark-to-Journal intent
+
+P20-E passes a React-only, one-time validated city/Landmark intent through the existing successful Desk transition. Transition locks and a generation token invalidate duplicates/history cancellation; TravelDesk consumes the intent and JournalPanel opens an unsaved draft. The Journal stamp list is a generic read-only projection of the Progress snapshot, separate from personal memories. No URL, scene event, SceneHost, Progress or Journal schema changes.

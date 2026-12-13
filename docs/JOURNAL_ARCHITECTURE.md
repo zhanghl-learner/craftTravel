@@ -4,7 +4,7 @@
 
 `src/journal/` stores user-authored memories independently of Progress V1. `crafttravel:progress` remains the only source of virtual Landmark discovery, Journey completion and Encounter discovery. Journal entries are never auto-created by scene events. The repository has no React, Three.js, Papercraft, SceneHost, network or localStorage dependency. The production adapter resolves city and Landmark IDs through the existing CityDefinition registry; pure validation accepts an injected lookup context.
 
-Beijing and Guangzhou are the first flagship city templates. Third-city work is deferred. P20-B adds a text-only Journal UI in Travel Desk. There is still no photo upload, image editor, AI processing, cloud sync or account identity.
+Beijing and Guangzhou are the first flagship city templates. Third-city work is deferred. Travel Desk includes text memories, local photo selection and PNG artwork export. There is no network photo upload, image editor, AI processing, cloud sync or account identity.
 
 ## Data and validation
 
@@ -33,7 +33,7 @@ IndexedDB availability and quotas depend on browser policy, private mode and fre
 
 The Travel Desk opens `src/app/journal/JournalPanel.tsx` as an in-place paper journal. It uses `createLocalJournalRepository()` directly: the city filter and optional Landmark choices derive from registered CityDefinitions, while entry data stays in IndexedDB. The UI waits for repository success before showing saved or deleted state. New entries can set city and Landmark; edits change only title, note and optional visit date because the V1 update API does not change location. Delete requires a confirmation that associated photos are removed too. Closing the panel restores focus to its Travel Desk opener and does not change product URL/history, canvas count or Progress V1.
 
-The panel reports loading, empty, saving, deleting and storage errors; it keeps draft input on failed writes. It states that IndexedDB is local to this browser, no account or upload exists, and clearing browser data or changing devices may lose entries. It offers no backup, export or restore. A later photo UI must handle original-photo metadata before any export/sharing. AI image generation and cloud sync remain separate future decisions.
+The panel reports loading, empty, saving, deleting and storage errors; it keeps draft input on failed writes. It states that IndexedDB is local to this browser, no account or upload exists, and clearing browser data or changing devices may lose entries. It offers PNG artwork export, but no complete Journal backup or restore. Original-photo metadata remains in local source Blobs. AI image generation and cloud sync remain separate future decisions.
 
 ## Verification
 
@@ -47,7 +47,7 @@ Each saved Entry card owns a `JournalPhotoGallery`. It reads photos with `listPh
 
 A gallery turns loaded Blobs into temporary object URLs for thumbnails and a larger paper-photo preview. It revokes every URL when the gallery unmounts or replaces its photo list, including after deletion; URLs are never stored in IndexedDB. Escape and a visible close button dismiss the preview. Photo deletion has its own confirmation; the card updates only after `deletePhoto` succeeds and a fresh read succeeds. Repository failures leave the current list visible and show an error. Entry deletion continues to remove its associated photos atomically through the P20-A Repository.
 
-The panel states that original photos remain in this browser, may contain device, date or GPS metadata, and may be lost through browser-data clearing, device changes or storage pressure. There is no backup, export, restore or cross-device sync. P20-D paper journal composition should consume stable Entry/photo IDs and Repository reads rather than persisting object URLs or layout transforms. Any later export interface needs explicit user action, provenance/privacy review and a separate metadata policy before image bytes leave the browser.
+The panel states that original photos remain in this browser, may contain device, date or GPS metadata, and may be lost through browser-data clearing, device changes or storage pressure. There is no complete Journal backup, restore or cross-device sync. P20-D paper journal composition consumes stable Entry/photo IDs and Repository reads rather than persisting object URLs or layout transforms. Any later export interface needs explicit user action, provenance/privacy review and a separate metadata policy before image bytes leave the browser.
 
 ## P20-D fixed composition and local PNG
 
@@ -56,3 +56,11 @@ The panel states that original photos remain in this browser, may contain device
 The renderer waits for browser fonts, uses local serif fallbacks, decodes each Blob as an ImageBitmap, draws with contain scaling, closes each bitmap in finally, and returns a Canvas-encoded PNG Blob. It writes no database state. Chinese and Latin text wrap within fixed bounds; page overflow blocks generation with an explicit message rather than silently truncating. Previews and downloads use that same encoded Blob, so their layouts are identical. A failed read, decode, Canvas context or encoding displays an error. Closing during rendering suppresses subsequent UI updates and URL creation; completed work releases its bitmap resources. Preview object URLs are revoked on unmount and reused during repeated downloads to avoid accumulating URLs.
 
 Canvas redraw does not copy original JPEG/WebP bytes or original EXIF/GPS blocks. E2E inspects actual downloaded PNG signature, dimensions and absence of an eXIf chunk, and compares original photo Blob bytes before/after export. This scope does not sanitize the original IndexedDB photo. The PNG is a flattened artwork, not a full Journal backup; ISSUE-015 remains open. No upload, server, PDF, layout persistence, template chooser or free-form editor was added.
+
+## P20-E Landmark Journal integration
+
+The generic Landmark card reads the current Progress repository snapshot and shows a virtual exploration stamp only when the registered city's active Landmark is actually discovered. Its record-memory button calls the existing App openTravelDesk path with a transient `{cityId, landmarkId}` intent. The existing transition returns success/failure; only a successful, still-current Desk arrival delivers the intent. A generation token and transition lock prevent duplicate delivery; native history navigation invalidates outstanding intents, including queued transitions. Leaving Desk clears any undelivered intent. URL, native history sequence, TravelSceneState, SceneHost and scene event contracts remain unchanged.
+
+TravelDesk consumes each delivered intent once, opens JournalPanel and clears the App intent. JournalPanel validates the pair against CityDefinitions and initializes only the city and Landmark fields. Text and visit date remain blank. No Journal entry is created before an explicit save; cancellation, closing, failure and reload do not create or replay a memory. Invalid pairs display a readable error rather than choosing another city. Multiple memories may refer to the same Landmark, and manual new memories may refer to undiscovered Landmarks.
+
+The Journal's separate virtual-stamp area derives discovered/undiscovered labels for every registered city and Landmark from the current Progress snapshot. It never writes Progress. Personal memories remain user-authored claims, not verified physical visits; photo selection does not prove presence. Decorative city marks in PNG artwork are not official certifications or discovery awards. ISSUE-015 remains open because PNG is flattened artwork and original EXIF/GPS plus complete-backup risks remain.

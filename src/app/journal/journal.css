@@ -65,3 +65,13 @@
 .composition-panel > p { font-size: 14px; line-height: 1.7; }
 .composition-panel > img { width: auto; max-width: 100%; max-height: 65vh; margin: 18px auto; object-fit: contain; }
 .composition-panel > button:first-child { position: sticky; top: 0; z-index: 1; }
+.landmark-journal-entry { margin: 12px 0; padding: 12px; border: 1px dashed #aa5644; background: #f4e6c8; }
+.landmark-journal-entry strong { color: #9b3c30; }
+.landmark-journal-entry p { font-size: 12px; }
+.exploration-stamps { margin-top: 26px; padding-top: 16px; border-top: 1px dashed #997350; }
+.exploration-stamps h2 { font-size: 17px; color: #903b30; }
+.exploration-stamps h3 { font-size: 14px; margin-bottom: 5px; }
+.exploration-stamps p, .exploration-stamps li, .journal-memory-note { font-size: 12px; line-height: 1.7; }
+.exploration-stamps ul { list-style: none; padding: 0; margin: 0; }
+.exploration-stamps li { margin: 6px 0; padding: 6px; border: 1px dashed #ac936f; color: #6e6153; }
+.exploration-stamps .stamp-discovered { border-color: #a84433; color: #963f32; background: #f3dfbc; }

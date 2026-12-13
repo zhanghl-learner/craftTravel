@@ -1,3 +1,5 @@
+import { progressRepository } from '../../progress/runtime'
+import { explorationStamps, landmarkJournalDraft, type LandmarkJournalIntent } from './landmarkJournal'
 import { JournalCompositionPanel } from './JournalCompositionPanel'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { listCityDefinitions } from '../../cities'
@@ -12,7 +14,9 @@ const emptyDraft = (): JournalDraft => ({ cityId: cities[0]?.id ?? '', landmarkI
 
 type FormState = { mode: 'new' | 'edit'; entryId?: string }
 
-export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
+export function JournalPanel({ onClose, initialIntent }: { readonly onClose: () => void; readonly initialIntent?: LandmarkJournalIntent }) {
+  const [initialDraft] = useState(() => initialIntent ? landmarkJournalDraft(cities, initialIntent) : null)
+  const stamps = explorationStamps(cities, progressRepository.get())
   const [compositionId, setCompositionId] = useState<string | null>(null)
   const compositionOpener = useRef<HTMLButtonElement | null>(null)
   const closeComposition = useMemo(() => () => { setCompositionId(null); requestAnimationFrame(() => compositionOpener.current?.focus()) }, [])
@@ -20,10 +24,10 @@ export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
   const [entries, setEntries] = useState<readonly JournalEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [storageError, setStorageError] = useState('')
-  const [feedback, setFeedback] = useState('')
+  const [feedback, setFeedback] = useState(initialIntent && !initialDraft ? '无法预填：城市与地标不匹配，请手动选择。' : '')
   const [filter, setFilter] = useState('all')
-  const [form, setForm] = useState<FormState | null>(null)
-  const [draft, setDraft] = useState<JournalDraft>(emptyDraft)
+  const [form, setForm] = useState<FormState | null>(() => initialDraft ? { mode: 'new' } : null)
+  const [draft, setDraft] = useState<JournalDraft>(() => initialDraft ?? emptyDraft())
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState<'saving' | 'deleting' | null>(null)
   const [confirmId, setConfirmId] = useState<string | null>(null)
@@ -127,11 +131,15 @@ export function JournalPanel({ onClose }: { readonly onClose: () => void }) {
             {journalCities(cities).map((city) => <button type="button" key={city.id} aria-pressed={filter === city.id} onClick={() => setFilter(city.id)}>{city.name}</button>)}
           </nav>
           <button type="button" className="paper-button primary journal-new" onClick={startNew} disabled={busy !== null || loading || !!storageError}>＋ 新建纪念</button>
-          <p className="journal-privacy">旅行手帐与原始照片由 IndexedDB 保存在当前浏览器中，不会自动上传；目前没有账户或云同步。原始照片可能含有设备、拍摄时间或 GPS 元数据。清理浏览器数据、更换设备或存储空间不足可能导致内容丢失。暂不支持备份导出或恢复。</p>
+          <section className="exploration-stamps" aria-label="虚拟探索印章">
+            <h2>虚拟探索印章</h2><p>来自游戏中的地标发现，不代表实地到访或官方认证。</p>
+            {stamps.map((city) => <div key={city.cityId}><h3>{city.name}</h3><ul>{city.stamps.map((stamp) => <li key={stamp.landmarkId} className={stamp.discovered ? 'stamp-discovered' : ''}>{stamp.name} · {stamp.discovered ? '已发现' : '未发现'}</li>)}</ul></div>)}
+          </section>
+          <p className="journal-privacy">旅行手帐与原始照片由 IndexedDB 保存在当前浏览器中，不会自动上传；目前没有账户或云同步。原始照片可能含有设备、拍摄时间或 GPS 元数据。清理浏览器数据、更换设备或存储空间不足可能导致内容丢失。支持 PNG 作品导出，暂不支持完整数据备份或恢复。</p>
         </aside>
         <section className="journal-main" aria-label="旅行纪念列表" aria-busy={loading || busy !== null}>
           {loading ? <p role="status">正在翻开手帐…</p> : storageError ? <p role="alert" className="journal-error">{storageError}</p> : <>
-            <div className="journal-list-head"><h2>{filter === 'all' ? '全部记录' : cityName(filter)}</h2><span>{visible.length} 条纪念</span></div>
+            <p className="journal-memory-note">个人旅行纪念由你自行记录，不验证实地到访，也不会改变虚拟探索印章。</p><div className="journal-list-head"><h2>{filter === 'all' ? '全部记录' : cityName(filter)}</h2><span>{visible.length} 条纪念</span></div>
             {feedback && <p role="status" className="journal-feedback">{feedback}</p>}
             {form && <form className="journal-form" onSubmit={save} noValidate aria-label={form.mode === 'new' ? '新建纪念' : '编辑纪念'}>
               <h3>{form.mode === 'new' ? '写一条新纪念' : '修改纪念'}</h3>

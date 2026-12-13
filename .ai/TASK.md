@@ -1,8 +1,8 @@
 # Current Codex task
 
-- Task ID: `CT-P20D-JOURNAL-COMPOSITION-001`
-- Name: Paper Journal Composition & Local PNG Export
-- Starting baseline: `d4f158afd21781954d257251aa27bffc9ce5f9bb`
+- Task ID: `CT-P20E-LANDMARK-JOURNAL-001`
+- Name: Landmark Check-in & Journal Integration
+- Starting baseline: `415737a02ce64c27518e13aafa59c3af3ee689be`
 - Status: Completed, pending ChatGPT acceptance. Verification and Git delivery recorded in HANDOFF.
 
-Return to ChatGPT for acceptance. Do not start the next iteration automatically.
+Return to ChatGPT for acceptance. Do not start another iteration automatically.

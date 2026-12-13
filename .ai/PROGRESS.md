@@ -1,6 +1,6 @@
 # Engineering progress
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
@@ -440,3 +440,9 @@ Observed on 2026-12-12:
 ## CT-P20D-JOURNAL-COMPOSITION-001
 
 Starting baseline: `d4f158afd21781954d257251aa27bffc9ce5f9bb`. Added fixed paper composition preview and local 1200×1600 PNG download for saved entries, with stable first-four photo selection, Chinese/Latin wrapping, explicit long-text overflow errors, local Canvas redraw and resource cleanup. Schema, Repository, Progress, city/runtime and dependencies are unchanged. Verification results are in HANDOFF. No next iteration started.
+
+## CT-P20E-LANDMARK-JOURNAL-001
+
+Starting baseline: `415737a02ce64c27518e13aafa59c3af3ee689be`. The discovered Landmark card now opens an unsaved city/Landmark-prefilled Journal draft after the existing Desk transition succeeds. Virtual stamps derive read-only from current Progress; personal memories remain independent self-authored claims and can reference undiscovered Landmarks. No schema, navigation protocol, scene lifecycle, photo/PNG renderer or dependency changes. Test and Git results are in HANDOFF. Third city and later iteration remain deferred.
+
+P20-E verification: npm ci, typecheck, 211/211 Vitest cases across 33 files, lint, build, two 19/19 Playwright runs (zero retries), zero-finding npm audit and diff check passed. Desktop and narrow screenshots inspected. Unforced failure branches are listed in HANDOFF.

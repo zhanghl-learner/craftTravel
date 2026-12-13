@@ -1,3 +1,6 @@
+import { progressRepository } from '../progress/runtime'
+import { landmarkJournalDraft, type LandmarkJournalIntent } from './journal/landmarkJournal'
+import { listCityDefinitions } from '../cities'
 import { useEffect, useRef, useState } from 'react'
 import { getCityDefinition } from '../cities'
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
@@ -151,7 +154,7 @@ function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void })
   )
 }
 
-function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravelDesk, onReturnToWorldMap }: { readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onReturnToWorldMap: () => void }) {
+function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravelDesk, onRecordMemory, onReturnToWorldMap }: { readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
   const city = getCityDefinition(cityId)
   if (!city) throw new Error(`Unknown CraftTravel city UI: ${cityId}`)
   const [status, setStatus] = useState(createInitialStatus)
@@ -179,6 +182,7 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
   const activeLandmarkContent = activeLandmarkId
     ? getLandmarkContent(activeLandmarkId)
     : undefined
+  const discovered = !!activeLandmarkContent && activeLandmarkContent.cityId === cityId && progressRepository.get().landmarks[activeLandmarkContent.landmarkId]?.discovered === true
   const activeEvidence = activeLandmarkId ? getLandmarkContentEvidence(activeLandmarkId) : undefined
 
   return (
@@ -217,7 +221,8 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
       {activeLandmarkContent && (
         <section className="landmark-card" role="dialog" aria-modal="false" aria-labelledby="landmark-title">
           <button className="close-card" type="button" onClick={closeLandmark} aria-label="关闭介绍">×</button>
-          <p className="eyebrow">城市地标 · 已发现</p>
+          <p className="eyebrow">城市地标</p>
+          {discovered && <div className="landmark-journal-entry"><strong>虚拟探索印章 · 已发现</strong><p>虚拟发现与个人旅行纪念相互独立，不代表已实地到访。</p><button type="button" className="paper-button primary" disabled={transitioning} onClick={() => onRecordMemory({ cityId, landmarkId: activeLandmarkContent.landmarkId })}>记录旅行纪念</button></div>}
           {activeLandmarkContent.postmark && (
             <div className="postmark">{activeLandmarkContent.postmark.overline}<br /><b>{activeLandmarkContent.postmark.label}</b></div>
           )}
@@ -275,6 +280,8 @@ function TransitionOverlay({ phase, destination }: { readonly phase: TransitionP
 }
 
 export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocation; readonly sceneHost: SceneHost }) {
+  const [journalIntent, setJournalIntent] = useState<LandmarkJournalIntent | null>(null)
+  const intentGeneration = useRef(0)
   const [sceneState, setSceneState] = useState<TravelSceneState>(() => initialTravelSceneState(sceneMode))
   const [displayLocation, setDisplayLocation] = useState<SceneLocation>(sceneMode)
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('IDLE')
@@ -312,6 +319,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
       setSceneState(sceneStateRef.current)
       if (source === 'USER') pushProductLocation(transition.to as ProductLocation)
       setTransitionPhase('IDLE')
+      return true
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown scene transition error'
       try {
@@ -334,6 +342,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
       setTransitionPhase('REVEALING')
       await delay(350)
       setTransitionPhase('IDLE')
+      return false
     } finally {
       transitionLock.current = false
       const pending = pendingHistoryLocation.current
@@ -343,6 +352,8 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   }
 
   const navigateHistory = (target: SceneLocation) => {
+    intentGeneration.current += 1
+    setJournalIntent(null)
     if (transitionLock.current) { pendingHistoryLocation.current = target; return }
     const current = sceneStateRef.current
     if (current.status !== 'ACTIVE') { pendingHistoryLocation.current = target; return }
@@ -371,16 +382,27 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
     if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
   }
 
-  const openTravelDesk = () => {
+  const openTravelDesk = (intent?: LandmarkJournalIntent) => {
+    if (transitionLock.current) return
+    const generation = ++intentGeneration.current
+    setJournalIntent(null)
+    if (intent && (!landmarkJournalDraft(listCityDefinitions(), intent) || !progressRepository.get().landmarks[intent.landmarkId]?.discovered)) {
+      setTransitionError('无法记录：地标归属无效或尚未获得虚拟探索印章。你仍可在手帐中手动新建个人纪念。')
+      return
+    }
     const currentState = sceneStateRef.current
     const transition = requestTravelDeskReturn(currentState)
     if (transition.status === 'TRANSITIONING' && transition !== currentState) {
       setDebugPrototypeActive(false)
-      void runTransition(transition, 'USER')
+      void runTransition(transition, 'USER').then((success) => {
+        if (success && intent && generation === intentGeneration.current && sceneStateRef.current.status === 'ACTIVE' && sceneStateRef.current.location.type === 'TRAVEL_DESK') setJournalIntent(intent)
+      })
     }
   }
 
   const enterCityFromDesk = (cityId: string) => {
+    intentGeneration.current += 1
+    setJournalIntent(null)
     const currentState = sceneStateRef.current
     const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: cityId })
     if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition, 'USER')
@@ -421,12 +443,12 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   return (
     <div className="app-runtime" aria-busy={transitioning}>
       {displayLocation.type === 'TRAVEL_DESK'
-        ? <TravelDesk transitioning={transitioning} onEnterCity={enterCityFromDesk} />
+        ? <TravelDesk transitioning={transitioning} onEnterCity={enterCityFromDesk} journalIntent={journalIntent} onIntentConsumed={() => setJournalIntent(null)} />
         : displayLocation.type === 'WORLD_MAP'
         ? <WorldMapPrototypeUi transitioning={transitioning} onEnterBeijing={enterBeijing} onEnterGuangzhou={enterGuangzhou} onSyntheticJourney={enterSyntheticJourney} />
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
-          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
+          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}
     </div>

@@ -1,19 +1,34 @@
-import { useRef, useState } from 'react'
+import type { LandmarkJournalIntent } from './journal/landmarkJournal'
+import { useEffect, useRef, useState } from 'react'
 import { listCityDefinitions } from '../cities'
 import { progressRepository } from '../progress/runtime'
 import { buildTravelDeskCities } from '../travel-desk/model'
 import { JournalPanel } from './journal/JournalPanel'
 
-export function TravelDesk({ transitioning, onEnterCity }: {
+export function TravelDesk({ transitioning, onEnterCity, journalIntent, onIntentConsumed }: {
+  readonly journalIntent?: LandmarkJournalIntent | null
+  readonly onIntentConsumed?: () => void
   readonly transitioning: boolean
   readonly onEnterCity: (cityId: string) => void
 }) {
+  const [prefill, setPrefill] = useState<LandmarkJournalIntent | undefined>()
+  const [consumed, setConsumed] = useState<LandmarkJournalIntent | null>(null)
   const [journalOpen, setJournalOpen] = useState(false)
   const journalButton = useRef<HTMLButtonElement>(null)
   const cards = buildTravelDeskCities(listCityDefinitions(), progressRepository.get())
 
-  if (journalOpen) return <JournalPanel onClose={() => {
+  if (journalIntent && !transitioning && consumed !== journalIntent) {
+    setConsumed(journalIntent)
+    setPrefill(journalIntent)
+    setJournalOpen(true)
+  }
+  useEffect(() => {
+    if (journalIntent && consumed === journalIntent) onIntentConsumed?.()
+  }, [journalIntent, consumed, onIntentConsumed])
+
+  if (journalOpen) return <JournalPanel initialIntent={prefill} onClose={() => {
     setJournalOpen(false)
+    setPrefill(undefined)
     window.requestAnimationFrame(() => journalButton.current?.focus())
   }} />
 
