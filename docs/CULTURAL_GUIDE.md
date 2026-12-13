@@ -1,5 +1,6 @@
 # Cultural Guide data foundation — P21-A
 
+Current status: resumed P21-B R1 implements the production Reader above accepted A/B1/B2 foundations. Final verification/acceptance is tracked in HANDOFF/TASK; earlier sections below retain historical delivery boundaries.
 This iteration adds data, pure validation, source-backed editorial content and queries. Three existing Landmarks have nine ordered chapters and fifteen observations (nine cultural, six papercraft). It adds no UI, scene hotspot, model binding, navigation, learning/discovery state or persistence. Guide modules are not imported by App; current cards still consume the original LandmarkContent and LandmarkContentEvidence.
 
 ## Contract and APIs
@@ -45,3 +46,17 @@ User explicitly approved a verified minimal local harness lifecycle extension. I
 ## P21-B2 Host ownership foundation
 
 B1 is accepted through ChatGPT static engineering review; its test evidence was Codex-executed. B2 adds generation-bound Host facade/independent leases above the unchanged B1 capability and a synchronous app-side transition binding contract. A future Reader must hold only its lease, acquire successfully before opening, and avoid early-resuming an outgoing instance during navigation. No production Reader, focus trap, chapter/source UI or hotspot is implemented; ordinary cards remain unchanged. ISSUE-017 remains partially mitigated until that real integration and acceptance. Ownership API/errors/close pseudocode are in SCENE_SUSPENSION.md; actual verification state is in HANDOFF.
+
+## Resumed P21-B R1 — product Reader
+
+P21-A/B1/B2 have received ChatGPT static engineering acceptance (historical test evidence remains Codex-executed); B0 diagnosis accepted. The sections above record their delivery-time boundaries. R1 now provides the actual generic Reader above the unchanged data and ownership foundations.
+
+After virtual discovery, click a nearby completed model, then “翻开文化手册” on its existing introduction card. The entry requires actual current-city Landmark membership, discovered Progress and a matching Guide. The three chapter kinds are labelled 建筑之美 / 历史故事 / 细节探索; every open starts at the first chapter. Previous/next stop at the ends and chapter buttons permit free selection. Closing returns to the retained card/opener without close-card, discovery, Journal writes or URL/history changes.
+
+Culture and project papercraft observations have separate text labels and layouts. All body/observation text is rendered directly, without truncation/HTML injection. Chapter and observation evidence retain their own review dates and sources; missing/mismatched source identity produces a visible fallback. Parsed http(s) references open with noopener noreferrer, other references remain text. Historical editorial review is not live source availability. No external page/media is loaded by the Reader and no new assets are added.
+
+The native modal makes the scene/card/navigation inert; scoped Tab/Shift+Tab cycling, initial close-button focus and Escape-only Reader closure preserve keyboard access. Header/navigation/footer remain reachable while the body scrolls independently. Chapter changes reset body scroll and announce a short status without stealing focus. Warm cardstock layers, matte colour and scoped CSS reuse paper-button/fonts; reduced-motion disables the entry animation. The375×667 check is Reader layout only, not mobile 3D acceptance.
+
+A pure GuideSessionOwner holds one successful valid B2 Lease. Open is user-action-only and checks the bound Host facade identity plus the live transitionLock; stale callbacks are additionally scoped to a unique reading-session identity. It never queries a replacement generation to acquire from an old closure. Normal close releases once and respects other owners; resume failure is a persistent visible error with normal navigation available. A failed dialog display closes/releases the session rather than leaving an invisible freeze. COVERING hides the Reader but retains ownership until Host invalidation. Transition completion discards stale ownership; if the original generation unexpectedly remains, it releases that hidden session and reports it. No transition timing/history/rollback behavior changes.
+
+Production main already enables StrictMode. City consumer attachment cleanup uses an identity-fenced microtask to distinguish synchronous effect replay from actual unmount; it is not a timer for navigation or generation guessing. Modal effect cleanup only restores its own dialog/body overflow and never releases ownership. User events and explicit transition boundaries own acquire/release. Tests, observed limits and final delivery status are recorded in HANDOFF; no hotspots, rewards, learning progress or reading persistence are added.

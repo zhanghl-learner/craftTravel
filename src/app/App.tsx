@@ -1,7 +1,13 @@
 import { progressRepository } from '../progress/runtime'
 import { landmarkJournalDraft, type LandmarkJournalIntent } from './journal/landmarkJournal'
 import { listCityDefinitions } from '../cities'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { getLandmarkGuide, type LandmarkGuide } from '../content/guide/registry'
+import type { SceneSuspensionAccess } from '../runtime/sceneSuspension'
+import { bindSceneSuspension } from './sceneSuspensionAccess'
+import { GuideSessionOwner } from './guide/guideSession'
+import { eligibleGuide } from './guide/presentation'
+import { CulturalGuidePanel } from './guide/CulturalGuidePanel'
 import { getCityDefinition } from '../cities'
 import { BEIJING_CITY_ID } from '../cities/beijing/data'
 import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
@@ -154,17 +160,23 @@ function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void })
   )
 }
 
-function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravelDesk, onRecordMemory, onReturnToWorldMap }: { readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
+function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransitioning, transitionPrototype, transitioning, onOpenTravelDesk, onRecordMemory, onReturnToWorldMap }: { readonly generation: SceneSuspensionAccess | undefined; readonly guideBinding: ReturnType<typeof bindSceneSuspension>; readonly guideOwner: GuideSessionOwner; readonly isTransitioning: () => boolean; readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
   const city = getCityDefinition(cityId)
   if (!city) throw new Error(`Unknown CraftTravel city UI: ${cityId}`)
   const [status, setStatus] = useState(createInitialStatus)
   const [activeLandmarkId, setActiveLandmarkId] = useState<string | null>(null)
   const [aboutOpen, setAboutOpen] = useState(true)
+  const [openedGuide, setOpenedGuide] = useState<{ guide: LandmarkGuide; identity: object } | null>(null)
+  const closeGuide = useCallback(() => { if (openedGuide) guideOwner.close(openedGuide.identity) }, [guideOwner, openedGuide])
+  const failGuide = useCallback(() => { if (openedGuide) guideOwner.displayFailed(openedGuide.identity) }, [guideOwner, openedGuide])
+  useEffect(() => guideOwner.attach(), [guideOwner])
 
   useEffect(() => {
     const onStatus = (event: CustomEvent<CraftTravelStatusDetail>) => setStatus(event.detail)
     const onLandmark = (event: CustomEvent<{ id: string }>) => {
-      if (getLandmarkContent(event.detail.id)) setActiveLandmarkId(event.detail.id)
+      if (guideOwner.visible || isTransitioning()) return
+      const id = event.detail?.id
+      if (typeof id === 'string' && city.landmarks.some((landmark) => landmark.id === id) && getLandmarkContent(id)?.cityId === cityId) setActiveLandmarkId(id)
     }
     window.addEventListener('crafttravel:status', onStatus)
     window.addEventListener('crafttravel:landmark', onLandmark)
@@ -173,17 +185,30 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
       window.removeEventListener('crafttravel:status', onStatus)
       window.removeEventListener('crafttravel:landmark', onLandmark)
     }
-  }, [cityId])
+  }, [cityId, city, guideOwner, isTransitioning])
 
   const closeLandmark = () => {
+    if (guideOwner.visible) return
     setActiveLandmarkId(null)
     window.dispatchEvent(new CustomEvent('crafttravel:close-card'))
   }
-  const activeLandmarkContent = activeLandmarkId
+  const activeLandmarkContent = activeLandmarkId && city.landmarks.some((landmark) => landmark.id === activeLandmarkId)
     ? getLandmarkContent(activeLandmarkId)
     : undefined
   const discovered = !!activeLandmarkContent && activeLandmarkContent.cityId === cityId && progressRepository.get().landmarks[activeLandmarkContent.landmarkId]?.discovered === true
   const activeEvidence = activeLandmarkId ? getLandmarkContentEvidence(activeLandmarkId) : undefined
+  const guide = activeLandmarkId ? getLandmarkGuide(activeLandmarkId) : undefined
+  const canRead = eligibleGuide(city, activeLandmarkId, discovered, guide)
+  const openGuide = (opener: HTMLButtonElement) => {
+    // Revalidate domain facts at the actual action; do not replace this bound generation.
+    if (!eligibleGuide(city, activeLandmarkId, !!activeLandmarkId && progressRepository.get().landmarks[activeLandmarkId]?.discovered === true, guide)) return
+    const identity = {}
+    const opened = guideOwner.open({ identity, generation, acquire: guideBinding.acquire, hide: (restoreFocus) => {
+      setOpenedGuide(null)
+      if (restoreFocus) queueMicrotask(() => { if (opener.isConnected && !isTransitioning()) opener.focus() })
+    } })
+    if (opened) setOpenedGuide({ guide, identity })
+  }
 
   return (
     <main className="ui-shell">
@@ -223,6 +248,7 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
           <button className="close-card" type="button" onClick={closeLandmark} aria-label="关闭介绍">×</button>
           <p className="eyebrow">城市地标</p>
           {discovered && <div className="landmark-journal-entry"><strong>虚拟探索印章 · 已发现</strong><p>虚拟发现与个人旅行纪念相互独立，不代表已实地到访。</p><button type="button" className="paper-button primary" disabled={transitioning} onClick={() => onRecordMemory({ cityId, landmarkId: activeLandmarkContent.landmarkId })}>记录旅行纪念</button></div>}
+          {canRead && <div className="cultural-guide-entry"><button type="button" className="paper-button" disabled={transitioning} onClick={(event) => openGuide(event.currentTarget)}>翻开文化手册</button></div>}
           {activeLandmarkContent.postmark && (
             <div className="postmark">{activeLandmarkContent.postmark.overline}<br /><b>{activeLandmarkContent.postmark.label}</b></div>
           )}
@@ -255,6 +281,7 @@ function CityLocalApp({ cityId, transitionPrototype, transitioning, onOpenTravel
           )}
         </section>
       )}
+      {openedGuide && <CulturalGuidePanel key={openedGuide.guide.landmarkId} guide={openedGuide.guide} onClose={closeGuide} onDisplayFailure={failGuide} />}
     </main>
   )
 }
@@ -290,6 +317,15 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   const sceneStateRef = useRef(sceneState)
   sceneStateRef.current = sceneState
   const transitionLock = useRef(false)
+  const [guideError, setGuideError] = useState<string | null>(null)
+  const [guideOwner] = useState(() => new GuideSessionOwner(() => sceneHost.getSuspensionAccess(), () => transitionLock.current, setGuideError))
+  const generation = sceneHost.getSuspensionAccess()
+  const guideBinding = useMemo(() => {
+    // The facade identity participates even for a same-city rollback/remount.
+    if (generation !== sceneHost.getSuspensionAccess()) return bindSceneSuspension(sceneHost, () => true)
+    return bindSceneSuspension(sceneHost, () => transitionLock.current)
+  }, [sceneHost, generation])
+  const isTransitioning = useCallback(() => transitionLock.current, [])
   const pendingHistoryLocation = useRef<SceneLocation | null>(null)
   const navigateHistoryRef = useRef<(target: SceneLocation) => void>(() => {})
   const journeyStartLock = useRef(false)
@@ -299,6 +335,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   const runTransition = async (transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }>, source: 'USER' | 'HISTORY' | 'DEBUG' = 'DEBUG') => {
     if (transitionLock.current) return
     transitionLock.current = true
+    guideOwner.hideForNavigation()
     setTransitionError(null)
     setSceneState(transition)
     setTransitionPhase('COVERING')
@@ -345,6 +382,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
       return false
     } finally {
       transitionLock.current = false
+      guideOwner.finishNavigation()
       const pending = pendingHistoryLocation.current
       pendingHistoryLocation.current = null
       if (pending) queueMicrotask(() => navigateHistory(pending))
@@ -448,8 +486,9 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
         ? <WorldMapPrototypeUi transitioning={transitioning} onEnterBeijing={enterBeijing} onEnterGuangzhou={enterGuangzhou} onSyntheticJourney={enterSyntheticJourney} />
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
-          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
+          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} generation={generation} guideBinding={guideBinding} guideOwner={guideOwner} isTransitioning={isTransitioning} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
+      {guideError && <div className="cultural-guide-feedback" role="alert">{guideError}<button type="button" className="paper-button" onClick={() => setGuideError(null)}>知道了</button></div>}
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}
     </div>
   )

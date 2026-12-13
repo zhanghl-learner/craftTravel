@@ -1,7 +1,7 @@
 # Current Codex task
 
-- Task: CT-P21B2-SCENE-SUSPENSION-LEASE-001 — SceneHost & Suspension Lease Ownership
-- Starting baseline: 16af95fb9a814e10295091ba8b38b604394479c9, main initially clean and fetched equal to origin/main.
-- Status: COMPLETE pending ChatGPT acceptance — Host ownership/app binding implemented;311unit and consecutive40/40 browser suites (11.3/11.4m, zero retries), type/lint/build/audits/patch checks pass.
+- Task: CT-P21B-CULTURAL-GUIDE-UI-001-R1 — Generic Papercraft Cultural Guide UI (resumed original P21-B, not a new product phase)
+- Starting baseline: e625699f31e3270695912ce2798237b5b7d1cad9; main clean and fetched equal to origin/main.
+- Status: COMPLETE pending ChatGPT static engineering and manual visual acceptance —335unit and consecutive45/45 browser suites (12.4/12.8m, zero retries), types/lint/build/audits/reconstruction pass; see HANDOFF for actual evidence and limits.
 
-P21-B1 has been accepted by ChatGPT static engineering review, using Codex evidence (274unit/two35E2E historical, not new-task results). This task adds generation-bound frozen access/independent leases, fail-closed fault handling, synchronous app transition gate and tests. No raw control reaches React. No actual Reader/hook/visible UI or automatic acquire policy. B1 harness/adapters/helper/patch/vendor are frozen. Stop after this task; ISSUE-017 remains partially mitigated until Reader integration/acceptance.
+P21-A/B1/B2 are accepted by ChatGPT static engineering review; B0 diagnosis accepted. Prior311unit/two40E2E are historical Codex evidence, not this task's runs. No B0/B1/B2 redesign. Freeze all runtime/harness/scene/content/navigation/persistence/config/dependency files and sceneSuspensionAccess.ts. UI owns only its session, native modal/focus and explicit transition consumption boundaries. Stop after R1; no P21-C/D/P22 or third-city/geography work.
