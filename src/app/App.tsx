@@ -1,3 +1,6 @@
+import { LandmarkHotspots } from './guide/LandmarkHotspots'
+import { getHotspot, type HotspotDefinition } from '../content/hotspots/registry'
+import { resolveGuideTarget, type GuideTarget } from './guide/target'
 import { progressRepository } from '../progress/runtime'
 import { landmarkJournalDraft, type LandmarkJournalIntent } from './journal/landmarkJournal'
 import { listCityDefinitions } from '../cities'
@@ -160,13 +163,17 @@ function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void })
   )
 }
 
-function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransitioning, transitionPrototype, transitioning, onOpenTravelDesk, onRecordMemory, onReturnToWorldMap }: { readonly generation: SceneSuspensionAccess | undefined; readonly guideBinding: ReturnType<typeof bindSceneSuspension>; readonly guideOwner: GuideSessionOwner; readonly isTransitioning: () => boolean; readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
+function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransitioning, generationCurrent, transitionPrototype, transitioning, onOpenTravelDesk, onRecordMemory, onReturnToWorldMap }: { readonly generation: SceneSuspensionAccess | undefined; readonly guideBinding: ReturnType<typeof bindSceneSuspension>; readonly guideOwner: GuideSessionOwner; readonly generationCurrent: () => boolean; readonly isTransitioning: () => boolean; readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
   const city = getCityDefinition(cityId)
   if (!city) throw new Error(`Unknown CraftTravel city UI: ${cityId}`)
   const [status, setStatus] = useState(createInitialStatus)
   const [activeLandmarkId, setActiveLandmarkId] = useState<string | null>(null)
   const [aboutOpen, setAboutOpen] = useState(true)
-  const [openedGuide, setOpenedGuide] = useState<{ guide: LandmarkGuide; identity: object } | null>(null)
+  const [openedGuide, setOpenedGuide] = useState<{ guide: LandmarkGuide; identity: object; sequence: number; origin: 'card' | 'hotspot'; target?: GuideTarget } | null>(null)
+  const bookSequence = useRef(0)
+  const [bookEpoch, setBookEpoch] = useState(0)
+  const [returningHotspot, setReturningHotspot] = useState<{ id: string; generation: SceneSuspensionAccess | undefined } | null>(null)
+  const onHotspotReturned = useCallback(() => setReturningHotspot(null), [])
   const closeGuide = useCallback(() => { if (openedGuide) guideOwner.close(openedGuide.identity) }, [guideOwner, openedGuide])
   const failGuide = useCallback(() => { if (openedGuide) guideOwner.displayFailed(openedGuide.identity) }, [guideOwner, openedGuide])
   useEffect(() => guideOwner.attach(), [guideOwner])
@@ -199,15 +206,24 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
   const activeEvidence = activeLandmarkId ? getLandmarkContentEvidence(activeLandmarkId) : undefined
   const guide = activeLandmarkId ? getLandmarkGuide(activeLandmarkId) : undefined
   const canRead = eligibleGuide(city, activeLandmarkId, discovered, guide)
-  const openGuide = (opener: HTMLButtonElement) => {
-    // Revalidate domain facts at the actual action; do not replace this bound generation.
-    if (!eligibleGuide(city, activeLandmarkId, !!activeLandmarkId && progressRepository.get().landmarks[activeLandmarkId]?.discovered === true, guide)) return
+  const openBook = (book: LandmarkGuide, opener: HTMLButtonElement, origin: 'card' | 'hotspot', target?: GuideTarget, hotspotId?: string) => {
+    if (!generationCurrent() || !eligibleGuide(city, book.landmarkId, progressRepository.get().landmarks[book.landmarkId]?.discovered === true, book) || !resolveGuideTarget(book, target)) return
     const identity = {}
     const opened = guideOwner.open({ identity, generation, acquire: guideBinding.acquire, hide: (restoreFocus) => {
       setOpenedGuide(null)
-      if (restoreFocus) queueMicrotask(() => { if (opener.isConnected && !isTransitioning()) opener.focus() })
+      if (!restoreFocus) return
+      if (origin === 'hotspot') setReturningHotspot(hotspotId ? { id: hotspotId, generation } : null)
+      else queueMicrotask(() => { if (opener.isConnected && generationCurrent()) opener.focus() })
     } })
-    if (opened) setOpenedGuide({ guide, identity })
+    if (opened) { const sequence = ++bookSequence.current; setBookEpoch(sequence); setOpenedGuide({ guide: book, identity, sequence, origin, target }) }
+  }
+  const openGuide = (opener: HTMLButtonElement) => {
+    if (guide && canRead) openBook(guide, opener, 'card')
+  }
+  const openHotspot = (definition: HotspotDefinition, opener: HTMLButtonElement) => {
+    if (getHotspot(definition.id) !== definition || definition.cityId !== cityId) return
+    const book = getLandmarkGuide(definition.landmarkId)
+    if (book) openBook(book, opener, 'hotspot', definition, definition.id)
   }
 
   return (
@@ -281,7 +297,8 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
           )}
         </section>
       )}
-      {openedGuide && <CulturalGuidePanel key={openedGuide.guide.landmarkId} guide={openedGuide.guide} onClose={closeGuide} onDisplayFailure={failGuide} />}
+      <LandmarkHotspots cityId={cityId} generation={generation} current={generationCurrent} modal={!!openedGuide} epoch={bookEpoch} returning={returningHotspot?.generation === generation ? returningHotspot?.id ?? null : null} onReturned={onHotspotReturned} onActivate={openHotspot} />
+      {openedGuide && <CulturalGuidePanel key={openedGuide.sequence} guide={openedGuide.guide} origin={openedGuide.origin} initialTarget={openedGuide.target} onClose={closeGuide} onDisplayFailure={failGuide} />}
     </main>
   )
 }
@@ -325,6 +342,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
     if (generation !== sceneHost.getSuspensionAccess()) return bindSceneSuspension(sceneHost, () => true)
     return bindSceneSuspension(sceneHost, () => transitionLock.current)
   }, [sceneHost, generation])
+  const generationCurrent = useCallback(() => generation !== undefined && generation === sceneHost.getSuspensionAccess() && !transitionLock.current, [generation, sceneHost])
   const isTransitioning = useCallback(() => transitionLock.current, [])
   const pendingHistoryLocation = useRef<SceneLocation | null>(null)
   const navigateHistoryRef = useRef<(target: SceneLocation) => void>(() => {})
@@ -335,6 +353,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   const runTransition = async (transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }>, source: 'USER' | 'HISTORY' | 'DEBUG' = 'DEBUG') => {
     if (transitionLock.current) return
     transitionLock.current = true
+    if (generation) window.dispatchEvent(new CustomEvent('crafttravel:hotspots-gate', { detail: { instanceId: generation.instanceId, suppressed: true } }))
     guideOwner.hideForNavigation()
     setTransitionError(null)
     setSceneState(transition)
@@ -382,6 +401,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
       return false
     } finally {
       transitionLock.current = false
+      if (generation) window.dispatchEvent(new CustomEvent('crafttravel:hotspots-gate', { detail: { instanceId: generation.instanceId, suppressed: false } }))
       guideOwner.finishNavigation()
       const pending = pendingHistoryLocation.current
       pendingHistoryLocation.current = null
@@ -486,7 +506,7 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
         ? <WorldMapPrototypeUi transitioning={transitioning} onEnterBeijing={enterBeijing} onEnterGuangzhou={enterGuangzhou} onSyntheticJourney={enterSyntheticJourney} />
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
-          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} generation={generation} guideBinding={guideBinding} guideOwner={guideOwner} isTransitioning={isTransitioning} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
+          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} generation={generation} guideBinding={guideBinding} guideOwner={guideOwner} isTransitioning={isTransitioning} generationCurrent={generationCurrent} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {guideError && <div className="cultural-guide-feedback" role="alert">{guideError}<button type="button" className="paper-button" onClick={() => setGuideError(null)}>知道了</button></div>}
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}

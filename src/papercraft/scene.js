@@ -1,3 +1,4 @@
+import { publishHotspots } from '../hotspots/publisher.js'
 // CraftTravel runtime orchestrator. City-specific paper composition lives under src/cities/.
 import { BEIJING_CITY_ID, SUMMER_PALACE_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data.ts'
 import { buildBeijingScene, createBeijingHarnessConfig } from '../cities/beijing/scene.js'
@@ -350,6 +351,15 @@ const initialStatusTimer = window.setTimeout(() => {
   if (window.__craftTravel === debugSurface) emitCurrentStatus()
 }, 0)
 
+const stopHotspots = publishHotspots({ scene: H.scene, camera: H.camera, canvas: H.renderer.domElement, instanceId, cityId: cityDefinition.id, anchors: { [templeDefinition.id]: temple.anchors, [summerDefinition.id]: summer.anchors },
+  active: () => interaction?.state === 'ACTIVE',
+  eligible: (id) => {
+    const runtime = landmarkRuntimeById[id]
+    if (!runtime || runtime.lifecycle.revealState !== 'REVEALED' || progressRepository.get().landmarks[id]?.discovered !== true) return false
+    const pos = runtime.definition.scenePosition, hero = cityScene.hero.handle.group.position
+    return Math.hypot(hero.x - pos.x, hero.z - pos.z) < runtime.definition.interactionRadius
+  },
+})
 let disposed = false
 return {
   instanceId,
@@ -357,6 +367,7 @@ return {
   dispose() {
     if (disposed) return
     disposed = true
+    stopHotspots()
     interaction?.dispose()
     window.clearTimeout(initialStatusTimer)
     H.renderer.setAnimationLoop(null)

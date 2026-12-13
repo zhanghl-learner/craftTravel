@@ -30,3 +30,10 @@
 @keyframes cultural-guide-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media(max-width: 600px) { .cultural-guide-dialog { width: calc(100vw - 24px); height: calc(100dvh - 28px); } .cultural-guide-header { align-items: start; gap: 10px; padding: 16px; flex-direction: column; } .cultural-guide-nav { padding: 10px 14px; gap: 6px; } .cultural-guide-nav .paper-button { padding: 8px; font-size: 13px; } .cultural-guide-scroll { padding: 4px 18px 20px; font-size: 15px; } .cultural-guide-footer { padding: 12px; gap: 6px; } .cultural-guide-footer span { font-size: 10px; } }
 @media(prefers-reduced-motion: reduce) { .cultural-guide-dialog[open] { animation: none; } .cultural-guide-dialog * { transition: none !important; scroll-behavior: auto; } }
+.landmark-hotspots { position: fixed; inset: 0; pointer-events: none; }
+.landmark-hotspot-button { position: absolute; pointer-events: auto; width: 136px; height: 38px; padding: 6px 9px; border: 1px solid #846442; background: #f5e6c9; color: #573426; font: inherit; font-size: 13px; box-shadow: 2px 3px 0 #6d472a33; cursor: pointer; }
+.landmark-hotspot-button:focus-visible { outline: 3px solid #80382d; outline-offset: 3px; }
+.cultural-guide-observation[data-target=true] { outline: 3px solid #8a4935; outline-offset: 3px; }
+.cultural-guide-target-note { color: #653725; font-size: 13px; }
+
+.landmark-hotspot-anchor { position: absolute; width: 7px; height: 7px; margin: -3.5px; background: #f8e8c8; border: 1px solid #794833; transform: rotate(45deg); pointer-events: none; }

@@ -57,3 +57,9 @@ interface Window {
   __craftTravel?: CraftTravelSceneDebugSurface
   __papercraft?: unknown
 }
+
+interface WindowEventMap {
+  "crafttravel:hotspots": CustomEvent<import('./hotspots/snapshot').HotspotSnapshot>
+  "crafttravel:request-hotspots": CustomEvent<void>
+  "crafttravel:hotspots-gate": CustomEvent<{ readonly instanceId: string; readonly suppressed: boolean }>
+}

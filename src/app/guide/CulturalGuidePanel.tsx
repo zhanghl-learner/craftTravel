@@ -1,3 +1,5 @@
+import { resolveGuideTarget, type GuideTarget } from './target'
+import { listHotspots } from '../../content/hotspots/registry'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { GuideEvidence, LandmarkGuide } from '../../content/guide/types'
 import { chapterIndex, chapterLabels, evidenceSources, observationLabels, referenceHref } from './presentation'
@@ -14,10 +16,13 @@ function Evidence({ evidence }: { readonly evidence: GuideEvidence }) {
     </li>)}</ul>
   </details>
 }
-export function CulturalGuidePanel({ guide, onClose, onDisplayFailure }: {
-  readonly guide: LandmarkGuide; readonly onClose: () => void; readonly onDisplayFailure: () => void
+export function CulturalGuidePanel({ guide, onClose, onDisplayFailure, initialTarget, origin = 'card' }: {
+  readonly initialTarget?: GuideTarget; readonly origin?: 'card' | 'hotspot'; readonly guide: LandmarkGuide; readonly onClose: () => void; readonly onDisplayFailure: () => void
 }) {
-  const [index, setIndex] = useState(0)
+  const target = resolveGuideTarget(guide, initialTarget)
+  if (!target) throw new Error('Invalid cultural Guide target')
+  const [index, setIndex] = useState(target.index)
+  const [highlight, setHighlight] = useState(target.observationId)
   const dialog = useRef<HTMLDialogElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const scroll = useRef<HTMLDivElement>(null)
@@ -39,7 +44,12 @@ export function CulturalGuidePanel({ guide, onClose, onDisplayFailure }: {
       }
     }
   }, [onDisplayFailure])
-  const turn = (next: number) => { setIndex(chapterIndex(next, guide.chapters.length)); scroll.current?.scrollTo({ top: 0 }) }
+  useLayoutEffect(() => {
+    if (!target.observationId) return
+    const body = scroll.current!, node = body.querySelector<HTMLElement>(`[data-observation-id="${target.observationId}"]`)
+    if (node) body.scrollTop = node.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 16
+  }, [target.observationId])
+  const turn = (next: number) => { setHighlight(undefined); setIndex(chapterIndex(next, guide.chapters.length)); scroll.current?.scrollTo({ top: 0 }) }
   return <dialog ref={dialog} className="cultural-guide-dialog" aria-labelledby="cultural-guide-title"
     onKeyDown={(event) => {
       if (event.key !== 'Tab') return
@@ -51,16 +61,17 @@ export function CulturalGuidePanel({ guide, onClose, onDisplayFailure }: {
     }}
     onCancel={(event) => { event.preventDefault(); event.stopPropagation(); onClose() }}>
     <header className="cultural-guide-header"><div><p className="cultural-guide-kicker">纸间旅行 · 文化手册</p><h2 id="cultural-guide-title">{guide.title}</h2></div>
-      <button ref={close} type="button" className="paper-button" onClick={onClose}>返回地标介绍</button></header>
+      <button ref={close} type="button" className="paper-button" onClick={onClose}>{origin === 'card' ? '返回地标介绍' : '返回纸艺场景'}</button></header>
     <nav className="cultural-guide-nav" aria-label="文化手册章节">{guide.chapters.map((item, i) =>
       <button className="paper-button" type="button" key={item.id} aria-current={i === index ? 'page' : undefined} onClick={() => turn(i)}>{chapterLabels[item.kind]}</button>)}</nav>
     <div ref={scroll} className="cultural-guide-scroll" tabIndex={0} role="region" aria-label="文化手册正文">
       <p className="cultural-guide-introduction">{guide.introduction}</p>
+      {highlight && <p className="cultural-guide-target-note" role="status">已定位到观察点：{chapter.observations.find((item) => item.id === highlight)?.title}</p>}
       <article key={chapter.id} className="cultural-guide-chapter"><p className="cultural-guide-kicker">{chapterLabels[chapter.kind]} · {index + 1} / {guide.chapters.length}</p>
         <h3>{chapter.title}</h3><p>{chapter.body}</p><Evidence evidence={chapter.evidence} />
-        <div className="cultural-guide-observations">{chapter.observations.map((observation) => <section key={observation.id} className={`cultural-guide-observation cultural-guide-${observation.kind}`}>
+        <div className="cultural-guide-observations">{chapter.observations.map((observation) => <section key={observation.id} data-observation-id={observation.id} data-target={highlight === observation.id} className={`cultural-guide-observation cultural-guide-${observation.kind}`}>
           <strong className="cultural-guide-kind">{observationLabels[observation.kind]}</strong><h4>{observation.title}</h4><p>{observation.body}</p>
-          {observation.evidence ? <Evidence evidence={observation.evidence} /> : <small>项目纸艺表达，非真实建筑复原；这些观察点尚未关联三维热点。</small>}
+          {observation.evidence ? <Evidence evidence={observation.evidence} /> : <small>项目纸艺表达，非真实建筑复原；{listHotspots().some((item) => item.observationId === observation.id && item.landmarkId === guide.landmarkId) ? '可在纸艺场景观察。' : '此观察点尚未关联三维热点。'}</small>}
         </section>)}</div>
       </article>
     </div>

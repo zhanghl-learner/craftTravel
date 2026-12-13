@@ -206,7 +206,11 @@ export function buildBeijingScene(H, cityDefinition) {
     return handle
   }
 
+  // Semantic front wall and its roof card in prismFold's verified folded-volume structure.
+  const frontWall = (node) => node.children[0].children[0].children[0]
+  const frontRoof = (node) => node.children[0].children[0].children[1].children[0]
   function buildTemple() {
+    const anchors = {}
     const tierSpecs = [
       { radius: 3.72, sides: 10, y: 0.04, h: 1.42, roofH: 1.02, wall: C.redDark, roof: C.tealDark, seed: 610 },
       { radius: 2.92, sides: 10, y: 1.48, h: 1.26, roofH: 0.94, wall: C.red, roof: C.teal, seed: 710 },
@@ -225,6 +229,8 @@ export function buildBeijingScene(H, cityDefinition) {
         paints: { wall: templePaint(spec.wall, C.gold), roof: templePaint(spec.roof, C.gold) },
         print: { pxPerUnit: 46, effects: 1 },
       })
+      if (index === 0) anchors['tier-wall'] = { object: frontWall(node), point: [0.44907387097676593, 0.7383999824523926, 0.03750000149011612] }
+      if (index === 2) anchors['upper-roof'] = { object: frontRoof(node), point: [0.48265039920806885, 0.6392179330190022, 0.03750000149011612] }
       return registerConstructionHinge(node, spec, index)
     })
 
@@ -242,7 +248,9 @@ export function buildBeijingScene(H, cityDefinition) {
       handle.group.traverse((object) => { object.userData.landmarkId = definition.id })
     }
     H.spots.temple = [TEMPLE.x, TEMPLE.z]
-    return { definition, tierHandles, sign, handles: landmarkHandles, dropPlan: DROP_PLAN, signDrop: SIGN_DROP }
+    for (const anchor of Object.values(anchors)) { Object.freeze(anchor.point); Object.freeze(anchor) }
+    Object.freeze(anchors)
+    return { definition, tierHandles, sign, handles: landmarkHandles, dropPlan: DROP_PLAN, signDrop: SIGN_DROP, anchors }
   }
 
   function plainPaint(color, accent = null) {
@@ -345,7 +353,8 @@ export function buildBeijingScene(H, cityDefinition) {
       paints: { wall: templePaint(wall, C.gold), roof: templePaint(roof, '#e3bf6b') },
       print: { pxPerUnit: 52, effects: 1 },
     })
-    add(null, null, 1.5, -1.16, 3, { node: pavilion(0.95, C.red, C.tealDark, 913), height: 3, solid: 0.35 })
+    const mainPavilion = pavilion(0.95, C.red, C.tealDark, 913)
+    add(null, null, 1.5, -1.16, 3, { node: mainPavilion, height: 3, solid: 0.35 })
     add(null, null, -2.15, -1.3, 3, { node: pavilion(0.59, C.redDark, C.teal, 914), height: 2, delay: 0.12, solid: 0.3 })
     add([[-1.65, 0], [1.65, 0], [1.65, 0.42], [0.85, 0.56], [-0.95, 0.56], [-1.65, 0.42]],
       paintPaper(C.stone, C.stoneDark, 'brick'), 0.1, 0.9, 4, { scale: 0.75, edge: 0.08 })
@@ -353,7 +362,12 @@ export function buildBeijingScene(H, cityDefinition) {
       paintPaper('#c6e1d3', C.tealDark, 'wave'), -0.45, 1.65, 4, { delay: 0.12, scale: 0.86, edge: 0.07 })
     add([[-0.12, 0], [0.12, 0], [0.12, 1.25], [1.1, 1.25], [1.3, 1.65], [-1.3, 1.65], [-1.1, 1.25], [-0.12, 1.25]],
       (P) => { P.gradient('#ead8ad', '#c99b55', 0.48); P.felt(0.6); P.layer((g) => { g.fillStyle = C.ink; g.textAlign = 'center'; g.font = '700 0.4px serif'; g.fillText('颐和园', 0, 1.48) }, C.ink) }, 3.55, 0.45, 4, { cross: 'half-front', scale: 0.78, delay: 0.13 })
-    return { definition: summerDefinition, handles, stages, delays }
+    let lakeCard
+    handles[0].group.traverse((object) => { if (!lakeCard && object.isMesh) lakeCard = object })
+    return { definition: summerDefinition, handles, stages, delays, anchors: Object.freeze({
+      'lake-surface': Object.freeze({ object: lakeCard, point: Object.freeze([-3.2666666507720947, 1.5666666825612385, 0.03999999910593033]) }),
+      'pavilion-wall': Object.freeze({ object: frontWall(mainPavilion), point: Object.freeze([0.20570820569992065, 0.9499999682108561, 0.03750000149011612]) }),
+    }) }
   }
   const summer = buildSummerPalace()
   if (H.flags.TEST) {

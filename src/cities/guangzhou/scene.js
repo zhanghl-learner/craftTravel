@@ -1,3 +1,4 @@
+import { publishHotspots } from '../../hotspots/publisher.js'
 // PAPER SPEC — CT-P9 Guangzhou local vignette
 // Brief: a calm Pearl River waterfront pop-up with a modern vertical landmark, clearly distinct from Beijing.
 // Subject: Canton Tower assembles from four hinged cardstock silhouettes; no falling blocks and no scale-from-zero.
@@ -208,7 +209,14 @@ function buildGuangzhouScene(H) {
   const heroHandle = H.popup(null, null, { node: doll, height: 3.55, x: heroStart.x, z: heroStart.z, sway: 0.08, scale: 1 })
   ambient.push(heroHandle)
 
-  return { hero: { handle: heroHandle, stride: doll.userData.stride, start: heroStart }, ambient, tower: { handles: landmarkHandles, parts: towerParts, sign } }
+  const card = (handle) => { let mesh; handle.group.traverse((object) => { if (!mesh && object.isMesh) mesh = object }); return mesh }
+  const anchors = {
+    'waist-surface': { object: card(towerParts[2]), point: [0.8799999952316284, 9.250000317891438, 0.03999999910593033] },
+    'base-surface': { object: card(towerParts[0]), point: [-0.4933333396911621, 1.1166666348775227, 0.03999999910593033] },
+  }
+  for (const anchor of Object.values(anchors)) { Object.freeze(anchor.point); Object.freeze(anchor) }
+  Object.freeze(anchors)
+  return { anchors, hero: { handle: heroHandle, stride: doll.userData.stride, start: heroStart }, ambient, tower: { handles: landmarkHandles, parts: towerParts, sign } }
 }
 
 export function mount({ container }) {
@@ -341,6 +349,10 @@ export function mount({ container }) {
     if (window.__craftTravel === debugSurface) emitCurrentStatus()
   }, 0)
 
+  const stopHotspots = publishHotspots({ scene: H.scene, camera: H.camera, canvas: H.renderer.domElement, instanceId, cityId: GUANGZHOU_CITY_ID, anchors: { [towerDefinition.id]: cityScene.anchors },
+    active: () => interaction?.state === 'ACTIVE',
+    eligible: () => lifecycle.revealState === 'REVEALED' && progressRepository.get().landmarks[towerDefinition.id]?.discovered === true && Math.hypot(cityScene.hero.handle.group.position.x - TOWER.x, cityScene.hero.handle.group.position.z - TOWER.z) < towerDefinition.interactionRadius,
+  })
   let disposed = false
-  return { instanceId, interaction, dispose() { if (disposed) return; disposed = true; interaction?.dispose(); window.clearTimeout(initialStatusTimer); H.renderer.setAnimationLoop(null); listenerScope.dispose(); if (window.__craftTravel === debugSurface) delete window.__craftTravel; if (window.__papercraft === papercraftDebug) delete window.__papercraft; H.renderer.dispose(); H.renderer.domElement.remove() } }
+  return { instanceId, interaction, dispose() { if (disposed) return; disposed = true; stopHotspots(); interaction?.dispose(); window.clearTimeout(initialStatusTimer); H.renderer.setAnimationLoop(null); listenerScope.dispose(); if (window.__craftTravel === debugSurface) delete window.__craftTravel; if (window.__papercraft === papercraftDebug) delete window.__papercraft; H.renderer.dispose(); H.renderer.domElement.remove() } }
 }

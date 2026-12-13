@@ -1,7 +1,7 @@
 # Current Codex task
 
-- Task: CT-P21B-CULTURAL-GUIDE-UI-001-R1 — Generic Papercraft Cultural Guide UI (resumed original P21-B, not a new product phase)
-- Starting baseline: e625699f31e3270695912ce2798237b5b7d1cad9; main clean and fetched equal to origin/main.
-- Status: COMPLETE pending ChatGPT static engineering and manual visual acceptance —335unit and consecutive45/45 browser suites (12.4/12.8m, zero retries), types/lint/build/audits/reconstruction pass; see HANDOFF for actual evidence and limits.
+- Task: CT-P21C-LANDMARK-HOTSPOTS-001
+- Starting baseline: 7566f9e8a6e9773144fbe093a6567c6daeb2ab4b; main clean and equal to fetched origin/main.
+- Status: COMPLETE pending ChatGPT review — Gates0–3 passed;355/355 unit (41files), consecutive51/51 Chromium E2E (15.2/15.4m,zero retries), types/lint/build/audits/patch checks pass. Independent manual visual acceptance pending; no next task.
 
-P21-A/B1/B2 are accepted by ChatGPT static engineering review; B0 diagnosis accepted. Prior311unit/two40E2E are historical Codex evidence, not this task's runs. No B0/B1/B2 redesign. Freeze all runtime/harness/scene/content/navigation/persistence/config/dependency files and sceneSuspensionAccess.ts. UI owns only its session, native modal/focus and explicit transition consumption boundaries. Stop after R1; no P21-C/D/P22 or third-city/geography work.
+R1 static engineering ACCEPTED; independent manual visual acceptance remains pending. Prior335unit/two45E2E are historical Codex evidence, not this task's tests. Exactly six approved observation associations; Gate0 actual semantic surfaces before Gate1 projection/occlusion, Gate2 UI, Gate3 final regressions. Preserve ownership, navigation, persistence, original content and model/harness/patch constraints. No next task.
