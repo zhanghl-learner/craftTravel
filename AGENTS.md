@@ -47,6 +47,10 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Use coloured shadows, a 24–32° macro lens, 40–55° camera pitch, and ground beyond every frame edge.
 - Prints need 3+ value steps, contrasting motifs, paper fibre, cut edge, and contact shadow.
 
+## P22-A isolated sandbox visual exception
+
+The user-confirmed P22-A direction allows a separate Beijing Temple visual prototype to explore a cozy miniature low-poly style with solid geometry, continuous sculpted terrain, matte materials and a different lighting setup. This exception is strictly limited to `sandbox-preview.html`, `src/sandbox/**`, sandbox-only tests and sandbox documentation. It does not change the rules above for the formal CraftTravel product, official `src/app/**`, `src/cities/**`, Papercraft runtime, `src/content/**`, Progress, Journal, navigation or existing assets. No harness/vendor change, production entry integration, new engine, runtime network request or external asset is authorized by this exception.
+
 ## Quality and current status
 
 - Do not claim a test or visual check passed unless it was executed.

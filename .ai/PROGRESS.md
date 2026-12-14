@@ -30,6 +30,16 @@ CT-P20A-JOURNAL-FOUNDATION-001 task starting baseline: `cba5776bedcd611038fd63ab
 CT-P20B-JOURNAL-UI-001 task starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514`
 CT-P20C-LOCAL-PHOTO-001 task starting baseline: `32a4e8d7db14dd6ba7bec688f111811b23cf5383`
 CT-P21D-CULTURAL-EXPERIENCE-POLISH-001 task starting baseline: `341994e2283c4dccaecff64fce4cba80281f5027`
+CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001 task starting baseline: `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`
+
+## CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001 — Isolated low-poly sandbox
+
+- Added dev-only `sandbox-preview.html` and `src/sandbox/**` without importing them into the formal product/build. Original procedural low-poly Temple with semantic base/hall/roof/finial groups, continuous 104×104 terrain, conforming path and entrance plaza, Q-traveler, instanced vegetation, orthographic controls, real click/key movement, bounds/circle collision, grouped 3.4s build preview and reduced-motion completion.
+- One renderer/canvas/RAF/ResizeObserver, single-owner resource bag and idempotent dispose/remount. Preview DOM state is observational only; no production debug global, Progress/Journal/Guide/hotspot/navigation writes, runtime network or new dependency.
+- Research read Diorama Worlds and low-poly skill sources at exact commits (MIT) and Kenney asset pages (asset-level CC0); no third-party code/asset was copied. See `docs/SANDBOX_STYLE_RESEARCH.md`.
+- Initial render + two evidenced visual refinement passes fixed road poke-through, oversized roof overhang, terrain noise, missing entrance plaza, close-up UI overlap and traveler zoom range. Final 1440/1024/DPR2/375 evidence inspected; independent visual acceptance pending.
+- Final verification: 365/365 unit (43 files), 66/66 Chromium twice (17.2/17.6m, zero retries), 206-file freeze unchanged, type/lint/build/patch/both audits pass. Production build byte-identical to baseline (0 byte/gzip delta). Sandbox observed 123 calls / 19,820 triangles, DPR≤2, 2048 shadow map.
+- Status: COMPLETE pending ChatGPT engineering/visual review. `ISSUE-021` remains open by design for P22-B Runtime/Lease/Progress/content/hotspot adaptation; P22-B onward not started, main not merged.
 
 ## CT-P21D-CULTURAL-EXPERIENCE-POLISH-001 — Cultural experience polish
 

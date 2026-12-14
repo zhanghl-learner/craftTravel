@@ -929,3 +929,12 @@ Source: `CT-P21D-CULTURAL-EXPERIENCE-POLISH-001` scope, executed in the user-req
 - A focused hotspot that is legitimately removed by a newer snapshot hands focus to the original card entry or Travel Destination fallback; old-generation markers never return and focus is not stolen from another active element.
 - Reader and shared old-card/Travel Desk/Journal control improvements stay presentation-only. Journal save-scroll behavior requires a separate component-logic task and was not changed.
 - Current cultural evidence verification is recorded without editing body/source/reviewedAt data; old-card editorial/API gaps remain separate.
+
+## P22-A confirmed direction and local prototype choices
+
+Source: `CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001`; starting baseline `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`. User-confirmed direction is cozy miniature + low-poly, continuous explorable terrain, and a visual-first pass before any progressive replacement.
+
+- Confirmed boundary: implement only an isolated Beijing Temple visual prototype. Do not modify the formal papercraft product, SceneHost/Runtime, content, Progress, Journal, navigation, dependencies, test config or production build. The AGENTS experiment exception applies only to `sandbox-preview.html` and `src/sandbox/**`.
+- Confirmed asset approach: original procedural geometry/materials, no copied third-party code/assets, no CDN/runtime network and no new engine/dependency. Research decisions are in `docs/SANDBOX_STYLE_RESEARCH.md`.
+- Local implementation choices (prototype-only, not product-wide decisions): orthographic orbit camera; seed `20261214`; 104×104 terrain with 64 cells; walk bounds x±28/z[−20,28]; circle collision radius 8.05; 3.4s staged build; max DPR 2 and 2048 shadow map; dev-only `sandbox-preview.html` entry.
+- No P22-B adapter, suspension/Lease capability, Progress or hotspot mapping is implicit. Any formal migration requires a separately approved task, runtime compatibility work and editorial re-review of papercraft descriptions/anchors.

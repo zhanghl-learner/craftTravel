@@ -157,3 +157,13 @@ P21-D ISSUE-016 note (2026-12-14): all four current Guide sources were re-read w
 - Current action: P21-D only allows Journal presentation/CSS changes, so component scroll-reset behavior was not changed. A separately approved Journal UI task should define focus/scroll restoration after save without changing schema, identity, backup or Progress behavior.
 
 P21-D closeout gate: 357/357 unit and consecutive 59/59 Chromium full runs passed on identical source/tests, zero retries; types/lint/build/patch/audits/protected/old-test checks pass. ISSUE-017 remains RESOLVED within its recorded R1 scope; ISSUE-014/015 PARTIALLY MITIGATED; ISSUE-008/016/018/019/020 OPEN; ISSUE-009 RESOLVED only for this audited lockfile baseline; production geography BLOCKED; third city DEFERRED; P22 not started.
+
+## ISSUE-021 — Sandbox visual prototype is dev-only and has no formal runtime/content mapping
+
+- Status: OPEN by design; P22-B prerequisite, not a regression or release blocker for the formal paper product.
+- Evidence: `sandbox-preview.html` is reachable in Vite dev and is intentionally absent from the production build. `mountPrototype` has a local mounted/disposed handle with one renderer/canvas/RAF and preview-only construction; it does not expose `MountedScene.instanceId`, `CityInteractionLifecycle.suspend/resume`, SceneHost ownership/Leases, transition hiding or Reader input coordination.
+- Content boundary: semantic groups `base/hall/roofLower/roofMiddle/roofUpper/finial` are stable prototype names, not P21 anchor keys. Six papercraft observations and their source copy still describe paper construction, and old `tier-wall`/`upper-roof` anchor points target paper meshes. No hotspot, Guide or content record was changed.
+- Impact: The prototype is suitable only for visual review at `/sandbox-preview.html`; it is not a production replacement. 375×667 covers only the control/instruction surface, not mobile 3D.
+- Current action: P22-B must separately design and prove the runtime adapter, pause/resume semantics, camera/input ownership, storage isolation and content/anchor migration. No automatic next task is authorized.
+
+P22-A closeout note: production build is byte-identical to `ac516fb`, and formal protected paths/product tests remain unchanged. Existing ISSUE-008/014/015/016/017/018/019/020 statuses are unchanged by the isolated sandbox work.

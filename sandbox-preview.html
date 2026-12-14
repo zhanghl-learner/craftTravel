@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dbe9eb" />
+    <meta name="description" content="CraftTravel P22-A 独立微缩沙盘视觉实验页" />
+    <link rel="icon" href="data:," />
+    <title>CraftTravel · 独立视觉样板</title>
+  </head>
+  <body class="sandbox-body">
+    <main id="sandbox-app" class="sandbox-app" data-sandbox-state="{}">
+      <div id="sandbox-root" class="sandbox-root"></div>
+
+      <header class="sandbox-banner" aria-label="实验样板说明">
+        <p class="sandbox-kicker">P22-A · ISOLATED VISUAL PROTOTYPE</p>
+        <h1>晴日祈年</h1>
+        <p class="sandbox-subtitle">实验视觉样板 · 非正式北京场景</p>
+      </header>
+
+      <section class="sandbox-controls" aria-label="样板控制">
+        <p class="sandbox-instructions">拖动旋转 · 滚轮缩放 · 点击地面或使用 WASD / 方向键移动</p>
+        <div class="sandbox-button-row">
+          <button type="button" class="sandbox-button sandbox-button-primary" data-action="preview">预览营建</button>
+          <button type="button" class="sandbox-button" data-action="reset">回到默认视角</button>
+          <span class="sandbox-divider" aria-hidden="true"></span>
+          <button type="button" class="sandbox-button sandbox-button-quiet" data-action="unmount">卸载样板</button>
+          <button type="button" class="sandbox-button sandbox-button-quiet" data-action="remount" disabled>重新挂载</button>
+        </div>
+        <p class="sandbox-status" data-sandbox-status role="status" aria-live="polite">正在打开样板…</p>
+      </section>
+    </main>
+    <script type="module" src="/src/sandbox/preview/main.ts"></script>
+  </body>
+</html>
