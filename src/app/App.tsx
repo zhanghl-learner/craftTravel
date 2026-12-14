@@ -239,7 +239,7 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
           <div>
             <p className="eyebrow">PHASE 0 · 纸艺核心验证</p>
             <h1>走近一座城，<br />翻开一页故事。</h1>
-            <p>点击纸面移动旅行者，或使用 WASD / 方向键。靠近城市地标，观察它以独特的纸艺机制展开；完成发现后可点击建筑阅读介绍。</p>
+            <p>点击纸面移动旅行者，或使用 WASD / 方向键。靠近城市地标，观察纸艺展开；完成发现后可点击建筑阅读介绍，纸艺标签会指向可阅读的细节，只作阅读入口，不影响自由探索。</p>
             <div className="legend"><span><i className="dot dot-red" /> 点击移动</span><span><i className="dot dot-teal" /> 靠近发现</span></div>
           </div>
         )}

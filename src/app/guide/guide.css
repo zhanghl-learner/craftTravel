@@ -5,6 +5,7 @@
 .cultural-guide-header h2 { margin: 4px 0; font-size: clamp(20px, 2.4vw, 28px); color: #752c27; }
 .cultural-guide-kicker { margin: 0; font-size: 12px; letter-spacing: .12em; color: #7b4534; }
 .cultural-guide-header .paper-button { flex-shrink: 0; }
+.cultural-guide-dialog .paper-button { min-height: 44px; padding: 9px 13px; font-size: 12px; line-height: 1.25; letter-spacing: .05em; }
 .cultural-guide-nav { display: flex; gap: 10px; padding: 14px 30px; border-bottom: 1px dashed #bba37d; }
 .cultural-guide-nav [aria-current=page] { background: #843b30; color: #fff1da; border-color: #703227; }
 .cultural-guide-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 6px 36px 28px; line-height: 1.95; font-size: 16px; overflow-wrap: anywhere; scrollbar-gutter: stable; }
@@ -17,7 +18,7 @@
 .cultural-guide-papercraft { border: 1px dashed #85775d; background: #f5efdf; transform: rotate(-.15deg); }
 .cultural-guide-kind { font-size: 12px; letter-spacing: .1em; }
 .cultural-guide-sources { margin: 12px 0; font-size: 13px; line-height: 1.8; }
-.cultural-guide-sources summary { cursor: pointer; color: #6a3c2e; }
+.cultural-guide-sources summary { cursor: pointer; color: #6a3c2e; padding: 4px 0; }
 .cultural-guide-sources ul { padding-left: 20px; }
 .cultural-guide-sources li { margin: 10px 0; }
 .cultural-guide-sources small { display: block; overflow-wrap: anywhere; }
@@ -28,12 +29,15 @@
 .cultural-guide-entry { display: grid; gap: 8px; margin: 14px 0; }
 .cultural-guide-feedback { position: fixed; left: 24px; bottom: 112px; z-index: 35; max-width: min(480px, calc(100vw - 48px)); padding: 14px; color: #5c251e; background: #fff0d5; border: 2px solid #925044; pointer-events: auto; }
 @keyframes cultural-guide-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media(max-width: 600px) { .cultural-guide-dialog { width: calc(100vw - 24px); height: calc(100dvh - 28px); } .cultural-guide-header { align-items: start; gap: 10px; padding: 16px; flex-direction: column; } .cultural-guide-nav { padding: 10px 14px; gap: 6px; } .cultural-guide-nav .paper-button { padding: 8px; font-size: 13px; } .cultural-guide-scroll { padding: 4px 18px 20px; font-size: 15px; } .cultural-guide-footer { padding: 12px; gap: 6px; } .cultural-guide-footer span { font-size: 10px; } }
+@media(max-width: 600px) { .cultural-guide-dialog { width: calc(100vw - 24px); height: calc(100dvh - 28px); } .cultural-guide-header { align-items: start; gap: 10px; padding: 16px; flex-direction: column; } .cultural-guide-dialog .paper-button { padding: 8px 10px; } .cultural-guide-nav { padding: 10px 14px; gap: 6px; } .cultural-guide-nav .paper-button { font-size: 13px; } .cultural-guide-scroll { padding: 4px 18px 20px; font-size: 15px; } .cultural-guide-footer { padding: 12px; gap: 6px; } .cultural-guide-footer span { font-size: 11px; } .cultural-guide-sources summary { padding: 7px 0; } }
 @media(prefers-reduced-motion: reduce) { .cultural-guide-dialog[open] { animation: none; } .cultural-guide-dialog * { transition: none !important; scroll-behavior: auto; } }
 .landmark-hotspots { position: fixed; inset: 0; pointer-events: none; }
-.landmark-hotspot-button { position: absolute; pointer-events: auto; width: 136px; height: 38px; padding: 6px 9px; border: 1px solid #846442; background: #f5e6c9; color: #573426; font: inherit; font-size: 13px; box-shadow: 2px 3px 0 #6d472a33; cursor: pointer; }
+.landmark-hotspot-button { position: absolute; pointer-events: auto; width: 136px; height: 44px; padding: 8px 10px; border: 1px solid #8a6541; border-radius: 3px 4px 3px 5px; background: linear-gradient(105deg, #f9eed8, #f2e2c4); color: #4e3023; font: 600 13px/1.25 "Noto Serif SC", "Songti SC", Georgia, serif; letter-spacing: .03em; box-shadow: inset 1px 1px 0 #fff8e8, 0 0 0 1px #6f4a3033, 2px 3px 0 #7a54394d, 0 7px 16px #5b39272b; cursor: pointer; }
+.landmark-hotspot-button:hover { border-color: #6e4b32; background: linear-gradient(105deg, #fff4df, #efd9b8); transform: translateY(-1px); box-shadow: inset 1px 1px 0 #fffaf0, 0 0 0 1px #6a452e55, 2px 4px 0 #70492f5c, 0 9px 18px #55331f38; }
+.landmark-hotspot-button:active { transform: translate(1px, 2px); box-shadow: inset 2px 2px 0 #d1b78c80, 0 0 0 1px #684634, 1px 1px 1px #4a2c2438; }
 .landmark-hotspot-button:focus-visible { outline: 3px solid #80382d; outline-offset: 3px; }
-.cultural-guide-observation[data-target=true] { outline: 3px solid #8a4935; outline-offset: 3px; }
+.landmark-hotspot-button > span { display: inline-block; margin-right: 2px; color: #914435; font-size: 11px; }
+.cultural-guide-observation[data-target=true] { outline: 3px solid #8a4935; outline-offset: 3px; background: #ead6b3; }
 .cultural-guide-target-note { color: #653725; font-size: 13px; }
 
-.landmark-hotspot-anchor { position: absolute; width: 7px; height: 7px; margin: -3.5px; background: #f8e8c8; border: 1px solid #794833; transform: rotate(45deg); pointer-events: none; }
+.landmark-hotspot-anchor { position: absolute; width: 8px; height: 8px; margin: -4px; background: #fff0d4; border: 1px solid #7d4c36; box-shadow: 0 0 0 2px #f7e7c9cc, 0 2px 5px #5c39274a; transform: rotate(45deg); pointer-events: none; }

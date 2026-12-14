@@ -1,6 +1,6 @@
 # Engineering progress
 
-Updated: 2026-12-13
+Updated: 2026-12-14
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-002 task starting baseline: `5be43c169ed4f0b8660b20e9d7f2e0253a66214c`
@@ -29,6 +29,15 @@ CT-P19B-MODERATE-DEPENDENCY-FIX-001 task starting baseline: `0e313bf16573bd7cb0b
 CT-P20A-JOURNAL-FOUNDATION-001 task starting baseline: `cba5776bedcd611038fd63ab588507e83d40c5c2`
 CT-P20B-JOURNAL-UI-001 task starting baseline: `e9eb962f53c00fb797cd0cddc636c7af9cc04514`
 CT-P20C-LOCAL-PHOTO-001 task starting baseline: `32a4e8d7db14dd6ba7bec688f111811b23cf5383`
+CT-P21D-CULTURAL-EXPERIENCE-POLISH-001 task starting baseline: `341994e2283c4dccaecff64fce4cba80281f5027`
+
+## CT-P21D-CULTURAL-EXPERIENCE-POLISH-001 — Cultural experience polish
+
+- Audited the real App before editing at 1440×900, 1024×768, 375×667 reduced-motion and DPR2, with 29 baseline frames and numeric geometry. Fixed only evidenced presentation issues: hotspot targets 136×38 → 136×44, Reader controls ~32px → at least 44px, clearer paper hover/active/focus hierarchy, four low-contrast helper colors, and one optional-labels discoverability hint.
+- Added deterministic safe focus handoff when a focused hotspot is removed by a later fresh snapshot during natural Summer camera drift. Projection, occlusion, ownership, navigation, Progress, Journal/Backup/PNG/ZIP and scene/camera/geometry remain unchanged.
+- Current Guide sources re-read with normal TLS on 2026-12-14: all four current sources returned 200; 9/9 chapters and 9/9 cultural observations verified current; 6/6 papercraft observations checked against code. Old UNESCO 403, old Guangzhou 404 and old Temple column-symbolism wording remain ISSUE-016; not edited.
+- Final verification: 357/357 unit across 42 files, typecheck/lint/build/patch/audits pass, two consecutive 59/59 Chromium full runs (15.1/15.2m, zero retries) on identical source/tests. Aggregate build delta +1,490 bytes / +387 gzip bytes. Full detail: `docs/P21_CULTURAL_EXPERIENCE_REVIEW.md`.
+- Status: COMPLETE pending ChatGPT engineering review and independent visual acceptance. ISSUE-014/015 partially mitigated; ISSUE-016/020 open; Production Geography BLOCKED; P22 not started.
 
 ## CT-P20C-LOCAL-PHOTO-001 — Local Journal photos
 

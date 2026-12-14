@@ -55,7 +55,7 @@ button { font: inherit; }
 .location-pin { display: grid; place-items: center; width: 42px; height: 42px; background: #a93b2f; color: #f8ead0; border-radius: 50% 50% 50% 10%; transform: rotate(-45deg); font-weight: 700; }
 .location-pin::first-letter { transform: rotate(45deg); }
 .status-ribbon div:nth-child(2) { display: grid; gap: 2px; }
-.status-ribbon small { color: #8a6544; font-size: 10px; letter-spacing: .1em; }
+.status-ribbon small { color: #745338; font-size: 10px; letter-spacing: .1em; }
 .status-ribbon strong { font-size: 14px; }
 .distance { display: grid; text-align: right; line-height: 1; }
 .distance b { color: #a13c30; font-size: 22px; }
@@ -86,7 +86,7 @@ button { font: inherit; }
 .landmark-card dl { clear: both; border-top: 1px dashed #b99a72; padding-top: 8px; }
 .landmark-card dl div { display: grid; grid-template-columns: 76px 1fr; gap: 9px; padding: 6px 0; font-size: 11px; }
 .landmark-card dt { color: #9b3c30; } .landmark-card dd { margin: 0; color: #624a34; }
-.source-note { padding: 9px 10px; background: #ded0b4; color: #735b42; font-size: 10px; line-height: 1.6; }
+.source-note { padding: 9px 10px; background: #ded0b4; color: #604b36; font-size: 10px; line-height: 1.6; }
 
 .world-map-brand small { text-transform: uppercase; }
 .prototype-card {
@@ -176,9 +176,10 @@ button { font: inherit; }
 }
 .paper-button:hover:not(:disabled) { transform: translateY(-1px); }
 .paper-button:active:not(:disabled) { transform: translate(1px, 2px); box-shadow: inset 1px 1px 0 rgba(255, 250, 238, .75), 0 0 0 1px #684634, 1px 1px 1px rgba(74, 44, 34, .45); }
-.paper-button:focus-visible { outline: 2px dashed #56382a; outline-offset: 3px; }
+.paper-button:focus-visible { outline: 3px solid #5c3928; outline-offset: 3px; }
 .paper-button.primary { color: #fbf3df; background: #934238; }
 .paper-button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+.landmark-card .paper-button, .travel-desk-shell .paper-button, .journal-shell .paper-button { min-height: 40px; font-size: 11px; letter-spacing: .06em; }
 .return-map-button { position: absolute; top: 28px; right: 28px; z-index: 2; }
 .travel-desk-button { position: absolute; top: 28px; right: 28px; z-index: 2; }
 .travel-desk-button-with-debug { top: 76px; }
@@ -218,12 +219,12 @@ button { font: inherit; }
 .ticket-stamp { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; color: #f8ebd1; background: #a13c30; border: 2px solid #7f2d26; border-radius: 50%; font-size: 23px; transform: rotate(-9deg); }
 .city-ticket-teal .ticket-stamp { background: #4c7772; border-color: #355b58; }
 .ticket-copy { position: relative; z-index: 1; }
-.ticket-overline { margin: 0 0 5px; color: #936344; font: 700 9px Georgia, serif; letter-spacing: .16em; }
+.ticket-overline { margin: 0 0 5px; color: #70452f; font: 700 9px Georgia, serif; letter-spacing: .16em; }
 .ticket-copy h2 { margin: 0 0 10px; color: #6f3028; font-size: 28px; }
 .ticket-copy p:not(.ticket-overline) { margin: 0 0 4px; color: #76563d; font-size: 12px; }
 .ticket-copy strong { color: #4d6b62; font-size: 12px; }
 .ticket-enter { grid-column: 1 / -1; justify-self: start; margin-top: 18px; }
-.travel-desk-note { width: min(760px, 100%); margin: 25px auto 0; color: #76563d; text-align: center; font-size: 11px; }
+.travel-desk-note { width: min(760px, 100%); margin: 25px auto 0; color: #5e4533; text-align: center; font-size: 11px; }
 
 .paper-transition { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: auto; }
 .paper-transition-sheet {

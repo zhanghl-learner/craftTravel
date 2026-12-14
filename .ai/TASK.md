@@ -1,7 +1,25 @@
 # Current Codex task
 
-- Task: CT-P21C-LANDMARK-HOTSPOTS-001
-- Starting baseline: 7566f9e8a6e9773144fbe093a6567c6daeb2ab4b; main clean and equal to fetched origin/main.
-- Status: COMPLETE pending ChatGPT review — Gates0–3 passed;355/355 unit (41files), consecutive51/51 Chromium E2E (15.2/15.4m,zero retries), types/lint/build/audits/patch checks pass. Independent manual visual acceptance pending; no next task.
+- Task: `CT-P21D-CULTURAL-EXPERIENCE-POLISH-001`
+- Starting baseline: `341994e2283c4dccaecff64fce4cba80281f5027`; clean/equal fetched `origin/main`.
+- Working branch: `codex/ds-dev` in a user-requested transitional worktree; original `main` untouched.
+- Status: **COMPLETE pending ChatGPT engineering review and independent visual acceptance**.
 
-R1 static engineering ACCEPTED; independent manual visual acceptance remains pending. Prior335unit/two45E2E are historical Codex evidence, not this task's tests. Exactly six approved observation associations; Gate0 actual semantic surfaces before Gate1 projection/occlusion, Gate2 UI, Gate3 final regressions. Preserve ownership, navigation, persistence, original content and model/harness/patch constraints. No next task.
+## Delivered scope
+
+- Gate0 real-App baseline audit and 29-frame before/after matrices.
+- Hotspot labels aligned to a 136×44 CSS/pure-layout contract with paper styling, hover/active/focus states and deterministic safe fallback when a focused label disappears from a fresh snapshot.
+- Reader controls at least 44px, improved narrow type/source summaries/target highlight, and normalized old-card/Travel Desk/Journal button/focus hierarchy.
+- Scoped contrast corrections for old-card source notes, status helpers and Travel Desk helper copy.
+- One non-factual discoverability hint; no forced collection/tutorial/progress.
+- New 2-case pure test file and 8-case real Chromium spec covering hotspot geometry/fold/resize/focus, two-city culture-to-Journal chains and all three 375×667 reduced-motion source-expanded Readers.
+- `docs/P21_CULTURAL_EXPERIENCE_REVIEW.md` and `docs/P21_CULTURAL_EVIDENCE_REVIEW.md`.
+
+## Verification and acceptance
+
+- Final: typecheck/lint/build pass; 357/357 Vitest; new targeted 8/8; two consecutive 59/59 Chromium full runs (15.1m / 15.2m, zero retries) on identical 189-file frozen source/tests.
+- Papercraft forward/reverse/vendor verification pass; full and production audits zero findings; protected/old-test diff zero.
+- Bundle delta +1,490 bytes / +387 gzip bytes; shared harness chunk unchanged; original warning retained.
+- Current source reads: 9/9 chapters and 9/9 cultural observations verified, 6/6 papercraft observations code-checked.
+
+Independent manual visual acceptance remains pending. Old-card editorial/source risks (ISSUE-016), Summer distant view (ISSUE-014), Journal save scroll position (ISSUE-020) and unverified OS/audio/GPU boundaries remain. No P22/third-city/geography work was started.

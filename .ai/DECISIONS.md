@@ -920,3 +920,12 @@ Use one App-owned consumer session coordinator with private reading-session iden
 ## P21-C confirmed six associations and projection
 
 Source: user-approved CT-P21C-LANDMARK-HOTSPOTS-001. Exactly two approved real-card themes per landmark; all other observations remain reading-only. Keep mappings renderer-independent, anchors builder-local and runtime surface references out of content. Use actual CSS-rect projection after H.start's final camera/render work, real full-scene nearest-ray depth, bounded30Hz/diff snapshots and one disposed observer RAF per instance. No fake screen coordinates or landmark-wide occlusion exemptions. React uses scalar events plus the existing facade identity/transition gate; snapshots never grant ownership. Reuse the original Reader/session/Lease, preserve old-card context and restore focus only from a fresh current marker or a safe fallback. Independent manual visual acceptance remains pending. No later task is authorized.
+
+## P21-D confirmed experience-polish boundary
+
+Source: `CT-P21D-CULTURAL-EXPERIENCE-POLISH-001` scope, executed in the user-requested transitional `codex/ds-dev` worktree. Presentation work may change scoped UI/CSS, the 136×44 label contract and deterministic placement, and DOM focus/accessibility handling, while keeping the six associations, projection/occlusion protocol, Reader ownership, content/source data, scenes, navigation and persistence frozen.
+
+- The 44px hotspot target is shared by the pure layout contract and CSS; larger/tighter layouts may hide labels rather than bypass occlusion or overlap permanent UI.
+- A focused hotspot that is legitimately removed by a newer snapshot hands focus to the original card entry or Travel Destination fallback; old-generation markers never return and focus is not stolen from another active element.
+- Reader and shared old-card/Travel Desk/Journal control improvements stay presentation-only. Journal save-scroll behavior requires a separate component-logic task and was not changed.
+- Current cultural evidence verification is recorded without editing body/source/reviewedAt data; old-card editorial/API gaps remain separate.

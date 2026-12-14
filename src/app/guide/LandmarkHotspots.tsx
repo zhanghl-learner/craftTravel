@@ -5,6 +5,10 @@ import { getCityDefinition } from '../../cities'
 import type { SceneSuspensionAccess } from '../../runtime/sceneSuspension'
 import { validSnapshot, type HotspotMarker } from '../../hotspots/snapshot'
 
+function focusSafeFallback() {
+  document.querySelector<HTMLButtonElement>('.landmark-card .cultural-guide-entry button, .travel-desk-button')?.focus()
+}
+
 export function LandmarkHotspots({ cityId, generation, current, modal, epoch, returning, onReturned, onActivate }: {
   readonly cityId: string; readonly generation: SceneSuspensionAccess | undefined; readonly current: () => boolean; readonly modal: boolean; readonly epoch: number
   readonly returning: string | null; readonly onReturned: () => void
@@ -23,13 +27,26 @@ export function LandmarkHotspots({ cityId, generation, current, modal, epoch, re
     }
     window.addEventListener('crafttravel:hotspots', receive)
     window.dispatchEvent(new CustomEvent('crafttravel:request-hotspots'))
-    return () => window.removeEventListener('crafttravel:hotspots', receive)
+    const restoreLostFocus = (event: FocusEvent) => {
+      const target = event.target
+      if (!current() || !(target instanceof HTMLButtonElement) || !target.matches('.landmark-hotspot-button')) return
+      queueMicrotask(() => {
+        const active = document.activeElement
+        if (!current() || target.isConnected || (active && active !== document.body)) return
+        focusSafeFallback()
+      })
+    }
+    document.addEventListener('focusout', restoreLostFocus)
+    return () => {
+      window.removeEventListener('crafttravel:hotspots', receive)
+      document.removeEventListener('focusout', restoreLostFocus)
+    }
   }, [cityId, generation, current, modal, epoch])
   useEffect(() => {
     if (!returning || modal || cache.generation !== generation || cache.epoch !== epoch || !current()) return
     const node = root.current?.querySelector<HTMLButtonElement>(`[data-hotspot-id="${returning}"]`)
     if (node && cache.markers.some((marker) => marker.hotspotId === returning)) node.focus()
-    else document.querySelector<HTMLButtonElement>('.landmark-card .cultural-guide-entry button, .travel-desk-button')?.focus()
+    else focusSafeFallback()
     onReturned()
   }, [cache, current, epoch, generation, modal, onReturned, returning])
   const occupied: { left: number; top: number; right: number; bottom: number }[] = []

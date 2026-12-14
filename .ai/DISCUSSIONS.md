@@ -60,3 +60,10 @@
 - Resolution so far: A React-only Travel Desk provides registry-driven city selection and FAST_TRAVEL transitions without geographic claims. Default Beijing and synthetic World Map debug entry remain stable.
 - Still pending: URL/history/deep-link behavior, startup/last-location policy, browser back semantics, and eventual account/cloud travel state.
 - P11 resolution: URL deep links and native Back/Forward now navigate Desk and registered cities; `/` remains Beijing. Pending: future default landing policy, account-aware last location, route syntax evolution, and navigation analytics.
+
+## DISC-011 — P21-D follow-up candidates
+
+- Status: Proposal only; no next task authorized.
+- Old Landmark-card editorial/source repair: replace or annotate unsupported Temple column symbolism, resolve or replace the inaccessible UNESCO/old Guangzhou links, and move legacy content/source lookup away from plain prototype-backed objects. This requires a separate content/data approval because P21-D is read-only editorial scope.
+- Journal save scroll/focus restoration: after a successful save, place focus on the saved card or status and ensure the confirmation/header are reachable. This requires Journal component-logic approval (`ISSUE-020`).
+- Summer Palace distant silhouette: any further refinement requires an explicit scene/camera/material task; P21-D kept the existing artistic coordinates and deferred the issue.
