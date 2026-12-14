@@ -74,3 +74,5 @@
 - Runtime adapter: wrap `mountPrototype` in an explicit `MountedScene`/`CityInteractionLifecycle` adapter rather than making the preview page or `sandbox-preview.html` a general runtime. Probe freeze/resume, camera/input ownership and fresh-input recovery before exposing a Host Lease.
 - Content/hotspot migration: semantic groups are future attachment candidates, not existing anchors. P21 papercraft copy/anchors describe paper folds/cards, so solid-model migration needs separate visual/content review and stable-ID mapping rather than silent registry changes.
 - Asset decision later: Kenney kits are CC0 at their asset pages, but no external package is needed now. If later adoption is requested, pin package version/file hashes and preserve the asset-level CC0 notice.
+
+R1 note: the second procedural pass met the recorded engineering and Codex self-review gate, so no external-asset decision is requested now. If the user still rejects the live scene/contact sheets, subsequent choices should be explicit—further original asset production or a separately licensed, file-level-verified GLB pipeline—rather than another unbounded round of basic primitives.

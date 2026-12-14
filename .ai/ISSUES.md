@@ -167,3 +167,5 @@ P21-D closeout gate: 357/357 unit and consecutive 59/59 Chromium full runs passe
 - Current action: P22-B must separately design and prove the runtime adapter, pause/resume semantics, camera/input ownership, storage isolation and content/anchor migration. No automatic next task is authorized.
 
 P22-A closeout note: production build is byte-identical to `ac516fb`, and formal protected paths/product tests remain unchanged. Existing ISSUE-008/014/015/016/017/018/019/020 statuses are unchanged by the isolated sandbox work.
+
+R1 art-quality note (2026-12-14): ISSUE-021 remains OPEN by design. R1 improves the isolated prototype and adds owned local procedural textures, but does not add SceneHost/Lease/suspension, Progress writes, Guide/hotspot anchors, formal input coordination or migration. The final default 187 draw calls remains below the approved200 budget; actual user visual acceptance and all production integration remain outstanding.

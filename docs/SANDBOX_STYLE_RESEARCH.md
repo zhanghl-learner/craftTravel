@@ -1,7 +1,7 @@
 # P22-A sandbox style and third-party research
 
 Review date: **2026-12-14** (Asia/Shanghai)
-Scope: read-only research before implementing `CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001`.
+Scope: read-only research before implementing `CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001`; reused without expansion for `CT-P22A-R1-SANDBOX-ART-QUALITY-001`.
 
 No third-party code, model, texture, audio, font or asset was copied into the repository. The prototype uses original procedural geometry and materials. `THIRD_PARTY_NOTICES.md` therefore needs no new entry for P22-A.
 
@@ -66,3 +66,7 @@ All implementation files below are original work authored for this task. The lis
 ## Conclusion
 
 The recommended path in the task—native Three.js with original procedural geometry—was kept. Research informed composition, faceting, deterministic generation, resource ownership and verification discipline, while avoiding third-party runtime code and assets.
+
+## R1 reuse decision
+
+The R1 art-quality pass did not reopen or expand the source survey: the exact commits and asset-page findings above remain the applicable license record. It applied the already-approved methods more fully—curved lathe profiles, instancing, smooth/shared terrain normals, local `CanvasTexture` generation and evidence-based screenshot review—without downloading Kenney files or executing third-party scripts. All new roof, stone, paving, grass/wood canvas textures and geometry are authored locally and disposed through the existing sandbox `ResourceBag`. No external file or dependency was added, so `THIRD_PARTY_NOTICES.md` remains unchanged. R1's complete before/after evidence and implementation record are in `docs/SANDBOX_ART_QUALITY_REVIEW.md`.

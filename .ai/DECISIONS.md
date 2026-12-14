@@ -938,3 +938,7 @@ Source: `CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001`; starting baseline `ac516fb9c6ec3
 - Confirmed asset approach: original procedural geometry/materials, no copied third-party code/assets, no CDN/runtime network and no new engine/dependency. Research decisions are in `docs/SANDBOX_STYLE_RESEARCH.md`.
 - Local implementation choices (prototype-only, not product-wide decisions): orthographic orbit camera; seed `20261214`; 104×104 terrain with 64 cells; walk bounds x±28/z[−20,28]; circle collision radius 8.05; 3.4s staged build; max DPR 2 and 2048 shadow map; dev-only `sandbox-preview.html` entry.
 - No P22-B adapter, suspension/Lease capability, Progress or hotspot mapping is implicit. Any formal migration requires a separately approved task, runtime compatibility work and editorial re-review of papercraft descriptions/anchors.
+
+## P22-A R1 confirmed art-only rework
+
+Source: `CT-P22A-R1-SANDBOX-ART-QUALITY-001`, baseline `0064ef15416d37ede7d507a5842a3c3b196e0a75`. The user-confirmed cozy miniature/low-poly direction remains fixed; R1 may improve only procedural sandbox geometry, local textures, palette/lighting presentation and tests/docs within `src/sandbox/**`. Keep the existing seed, continuous terrain/walk safety, camera/input semantics, semantic construction groups and all formal papercraft/product boundaries. No external asset is required or adopted; no expensive post-processing, extra shadow lights or budget relaxation is permitted. The result remains pending user visual acceptance and does not authorize P22-B or `main` integration.

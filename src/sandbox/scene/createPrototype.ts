@@ -24,6 +24,7 @@ import {
 } from './construction'
 import { buildEntrancePlaza, buildEnvironment, buildPath, buildTerrain, buildTemplePlaza } from './environment'
 import { SANDBOX_PALETTE as P } from './palette'
+import { createSandboxTextures } from './proceduralTextures'
 import { ResourceBag } from './resources'
 import { createTemple } from './temple'
 import {
@@ -98,6 +99,17 @@ export interface SandboxSnapshot {
     readonly canvasWidth: number
     readonly canvasHeight: number
   }
+  readonly art: {
+    readonly treeKinds: readonly string[]
+    readonly broadleaf: number
+    readonly pine: number
+    readonly ornamental: number
+    readonly shrubs: number
+    readonly rocks: number
+    readonly lanterns: number
+    readonly flowers: number
+    readonly grassTufts: number
+  }
 }
 
 export interface SandboxPrototypeOptions {
@@ -159,7 +171,7 @@ export function mountPrototype(
   })
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.02
+  renderer.toneMappingExposure = 1.06
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   const canvas = renderer.domElement
@@ -170,21 +182,37 @@ export function mountPrototype(
 
   const grid = createTerrainGrid(SANDBOX_SEED)
   const scatter = createScatterPlan(SANDBOX_SEED, grid)
-  const terrain = buildTerrain(grid, bag)
-  const path = buildPath(grid, bag)
-  const plaza = buildTemplePlaza(bag)
-  const entrancePlaza = buildEntrancePlaza(bag)
+  const artSummary = Object.freeze({
+    treeKinds: Object.freeze([...new Set(scatter.trees.map((item) => item.kind))].sort()),
+    broadleaf: scatter.trees.filter((item) => item.kind === 'broadleaf').length,
+    pine: scatter.trees.filter((item) => item.kind === 'pine').length,
+    ornamental: scatter.trees.filter((item) => item.kind === 'ornamental').length,
+    shrubs: scatter.shrubs.length,
+    rocks: scatter.rocks.length,
+    lanterns: scatter.lanterns.length,
+    flowers: scatter.flowers.length,
+    grassTufts: scatter.grassTufts.length,
+  })
+  const textures = createSandboxTextures(bag)
+  const terrain = buildTerrain(grid, bag, textures.grass)
+  const path = buildPath(grid, bag, textures.paver)
+  const plaza = buildTemplePlaza(bag, textures.plaza, textures.stone)
+  const entrancePlaza = buildEntrancePlaza(bag, textures.plaza, textures.stone)
   const environment = buildEnvironment(scatter, bag)
-  const temple = createTemple(bag)
+  const temple = createTemple(bag, {
+    stone: textures.stone,
+    roofTile: textures.roofTile,
+    wood: textures.wood,
+  })
   const traveler = createTraveler(bag)
   scene.add(terrain, plaza, entrancePlaza, path, environment, temple.root, traveler.root)
 
-  const hemisphere = new THREE.HemisphereLight(P.hemiSky, P.hemiGround, 1.55)
+  const hemisphere = new THREE.HemisphereLight(P.hemiSky, P.hemiGround, 1.46)
   hemisphere.name = 'sandbox-hemisphere-light'
-  const sun = new THREE.DirectionalLight(P.sun, 2.35)
+  const sun = new THREE.DirectionalLight(P.sun, 2.52)
   sun.name = 'sandbox-sun-light'
-  sun.position.set(-18, 27, 19)
-  sun.target.position.set(0, 0.8, -2)
+  sun.position.set(-20, 31, 18)
+  sun.target.position.set(0, 0.8, -3)
   sun.castShadow = true
   sun.shadow.mapSize.set(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE)
   sun.shadow.camera.left = -29
@@ -193,9 +221,9 @@ export function mountPrototype(
   sun.shadow.camera.bottom = -29
   sun.shadow.camera.near = 1
   sun.shadow.camera.far = 90
-  sun.shadow.bias = -0.00045
-  sun.shadow.normalBias = 0.035
-  sun.shadow.radius = 2
+  sun.shadow.bias = -0.00035
+  sun.shadow.normalBias = 0.028
+  sun.shadow.radius = 2.2
   sun.shadow.camera.updateProjectionMatrix()
   scene.add(hemisphere, sun, sun.target)
 
@@ -520,6 +548,7 @@ export function mountPrototype(
         canvasWidth: canvas.width,
         canvasHeight: canvas.height,
       }),
+      art: artSummary,
     })
   }
 

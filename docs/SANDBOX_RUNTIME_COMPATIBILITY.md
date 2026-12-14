@@ -1,7 +1,9 @@
 # Sandbox runtime compatibility boundary
 
-Task: `CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001`
+Task history: `CT-P22A-SANDBOX-VISUAL-PROTOTYPE-001`, art rework `CT-P22A-R1-SANDBOX-ART-QUALITY-001`
 Status: future integration notes only. P22-B Runtime and all formal-product migration are **not implemented**.
+
+R1 changes only the prototype's visual implementation. It preserves the local handle, renderer/canvas/RAF/observer ownership, input/camera/movement/construction contracts and storage isolation described here. The final prototype now uses curved Temple surfaces/instanced details, shared-vertex smooth terrain, procedural local stone/grass/roof/wood textures and three vegetation silhouettes; none of this creates a Runtime, Host Lease, Product Progress write, Guide anchor or hotspot. The current budget is ≤200 draw calls / ≤150k triangles with observed default 187 / 73,960 and 9 owned textures. Remount/release recreates the same resource counts. See `docs/SANDBOX_ART_QUALITY_REVIEW.md`; all P22-B work below remains unimplemented.
 
 ## Current isolated prototype
 
@@ -54,10 +56,10 @@ The semantic Temple groups are named `base`, `hall`, `roofLower`, `roofMiddle`, 
 
 ## Rendering, resources and performance
 
-- Current prototype target values: draw calls ≤200 (observed 123 at default, 109 during build), rendered triangles ≤150k (observed 19,820 default), DPR capped at 2, one 2048 shadow map, no post-processing and no external texture.
+- Current prototype target values: draw calls ≤200 (R1 observed 187 at default, 162 during the captured build stage), rendered triangles ≤150k (R1 observed 73,960 default), DPR capped at 2, one 2048 shadow map, no post-processing and nine locally generated textures; no file/network texture asset.
 - `ResourceBag` disposes each tracked geometry/material once. Renderer context loss, canvas removal, listener cleanup and observer cleanup are handled in `dispose()`.
 - The prototype mirrors visible state into DOM every ~100ms; that is diagnostic UI, not a state store or production protocol.
-- The current scene uses `MeshStandardMaterial` with matte roughness, `flatShading`, vertex-colored terrain and instance colors. A future integration must re-check GPU memory/context count and renderer budgets in its actual Host lifecycle; P22-A does not claim continuous painted-frame latency or hardware GPU health.
+- The current scene uses `MeshStandardMaterial` with matte roughness, smooth shared-vertex terrain, curved roof surfaces, selective low-poly faceting, vertex colours, instance colours and owned local `CanvasTexture` maps. A future integration must re-check GPU memory/context count and renderer budgets in its actual Host lifecycle; P22-A R1 does not claim continuous painted-frame latency or hardware GPU health.
 - The independent `sandbox-preview.html` entry is not included by the existing production build configuration. No Vite/config/dependency change was made; P22-A does not claim production delivery of the renderer.
 
 ## Recommended P22-B capability set

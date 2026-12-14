@@ -20,7 +20,7 @@ export interface TerrainGrid {
   readonly heights: Float32Array
 }
 
-export type TreeKind = 'broadleaf' | 'pine'
+export type TreeKind = 'broadleaf' | 'pine' | 'ornamental'
 
 export interface ScatterItem extends Point2 {
   readonly y: number
@@ -42,6 +42,8 @@ export interface ScatterPlan {
   readonly shrubs: readonly ScatterItem[]
   readonly rocks: readonly ScatterItem[]
   readonly lanterns: readonly LanternScatter[]
+  readonly flowers: readonly ScatterItem[]
+  readonly grassTufts: readonly ScatterItem[]
 }
 
 export const SANDBOX_SEED = 20261214
@@ -272,6 +274,11 @@ const PINE_ANCHORS: readonly (readonly [number, number])[] = [
   [29, -18], [31, -3], [29, 13], [-20, 28], [24, 25], [-32, -17],
 ]
 
+const ORNAMENTAL_ANCHORS: readonly (readonly [number, number])[] = [
+  [-13, 9], [-12, 1], [-10, -15], [-17, -10], [13, 9], [12, 1],
+  [10, -15], [17, -10], [-7, 12], [8, 12], [-18, -18], [19, -18],
+]
+
 const SHRUB_ANCHORS: readonly (readonly [number, number])[] = [
   [-10, 11], [-9, 6], [-8, 1], [-11, -7], [-7, -14], [9, 10],
   [10, 5], [8, 0], [10, -7], [8, -14], [-15, 18], [14, 19],
@@ -282,6 +289,47 @@ const SHRUB_ANCHORS: readonly (readonly [number, number])[] = [
 const ROCK_ANCHORS: readonly (readonly [number, number])[] = [
   [-13, 14], [-11, 9], [-13, -10], [-9, -20], [12, 12], [12, 7],
   [11, -10], [13, -18], [-25, 0], [25, -3], [-18, -30], [19, -28],
+]
+
+function pathShoulderAnchors(
+  values: readonly number[],
+  offset: number,
+  alternate = 0,
+): readonly (readonly [number, number])[] {
+  return values.flatMap((z, index) => {
+    const jitter = alternate * ((index % 3) - 1) * 0.12
+    return [
+      [pathCenterX(z) - offset - jitter, z] as const,
+      [pathCenterX(z) + offset + jitter, z + (index % 2 ? 0.16 : -0.12)] as const,
+    ]
+  })
+}
+
+function templeRingAnchors(
+  radius: number,
+  count: number,
+  startAngle: number,
+  endAngle: number,
+): readonly (readonly [number, number])[] {
+  return Array.from({ length: count }, (_, index) => {
+    const angle = startAngle + (endAngle - startAngle) * (index / Math.max(1, count - 1))
+    return [
+      TEMPLE_SITE.x + Math.sin(angle) * radius,
+      TEMPLE_SITE.z + Math.cos(angle) * radius,
+    ] as const
+  })
+}
+
+const FLOWER_ANCHORS: readonly (readonly [number, number])[] = [
+  ...pathShoulderAnchors([6.2, 8.55, 10.9, 13.2, 15.1, 19.7, 21.9, 24.2, 26.2], PATH.visualHalfWidth + 0.56, 1),
+  ...templeRingAnchors(10.15, 16, 0.58, Math.PI * 2 - 0.58),
+]
+
+const GRASS_TUFT_ANCHORS: readonly (readonly [number, number])[] = [
+  ...pathShoulderAnchors([5.55, 7.25, 8.95, 10.65, 12.35, 14.05, 15.7, 19.25, 21.25, 23.15, 25.15], PATH.visualHalfWidth + 0.34, 0.7),
+  ...templeRingAnchors(9.85, 20, 0.32, Math.PI * 2 - 0.32),
+  [-15.5, 11.4], [-17.2, 6.8], [-13.4, 16.2], [14.6, 13.1], [17.1, 7.4],
+  [13.1, 16.5], [-10.4, -18.3], [10.7, -17.4], [-22.3, -2.2], [22.1, -1.3],
 ]
 
 function placeScatterItems(
@@ -326,12 +374,16 @@ export function createScatterPlan(seed: number, grid: TerrainGrid): ScatterPlan 
   const random = mulberry32(seed ^ 0x51A7E5)
   const broadleaf = placeScatterItems(BROADLEAF_ANCHORS, random, grid, 1.15, 0.88, 1.26, 11.2, 2.25, 3.6)
   const pine = placeScatterItems(PINE_ANCHORS, random, grid, 0.9, 0.9, 1.35, 11.8, 2.25, 4)
+  const ornamental = placeScatterItems(ORNAMENTAL_ANCHORS, random, grid, 0.85, 0.86, 1.18, 11.2, 2.25, 3.8)
   const trees: TreeScatter[] = [
     ...broadleaf.map((item) => Object.freeze({ ...item, kind: 'broadleaf' as const })),
     ...pine.map((item) => Object.freeze({ ...item, kind: 'pine' as const })),
+    ...ornamental.map((item) => Object.freeze({ ...item, kind: 'ornamental' as const })),
   ]
   const shrubs = placeScatterItems(SHRUB_ANCHORS, random, grid, 0.85, 0.78, 1.28, 9.55, 1.05, 2.5)
   const rocks = placeScatterItems(ROCK_ANCHORS, random, grid, 0.7, 0.7, 1.3, 9.5, 0.95, 2.8)
+  const flowers = placeScatterItems(FLOWER_ANCHORS, random, grid, 0.55, 0.7, 1.06, 9.65, -0.3, 1.3)
+  const grassTufts = placeScatterItems(GRASS_TUFT_ANCHORS, random, grid, 0.62, 0.76, 1.28, 9.42, -0.26, 1.05)
   const lanternZ = [7.1, 11.6, 20.4, 25.1] as const
   const lanterns: LanternScatter[] = lanternZ.map((z, index) => {
     const side = index % 2 === 0 ? -1 : 1
@@ -343,5 +395,7 @@ export function createScatterPlan(seed: number, grid: TerrainGrid): ScatterPlan 
     shrubs,
     rocks,
     lanterns: Object.freeze(lanterns),
+    flowers,
+    grassTufts,
   })
 }
