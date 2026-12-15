@@ -25,3 +25,20 @@ scene, silhouettes, prints, palette, UI, and character are original code.
 
 React, Three.js, Vite, Vitest, TypeScript, and ESLint retain their respective
 licenses. Exact versions are recorded in `package-lock.json` after installation.
+
+## Quaternius — P22-A R2a sandbox benchmark only
+
+The isolated asset benchmark under `src/sandbox/assets/` includes transformed
+versions of 12 selected models from the **Stylized Nature MegaKit Standard**
+free package by Quaternius, downloaded from its official itch distribution on
+2026-12-15. The official package archive is
+`Stylized Nature MegaKit[Standard].zip` (104,088,529 bytes, SHA-256
+`298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9`);
+the unpacked `License_Standard.txt` states **CC0 1.0 Universal**.
+
+Only the manifest-selected subset is included; the original package, unused
+models, alternate engines/formats and 2K/4K source textures are not committed.
+The package-level CC0 statement is preserved in
+[`src/sandbox/assets/QUATERNIUS_LICENSE.txt`](src/sandbox/assets/QUATERNIUS_LICENSE.txt).
+The files remain isolated to the dev-only asset reviewer and are not imported
+by the formal CraftTravel product.

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dcebe6" />
+    <meta name="description" content="CraftTravel P22-A R2a 独立三维资产对比查看器" />
+    <link rel="icon" href="data:," />
+    <title>CraftTravel · R2a 美术资产核验</title>
+  </head>
+  <body class="asset-review-body">
+    <main id="asset-review-app" class="asset-review-app" data-asset-review-app data-asset-review-state="{}">
+      <div id="asset-review-root" class="asset-review-root"></div>
+
+      <aside class="asset-review-legend" aria-label="资产范围">
+        <strong>Blender 祈年殿 + Quaternius 精选环境资产</strong>
+        <p>本页只用于 R2a 资产验证，不代表 R2b 完整地形或正式产品场景。所有模型均从本地同源 GLB 实时加载。</p>
+      </aside>
+
+      <header class="asset-review-banner">
+        <p class="asset-review-kicker">P22-A R2A · ASSET BENCHMARK</p>
+        <h1>资产验证台</h1>
+        <p class="asset-review-subtitle">正交可旋转查看器 · 非正式场景 · 不写入进度</p>
+      </header>
+
+      <section class="asset-review-controls" aria-label="资产查看器控制">
+        <p class="asset-review-instructions">拖动旋转 · 滚轮缩放 · 切换独立资产对比</p>
+        <div class="asset-review-buttons">
+          <button type="button" class="asset-review-button" data-mode="board" aria-pressed="true">同尺度组合</button>
+          <button type="button" class="asset-review-button" data-mode="temple">祈年殿地标</button>
+          <button type="button" class="asset-review-button" data-mode="environment">环境资产</button>
+          <button type="button" class="asset-review-button asset-review-button-primary" data-action="reset">回到默认视角</button>
+          <button type="button" class="asset-review-button" data-action="unmount">卸载查看器</button>
+          <button type="button" class="asset-review-button" data-action="remount" disabled>重新挂载</button>
+        </div>
+        <p class="asset-review-status" data-asset-review-status role="status" aria-live="polite">正在准备本地资产…</p>
+      </section>
+    </main>
+    <script type="module" src="/src/sandbox/asset-review/main.ts"></script>
+  </body>
+</html>

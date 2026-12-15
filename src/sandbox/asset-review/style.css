@@ -1,0 +1,218 @@
+:root {
+  color: #293d36;
+  background: #dcebe6;
+  font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#asset-review-app,
+#asset-review-root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body.asset-review-body {
+  overflow: hidden;
+  background: #dcebe6;
+}
+
+.asset-review-app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.asset-review-root {
+  position: fixed;
+  inset: 0;
+}
+
+.asset-review-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+.asset-review-canvas:active {
+  cursor: grabbing;
+}
+
+.asset-review-canvas:focus-visible {
+  outline: 3px solid #315f65;
+  outline-offset: -5px;
+}
+
+.asset-review-banner,
+.asset-review-controls,
+.asset-review-legend {
+  position: absolute;
+  z-index: 2;
+  color: #293d36;
+  background: rgb(250 247 236 / 92%);
+  border: 1px solid rgb(68 100 80 / 32%);
+  box-shadow: 0 9px 24px rgb(45 70 57 / 16%);
+}
+
+.asset-review-banner {
+  top: 20px;
+  right: 22px;
+  width: min(350px, calc(100vw - 44px));
+  padding: 14px 17px;
+  border-radius: 9px;
+}
+
+.asset-review-kicker {
+  margin: 0 0 5px;
+  color: #3f7463;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.asset-review-banner h1 {
+  margin: 0;
+  color: #274a50;
+  font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(22px, 2.3vw, 30px);
+  letter-spacing: 0.05em;
+}
+
+.asset-review-subtitle {
+  margin: 7px 0 0;
+  color: #52675c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.asset-review-legend {
+  top: 20px;
+  left: 22px;
+  width: min(310px, calc(100vw - 44px));
+  padding: 12px 15px;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.asset-review-legend strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #31575b;
+  font-size: 13px;
+}
+
+.asset-review-legend p {
+  margin: 0;
+  color: #586c62;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.asset-review-controls {
+  bottom: 20px;
+  left: 22px;
+  width: min(720px, calc(100vw - 44px));
+  padding: 13px 15px 12px;
+  border-radius: 9px;
+}
+
+.asset-review-instructions {
+  margin: 0 0 9px;
+  color: #53685d;
+  font-size: 12px;
+}
+
+.asset-review-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.asset-review-button {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid #819585;
+  border-radius: 6px;
+  color: #33483e;
+  background: #faf5e8;
+  box-shadow: 0 2px 0 rgb(68 92 76 / 18%);
+  font: 750 12px/1.25 "Avenir Next", "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+
+.asset-review-button[aria-pressed="true"],
+.asset-review-button-primary {
+  color: #fffaf0;
+  background: #3f7773;
+  border-color: #2c5d5a;
+}
+
+.asset-review-button:hover:not(:disabled) {
+  background: #fffaf0;
+  color: #263d34;
+}
+
+.asset-review-button[aria-pressed="true"]:hover {
+  background: #356b68;
+  color: #fffaf0;
+}
+
+.asset-review-button:focus-visible {
+  outline: 3px solid #315f65;
+  outline-offset: 2px;
+}
+
+.asset-review-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.asset-review-status {
+  min-height: 18px;
+  margin: 9px 0 0;
+  color: #4b6457;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.asset-review-status[role="alert"] {
+  color: #8c3529;
+  font-weight: 700;
+}
+
+@media (max-width: 670px) {
+  .asset-review-banner {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  .asset-review-legend {
+    display: none;
+  }
+
+  .asset-review-controls {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  .asset-review-button {
+    flex: 1 1 128px;
+  }
+}

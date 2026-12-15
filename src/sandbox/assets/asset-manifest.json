@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15",
+  "assets": [
+    {
+      "id": "temple-of-heaven",
+      "label": "Blender 定制祈年殿",
+      "category": "landmark",
+      "file": "temple-of-heaven.glb",
+      "targetHeight": 9.95,
+      "rotationDeg": 0,
+      "boardPosition": [-6.1, -0.4],
+      "environmentPosition": [0, 0],
+      "source": "Original Blender 5.3.1 procedural build"
+    },
+    {
+      "id": "broadleaf-1",
+      "label": "阔叶树 · CommonTree 1",
+      "category": "broadleaf",
+      "file": "broadleaf-1.glb",
+      "targetHeight": 5.4,
+      "rotationDeg": 0,
+      "boardPosition": [9.5, 3],
+      "environmentPosition": [-5.2, 2.9],
+      "source": "Quaternius Standard glTF/CommonTree_1.gltf"
+    },
+    {
+      "id": "broadleaf-2",
+      "label": "阔叶树 · CommonTree 3",
+      "category": "broadleaf",
+      "file": "broadleaf-2.glb",
+      "targetHeight": 5.0,
+      "rotationDeg": 38,
+      "boardPosition": [17.5, 3],
+      "environmentPosition": [5.2, 2.8],
+      "source": "Quaternius Standard glTF/CommonTree_3.gltf"
+    },
+    {
+      "id": "broadleaf-3",
+      "label": "阔叶树 · TwistedTree 5",
+      "category": "broadleaf",
+      "file": "broadleaf-3.glb",
+      "targetHeight": 5.7,
+      "rotationDeg": -24,
+      "boardPosition": [21.5, 3],
+      "environmentPosition": [10.5, 2.8],
+      "source": "Quaternius Standard glTF/TwistedTree_5.gltf"
+    },
+    {
+      "id": "pine-1",
+      "label": "针叶树 · Pine 1",
+      "category": "pine",
+      "file": "pine-1.glb",
+      "targetHeight": 6.6,
+      "rotationDeg": 18,
+      "boardPosition": [13.5, 3.2],
+      "environmentPosition": [0, 3.0],
+      "source": "Quaternius Standard glTF/Pine_1.gltf"
+    },
+    {
+      "id": "flower-tree",
+      "label": "粉色花树 · TwistedTree 3 变体",
+      "category": "flower-tree",
+      "file": "flower-tree.glb",
+      "targetHeight": 5.4,
+      "rotationDeg": -30,
+      "boardPosition": [5.5, 3],
+      "environmentPosition": [-10.5, 2.9],
+      "source": "Quaternius Standard glTF/TwistedTree_3.gltf; leaf atlas recolored warm pastel pink"
+    },
+    {
+      "id": "shrub-common",
+      "label": "圆灌木",
+      "category": "shrub",
+      "file": "shrub-common.glb",
+      "targetHeight": 1.45,
+      "rotationDeg": 26,
+      "boardPosition": [7, -0.5],
+      "environmentPosition": [-9.0, -1.6],
+      "source": "Quaternius Standard glTF/Bush_Common.gltf"
+    },
+    {
+      "id": "shrub-flowering",
+      "label": "开花灌木",
+      "category": "shrub",
+      "file": "shrub-flowering.glb",
+      "targetHeight": 1.55,
+      "rotationDeg": -16,
+      "boardPosition": [11, -0.5],
+      "environmentPosition": [-5.0, -1.6],
+      "source": "Quaternius Standard glTF/Bush_Common_Flowers.gltf"
+    },
+    {
+      "id": "flower-3-group",
+      "label": "粉色花丛",
+      "category": "flower",
+      "file": "flower-3-group.glb",
+      "targetHeight": 0.85,
+      "rotationDeg": 15,
+      "boardPosition": [9, -4],
+      "environmentPosition": [-3.5, -5.0],
+      "source": "Quaternius Standard glTF/Flower_3_Group.gltf"
+    },
+    {
+      "id": "flower-4-group",
+      "label": "浅色花丛",
+      "category": "flower",
+      "file": "flower-4-group.glb",
+      "targetHeight": 0.82,
+      "rotationDeg": -20,
+      "boardPosition": [14, -4],
+      "environmentPosition": [2.5, -5.1],
+      "source": "Quaternius Standard glTF/Flower_4_Group.gltf"
+    },
+    {
+      "id": "grass-tall",
+      "label": "高草簇",
+      "category": "grass",
+      "file": "grass-tall.glb",
+      "targetHeight": 0.78,
+      "rotationDeg": 30,
+      "boardPosition": [22, -1],
+      "environmentPosition": [10.0, -1.5],
+      "source": "Quaternius Standard glTF/Grass_Common_Tall.gltf"
+    },
+    {
+      "id": "rock-medium-1",
+      "label": "圆岩石 1",
+      "category": "rock",
+      "file": "rock-medium-1.glb",
+      "targetHeight": 1.35,
+      "rotationDeg": 22,
+      "boardPosition": [15, -0.8],
+      "environmentPosition": [0, -1.7],
+      "source": "Quaternius Standard glTF/Rock_Medium_1.gltf"
+    },
+    {
+      "id": "rock-medium-3",
+      "label": "圆岩石 3",
+      "category": "rock",
+      "file": "rock-medium-3.glb",
+      "targetHeight": 1.1,
+      "rotationDeg": -18,
+      "boardPosition": [19, -0.7],
+      "environmentPosition": [5.0, -1.6],
+      "source": "Quaternius Standard glTF/Rock_Medium_3.gltf"
+    }
+  ]
+}

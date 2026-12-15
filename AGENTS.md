@@ -51,6 +51,10 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 The user-confirmed P22-A direction allows a separate Beijing Temple visual prototype to explore a cozy miniature low-poly style with solid geometry, continuous sculpted terrain, matte materials and a different lighting setup. This exception is strictly limited to `sandbox-preview.html`, `src/sandbox/**`, sandbox-only tests and sandbox documentation. It does not change the rules above for the formal CraftTravel product, official `src/app/**`, `src/cities/**`, Papercraft runtime, `src/content/**`, Progress, Journal, navigation or existing assets. No harness/vendor change, production entry integration, new engine, runtime network request or external asset is authorized by this exception.
 
+## P22-A R2a isolated asset-benchmark exception
+
+The user-approved `CT-P22A-R2A-ASSET-BENCHMARK-001` allows license-verified, selected CC0 environment GLBs and an original Blender-authored Temple benchmark under `src/sandbox/assets/`, their reproducible generators under `tools/art/`, and the independent `sandbox-assets-preview.html` / `src/sandbox/asset-review/**` viewer. This is asset review only: it does not authorize R2b landscape reconstruction, R2c camera/exploration changes, P22-B Runtime/Host integration, formal-product imports, production-build entry changes or external runtime requests. All original product, Papercraft, dependency, configuration and old-test protections remain in force.
+
 ## Quality and current status
 
 - Do not claim a test or visual check passed unless it was executed.

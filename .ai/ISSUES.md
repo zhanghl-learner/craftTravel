@@ -169,3 +169,5 @@ P21-D closeout gate: 357/357 unit and consecutive 59/59 Chromium full runs passe
 P22-A closeout note: production build is byte-identical to `ac516fb`, and formal protected paths/product tests remain unchanged. Existing ISSUE-008/014/015/016/017/018/019/020 statuses are unchanged by the isolated sandbox work.
 
 R1 art-quality note (2026-12-14): ISSUE-021 remains OPEN by design. R1 improves the isolated prototype and adds owned local procedural textures, but does not add SceneHost/Lease/suspension, Progress writes, Guide/hotspot anchors, formal input coordination or migration. The final default 187 draw calls remains below the approved200 budget; actual user visual acceptance and all production integration remain outstanding.
+
+R2a asset note (2026-12-15): ISSUE-021 remains OPEN. The new Blender Temple and selected CC0 Quaternius GLBs live only in the isolated asset reviewer; its six semantic nodes are not P21 anchors and the viewer is not a Runtime/Lease implementation. Asset delivery is under15MiB and the production build is unchanged, but user acceptance, R2b scene reconstruction, R2c camera/exploration and all formal migration remain outstanding.

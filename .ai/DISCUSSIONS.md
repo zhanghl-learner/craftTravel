@@ -76,3 +76,5 @@
 - Asset decision later: Kenney kits are CC0 at their asset pages, but no external package is needed now. If later adoption is requested, pin package version/file hashes and preserve the asset-level CC0 notice.
 
 R1 note: the second procedural pass met the recorded engineering and Codex self-review gate, so no external-asset decision is requested now. If the user still rejects the live scene/contact sheets, subsequent choices should be explicit—further original asset production or a separately licensed, file-level-verified GLB pipeline—rather than another unbounded round of basic primitives.
+
+R2a note: the approved asset route is now evidenced through a custom Blender Temple and a small CC0 Quaternius set. Remaining user decision is asset-direction acceptance in `frames/p22a-r2a-review/contact-temple.png` / `contact-assets.png`; if rejected, specify the bounded issue (landmark silhouette/detail, foliage/cartoon density, palette/light or asset scale) before any R2b landscape work. Asset review is not full-scene acceptance.
