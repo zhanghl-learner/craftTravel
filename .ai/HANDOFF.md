@@ -1,51 +1,44 @@
 # Latest handoff
 
-Task: `CT-P22A-R2A-ASSET-BENCHMARK-001`
+Task: `CT-P22A-R2B-SANDBOX-LANDSCAPE-001`
 
-Starting baseline: `672f3c4addd77e08c182a4ef94fd8b5a49e6d605` on the isolated R1 branch; stable `main` / `origin/main` stayed `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
+Starting baseline: `0b54598258cc027406ff76df333e439ae4041567` on `codex/p22a-sandbox-prototype`; stable `main` / `origin/main` remained `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
 
-Branch: `codex/p22a-sandbox-prototype`
+Delivery state: **COMPLETE pending ChatGPT engineering review and independent user visual acceptance**
 
-Delivery state: **COMPLETE pending ChatGPT engineering review and user asset/visual acceptance**
+## Implementation
 
-## Delivered
+- Added dev-only `sandbox-landscape-preview.html` and `src/sandbox/landscape/{plan,assets,world,createLandscape,main,style}`. It provides one continuous deterministic 104×104 heightfield, circular Temple plaza/main road/branch/bridge route, creek/pond/two cascades/waterfall foam/lily pads/lotuses, real arched walkable stone bridge, five visual landscape zones, 49 trees/18 shrubs/23 flowers/26 grass/9 rocks/6 stone lanterns, GLTFLoader instancing and lod0/1/2 hysteresis, original R1 Q traveler, single orthographic camera, real click/WASD movement, water/obstacle/cliff/boundary blocking, exact shared-surface grounding and real-time 3.4s six-group Temple preview.
+- `plan.ts` is the sole geometry/surface authority for visible terrain, `waterAt`, `bridgeHeight`, `landscapeSurfaceAt`, click eligibility, keyboard substeps and tests. Bridge surface overrides riverbed only on the deck; bank radius is enforced; destinations stop at water instead of entering. The complete main→plaza→branch→bridge→west-bank→return route is browser-tested with real input.
+- `tools/art/blender/build_landscape_assets.py` derives a locally corrected Temple (`hall/drums +10%`, lifted eaves, roof radius −4%, new height 10.612) while preserving exact six nodes/58,936 triangles, plus shared-texture lod0/1/2 environment GLBs. Historical R2a assets stay byte-identical. Runtime GLBs total **12,952,260 bytes** (<15 MiB); no new download/dependency/asset was added.
+- `assets.ts` uses existing Three.js 0.187 GLTFLoader/color spaces, adapts the pink tree in browser material space, and exposes Set-owned geometries/materials/textures. `world.ts` owns procedural textures/geometry in one ResourceBag; async cancellation, visible failure, idempotent dispose and remount exact counts are tested. One renderer/canvas/RAF/ResizeObserver/input set; no formal Runtime/Host/Lease/Progress/Guide/hotspot/product integration.
 
-- Original native `bpy` generator `tools/art/blender/build_temple.py`, read-only `inspect_temple.py`, official-source selection converter `convert_quaternius.py`, final-GLB board renderer and ignored contact-sheet composer. Blender 5.3.1 at `/Applications/Blender.app/Contents/MacOS/Blender` performed actual generation, rendering and native glTF export.
-- Editable `src/sandbox/assets/temple-of-heaven.blend` (729,140 B) and final GLB `temple-of-heaven.glb` (2,607,904 B, 58,936 triangles, 28 meshes, 15 matte materials, no textures/external URI). Blender/glTF bounds are 14.08×14.105×9.95, grounded at origin with front on Blender −Y / Three +Z; six real semantic nodes are `base`, `hall`, `roofLower`, `roofMiddle`, `roofUpper`, `finial`.
-- Twelve selected transformed environment GLBs and `asset-manifest.json` from Quaternius Stylized Nature MegaKit Standard: 3 broadleaf, 1 pine, 1 pink flowering-tree variant, 2 shrubs, 2 flowers, 1 grass, 2 rocks. All 13 GLBs plus `.blend` total **11,944,868 bytes**, below 15 MiB; environment GLBs alone total 8,608,668 bytes. File-level hashes and sources are in `asset-manifest.json`/`docs/SANDBOX_ASSET_BENCHMARK.md`.
-- `src/sandbox/assets/glbInspection.ts` and 4 structural tests validate self-contained GLBs, finite world-transformed bounds, triangle/material/texture counts, six semantic nodes, texture sizes, total budget and malformed input.
-- Separate dev-only `sandbox-assets-preview.html` + `src/sandbox/asset-review/**`: one existing Three.js `WebGLRenderer`/GLTFLoader, orthographic drag/zoom/reset, board/Temple/environment modes, one RAF/observer, Set-deduplicated geometry/material/texture disposal, visible failure alert and late-load checks after disposal. No Host/Lease, Runtime, storage, network request or production import.
-- `THIRD_PARTY_NOTICES.md` and `src/sandbox/assets/QUATERNIUS_LICENSE.txt` retain the actual CC0 package license; no full archive, unused/paid model or full-resolution atlas enters Git.
+## Visual evidence
 
-## Provenance and visual evidence
-
-- Reference `/Users/zhl/Downloads/CT-P22-ART-REFERENCE-V1.png`: 1671×941 PNG, 2,231,057 bytes, SHA-256 `32988eb776dfe3ed78159e7b6821d88bb6b71cc023e5cca929eb52928a5a32a9`; inspected and used only as artistic direction.
-- Quaternius official free archive: `Stylized Nature MegaKit[Standard].zip`, 104,088,529 bytes, SHA-256 `298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9`; `unzip -t` passed and package `License_Standard.txt` states CC0 1.0. General later QAL wording and the pack-specific CC0 resolution are documented.
-- Skill research: `mattjamo/bpy_skill` exact commit `3be7e5fafb9aca1e308c9f7152c5a01887ae3ef8`, Apache-2.0, read-only reference. Second proposed repo returned 404 and was not assumed verified. No third-party script installed/executed.
-- Two evidenced revisions: Temple captures `/tmp/p22a-r2a-blender-renders/` → `-pass1/` → `-pass2/` → `-final/`; environment palette/size iterations in `/tmp/p22a-r2a-quaternius/`, with final browser probes under ignored frames. Remaining differences from concept: simpler ornamental motifs, textured Quaternius foliage and no R2b water/mountain/bridge landscape.
-- Upload-ready ignored directory `/Users/zhl/Documents/ChatGPT/craftTravel/frames/p22a-r2a-review/`: `contact-temple.png` (concept/R1/R2a plus front/side/back/close), `contact-assets.png` (reference, Blender board, browser environment, mixed/DPR2), `contact-groups.png`, all clean-name Blender/browser originals and JSON measurements. Codex opened the sheets and representative full images; user acceptance remains pending.
-- Suggested asset-level self-assessment: 87/100 (style 21/25, Temple 22/25, environment unity 17/20, material/light 13/15, angles/groups 14/15); this is self-review, not ACCEPTED.
+- Reference was opened and verified at 1671×941, 2,231,057 bytes, SHA-256 `32988eb776dfe3ed78159e7b6821d88bb6b71cc023e5cca929eb52928a5a32a9`; ignored copy `frames/p22a-r2b-review/reference.png`.
+- Two actual-browser revision cycles corrected path terrain poke-through, bridge placement/winding/raycast, water seams/normals/endpoints, fog/framing, pink foliage brightness, LOD/budget, shoreline/lilies, continuity of rear heights and skyline/terrain color. The final scene was inspected at 1600×900, 1440×900 default/UI/side/back/near/temple/bridge/construction/return, 1024×768 and DPR2.
+- Ignored `/Users/zhl/Documents/ChatGPT/craftTravel/frames/p22a-r2b-review/` includes `contact-overview.png`, `contact-assets-fix.png`, `contact-exploration.png`, `reference.png`, Blender same-camera/light Temple/flower A/B originals, and all clean-name real browser PNGs. `review-manifest.json` records sizes/hashes/dimensions/capture metadata/delivery commit.
+- Conservative self-score is **85/100** (game art21, composition20, landmark14, terrain/water13, vegetation8, light/material9). User acceptance remains pending. Residual subjective gaps: rear tree belt less dense than concept, distant hills soft rather than dramatic, waterfall/foam simple, broadleaf more textured than smooth painted concept, no clouds/sky panorama.
 
 ## Verification
 
-- Final source/test/config freeze: `/tmp/p22a-r2a-source-freeze.sha256`, 240 entries, hash `cbbc34581023555f7a6cebb99b406183ef90d4c43a7e08d33b81710a77a9aa99`; matched before, between and after both complete browser runs.
-- `npm ci` exit 0 (219 packages, existing ESLint deprecation warning); offline Papercraft reconstruction identical, six vendor files unchanged; typecheck/lint/build pass.
-- Unit: **374/374**, 45 files (370 prior unchanged + 4 new). E2E list: **72 tests / 18 files** (68 prior unchanged + 4 new).
-- Final targeted asset spec: **4/4**, 29.7s, zero retries, `/tmp/p22a-r2a-targeted-final3.log`.
-- Full run 1: **72/72**, **19.2m**, zero retries; `/tmp/p22a-r2a-final-full-1.log`, results/report archived under `/tmp/p22a-r2a-final-full-1-{results,report}/`.
-- Full run 2: **72/72**, **18.9m**, zero retries; `/tmp/p22a-r2a-final-full-2.log`, results/report archived under `/tmp/p22a-r2a-final-full-2-{results,report}/`.
-- Production build byte-identical to baseline: 18 resources, 1,293,137 bytes / 390,863 gzip, delta 0/0/0. Full and production audits have zero findings; `git diff --check`, protected paths/old sandbox tests zero diff.
+- Final freeze `/tmp/p22a-r2b-source-freeze.sha256`: **266 entries**, hash `0ed8c06f830ca8b0f9f4572ac857a32174d4eddb73e8beb3c46de0e1260600d7`; identical before/between/after both complete runs.
+- `npm ci` exit0 (219 packages, existing ESLint deprecation/zero audit); patch forward/reverse identical, six vendor files unchanged; typecheck/lint/build/dual audit/diff/protected checks pass.
+- Unit **382/382 across46 files** (374 old unchanged +8 new). E2E list **77 tests/19 files** (72 old unchanged +5 new).
+- Final R2b targeted spec **5/5**, **3.4m**, zero retries: `/tmp/p22a-r2b-targeted-final.log`.
+- Full run1 **77/77**, **22.3m**, zero retries: `/tmp/p22a-r2b-full-1.log`, `/tmp/p22a-r2b-full-1-{results,report}/`.
+- Full run2 **77/77**, **22.6m**, zero retries: `/tmp/p22a-r2b-full-2.log`, `/tmp/p22a-r2b-full-2-{results,report}/`.
+- Production build equals baseline **18 resources /1,293,137 bytes /390,863 gzip**, delta0. Large shared-chunk warning remains ISSUE-008.
 
-## Browser measurements
+## Performance
 
-- Host: Mac16,12 Apple M4, 24 GiB, macOS 15.6 arm64. Browser measurements intentionally used Chromium 160.0.8195.19 + ANGLE/Vulkan SwiftShader; no hardware M4 FPS claim.
-- 1440×900 DPR1: board 96 draw calls / 197,268 renderer triangles (includes shadow pass) / 49 geometries / 28 renderer textures; Temple-only 57 / 117,968; environment-only 40 / 79,396. Raw GLB sums differ and are recorded separately.
-- Viewer-owned resources before renderer/shadow accounting: 48 geometries, 35 materials, 25 textures. Dispose→0, remount reproduces all counts. 1024×768 DPR2 gives 2048×1536 backing store.
-- Local 13-GLB load: 161.9ms in the final full run under the captured software environment; cache-dependent, not a network/hardware guarantee. No hardware GPU/heap/FPS test.
+- Host Mac16,12 Apple M4/24GiB/macOS15.6 arm64. Browser evidence intentionally uses Chromium160.0.8195.19 + SwiftShader/ANGLE software WebGL.
+- `renderer.info.autoReset=true`; counts include main+shadow, no extra pass. Default/side/back/near/bridge/water-bank/1024/DPR2: **152 draws /186,678 renderer triangles /118 geometries /33 textures**, one2048 shadow map, DPR cap1.5. Construction mid:139/175,302; completed152/186,678. DPR2 request produces effectiveDPR1.5 and1536×1152 backing at1024×768 CSS.
+- At view size36 LOD instances=2/34/89 high/mid/far; raw instanced foliage/rock submission87,544 triangles. Scene totals49 trees/18 shrubs/23 flowers/26 grass/9 rocks/6 lanterns=131 vegetation+lantern instances plus six lantern assemblies.
+- Fresh-context local full load2,483–2,565ms; 10s static software RAF54 intervals, median183.4ms, p95200ms. Cold-device/network and Apple M4 hardware FPS are not established; 30s sustained hardware walking remains for R2c/manual validation.
 
 ## Remaining boundary
 
-- R2a asset review is complete pending user visual acceptance and ChatGPT engineering review; it is not full-scene acceptance or a production release.
-- R2b terrain/water/treescape reconstruction, R2c single-camera/exploration polish, P22-B Runtime/Lease, formal Progress/Guide/hotspot/anchor/copy migration and production replacement were not started.
-- `ISSUE-021` remains OPEN. Existing issue statuses remain: geography BLOCKED, third city DEFERRED, ISSUE-014/015 partially mitigated, ISSUE-016/018/019/020 open, ISSUE-017 resolved only in recorded old-product scope, ISSUE-009 scoped to audited baseline.
-- Delivery is one scoped commit on `codex/p22a-sandbox-prototype`, pushed only to that branch and verified equal/clean; do not merge `main`.
+- R2b is COMPLETE pending ChatGPT engineering and user visual acceptance, not ACCEPTED/release. R2c camera/exploration polish, P22-B Runtime/Lease, formal content/hotspot/papercraft-copy migration and product replacement are not started.
+- `ISSUE-021` remains OPEN. Existing issue/geography/third-city statuses unchanged. No main merge.
+- Delivery is one scoped commit on `codex/p22a-sandbox-prototype`, pushed only to that branch and verified equal/clean. User should inspect real Three.js `contact-overview.png` and `contact-exploration.png` before approving R2c.

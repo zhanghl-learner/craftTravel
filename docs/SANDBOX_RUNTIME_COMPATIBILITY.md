@@ -7,6 +7,8 @@ R1 changes only the prototype's visual implementation. It preserves the local ha
 
 R2a adds only a separate asset-review page (`sandbox-assets-preview.html`) and local GLBs under `src/sandbox/assets/`; it does not alter `sandbox-preview.html`, movement/camera, construction, or Runtime compatibility. The viewer uses one Three renderer and existing `GLTFLoader`, with explicit unmount/remount, unique resource tracking and late-load/failure cleanup, but it is still not a `MountedScene`, `CityInteractionLifecycle`, SceneHost consumer or Lease owner. The Blender Temple's six semantic empties are future asset attachment candidates, not P21 hotspot anchor keys or Progress milestones. R2a does not implement R2b landscape, R2c camera/exploration, P22-B Runtime, formal content/anchor migration or production delivery. See `docs/SANDBOX_ASSET_BENCHMARK.md`.
 
+R2b adds a separate `sandbox-landscape-preview.html` and independent `src/sandbox/landscape/**` single-camera walkable landscape using derived GLBs under `src/sandbox/assets/landscape/`. It reuses only pure sandbox helpers and has its own local surface/obstacle rules, GLTFLoader, one renderer/canvas/RAF, resource ownership and visibility cleanup. It still does not implement `MountedScene`, `CityInteractionLifecycle`, SceneHost/Leases, Progress/Guide/hotspot/Journal integration, formal navigation or the old product's papercraft suspension. The land/surface/bridge model described in `docs/SANDBOX_LANDSCAPE_REVIEW.md` is an artistic R2b contract, not a NavMesh, global pathfinder or future runtime API. R2c and P22-B remain unimplemented; formal product loaders must not import these files.
+
 ## Current isolated prototype
 
 `src/sandbox/scene/createPrototype.ts` exports `mountPrototype(container, options)`:

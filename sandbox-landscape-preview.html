@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9ebed" />
+    <meta name="description" content="CraftTravel P22-A R2b 可探索治愈系微缩山水沙盘景观" />
+    <link rel="icon" href="data:," />
+    <title>CraftTravel · 晴日祈年山水小景</title>
+  </head>
+  <body class="landscape-body">
+    <main id="landscape-app" class="landscape-app" data-landscape-app data-landscape-state="{}">
+      <div id="landscape-root" class="landscape-root"></div>
+
+      <header class="landscape-banner" aria-label="景观样板说明">
+        <p class="landscape-kicker">P22-A R2B · ISOLATED COZY LANDSCAPE</p>
+        <h1>晴日祈年</h1>
+        <p class="landscape-subtitle">微缩山水沙盘 · 非正式北京场景 · 不写入进度</p>
+      </header>
+
+      <section class="landscape-controls" aria-label="景观控制">
+        <p class="landscape-instructions">拖动旋转 · 滚轮缩放 · 点击地面/桥面或使用 WASD / 方向键探索</p>
+        <div class="landscape-buttons">
+          <button type="button" class="landscape-button landscape-button-primary" data-action="construction">预览营建</button>
+          <button type="button" class="landscape-button" data-action="reset">回到默认视角</button>
+          <button type="button" class="landscape-button landscape-button-quiet" data-action="unmount">卸载景观</button>
+          <button type="button" class="landscape-button landscape-button-quiet" data-action="remount" disabled>重新挂载</button>
+        </div>
+        <p class="landscape-status" data-landscape-status role="status" aria-live="polite">正在准备本地景观资产…</p>
+      </section>
+    </main>
+    <script type="module" src="/src/sandbox/landscape/main.ts"></script>
+  </body>
+</html>

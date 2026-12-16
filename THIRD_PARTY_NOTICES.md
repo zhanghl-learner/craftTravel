@@ -42,3 +42,9 @@ The package-level CC0 statement is preserved in
 [`src/sandbox/assets/QUATERNIUS_LICENSE.txt`](src/sandbox/assets/QUATERNIUS_LICENSE.txt).
 The files remain isolated to the dev-only asset reviewer and are not imported
 by the formal CraftTravel product.
+
+R2b additionally contains transformed game-runtime derivatives under
+`src/sandbox/assets/landscape/`: the same CC0 Quaternius models normalized into
+three LODs with shared 512px maps and sandbox palette adjustments. They remain
+isolated to the dev-only landscape prototype and carry the same source and CC0
+record; the original package is still not redistributed.

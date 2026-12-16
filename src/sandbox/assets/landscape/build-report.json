@@ -1,0 +1,215 @@
+{
+  "blender": "5.3.1",
+  "temple": {
+    "file": "temple-of-heaven-landscape.glb",
+    "bytes": 2640904,
+    "transformedMeshes": 25,
+    "unchangedMeshes": 3,
+    "boundsBlender": {
+      "min": [
+        -7.04,
+        -7.065,
+        0.0
+      ],
+      "max": [
+        7.04,
+        7.04,
+        10.612
+      ],
+      "size": [
+        14.08,
+        14.105,
+        10.612
+      ]
+    },
+    "params": {
+      "hallBaseZ": 1.56,
+      "hallStretch": 1.1,
+      "roofXYScale": 0.96,
+      "roofRules": {
+        "roofLower": {
+          "anchorZ": 4.3,
+          "zScale": 1.04
+        },
+        "roofMiddle": {
+          "anchorZ": 5.4,
+          "zScale": 1.06
+        },
+        "roofUpper": {
+          "anchorZ": 6.35,
+          "zScale": 1.07
+        },
+        "finial": {
+          "anchorZ": 7.0,
+          "zScale": 1.04
+        }
+      }
+    }
+  },
+  "environment": [
+    {
+      "id": "broadleaf-1",
+      "file": "broadleaf-1.glb",
+      "bytes": 1446596,
+      "triangles": {
+        "lod0": 6265,
+        "lod1": 2130,
+        "lod2": 626
+      },
+      "materials": [
+        "Bark_NormalTree",
+        "Leaves_NormalTree"
+      ]
+    },
+    {
+      "id": "broadleaf-2",
+      "file": "broadleaf-2.glb",
+      "bytes": 1149884,
+      "triangles": {
+        "lod0": 3505,
+        "lod1": 1191,
+        "lod2": 350
+      },
+      "materials": [
+        "Bark_NormalTree",
+        "Leaves_NormalTree"
+      ]
+    },
+    {
+      "id": "broadleaf-3",
+      "file": "broadleaf-3.glb",
+      "bytes": 2103436,
+      "triangles": {
+        "lod0": 10104,
+        "lod1": 3435,
+        "lod2": 1010
+      },
+      "materials": [
+        "Bark_TwistedTree",
+        "Leaves_TwistedTree"
+      ]
+    },
+    {
+      "id": "pine-1",
+      "file": "pine-1.glb",
+      "bytes": 1120564,
+      "triangles": {
+        "lod0": 3947,
+        "lod1": 1341,
+        "lod2": 421
+      },
+      "materials": [
+        "Bark_NormalTree",
+        "Leaves_Pine"
+      ]
+    },
+    {
+      "id": "flower-tree",
+      "file": "flower-tree.glb",
+      "bytes": 2066672,
+      "triangles": {
+        "lod0": 10089,
+        "lod1": 3430,
+        "lod2": 1008
+      },
+      "materials": [
+        "Bark_TwistedTree",
+        "Leaves_TwistedTree"
+      ]
+    },
+    {
+      "id": "shrub-common",
+      "file": "shrub-common.glb",
+      "bytes": 153152,
+      "triangles": {
+        "lod0": 900,
+        "lod1": 306,
+        "lod2": 90
+      },
+      "materials": [
+        "Leaves_TwistedTree"
+      ]
+    },
+    {
+      "id": "shrub-flowering",
+      "file": "shrub-flowering.glb",
+      "bytes": 441964,
+      "triangles": {
+        "lod0": 1368,
+        "lod1": 465,
+        "lod2": 136
+      },
+      "materials": [
+        "Leaves_NormalTree",
+        "Flowers"
+      ]
+    },
+    {
+      "id": "flower-3-group",
+      "file": "flower-3-group.glb",
+      "bytes": 466968,
+      "triangles": {
+        "lod0": 755,
+        "lod1": 255,
+        "lod2": 75
+      },
+      "materials": [
+        "Leaves",
+        "Flowers"
+      ]
+    },
+    {
+      "id": "flower-4-group",
+      "file": "flower-4-group.glb",
+      "bytes": 520612,
+      "triangles": {
+        "lod0": 1690,
+        "lod1": 574,
+        "lod2": 169
+      },
+      "materials": [
+        "Leaves",
+        "Flowers"
+      ]
+    },
+    {
+      "id": "grass-tall",
+      "file": "grass-tall.glb",
+      "bytes": 62000,
+      "triangles": {
+        "lod0": 326,
+        "lod1": 110,
+        "lod2": 32
+      },
+      "materials": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "rock-medium-1",
+      "file": "rock-medium-1.glb",
+      "bytes": 383964,
+      "triangles": {
+        "lod0": 342,
+        "lod1": 116,
+        "lod2": 34
+      },
+      "materials": [
+        "Rocks"
+      ]
+    },
+    {
+      "id": "rock-medium-3",
+      "file": "rock-medium-3.glb",
+      "bytes": 395544,
+      "triangles": {
+        "lod0": 522,
+        "lod1": 177,
+        "lod2": 52
+      },
+      "materials": [
+        "Rocks"
+      ]
+    }
+  ]
+}

@@ -55,6 +55,10 @@ The user-confirmed P22-A direction allows a separate Beijing Temple visual proto
 
 The user-approved `CT-P22A-R2A-ASSET-BENCHMARK-001` allows license-verified, selected CC0 environment GLBs and an original Blender-authored Temple benchmark under `src/sandbox/assets/`, their reproducible generators under `tools/art/`, and the independent `sandbox-assets-preview.html` / `src/sandbox/asset-review/**` viewer. This is asset review only: it does not authorize R2b landscape reconstruction, R2c camera/exploration changes, P22-B Runtime/Host integration, formal-product imports, production-build entry changes or external runtime requests. All original product, Papercraft, dependency, configuration and old-test protections remain in force.
 
+## P22-A R2b isolated landscape exception
+
+The user-approved `CT-P22A-R2B-SANDBOX-LANDSCAPE-001` permits a separate `sandbox-landscape-preview.html` and `src/sandbox/landscape/**` real-time single-camera landscape prototype, its derived Temple/LOD GLBs under `src/sandbox/assets/landscape/`, native Blender derivation tools, new sandbox-only tests and documentation. It may reuse existing sandbox visual/movement helpers without altering their old behavior. It does not authorize official app/scene/runtime integration, second cameras, R2c polish, P22-B/C/D/E/F, production asset loading, dependency/config changes or replacement of the formal papercraft product. Old R1/R2a previews, historical assets and tests remain protected.
+
 ## Quality and current status
 
 - Do not claim a test or visual check passed unless it was executed.

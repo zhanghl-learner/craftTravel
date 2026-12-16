@@ -1,23 +1,23 @@
 # Current Codex task
 
-- Task: `CT-P22A-R2A-ASSET-BENCHMARK-001`
-- Starting baseline: `672f3c4addd77e08c182a4ef94fd8b5a49e6d605` on `codex/p22a-sandbox-prototype`; stable main stayed `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
-- Status: **COMPLETE pending ChatGPT engineering review and user asset/visual acceptance**.
+- Task: `CT-P22A-R2B-SANDBOX-LANDSCAPE-001`
+- Starting baseline: `0b54598258cc027406ff76df333e439ae4041567` on `codex/p22a-sandbox-prototype`; stable main stayed `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
+- Status: **COMPLETE pending ChatGPT engineering review and independent user visual acceptance**.
 
 ## Delivered
 
-- Native Blender 5.3.1 source/export/render scripts under `tools/art/blender/`, editable `temple-of-heaven.blend`, final `temple-of-heaven.glb` (58,936 triangles, six semantic nodes), and 12 selected transformed official Quaternius CC0 GLBs. Selected files and `.blend` total 11,944,868 bytes, within the 15 MiB target.
-- `asset-manifest.json`, GLB structural inspector, 4 new unit tests and separate `sandbox-assets-preview.html` viewer with real local GLTFLoader, three modes, drag/zoom/reset, one canvas/RAF/observer, exact resource dedupe/disposal, failure alert and late-async guards.
-- Actual asset/browser evidence in ignored `frames/p22a-r2a-review/`: contact-temple/assets/groups plus all Blender and browser original frames. Reference/tool/package/license records, two revision cycles, 87/100 self-assessment and residual differences are in `docs/SANDBOX_ASSET_BENCHMARK.md`.
+- Isolated `sandbox-landscape-preview.html` + `src/sandbox/landscape/**`: continuous 104×104 deterministic heightfield, Temple/plaza, curved main and branch paths, creek/pond/two cascades/lilies, walkable arched bridge, five visual zones, instanced 49 trees/18 shrubs/23 flowers/26 grass/9 rocks/6 lanterns, LOD hysteresis, Q traveler, single orthographic camera, real click/WASD movement, grounded surface sampling, water/obstacle/boundary blocking, real-time 3.4s construction, hidden/dispose/failure/late-load cleanup.
+- Native `build_landscape_assets.py` derives a locally taller Temple and shared-texture lod0/1/2 environment GLBs without changing the R2a files. The 13 runtime GLBs total 12,952,260 bytes, below 15 MiB; license/provenance remains the official Quaternius Standard CC0 archive already recorded.
+- `docs/SANDBOX_LANDSCAPE_REVIEW.md` records coordinate plan, asset derivation, two visual revisions, camera/light, self-score 85/100, residual limitations and manual acceptance. Ignored `frames/p22a-r2b-review/` contains contact-overview/assets-fix/exploration and all original images.
 
 ## Verification
 
-- Final freeze: 240 files, `/tmp/p22a-r2a-source-freeze.sha256`, hash `cbbc34581023555f7a6cebb99b406183ef90d4c43a7e08d33b81710a77a9aa99`; identical across both full runs.
-- `npm ci`, Papercraft verify, typecheck, lint, build, dual audit and protected/diff checks pass.
-- **374/374** unit across 45 files; **72 tests / 18 files** in browser suite. Targeted asset spec **4/4** in 29.7s; full runs **72/72 × 2**, **19.2m / 18.9m**, zero retries.
-- Production build unchanged: 18 resources / 1,293,137 B / 390,863 gzip, delta 0.
-- Software Chromium board 96 draws / 197,268 renderer triangles incl. passes, owned 48 geometries/35 materials/25 textures, remount exact; no hardware GPU/FPS claim.
+- Final 266-file freeze: `/tmp/p22a-r2b-source-freeze.sha256`, hash `0ed8c06f830ca8b0f9f4572ac857a32174d4eddb73e8beb3c46de0e1260600d7`.
+- `npm ci`, patch verify, typecheck, lint, dual audit, protected/diff checks pass.
+- **382/382** unit across 46 files; **77 tests / 19 files** in browser suite. Targeted R2b **5/5** in 3.4m; full runs **77/77 × 2**, **22.3m / 22.6m**, zero retries.
+- Production build byte-identical: 18 resources / 1,293,137 B / 390,863 gzip, delta 0.
+- Software Chromium default/views 152 draws / 186,678 triangles incl. shadows, construction mid 139 / 175,302; LOD 2/34/89; local load 2.48–2.56s; static software RAF median 183.4ms / p95 200ms. No hardware M4 FPS claim.
 
 ## Not started / remaining
 
-R2b landscape, R2c camera/exploration, P22-B Runtime/Lease, formal Progress/Guide/hotspot/copy migration and production replacement are not implemented. `ISSUE-021` remains OPEN; old product/geography/third-city statuses are unchanged. User must inspect the contact sheets and confirm the asset direction before any R2b work.
+R2c camera/exploration polish, P22-B Runtime/Lease, formal Progress/Guide/hotspot/copy migration and production replacement are not implemented. `ISSUE-021` remains OPEN; formal geography/third-city/old issue statuses are unchanged. User must inspect real Three.js contact sheets before acceptance or R2c planning.
