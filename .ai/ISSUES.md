@@ -1,5 +1,10 @@
 # Known issues and risks
 
+ISSUE-022 Gate 4b note (2026-12-16): user accepted R2b-R2 Art V1.0 and ChatGPT independently
+scored 85/100. Gate 4b completed two full 77/77 runs and production/freeze protection. The
+previous art rework issue is accepted for this stage; water/light/landscape richness beyond
+the accepted direction is non-blocking art debt. ISSUE-021 remains OPEN and R2c is unstarted.
+
 ISSUE-022 R2b-R2 note: old twig protrusion, regular cone mountains and pillar cliffs are
 replaced and locally verified. Independent visual score/sign-off remains pending, so
 ISSUE-022 stays REWORK_REQUIRED/pending review; ISSUE-021 and historical risks unchanged.

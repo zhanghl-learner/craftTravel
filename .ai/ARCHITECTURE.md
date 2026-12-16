@@ -1,5 +1,9 @@
 # Current architecture
 
+Sandbox Art V1.0 is frozen on `06fefdc`. Gate 4b changed no architecture, assets, runtime,
+tests or configuration; only acceptance/context documents are added. Runtime/Lease and formal
+product boundaries are unchanged.
+
 R2b-R2: `assets.ts` now loads one paired-tree GLB plus cliff/ridge GLBs and keeps unchanged
 non-tree environment files. Clips are instanced by module/material; ridges are authored
 world-space 3D layers. Active old tree paths and procedural crown/column/cone builders are

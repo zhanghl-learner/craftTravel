@@ -1,5 +1,12 @@
 # Confirmed decisions
 
+## DEC-023 — Freeze Sandbox Art V1.0 after accepted independent score
+
+The user accepted R2b-R2 at ChatGPT's independent **85/100**. Gate 4b verified two independent
+77/77 full E2E runs and byte-identical production output on `06fefdc`. Freeze current art,
+assets, layout, camera and behavior; further water/light/richness work is non-blocking debt,
+not authorization to reopen design. R2c/P22-B remain separate.
+
 ## DEC-022 — Natural assets replace defective procedural overlays
 
 Confirmed by R2b-R2 task: keep frozen Temple/camera/layout and use Blender-authored paired

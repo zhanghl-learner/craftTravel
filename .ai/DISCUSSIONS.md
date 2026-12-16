@@ -1,5 +1,9 @@
 # Architecture discussions
 
+Sandbox Art V1.0 is formally accepted and frozen. Gate 4b passed two complete browser runs;
+remaining water/light/landscape richness is non-blocking art debt. No R2c or Runtime work
+auto-starts; ChatGPT engineering review comes next.
+
 R2b-R2: self-score 84/100 remains below 85 pending independent review. Main gaps are faceted
 crown simplicity, restrained water depth and residual orthographic board feel. No further
 automatic art pass or downstream work is authorized.

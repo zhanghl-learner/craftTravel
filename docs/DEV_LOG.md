@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-16 — Gate 4b Sandbox Art V1.0 acceptance regression
+
+User/ChatGPT accepted R2b-R2 at 85/100. Frozen all 319 tracked files (manifest hash
+`46a6cb64...55e9`); two independent complete Chromium runs passed 77/77 in 21.8m and 22.1m,
+zero retries, with identical freeze hashes. Unit384/384 and all base checks passed. Production
+build matched clean `06fefdc` per file:18 files/1,293,137 bytes. Gate 4b complete pending
+engineering review; no source/art/config changes, ISSUE-021 OPEN, R2c unstarted.
+
 ## 2026-12-16 — R2b-R2 natural environment polish
 
 Confirmed R1 bark/branch protrusion root cause, added reproducible Blender 5.3.1 natural kit,

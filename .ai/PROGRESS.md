@@ -1,5 +1,11 @@
 # Engineering progress
 
+**2026-12-16 Gate 4b Art V1.0:** R2b-R2 is user/ChatGPT accepted at 85/100. Frozen 319-file
+manifest remained identical before/between/after two independent complete 77/77 E2E runs
+(21.8m/22.1m, zero retries). Unit 384/384, all static/patch/build/audit checks pass; production
+is per-file identical to `06fefdc` (18 files/1,293,137 bytes). Gate 4b COMPLETE pending
+ChatGPT engineering review; ISSUE-021 OPEN; R2c not started.
+
 **2026-12-16 R2b-R2:** Blender natural kit replaces defective R1 tree overlays with paired
 5-tree×3-LOD geometry, irregular cliff modules and continuous ridges. Gate 4a passes with
 384 unit, targeted 5/5, 5,485,952 runtime bytes and unchanged production output. Codex
