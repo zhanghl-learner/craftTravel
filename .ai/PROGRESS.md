@@ -1,5 +1,10 @@
 # Engineering progress
 
+**2026-12-16 R2b-R2:** Blender natural kit replaces defective R1 tree overlays with paired
+5-tree×3-LOD geometry, irregular cliff modules and continuous ridges. Gate 4a passes with
+384 unit, targeted 5/5, 5,485,952 runtime bytes and unchanged production output. Codex
+self-score 84/100; independent visual review pending; Gate 4b not run.
+
 Updated: 2026-12-14
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`

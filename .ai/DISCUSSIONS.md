@@ -1,5 +1,9 @@
 # Architecture discussions
 
+R2b-R2: self-score 84/100 remains below 85 pending independent review. Main gaps are faceted
+crown simplicity, restrained water depth and residual orthographic board feel. No further
+automatic art pass or downstream work is authorized.
+
 ## DISC-001 — Long-term landmark reveal language
 
 - Status: Resolved / Confirmed

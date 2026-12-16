@@ -1,5 +1,8 @@
 # AI collaboration roadmap
 
+R2b-R2 (2026-12-16): natural environment polish Gate 4a complete, REWORK_REQUIRED pending
+independent visual review. No Gate 4b/R2c/P22-B started.
+
 ## Phase 0 — Beijing paper-core validation
 
 Status:

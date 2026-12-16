@@ -577,7 +577,7 @@ export function createLandscapePlan(grid: LandscapeGrid, seed = LANDSCAPE_SEED):
     else if (item.category === 'rock') obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: 0.3 + item.scale * 0.28, kind: 'rock' }))
   }
   for (const item of lanterns) obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: 0.38, kind: 'lantern' }))
-  for (const item of ROCK_GARDEN_ANCHORS) obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: item.radius, kind: 'rock' }))
+  for (const item of ROCK_GARDEN_ANCHORS) obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: item.radius * 1.15, kind: 'rock' }))
 
   return Object.freeze({
     seed,

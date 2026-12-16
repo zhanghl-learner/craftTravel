@@ -1,5 +1,11 @@
 # Confirmed decisions
 
+## DEC-022 — Natural assets replace defective procedural overlays
+
+Confirmed by R2b-R2 task: keep frozen Temple/camera/layout and use Blender-authored paired
+tree LODs, instanced grass-cap cliff modules and continuous 3D ridges. Remove old tree
+requests rather than stacking new assets. Old files remain historical; R2c/P22-B remain out.
+
 ## DEC-021 — R2b-R1 art stays inside the single isolated landscape
 
 - Status: Confirmed by `CT-P22A-R2B-R1-SCENE-ART-DIRECTION-001`.

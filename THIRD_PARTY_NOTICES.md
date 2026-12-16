@@ -48,3 +48,13 @@ R2b additionally contains transformed game-runtime derivatives under
 three LODs with shared 512px maps and sandbox palette adjustments. They remain
 isolated to the dev-only landscape prototype and carry the same source and CC0
 record; the original package is still not redistributed.
+
+## R2b-R2 original natural kit
+
+The three files under `src/sandbox/assets/landscape/natural/` are original procedural
+geometry generated locally by
+`tools/art/blender/build_natural_environment_assets.py` with Blender 5.3.1. They contain
+no downloaded textures, models, fonts or external URIs. Tree proportions and the existing
+Quaternius/CC0 environment direction remain project-authored; cliff and ridge meshes are
+original. Exact output bytes and SHA-256 values are recorded beside the assets in
+`natural-assets.manifest.json`. They are loaded only by the isolated sandbox.

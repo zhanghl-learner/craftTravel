@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { ResourceBag } from '../scene/resources'
 import { createTraveler, type TravelerModel } from '../scene/traveler'
 import type { LandscapeAssetBundle } from './assets'
-import { buildLandscapeArtDirection, usesOriginalCanopy } from './artDirection'
+import { buildLandscapeArtDirection } from './artDirection'
 import {
   LANDSCAPE_BRIDGE,
   LANDSCAPE_PATHS,
@@ -202,9 +202,9 @@ function buildTerrain(grid: LandscapeGrid, textures: LandscapeTextures, bag: Res
   const positions = new Float32Array(grid.columns * grid.columns * 3)
   const colors = new Float32Array(grid.columns * grid.columns * 3)
   const uvs = new Float32Array(grid.columns * grid.columns * 2)
-  const grassLight = new THREE.Color('#b4ca72')
-  const grassMid = new THREE.Color('#91b85f')
-  const grassDark = new THREE.Color('#709b59')
+  const grassLight = new THREE.Color('#a9c56f')
+  const grassMid = new THREE.Color('#86ae5e')
+  const grassDark = new THREE.Color('#689258')
   const shore = new THREE.Color('#8fa773')
   const rock = new THREE.Color('#b7aa91')
   const submerged = new THREE.Color('#477a7c')
@@ -599,17 +599,17 @@ function buildWater(textures: LandscapeTextures, bag: ResourceBag): { group: THR
   group.add(shallow, surface)
 
   const cascadeMaterial = bag.track(new THREE.MeshStandardMaterial({
-    color: '#e4f4ec',
+    color: '#9bd5d0',
     map: textures.cascade,
     transparent: true,
-    opacity: 0.94,
-    roughness: 0.42,
+    opacity: 0.86,
+    roughness: 0.5,
     depthWrite: false,
     side: THREE.DoubleSide,
-    emissive: '#6ec7c8',
-    emissiveIntensity: 0.1,
+    emissive: '#318e99',
+    emissiveIntensity: 0.08,
   }))
-  const foamMaterial = bag.track(new THREE.MeshBasicMaterial({ color: '#edf7ee', transparent: true, opacity: 0.82, depthWrite: false, side: THREE.DoubleSide }))
+  const foamMaterial = bag.track(new THREE.MeshBasicMaterial({ color: '#d9f0e8', transparent: true, opacity: 0.58, depthWrite: false, side: THREE.DoubleSide }))
   const ringGeometry = bag.track(new THREE.TorusGeometry(1, 0.075, 5, 22))
   const sprayGeometry = bag.track(new THREE.IcosahedronGeometry(0.13, 0))
   const spray = new THREE.InstancedMesh(sprayGeometry, foamMaterial, 24)
@@ -761,19 +761,14 @@ function buildVegetation(
     if (!template) throw new Error(`Missing environment template ${assetId}`)
     const meshes: { level: VegetationBand; mesh: THREE.InstancedMesh }[] = []
     for (let level = 0; level < 3; level++) {
-      // Unified crowns and ground-garden blossoms carry near-field detail. Original bark can use
-      // its lowest source, while tiny flower/grass meshes start at the middle source; instances,
-      // counts and real LOD switching remain unchanged.
-      const sourceLevel = items[0].category === 'tree'
-        ? 2
-        : ['shrub', 'flower', 'grass'].includes(items[0].category) ? Math.max(level, 1) : level
-      const primitives = template.lods[sourceLevel].filter((primitive) => (
-        items[0].category !== 'tree' || !usesOriginalCanopy(primitive.material)
-      ))
+      // Complete Blender tree LODs switch as one paired object. Covered tiny ground assets
+      // start at their middle source to retain detail budget without reducing instances.
+      const sourceLevel = ['shrub', 'flower', 'grass'].includes(items[0].category) ? Math.max(level, 1) : level
+      const primitives = template.lods[sourceLevel]
       for (const primitive of primitives) {
         const mesh = new THREE.InstancedMesh(primitive.geometry, primitive.material, items.length)
         mesh.name = `instances:${assetId}:band${band}:lod${level}`
-        mesh.castShadow = false
+        mesh.castShadow = items[0].category === 'tree' && level <= 1
         mesh.receiveShadow = level === 0
         items.forEach((item, index) => {
           dummy.position.set(item.x, item.y + 0.015, item.z)
@@ -869,7 +864,7 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
   const bridge = buildBridge(textures, bag)
   const water = buildWater(textures, bag)
   const vegetation = buildVegetation(assets, plan, grid)
-  const artDirection = buildLandscapeArtDirection(plan, grid, bag)
+  const artDirection = buildLandscapeArtDirection(assets, plan, grid, bag)
   const lanterns = buildLanterns(plan, bag)
   const distant = buildDistantRidges(bag)
   const traveler = createTraveler(bag)
@@ -912,7 +907,11 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
     const castBroadShadows = viewSize > 22.5
     terrain.castShadow = castBroadShadows
     artDirection.traverse((object) => {
-      if (object instanceof THREE.Mesh) object.castShadow = castBroadShadows
+      if (object instanceof THREE.Mesh && (object.userData.naturalShadowCaster === true || object.name === 'low-poly-shrubs-and-blooms')) {
+        object.castShadow = castBroadShadows
+      } else if (object instanceof THREE.Mesh) {
+        object.castShadow = false
+      }
     })
   }
 

@@ -1,5 +1,9 @@
 # Known issues and risks
 
+ISSUE-022 R2b-R2 note: old twig protrusion, regular cone mountains and pillar cliffs are
+replaced and locally verified. Independent visual score/sign-off remains pending, so
+ISSUE-022 stays REWORK_REQUIRED/pending review; ISSUE-021 and historical risks unchanged.
+
 ## ISSUE-015 — Local Journal recovery and photo privacy remain limited
 
 - Status: PARTIALLY MITIGATED by P20-F complete Journal backup/restore within its supported budget.

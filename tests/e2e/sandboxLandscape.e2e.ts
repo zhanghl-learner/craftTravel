@@ -111,11 +111,11 @@ test('landscape loads real local GLBs, exposes all six Temple groups and meets d
 
   await openLandscape(page, '?ui=0')
   const initial = await readState(page)
-  expect(initial.loading).toMatchObject({ loaded: 13, total: 13, error: null })
+  expect(initial.loading).toMatchObject({ loaded: 11, total: 11, error: null })
   expect(initial.loading.durationMs).toBeGreaterThan(0)
   expect(initial.assets.templeGroups).toEqual(GROUPS)
   expect(initial.assets.environmentModels).toBe(12)
-  expect(initial.assets.runtimeBytes).toBe(12_952_260)
+  expect(initial.assets.runtimeBytes).toBe(5_485_952)
   expect(initial.scenery).toMatchObject({ trees: 68, shrubs: 18, flowers: 23, grass: 26, rocks: 9, lanterns: 6 })
   expect(initial.canvasCount).toBe(1)
   expect(initial.observerCount).toBe(1)

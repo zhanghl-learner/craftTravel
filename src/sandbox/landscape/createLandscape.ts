@@ -156,7 +156,7 @@ const CAMERA = Object.freeze({
 })
 const SHADOW_MAP_SIZE = 2048
 const MAX_MOVE_SPEED = 4.7
-const RUNTIME_BYTES = 12_952_260
+const RUNTIME_BYTES = 5_485_952
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value))
@@ -187,7 +187,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
 
   let status: LandscapeStatus = 'loading'
   let loadedAssets = 0
-  const totalAssets = 13
+  const totalAssets = 11
   const loadStartedAt = performance.now()
   let loadDurationMs: number | null = null
   let errorMessage: string | null = null
@@ -519,7 +519,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.06
+    renderer.toneMappingExposure = 1.04
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.info.autoReset = true
@@ -528,8 +528,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     canvas.tabIndex = 0
     canvas.setAttribute('aria-label', '可探索的治愈系微缩山水沙盘：拖动旋转，滚轮缩放，点击地面或使用 WASD 移动')
     container.append(canvas)
-    scene.add(new THREE.HemisphereLight('#fff3d5', '#647f63', 1.52))
-    const sun = new THREE.DirectionalLight('#ffd6a0', 2.72)
+    scene.add(new THREE.HemisphereLight('#fff6e5', '#688568', 1.56))
+    const sun = new THREE.DirectionalLight('#ffe0b2', 2.52)
     sun.position.set(-25, 31, 18)
     sun.target.position.set(0, 0, 0)
     sun.castShadow = true

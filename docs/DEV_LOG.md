@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-16 — R2b-R2 natural environment polish
+
+Confirmed R1 bark/branch protrusion root cause, added reproducible Blender 5.3.1 natural kit,
+removed five old tree requests/regular cones/columns from active scene, retained frozen
+Temple/camera/layout and verified Gate 4a. Runtime 11 files/5,485,952 bytes; default233 draws/
+145,797 triangles; unit384, targeted5/5 in2.9m; production hashes unchanged. Self-score84,
+REWORK_REQUIRED pending independent review; Gate 4b not run.
+
 ## 2026-12-07 — Phase 0 start
 
 - Confirmed empty Git repository; Node 22.20.0, npm 10.9.3, Git 2.39.5.

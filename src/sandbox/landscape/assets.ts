@@ -2,11 +2,6 @@ import * as THREE from 'three'
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js'
 import type { LandscapeAssetId } from './plan'
 import templeUrl from '../assets/landscape/temple-of-heaven-landscape.glb?url'
-import broadleaf1Url from '../assets/landscape/broadleaf-1.glb?url'
-import broadleaf2Url from '../assets/landscape/broadleaf-2.glb?url'
-import broadleaf3Url from '../assets/landscape/broadleaf-3.glb?url'
-import pine1Url from '../assets/landscape/pine-1.glb?url'
-import flowerTreeUrl from '../assets/landscape/flower-tree.glb?url'
 import shrubCommonUrl from '../assets/landscape/shrub-common.glb?url'
 import shrubFloweringUrl from '../assets/landscape/shrub-flowering.glb?url'
 import flower3Url from '../assets/landscape/flower-3-group.glb?url'
@@ -14,6 +9,9 @@ import flower4Url from '../assets/landscape/flower-4-group.glb?url'
 import grassTallUrl from '../assets/landscape/grass-tall.glb?url'
 import rock1Url from '../assets/landscape/rock-medium-1.glb?url'
 import rock3Url from '../assets/landscape/rock-medium-3.glb?url'
+import cozyTreesUrl from '../assets/landscape/natural/cozy-trees.glb?url'
+import naturalCliffsUrl from '../assets/landscape/natural/natural-cliffs.glb?url'
+import naturalRidgesUrl from '../assets/landscape/natural/natural-ridges.glb?url'
 
 export interface LandscapePrimitive {
   readonly geometry: THREE.BufferGeometry
@@ -32,18 +30,19 @@ export interface LandscapeAssetBundle {
   readonly temple: THREE.Group
   readonly groups: Readonly<Record<'base' | 'hall' | 'roofLower' | 'roofMiddle' | 'roofUpper' | 'finial', THREE.Object3D>>
   readonly environment: ReadonlyMap<LandscapeAssetId, LandscapeAssetTemplate>
+  readonly natural: {
+    readonly cliffs: ReadonlyMap<string, THREE.Object3D>
+    readonly ridges: THREE.Group
+  }
   readonly textures: number
   readonly materials: number
   readonly geometries: number
   readonly dispose: () => void
 }
 
-const ENVIRONMENT_URLS: Readonly<Record<LandscapeAssetId, string>> = Object.freeze({
-  'broadleaf-1': broadleaf1Url,
-  'broadleaf-2': broadleaf2Url,
-  'broadleaf-3': broadleaf3Url,
-  'pine-1': pine1Url,
-  'flower-tree': flowerTreeUrl,
+const TREE_IDS = ['broadleaf-1', 'broadleaf-2', 'broadleaf-3', 'pine-1', 'flower-tree'] as const
+const CLIFF_IDS = ['cliff-shelf', 'cliff-shoulder', 'cliff-corner', 'cliff-mossblock'] as const
+const ENVIRONMENT_URLS: Readonly<Partial<Record<LandscapeAssetId, string>>> = Object.freeze({
   'shrub-common': shrubCommonUrl,
   'shrub-flowering': shrubFloweringUrl,
   'flower-3-group': flower3Url,
@@ -154,12 +153,48 @@ function extractTemplate(assetId: LandscapeAssetId, gltf: GLTF): LandscapeAssetT
   return Object.freeze({ id: assetId, lods: Object.freeze(lods.map((items) => Object.freeze(items))), triangles: Object.freeze(triangles), textures: resources.textures.size })
 }
 
+function extractCozyTree(assetId: (typeof TREE_IDS)[number], gltf: GLTF): LandscapeAssetTemplate {
+  const lods: LandscapePrimitive[][] = [[], [], []]
+  const seen = new Set<string>()
+  gltf.scene.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return
+    let current: THREE.Object3D | null = object
+    let lod: number | null = null
+    while (current) {
+      const match = new RegExp(`^${assetId}__lod([012])$`).exec(current.name)
+      if (match) {
+        lod = Number(match[1])
+        break
+      }
+      current = current.parent
+    }
+    if (lod === null) return
+    const geometry = object.geometry
+    const materials = materialList(object)
+    for (const material of materials) {
+      const key = `${geometry.uuid}:${material.uuid}:${lod}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      lods[lod].push(Object.freeze({ geometry, material, triangles: trianglesOf(geometry) }))
+    }
+  })
+  if (lods.some((items) => items.length === 0)) throw new Error(`${assetId} is missing a paired tree LOD`)
+  const triangles = lods.map((items) => Math.round(items.reduce((total, item) => total + item.triangles, 0))) as [number, number, number]
+  const resources = collectMaterials(gltf.scene)
+  return Object.freeze({
+    id: assetId,
+    lods: Object.freeze(lods.map((items) => Object.freeze(items))),
+    triangles: Object.freeze(triangles),
+    textures: resources.textures.size,
+  })
+}
+
 export async function loadLandscapeAssets(
   onProgress?: (loaded: number, total: number) => void,
   isCancelled: () => boolean = () => false,
 ): Promise<LandscapeAssetBundle> {
   const loader = new GLTFLoader()
-  const total = Object.keys(ENVIRONMENT_URLS).length + 1
+  const total = Object.keys(ENVIRONMENT_URLS).length + 4
   let loaded = 0
   const loadedGlTFs: GLTF[] = []
   try {
@@ -186,7 +221,7 @@ export async function loadLandscapeAssets(
     })) as LandscapeAssetBundle['groups']
 
     const environment = new Map<LandscapeAssetId, LandscapeAssetTemplate>()
-    for (const [assetId, url] of Object.entries(ENVIRONMENT_URLS) as [LandscapeAssetId, string][]) {
+    for (const [assetId, url] of Object.entries(ENVIRONMENT_URLS) as [Exclude<LandscapeAssetId, (typeof TREE_IDS)[number]>, string][]) {
       const gltf = await loader.loadAsync(url)
       if (isCancelled()) {
         disposeGLTF(gltf)
@@ -196,6 +231,37 @@ export async function loadLandscapeAssets(
       environment.set(assetId, extractTemplate(assetId, gltf))
       onProgress?.(++loaded, total)
     }
+    const cozyGltf = await loader.loadAsync(cozyTreesUrl)
+    if (isCancelled()) {
+      disposeGLTF(cozyGltf)
+      throw new DOMException('Landscape load cancelled', 'AbortError')
+    }
+    loadedGlTFs.push(cozyGltf)
+    for (const assetId of TREE_IDS) environment.set(assetId, extractCozyTree(assetId, cozyGltf))
+    onProgress?.(++loaded, total)
+    const cliffsGltf = await loader.loadAsync(naturalCliffsUrl)
+    if (isCancelled()) {
+      disposeGLTF(cliffsGltf)
+      throw new DOMException('Landscape load cancelled', 'AbortError')
+    }
+    loadedGlTFs.push(cliffsGltf)
+    const cliffs = new Map<string, THREE.Object3D>()
+    for (const id of CLIFF_IDS) {
+      const module = cliffsGltf.scene.getObjectByName(id)
+      if (!module) throw new Error(`Natural cliff GLB is missing ${id}`)
+      cliffs.set(id, module.clone(true))
+    }
+    onProgress?.(++loaded, total)
+    const ridgesGltf = await loader.loadAsync(naturalRidgesUrl)
+    if (isCancelled()) {
+      disposeGLTF(ridgesGltf)
+      throw new DOMException('Landscape load cancelled', 'AbortError')
+    }
+    loadedGlTFs.push(ridgesGltf)
+    if (!ridgesGltf.scene.getObjectByName('ridge-far') || !ridgesGltf.scene.getObjectByName('ridge-mid') || !ridgesGltf.scene.getObjectByName('ridge-near')) {
+      throw new Error('Natural ridge GLB is missing a continuous ridge layer')
+    }
+    onProgress?.(++loaded, total)
     const owned = loadedGlTFs.map((gltf) => collectMaterials(gltf.scene))
     const materials = new Set<THREE.Material>()
     const textures = new Set<THREE.Texture>()
@@ -210,6 +276,7 @@ export async function loadLandscapeAssets(
       temple,
       groups,
       environment,
+      natural: { cliffs, ridges: ridgesGltf.scene },
       materials: materials.size,
       textures: textures.size,
       geometries: geometries.size,
@@ -219,7 +286,7 @@ export async function loadLandscapeAssets(
         for (const geometry of geometries) geometry.dispose()
         for (const material of materials) material.dispose()
         for (const texture of textures) texture.dispose()
-        temple.removeFromParent()
+        for (const gltf of loadedGlTFs) gltf.scene.removeFromParent()
       },
     }
   } catch (error) {

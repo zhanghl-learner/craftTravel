@@ -1,0 +1,20 @@
+{
+  "task": "CT-P22A-R2B-R2-NATURAL-ENVIRONMENT-POLISH-001",
+  "blender": "5.3.1",
+  "seed": 20261216,
+  "axis": "glTF +Y up, +Z forward after export; Blender +Z up during build",
+  "files": {
+    "cozy-trees.glb": {
+      "bytes": 365944,
+      "sha256": "e4b7b831d4b652e156a23dc04eb6b43833a8cbf65b595d9e9dec39680b53bd6a"
+    },
+    "natural-cliffs.glb": {
+      "bytes": 42948,
+      "sha256": "ecfdfd8a19af8e1380a0b7e6164b790f1a0dd398867caa6b7a385963c1aac8b5"
+    },
+    "natural-ridges.glb": {
+      "bytes": 11952,
+      "sha256": "53ede3353045d9f17e222b98fcda5f28d066f8b8b899df8de2c74b3024ff9fc4"
+    }
+  }
+}

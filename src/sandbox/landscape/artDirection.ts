@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { ResourceBag } from '../scene/resources'
+import type { LandscapeAssetBundle } from './assets'
 import {
   ROCK_GARDEN_ANCHORS,
   sampleLandscapeTerrain,
@@ -46,7 +47,7 @@ function transformedLocal(item: VegetationInstance, x: number, y: number, z: num
   )
 }
 
-function buildCrowns(plan: LandscapePlan, bag: ResourceBag): THREE.Group {
+export function buildCrowns(plan: LandscapePlan, bag: ResourceBag): THREE.Group {
   const group = new THREE.Group()
   group.name = 'landscape-unified-crowns'
   const broadCrowns: CrownInstance[] = []
@@ -143,7 +144,7 @@ function buildCrowns(plan: LandscapePlan, bag: ResourceBag): THREE.Group {
   return group
 }
 
-function buildRockGarden(grid: LandscapeGrid, bag: ResourceBag): THREE.Group {
+export function buildRockGarden(grid: LandscapeGrid, bag: ResourceBag): THREE.Group {
   const group = new THREE.Group()
   group.name = 'landscape-rock-garden'
   const rockGeometry = bag.track(new THREE.CylinderGeometry(0.82, 1.06, 1, 5, 1, false))
@@ -239,7 +240,7 @@ function buildFarForestBackdrop(grid: LandscapeGrid, bag: ResourceBag): THREE.Gr
   return group
 }
 
-function buildMountainBackdrop(bag: ResourceBag): THREE.Group {
+export function buildMountainBackdrop(bag: ResourceBag): THREE.Group {
   const group = new THREE.Group()
   group.name = 'landscape-mountain-ridge'
   const geometry = bag.track(new THREE.ConeGeometry(1, 1, 7, 1, false))
@@ -332,19 +333,61 @@ function buildGroundGarden(plan: LandscapePlan, bag: ResourceBag): THREE.Group {
   return group
 }
 
-export function usesOriginalCanopy(material: THREE.Material): boolean {
-  return material.name.startsWith('Leaves_')
+function buildNaturalLandforms(assets: LandscapeAssetBundle, grid: LandscapeGrid): THREE.Group {
+  const group = new THREE.Group()
+  group.name = 'landscape-natural-landforms'
+  const ridges = assets.natural.ridges.clone(true)
+  ridges.name = 'continuous-natural-ridges'
+  ridges.traverse((object) => {
+    if (object instanceof THREE.Mesh) {
+      object.castShadow = false
+      object.receiveShadow = false
+    }
+  })
+  group.add(ridges)
+  const moduleIds = ['cliff-shelf', 'cliff-shoulder', 'cliff-corner', 'cliff-mossblock'] as const
+  const dummy = new THREE.Object3D()
+  moduleIds.forEach((moduleId, moduleIndex) => {
+    const source = assets.natural.cliffs.get(moduleId)
+    if (!source) throw new Error('Natural cliff module is unavailable')
+    const anchors = ROCK_GARDEN_ANCHORS.filter((_, index) => index % moduleIds.length === moduleIndex)
+    source.updateMatrixWorld(true)
+    const moduleInverse = source.matrixWorld.clone().invert()
+    source.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return
+      const mesh = new THREE.InstancedMesh(object.geometry, object.material, anchors.length)
+      const local = moduleInverse.clone().multiply(object.matrixWorld)
+      anchors.forEach((anchor, index) => {
+        dummy.position.set(anchor.x, sampleLandscapeTerrain(grid, anchor.x, anchor.z) + 0.015, anchor.z)
+        dummy.quaternion.setFromEuler(new THREE.Euler(0, anchor.rotation, 0))
+        dummy.scale.setScalar(anchor.radius / 1.35)
+        dummy.updateMatrix()
+        mesh.setMatrixAt(index, dummy.matrix.clone().multiply(local))
+      })
+      mesh.instanceMatrix.needsUpdate = true
+      mesh.computeBoundingSphere()
+      mesh.castShadow = true
+      mesh.receiveShadow = true
+      mesh.userData.naturalShadowCaster = true
+      mesh.name = `instances:${moduleId}:${object.material.name}`
+      group.add(mesh)
+    })
+  })
+  return group
 }
 
-export function buildLandscapeArtDirection(plan: LandscapePlan, grid: LandscapeGrid, bag: ResourceBag): THREE.Group {
+export function buildLandscapeArtDirection(
+  assets: LandscapeAssetBundle,
+  plan: LandscapePlan,
+  grid: LandscapeGrid,
+  bag: ResourceBag,
+): THREE.Group {
   const group = new THREE.Group()
   group.name = 'landscape-art-direction'
   group.add(
-    buildMountainBackdrop(bag),
+    buildNaturalLandforms(assets, grid),
     buildFarForestBackdrop(grid, bag),
     buildGroundGarden(plan, bag),
-    buildRockGarden(grid, bag),
-    buildCrowns(plan, bag),
   )
   return group
 }

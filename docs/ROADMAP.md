@@ -1,5 +1,9 @@
 # Roadmap
 
+P22-A R2b-R2 (2026-12-16): Blender-authored paired trees, irregular cliffs and continuous
+ridges replace R1 defects; Gate 4a passes (384 unit, targeted 5/5), self-score 84 pending
+visual review. Gate 4b/R2c/P22-B remain gated.
+
 ## Phase 0 — implementation and context closeout complete; awaiting product/architecture sign-off
 
 - [x] Environment and empty-repository audit

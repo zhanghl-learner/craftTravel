@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { inspectGlb } from '../src/sandbox/assets/glbInspection'
 import {
@@ -110,7 +111,7 @@ describe('P22-A R2b deterministic five-zone landscape plan', () => {
     for (const anchor of ROCK_GARDEN_ANCHORS) {
       expect(pathSurfaceAt(anchor.x, anchor.z).matched).toBe(false)
       expect(landscapeSurfaceAt(grid, plan, anchor.x, anchor.z, 0.42).walkable).toBe(false)
-      expect(plan.obstacles).toContainEqual({ x: anchor.x, z: anchor.z, radius: anchor.radius, kind: 'rock' })
+      expect(plan.obstacles).toContainEqual({ x: anchor.x, z: anchor.z, radius: anchor.radius * 1.15, kind: 'rock' })
       expect(Number.isFinite(sampleLandscapeTerrain(grid, anchor.x, anchor.z))).toBe(true)
     }
   })
@@ -217,6 +218,40 @@ describe('P22-A R2b derived runtime GLBs', () => {
     expect(temple.nodeNames).toEqual(expect.arrayContaining(['TempleAsset', 'base', 'hall', 'roofLower', 'roofMiddle', 'roofUpper', 'finial']))
     expect(temple.triangleCount).toBe(58_936)
     expect(temple.bounds!.max[1] - temple.bounds!.min[1]).toBeCloseTo(10.612, 2)
+  })
+
+  it('loads the Blender natural kit instead of the five historical tree requests', () => {
+    const naturalDirectory = path.join(LANDSCAPE_DIR, 'natural')
+    const manifest = JSON.parse(fs.readFileSync(path.join(naturalDirectory, 'natural-assets.manifest.json'), 'utf8')) as {
+      blender: string
+      files: Record<string, { bytes: number; sha256: string }>
+    }
+    expect(manifest.blender).toBe('5.3.1')
+    const treeIds = new Set(['broadleaf-1', 'broadleaf-2', 'broadleaf-3', 'pine-1', 'flower-tree'])
+    const historicalNonTrees = report.environment.filter((item) => !treeIds.has(item.id)).map((item) => item.file)
+    const runtimeFiles = [
+      path.join(LANDSCAPE_DIR, 'temple-of-heaven-landscape.glb'),
+      ...historicalNonTrees.map((file) => path.join(LANDSCAPE_DIR, file)),
+      ...Object.keys(manifest.files).map((file) => path.join(naturalDirectory, file)),
+    ]
+    expect(runtimeFiles).toHaveLength(11)
+    expect(runtimeFiles.reduce((total, file) => total + fs.statSync(file).size, 0)).toBe(5_485_952)
+    for (const [file, expected] of Object.entries(manifest.files)) {
+      const bytes = fs.readFileSync(path.join(naturalDirectory, file))
+      expect(bytes.length).toBe(expected.bytes)
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(expected.sha256)
+      const inspection = inspectGlb(bytes)
+      expect(inspection.externalUris).toEqual([])
+      expect(inspection.nonFiniteAccessorBounds).toBe(0)
+    }
+    const trees = inspectGlb(fs.readFileSync(path.join(naturalDirectory, 'cozy-trees.glb')))
+    expect(trees.nodeNames).toEqual(expect.arrayContaining(
+      ['broadleaf-1', 'broadleaf-2', 'broadleaf-3', 'pine-1', 'flower-tree'].flatMap((id) => [`${id}__lod0`, `${id}__lod1`, `${id}__lod2`]),
+    ))
+    const cliffs = inspectGlb(fs.readFileSync(path.join(naturalDirectory, 'natural-cliffs.glb')))
+    expect(cliffs.nodeNames).toEqual(expect.arrayContaining(['cliff-shelf', 'cliff-shoulder', 'cliff-corner', 'cliff-mossblock']))
+    const ridges = inspectGlb(fs.readFileSync(path.join(naturalDirectory, 'natural-ridges.glb')))
+    expect(ridges.nodeNames).toEqual(expect.arrayContaining(['ridge-far', 'ridge-mid', 'ridge-near']))
   })
 
   it('contains real three-level LOD geometry with decreasing triangle counts in one shared-texture GLB', () => {
