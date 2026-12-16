@@ -167,15 +167,17 @@ describe('P22-A R2b deterministic five-zone landscape plan', () => {
       ...createLandscapeMovement({ x: 1.0, z: 12.8 }),
       destination: { x: -10.8, z: 8.5 },
     })
-    let lastBlock = 'none'
+    const blockReasons: string[] = []
     for (let step = 0; step < 1200; step++) {
       const result = stepLandscapeMovement(bankState, [], -24, 0.05, grid, plan)
       bankState = result.state
-      lastBlock = result.blocked
+      if (result.blocked !== 'none') blockReasons.push(result.blocked)
       expect(landscapeSurfaceAt(grid, plan, bankState.x, bankState.z, 0.42).type).not.toBe('water')
     }
-    expect(bankState.destination).not.toBeNull()
-    expect(['water', 'obstacle']).toContain(lastBlock)
+    expect(bankState.destination).toBeNull()
+    expect(bankState.vx).toBe(0)
+    expect(bankState.vz).toBe(0)
+    expect(blockReasons.some((reason) => reason === 'water' || reason === 'obstacle')).toBe(true)
   })
 
   it('switches LOD with explicit hysteresis', () => {

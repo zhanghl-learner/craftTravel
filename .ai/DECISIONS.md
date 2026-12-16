@@ -1,5 +1,10 @@
 # Confirmed decisions
 
+DEC-024 R2c: use a 0.35s no-progress cancellation window without changing speed/substeps or
+surface authority; keep standard DPR1.5 and add session-only high DPR2/softer shadow radius;
+explicitly dispose all InstancedMesh buffers. Keep measured M4 60 FPS evidence separate from
+SwiftShader regression and do not sacrifice Art V1 material split merely for advisory 180 draws.
+
 ## DEC-023 — Freeze Sandbox Art V1.0 after accepted independent score
 
 The user accepted R2b-R2 at ChatGPT's independent **85/100**. Gate 4b verified two independent

@@ -1,5 +1,8 @@
 # AI collaboration roadmap
 
+R2c (2026-12-16): COMPLETE pending engineering/interaction/performance review. M4 60FPS
+evidenced; P22-B remains unstarted.
+
 Gate 4b Art V1.0 (2026-12-16): COMPLETE pending ChatGPT engineering review. R2b-R2 accepted
 at 85/100, two full 77/77 runs passed on one frozen source; R2c remains gated.
 

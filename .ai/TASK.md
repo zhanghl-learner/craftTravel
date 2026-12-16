@@ -1,15 +1,13 @@
 # Current Codex task
 
-- `CT-P22A-GATE4B-ART-V1-REGRESSION-001`
-- Frozen source `06fefdc47ec28829601fb8497f30a6f94c09ff72`
-- **Gate 4b COMPLETE pending ChatGPT engineering review. Sandbox Art V1.0 frozen.**
+- `CT-P22A-R2C-SANDBOX-EXPLORATION-POLISH-001`
+- Baseline `e04cf5e9426a31d5ff655bf0a377f85213c947ab`
+- **R2c COMPLETE pending ChatGPT engineering and independent review**
 
-User/ChatGPT art acceptance: R2b-R2, independent 85/100. No art/source rework.
+Delivered stale click-target cancellation, session high quality at DPR2, blocked feedback,
+camera behavior protection and explicit instance-buffer disposal. Real M4 samples sustain
+60FPS/P9516.7ms. Hard budgets pass; advisory180 draws not reached (233).
 
-Two independent full Chromium runs passed **77/77** in 21.8m and 22.1m, zero retries, on an
-unchanged 319-file manifest. Unit 384/384, all base checks and dual audits pass. Production
-per-file identical to baseline: 18 files/1,293,137 bytes.
-
-Evidence: `frames/p22a-gate4b-review/`; report:
-`docs/SANDBOX_ART_V1_REGRESSION_REVIEW.md`. Only context/acceptance docs changed.
-ISSUE-022 accepted for this stage; ISSUE-021 OPEN. R2c/P22-B not started.
+Final typed/lint/unit384/build/audits pass; targeted5/5; two complete77/77 runs zero retries;
+frozen hashes stable; production unchanged. Evidence in `frames/p22a-r2c-review/`; report
+`docs/SANDBOX_EXPLORATION_POLISH_REVIEW.md`. ISSUE-021 OPEN; no P22-B.

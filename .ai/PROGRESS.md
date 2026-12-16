@@ -1,5 +1,9 @@
 # Engineering progress
 
+R2c (2026-12-16): exploration input cleanup, session quality, explicit instancing disposal and
+blocked feedback delivered. Real M4 sustained60FPS; hard budgets pass, advisory draw target
+remiss. Final targeted5/5 and two complete77/77 runs pass with stable freeze/production.
+
 **2026-12-16 Gate 4b Art V1.0:** R2b-R2 is user/ChatGPT accepted at 85/100. Frozen 319-file
 manifest remained identical before/between/after two independent complete 77/77 E2E runs
 (21.8m/22.1m, zero retries). Unit 384/384, all static/patch/build/audit checks pass; production

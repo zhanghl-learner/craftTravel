@@ -1,5 +1,10 @@
 # Development log
 
+2026-12-16 R2c: added stale-target cancellation, session quality switch, explicit instance
+buffer disposal and blocked feedback. Real M4 Metal 30s×3 samples all60FPS/P9516.7ms; hard
+budgets pass, advisory180 draws remains233. Final targeted5/5 and complete runs77/77 in22.0m/
+22.3m; production per-file unchanged.
+
 ## 2026-12-16 — Gate 4b Sandbox Art V1.0 acceptance regression
 
 User/ChatGPT accepted R2b-R2 at 85/100. Frozen all 319 tracked files (manifest hash

@@ -1,5 +1,8 @@
 # Roadmap
 
+R2c (2026-12-16): exploration/performance polish complete pending review; M4 sustained60FPS,
+two complete77/77 regressions pass. P22-B gated.
+
 Sandbox Art V1.0 Gate 4b (2026-12-16): two independent 77/77 full regressions pass on frozen
 `06fefdc`, production unchanged, status COMPLETE pending ChatGPT engineering review. R2c not
 started.

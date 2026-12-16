@@ -13,6 +13,7 @@ const remountButton = app.querySelector<HTMLButtonElement>('[data-action="remoun
 const constructionButton = app.querySelector<HTMLButtonElement>('[data-action="construction"]')
 const resetButton = app.querySelector<HTMLButtonElement>('[data-action="reset"]')
 const unmountButton = app.querySelector<HTMLButtonElement>('[data-action="unmount"]')
+const qualityButton = app.querySelector<HTMLButtonElement>('[data-action="quality"]')
 let handle: LandscapeHandle | null = null
 
 function sync(snapshot?: LandscapeSnapshot): void {
@@ -22,6 +23,11 @@ function sync(snapshot?: LandscapeSnapshot): void {
   if (resetButton) resetButton.disabled = !mounted
   if (unmountButton) unmountButton.disabled = snapshot?.status !== 'mounted' && snapshot?.status !== 'loading'
   if (remountButton) remountButton.disabled = !replaceable
+  if (qualityButton) {
+    qualityButton.disabled = !mounted
+    qualityButton.textContent = snapshot?.quality === 'high' ? '画质：高' : '画质：标准'
+    qualityButton.setAttribute('aria-pressed', snapshot?.quality === 'high' ? 'true' : 'false')
+  }
 }
 
 function mount(): void {
@@ -35,6 +41,7 @@ function mount(): void {
   }
   handle = mountLandscape(mountRoot, {
     onState: sync,
+    initialQuality: params.get('quality') === 'high' ? 'high' : 'standard',
     initialView: {
       yawDeg: numberParam('yaw'),
       pitchDeg: numberParam('pitch'),
@@ -51,6 +58,11 @@ constructionButton?.addEventListener('click', () => {
 resetButton?.addEventListener('click', () => {
   handle?.resetView()
   sync(handle?.getSnapshot())
+})
+qualityButton?.addEventListener('click', () => {
+  if (!handle) return
+  handle.setQuality(handle.getSnapshot().quality === 'high' ? 'standard' : 'high')
+  sync(handle.getSnapshot())
 })
 unmountButton?.addEventListener('click', () => {
   handle?.dispose()

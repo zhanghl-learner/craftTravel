@@ -32,9 +32,11 @@ export type LandscapeLastInput =
   | 'wheel'
   | 'reset'
   | 'construction'
+  | 'quality'
 
 export interface LandscapeSnapshot {
   readonly status: LandscapeStatus
+  readonly quality: LandscapeQuality
   readonly loading: { readonly loaded: number; readonly total: number; readonly error: string | null; readonly durationMs: number | null }
   readonly canvasCount: number
   readonly rafActive: boolean
@@ -114,6 +116,7 @@ export interface LandscapeSnapshot {
 
 export interface LandscapeOptions {
   readonly onState?: (snapshot: LandscapeSnapshot) => void
+  readonly initialQuality?: LandscapeQuality
   readonly initialView?: {
     readonly yawDeg?: number
     readonly pitchDeg?: number
@@ -125,8 +128,11 @@ export interface LandscapeHandle {
   readonly getSnapshot: () => LandscapeSnapshot
   readonly previewConstruction: () => void
   readonly resetView: () => void
+  readonly setQuality: (quality: LandscapeQuality) => void
   readonly dispose: () => void
 }
+
+export type LandscapeQuality = 'standard' | 'high'
 
 interface PointerGesture {
   readonly id: number
@@ -210,6 +216,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   let aspect = 1
   let pixelRatio = 1
   let lastEmit = -Infinity
+  let quality: LandscapeQuality = options.initialQuality === 'high' ? 'high' : 'standard'
+  let sun: THREE.DirectionalLight | null = null
   const cleanups: (() => void)[] = []
   let resizeObserver: ResizeObserver | null = null
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -244,6 +252,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     const lod = world ? world.visibleGeometrySummary(orbitView.viewSize) : { lodCounts: [0, 0, 0], submittedTriangles: 0 }
     return Object.freeze({
       status,
+      quality,
       loading: Object.freeze({ loaded: loadedAssets, total: totalAssets, error: errorMessage, durationMs: loadDurationMs === null ? null : Number(loadDurationMs.toFixed(2)) }),
       canvasCount: container.querySelectorAll('canvas').length,
       rafActive: rafId !== null,
@@ -334,7 +343,10 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       element.textContent = `加载失败：${errorMessage ?? '未知错误'}`
       element.setAttribute('role', 'alert')
     } else if (status === 'disposed') element.textContent = '景观已卸载 · 画布、动画与资源已释放'
-    else element.textContent = `可探索景观点 · ${snapshot().render.drawCalls} draws / ${snapshot().render.triangles} triangles`
+    else if (blocked !== 'none' && movement.destination === null) {
+      const reason = blocked === 'water' ? '水岸' : blocked === 'boundary' ? '景区边界' : blocked === 'cliff' ? '陡坡' : '障碍物'
+      element.textContent = `前方是${reason}，已取消本次目标`
+    } else element.textContent = `可探索景观点 · ${snapshot().render.drawCalls} draws / ${snapshot().render.triangles} triangles`
   }
 
   const listen = (target: EventTarget, type: string, listener: EventListener, listenerOptions?: AddEventListenerOptions): void => {
@@ -382,7 +394,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     cssWidth = Math.max(1, Math.round(rect.width))
     cssHeight = Math.max(1, Math.round(rect.height))
     aspect = cssWidth / cssHeight
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5)
+    pixelRatio = Math.min(window.devicePixelRatio || 1, quality === 'high' ? 2 : 1.5)
     renderer.setPixelRatio(pixelRatio)
     renderer.setSize(cssWidth, cssHeight, false)
     applyCamera()
@@ -485,6 +497,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     if (templeHits[0] && templeHits[0].distance <= hit.distance + 0.05) {
       lastInput = 'blocked-obstacle'
       blocked = 'temple'
+      movement = Object.freeze({ ...movement, destination: null, vx: 0, vz: 0, blockedSeconds: 0 })
       emit(true)
       return
     }
@@ -492,6 +505,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     const valid = hit.object === world.bridgeDeck ? Object.freeze({ ...sample, type: 'bridge' as const, walkable: true }) : sample
     if (!valid.walkable) {
       const reason = boundReason(valid.type)
+      movement = Object.freeze({ ...movement, destination: null, vx: 0, vz: 0, blockedSeconds: 0 })
       blocked = reason
       lastInput = reason === 'water' ? 'blocked-water' : reason === 'boundary' ? 'blocked-boundary' : 'blocked-obstacle'
       emit(true)
@@ -529,7 +543,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     canvas.setAttribute('aria-label', '可探索的治愈系微缩山水沙盘：拖动旋转，滚轮缩放，点击地面或使用 WASD 移动')
     container.append(canvas)
     scene.add(new THREE.HemisphereLight('#fff6e5', '#688568', 1.56))
-    const sun = new THREE.DirectionalLight('#ffe0b2', 2.52)
+    sun = new THREE.DirectionalLight('#ffe0b2', 2.52)
     sun.position.set(-25, 31, 18)
     sun.target.position.set(0, 0, 0)
     sun.castShadow = true
@@ -542,7 +556,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     sun.shadow.camera.far = 95
     sun.shadow.bias = -0.00032
     sun.shadow.normalBias = 0.026
-    sun.shadow.radius = 2.4
+    sun.shadow.radius = quality === 'high' ? 3.2 : 2.4
     sun.shadow.camera.updateProjectionMatrix()
     scene.add(sun, sun.target)
     camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 180)
@@ -745,6 +759,15 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       cameraTarget.copy(desired)
       applyCamera()
       world?.refreshVisibility(orbitView.viewSize)
+      emit(true)
+    },
+    setQuality(nextQuality: LandscapeQuality): void {
+      if (disposed || status !== 'mounted' || nextQuality === quality) return
+      quality = nextQuality
+      if (sun) sun.shadow.radius = quality === 'high' ? 3.2 : 2.4
+      resize()
+      world?.refreshVisibility(orbitView.viewSize)
+      lastInput = 'quality'
       emit(true)
     },
     dispose,

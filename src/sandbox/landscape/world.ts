@@ -944,10 +944,9 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
       refreshVisibility(viewSize)
     },
     dispose(): void {
-      for (const group of vegetation.lodGroups) {
-        for (const entry of group.meshes) entry.mesh.dispose()
-      }
-      shadowMesh?.dispose()
+      root.traverse((object) => {
+        if (object instanceof THREE.InstancedMesh) object.dispose()
+      })
       bag.dispose()
       root.clear()
     },

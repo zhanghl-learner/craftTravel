@@ -290,10 +290,10 @@ test('construction progresses in real time, settles exactly and preserves storag
   await writeFile(info.outputPath('construction.json'), JSON.stringify({ mid, complete, small }, null, 2))
 })
 
-test.describe('DPR2 standard-cap landscape geometry', () => {
+test.describe('DPR2 quality landscape geometry', () => {
   test.use({ deviceScaleFactor: 2, hasTouch: true })
 
-  test('caps standard mode at 1.5 DPR with aligned 1536×1152 backing store', async ({ page }, info) => {
+  test('caps standard mode at 1.5 DPR and switches to measured high quality at 2 DPR', async ({ page }, info) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
@@ -309,8 +309,19 @@ test.describe('DPR2 standard-cap landscape geometry', () => {
     expect(state.render.drawCalls).toBeLessThanOrEqual(250)
     expect(state.render.triangles).toBeLessThanOrEqual(200_000)
     await page.screenshot({ path: info.outputPath('overview-dpr2-1024.png') })
+    await page.locator('[data-action="quality"]').evaluate((element) => (element as HTMLButtonElement).click())
+    await expect.poll(async () => (await readState(page)).render.pixelRatio).toBe(2)
+    const high = await readState(page)
+    expect(high.quality).toBe('high')
+    expect(high.render.canvasWidth).toBe(2048)
+    expect(high.render.canvasHeight).toBe(1536)
+    expect(high.canvasCount).toBe(1)
+    expect(high.render.drawCalls).toBeLessThanOrEqual(250)
+    expect(high.render.triangles).toBeLessThanOrEqual(200_000)
+    await page.locator('[data-action="quality"]').evaluate((element) => (element as HTMLButtonElement).click())
+    await expect.poll(async () => (await readState(page)).render.pixelRatio).toBe(1.5)
     expect(errors).toEqual([])
-    await writeFile(info.outputPath('dpr2.json'), JSON.stringify(state, null, 2))
+    await writeFile(info.outputPath('dpr2.json'), JSON.stringify({ standard: state, high }, null, 2))
   })
 })
 

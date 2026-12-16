@@ -99,6 +99,7 @@ export interface LandscapeMovementState extends Point2 {
   readonly vx: number
   readonly vz: number
   readonly destination: Point2 | null
+  readonly blockedSeconds: number
 }
 
 export type LandscapeBlockReason = 'none' | 'temple' | 'obstacle' | 'water' | 'boundary' | 'cliff'
@@ -631,7 +632,7 @@ export function landscapeSurfaceAt(
 }
 
 export function createLandscapeMovement(point: Point2): LandscapeMovementState {
-  return Object.freeze({ x: point.x, z: point.z, vx: 0, vz: 0, destination: null })
+  return Object.freeze({ x: point.x, z: point.z, vx: 0, vz: 0, destination: null, blockedSeconds: 0 })
 }
 
 export function stepLandscapeMovement(
@@ -707,9 +708,20 @@ export function stepLandscapeMovement(
       break
     }
   }
+  const progressed = Math.hypot(x - state.x, z - state.z) > 0.001
+  let blockedSeconds = 0
+  if (destination && !hasKeyboard) {
+    blockedSeconds = progressed ? 0 : (state.blockedSeconds ?? 0) + dt
+    if (blockedSeconds >= 0.35) {
+      destination = null
+      vx = 0
+      vz = 0
+      blockedSeconds = 0
+    }
+  }
   if (destination && Math.hypot(destination.x - x, destination.z - z) <= 0.14) destination = null
   return Object.freeze({
-    state: Object.freeze({ x, z, vx, vz, destination }),
+    state: Object.freeze({ x, z, vx, vz, destination, blockedSeconds }),
     blocked,
     atBoundary,
   })

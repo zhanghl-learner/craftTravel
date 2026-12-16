@@ -1,5 +1,10 @@
 # Known issues and risks
 
+R2c note: click targets now clear after 0.35s without progress; standard/high quality and
+explicit InstancedMesh disposal are verified. Real M4 Metal sustained exploration measured
+60 FPS (three 30s samples, P95 16.7ms). Advisory 180 draws not reached (233), while hard
+budgets pass. ISSUE-021 OPEN; P22-B not started.
+
 ISSUE-022 Gate 4b note (2026-12-16): user accepted R2b-R2 Art V1.0 and ChatGPT independently
 scored 85/100. Gate 4b completed two full 77/77 runs and production/freeze protection. The
 previous art rework issue is accepted for this stage; water/light/landscape richness beyond
