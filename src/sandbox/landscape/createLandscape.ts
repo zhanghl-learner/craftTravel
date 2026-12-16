@@ -114,6 +114,11 @@ export interface LandscapeSnapshot {
 
 export interface LandscapeOptions {
   readonly onState?: (snapshot: LandscapeSnapshot) => void
+  readonly initialView?: {
+    readonly yawDeg?: number
+    readonly pitchDeg?: number
+    readonly viewSize?: number
+  }
 }
 
 export interface LandscapeHandle {
@@ -139,10 +144,10 @@ interface OrbitView {
 }
 
 const CAMERA = Object.freeze({
-  yawDeg: -24,
-  pitchDeg: 41,
+  yawDeg: 4,
+  pitchDeg: 27,
   viewSize: 36,
-  minPitchDeg: 34,
+  minPitchDeg: 22,
   maxPitchDeg: 64,
   minViewSize: 18,
   maxViewSize: 52,
@@ -173,6 +178,12 @@ function boundReason(surface: LandscapeSurfaceType): LandscapeBlockReason {
 export function mountLandscape(container: HTMLElement, options: LandscapeOptions = {}): LandscapeHandle {
   if (!(container instanceof HTMLElement)) throw new Error('Landscape preview requires an HTMLElement container')
   if (container.querySelector('canvas')) throw new Error('Landscape preview container already contains a canvas')
+  const cameraConfig = Object.freeze({
+    ...CAMERA,
+    yawDeg: Number.isFinite(options.initialView?.yawDeg) ? options.initialView!.yawDeg! : CAMERA.yawDeg,
+    pitchDeg: Number.isFinite(options.initialView?.pitchDeg) ? options.initialView!.pitchDeg! : CAMERA.pitchDeg,
+    viewSize: Number.isFinite(options.initialView?.viewSize) ? options.initialView!.viewSize! : CAMERA.viewSize,
+  })
 
   let status: LandscapeStatus = 'loading'
   let loadedAssets = 0
@@ -203,7 +214,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   let resizeObserver: ResizeObserver | null = null
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
   let reducedMotion = mediaQuery.matches
-  let orbitView: OrbitView = Object.freeze({ yawDeg: CAMERA.yawDeg, pitchDeg: CAMERA.pitchDeg, viewSize: CAMERA.viewSize })
+  let orbitView: OrbitView = Object.freeze({ yawDeg: cameraConfig.yawDeg, pitchDeg: cameraConfig.pitchDeg, viewSize: cameraConfig.viewSize })
   const cameraTarget = new THREE.Vector3()
   let movement: LandscapeMovementState = createLandscapeMovement(PLAYER_START)
   let playerY = PLAYER_START.y
@@ -302,7 +313,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
         lodCounts: Object.freeze(lod.lodCounts),
         submittedTriangles: lod.submittedTriangles,
       }),
-      cameraPreset: Object.freeze({ yawDeg: CAMERA.yawDeg, pitchDeg: CAMERA.pitchDeg, viewSize: CAMERA.viewSize }),
+      cameraPreset: Object.freeze({ yawDeg: cameraConfig.yawDeg, pitchDeg: cameraConfig.pitchDeg, viewSize: cameraConfig.viewSize }),
     })
   }
 
@@ -349,9 +360,9 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     camera.top = halfHeight
     camera.bottom = -halfHeight
     camera.position.set(
-      cameraTarget.x + Math.sin(yaw) * Math.cos(pitch) * CAMERA.distance,
-      cameraTarget.y + Math.sin(pitch) * CAMERA.distance,
-      cameraTarget.z + Math.cos(yaw) * Math.cos(pitch) * CAMERA.distance,
+      cameraTarget.x + Math.sin(yaw) * Math.cos(pitch) * cameraConfig.distance,
+      cameraTarget.y + Math.sin(pitch) * cameraConfig.distance,
+      cameraTarget.z + Math.cos(yaw) * Math.cos(pitch) * cameraConfig.distance,
     )
     camera.up.set(0, 1, 0)
     camera.lookAt(cameraTarget)
@@ -360,9 +371,9 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   }
 
   const followTarget = (): THREE.Vector3 => new THREE.Vector3(
-    0.8 + (movement.x - 0.8) * CAMERA.followWeight,
-    2.55 + clamp(playerY - 1.8, -1, 2.5) * 0.08,
-    1.2 + (movement.z - 1.2) * CAMERA.followWeight,
+    -1.3 + (movement.x - 0.8) * cameraConfig.followWeight,
+    5.0 + clamp(playerY - 1.8, -1, 2.5) * 0.08,
+    -3.3 + (movement.z - 1.2) * cameraConfig.followWeight,
   )
 
   const resize = (): void => {
@@ -502,13 +513,13 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     plan = createLandscapePlan(grid, LANDSCAPE_SEED)
     world = buildLandscapeWorld(loadedBundle, plan)
     scene = new THREE.Scene()
-    scene.background = new THREE.Color('#d9ebed')
-    scene.fog = new THREE.Fog('#d9ebed', 68, 150)
+    scene.background = new THREE.Color('#c4e3e8')
+    scene.fog = new THREE.Fog('#c4e3e8', 78, 172)
     scene.add(world.root)
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' })
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.12
+    renderer.toneMappingExposure = 1.06
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.info.autoReset = true
@@ -517,9 +528,9 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     canvas.tabIndex = 0
     canvas.setAttribute('aria-label', '可探索的治愈系微缩山水沙盘：拖动旋转，滚轮缩放，点击地面或使用 WASD 移动')
     container.append(canvas)
-    scene.add(new THREE.HemisphereLight('#fff8df', '#6e8e61', 1.9))
-    const sun = new THREE.DirectionalLight('#ffe1ad', 2.75)
-    sun.position.set(-22, 34, 20)
+    scene.add(new THREE.HemisphereLight('#fff3d5', '#647f63', 1.52))
+    const sun = new THREE.DirectionalLight('#ffd6a0', 2.72)
+    sun.position.set(-25, 31, 18)
     sun.target.position.set(0, 0, 0)
     sun.castShadow = true
     sun.shadow.mapSize.set(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE)
@@ -563,7 +574,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       if (!gesture.dragged) return
       orbitView = Object.freeze({
         yawDeg: ((orbitView.yawDeg - dx * 0.18 + 180) % 360 + 360) % 360 - 180,
-        pitchDeg: clamp(orbitView.pitchDeg + dy * 0.12, CAMERA.minPitchDeg, CAMERA.maxPitchDeg),
+        pitchDeg: clamp(orbitView.pitchDeg + dy * 0.12, cameraConfig.minPitchDeg, cameraConfig.maxPitchDeg),
         viewSize: orbitView.viewSize,
       })
       lastInput = 'drag'
@@ -591,7 +602,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       wheel.preventDefault()
       orbitView = Object.freeze({
         ...orbitView,
-        viewSize: clamp(orbitView.viewSize * Math.exp(wheel.deltaY * 0.001), CAMERA.minViewSize, CAMERA.maxViewSize),
+        viewSize: clamp(orbitView.viewSize * Math.exp(wheel.deltaY * 0.001), cameraConfig.minViewSize, cameraConfig.maxViewSize),
       })
       lastInput = 'wheel'
       applyCamera()
@@ -728,7 +739,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     },
     resetView(): void {
       if (disposed || status !== 'mounted') return
-      orbitView = Object.freeze({ yawDeg: CAMERA.yawDeg, pitchDeg: CAMERA.pitchDeg, viewSize: CAMERA.viewSize })
+      orbitView = Object.freeze({ yawDeg: cameraConfig.yawDeg, pitchDeg: cameraConfig.pitchDeg, viewSize: cameraConfig.viewSize })
       lastInput = 'reset'
       const desired = followTarget()
       cameraTarget.copy(desired)

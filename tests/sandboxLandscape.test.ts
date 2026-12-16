@@ -7,11 +7,13 @@ import {
   LANDSCAPE_SEED,
   LANDSCAPE_TEMPLE,
   PLAYER_START,
+  ROCK_GARDEN_ANCHORS,
   bridgeHeight,
   createLandscapeGrid,
   createLandscapeMovement,
   createLandscapePlan,
   landscapeSurfaceAt,
+  pathSurfaceAt,
   sampleLandscapeTerrain,
   selectLandscapeLod,
   stepLandscapeMovement,
@@ -102,6 +104,15 @@ describe('P22-A R2b deterministic five-zone landscape plan', () => {
 
     expect(landscapeSurfaceAt(grid, plan, LANDSCAPE_TEMPLE.x, LANDSCAPE_TEMPLE.z, 0.42)).toMatchObject({ type: 'obstacle', walkable: false })
     expect(landscapeSurfaceAt(grid, plan, 35, 0, 0.42)).toMatchObject({ type: 'boundary', walkable: false })
+  })
+
+  it('keeps authored waterfall rock shelves grounded in the obstacle/surface authority', () => {
+    for (const anchor of ROCK_GARDEN_ANCHORS) {
+      expect(pathSurfaceAt(anchor.x, anchor.z).matched).toBe(false)
+      expect(landscapeSurfaceAt(grid, plan, anchor.x, anchor.z, 0.42).walkable).toBe(false)
+      expect(plan.obstacles).toContainEqual({ x: anchor.x, z: anchor.z, radius: anchor.radius, kind: 'rock' })
+      expect(Number.isFinite(sampleLandscapeTerrain(grid, anchor.x, anchor.z))).toBe(true)
+    }
   })
 
   it('substeps large dt, rejects the bank/water and completes the authored bridge round-trip', () => {

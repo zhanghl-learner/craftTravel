@@ -173,3 +173,16 @@ R1 art-quality note (2026-12-14): ISSUE-021 remains OPEN by design. R1 improves 
 R2a asset note (2026-12-15): ISSUE-021 remains OPEN. The new Blender Temple and selected CC0 Quaternius GLBs live only in the isolated asset reviewer; its six semantic nodes are not P21 anchors and the viewer is not a Runtime/Lease implementation. Asset delivery is under15MiB and the production build is unchanged, but user acceptance, R2b scene reconstruction, R2c camera/exploration and all formal migration remain outstanding.
 
 R2b landscape note (2026-12-16): ISSUE-021 remains OPEN. The new walkable landscape uses its own surface/collision/ownership rules and derived runtime GLBs, not SceneHost/Lease/Progress/Guide/hotspot contracts. Software-WebGL budgets pass, but hardware M4 60/30 FPS sustained exploration remains unmeasured; rear hills/forest density and waterfall detail remain visual residuals. R2c/P22-B onward and formal replacement are not implemented.
+
+## ISSUE-022 — R2b-R1 landscape remains below the suggested visual threshold
+
+- Status: **REWORK_REQUIRED pending independent review**, not accepted.
+- Evidence: hash-verified real captures and contacts under `frames/p22a-r2b-r1-review/`;
+  `docs/SANDBOX_SCENE_ART_DIRECTION_REVIEW.md` records Codex self-score 78/100.
+- Impact: The facade, falls, bridge/pond, vegetation palette and depth are materially clearer,
+  and software budgets pass. Broad simplified hills, pale angular mountains, pillarlike rock
+  shelves, somewhat uniform crowns with occasional bare twigs and subtle water highlights keep
+  the picture from matching the reference depth.
+- Current action: Stop after Gate 4a and submit the actual images. Any further bounded art pass
+  must be explicitly directed after independent review; do not run Gate 4b or proceed to R2c,
+  P22-B or product migration first. ISSUE-021 remains OPEN.

@@ -62,6 +62,17 @@ export interface LandscapeObstacle {
   readonly kind: 'tree' | 'rock' | 'lantern'
 }
 
+export interface RockGardenAnchor {
+  readonly x: number
+  readonly z: number
+  readonly sx: number
+  readonly sy: number
+  readonly sz: number
+  readonly rotation: number
+  readonly radius: number
+  readonly shade: number
+}
+
 export interface LandscapePlan {
   readonly seed: number
   readonly vegetation: readonly VegetationInstance[]
@@ -270,8 +281,11 @@ function gaussian(x: number, z: number, cx: number, cz: number, sx: number, sz: 
 
 function naturalHeight(x: number, z: number): number {
   const rolling = 0.14 * Math.sin(x * 0.16) + 0.12 * Math.cos(z * 0.14) + 0.07 * Math.sin((x - z) * 0.21)
-  return 0.68
+  const hills = 0.68
     + rolling
+    + 6.1 * gaussian(x, z, -29, -27, 8.5, 5.5)
+    + 4.9 * gaussian(x, z, -4, -36, 10, 4.8)
+    + 5.6 * gaussian(x, z, 23, -35, 10.5, 5.2)
     + 3.55 * gaussian(x, z, -22, -18, 10.5, 12)
     + 2.75 * gaussian(x, z, 11, -34, 22, 10)
     + 1.65 * gaussian(x, z, 31, -16, 12, 16)
@@ -282,6 +296,9 @@ function naturalHeight(x: number, z: number): number {
     + 3.5 * gaussian(x, z, 7, -22, 12, 7)
     + 2.8 * gaussian(x, z, 30, -20, 9, 6)
     + 0.55 * smoothstep(34, 50, Math.hypot(x, z + 5))
+  const horizonWeight = smoothstep(27, 35, -z)
+  const horizonFloor = 1.05 + rolling * 0.55 + 0.28 * Math.sin(x * 0.13)
+  return lerp(hills, horizonFloor, horizonWeight)
 }
 
 function shapedHeight(x: number, z: number): number {
@@ -402,12 +419,16 @@ const MID_TREE_ANCHORS: readonly (readonly [number, number])[] = [
   [23.2, -18], [30.5, -3], [29.0, 19], [21.5, 18], [-22.8, 16], [-24.5, 9],
   [-22.5, 1], [-25.0, -8], [-28.0, -14], [-23.0, -21], [-17.5, 20.5], [-13.0, -4.5],
   [15.2, 18.0], [20.5, 22.5], [-20.0, 18.0], [-12.0, 24.5], [26.0, 23.5], [18.5, 8.5],
+  [-24.0, -17.0], [-19.5, -21.5], [-29.5, -9.0], [-26.5, 3.0], [25.0, -17.0],
+  [31.0, -12.0], [32.0, 5.0], [28.5, 25.0], [-27.0, 20.0], [13.0, -14.0],
 ]
 
 const FAR_TREE_ANCHORS: readonly (readonly [number, number])[] = [
   [-39, -15], [-35, -22], [-30, -27], [-25, -30], [-19, -28], [-13, -31], [-7, -27], [-1, -31],
   [5, -28], [11, -31], [17, -27], [23, -30], [29, -25], [35, -20], [40, -13], [36, 1],
   [38, 10], [34, 19], [-34, 10], [-35, 22], [-31, 28], [31, 28],
+  [-38, -27], [-33, -33], [-22, -34], [-13, -35], [-5, -32], [3, -34], [12, -32],
+  [20, -33], [28, -29], [34, -27], [37, -8], [31, 33], [-26, 34],
 ]
 
 const SHRUB_ANCHORS: readonly (readonly [number, number])[] = [
@@ -440,7 +461,7 @@ const ROCK_ANCHORS: readonly (readonly [LandscapeAssetId, number, number, number
   ['rock-medium-3', -7.1, -3.4, 1.0],
   ['rock-medium-1', -16.0, 9.2, 1.2],
   ['rock-medium-3', -14.8, 11.4, 0.95],
-  ['rock-medium-1', -5.0, 11.5, 1.15],
+  ['rock-medium-1', -2.5, 12.4, 1.15],
   ['rock-medium-3', 0.2, 16.9, 1.05],
   ['rock-medium-1', 14.0, 17.0, 1.05],
   ['rock-medium-3', 19.0, 7.0, 1.15],
@@ -453,6 +474,21 @@ const ROCK_ANCHORS: readonly (readonly [LandscapeAssetId, number, number, number
 const LANTERN_ANCHORS: readonly (readonly [number, number])[] = [
   [5.4, 27.8], [8.8, 19.8], [12.0, 15.0], [-0.4, 17.0], [-9.0, 16.8], [-17.0, 18.5],
 ]
+
+/** Authored rock-garden shelves flank the two visual drops without entering any travel corridor. */
+export const ROCK_GARDEN_ANCHORS: readonly RockGardenAnchor[] = Object.freeze([
+  { x: -16.4, z: -16.2, sx: 1.55, sy: 1.8, sz: 1.25, rotation: 0.28, radius: 1.42, shade: 0.32 },
+  { x: -11.9, z: -16.0, sx: 1.35, sy: 1.45, sz: 1.15, rotation: 1.62, radius: 1.28, shade: 0.72 },
+  { x: -17.3, z: -13.9, sx: 1.7, sy: 2.35, sz: 1.38, rotation: 2.28, radius: 1.55, shade: 0.48 },
+  { x: -11.6, z: -13.8, sx: 1.38, sy: 1.9, sz: 1.14, rotation: 0.72, radius: 1.3, shade: 0.88 },
+  { x: -16.9, z: -11.3, sx: 1.82, sy: 2.2, sz: 1.42, rotation: 1.82, radius: 1.62, shade: 0.18 },
+  { x: -15.4, z: -10.1, sx: 1.08, sy: 1.18, sz: 0.86, rotation: 2.8, radius: 0.98, shade: 0.62 },
+  { x: -11.25, z: -11.0, sx: 1.42, sy: 1.85, sz: 1.18, rotation: 2.46, radius: 1.32, shade: 0.36 },
+  { x: -16.35, z: -8.3, sx: 1.5, sy: 1.75, sz: 1.2, rotation: 0.46, radius: 1.38, shade: 0.8 },
+  { x: -10.45, z: -8.3, sx: 1.28, sy: 1.48, sz: 1.04, rotation: 1.3, radius: 1.18, shade: 0.08 },
+  { x: -15.15, z: -6.2, sx: 1.05, sy: 1.05, sz: 0.9, rotation: 2.12, radius: 0.95, shade: 0.5 },
+  { x: -9.85, z: -6.15, sx: 0.92, sy: 0.88, sz: 0.78, rotation: 0.64, radius: 0.82, shade: 0.92 },
+])
 
 export function createLandscapePlan(grid: LandscapeGrid, seed = LANDSCAPE_SEED): LandscapePlan {
   const random = seededRandom(seed ^ 0x72B5A19)
@@ -541,6 +577,7 @@ export function createLandscapePlan(grid: LandscapeGrid, seed = LANDSCAPE_SEED):
     else if (item.category === 'rock') obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: 0.3 + item.scale * 0.28, kind: 'rock' }))
   }
   for (const item of lanterns) obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: 0.38, kind: 'lantern' }))
+  for (const item of ROCK_GARDEN_ANCHORS) obstacles.push(Object.freeze({ x: item.x, z: item.z, radius: item.radius, kind: 'rock' }))
 
   return Object.freeze({
     seed,

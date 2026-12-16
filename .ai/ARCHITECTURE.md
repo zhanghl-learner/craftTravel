@@ -332,3 +332,11 @@ R1 keeps the same prototype/runtime boundary. `proceduralTextures.ts` creates ni
 `sandbox-landscape-preview.html` / `src/sandbox/landscape/**` is a separate dev-only single-camera landscape. `plan.ts` is the authoritative deterministic heightfield, curve/water/bridge geometry query, walkability, substep movement and LOD logic. `assets.ts` loads 13 derived local GLBs with existing Three.js GLTFLoader, adapts material color spaces/ownership and exposes real lod0/1/2 primitives. `world.ts` builds one smooth terrain, textured paths/plaza, arched walkable bridge, animated creek/pond/cascades, instanced vegetation/LOD bands, contact shadows, lanterns, traveler and the six-group Temple. `createLandscape.ts` owns one renderer/canvas/RAF/observer/input set, real-time construction/movement/camera and idempotent disposal.
 
 `tools/art/blender/build_landscape_assets.py` derives the refined Temple and shared-texture LOD GLBs without changing R2a assets. R2b imports no formal App, Runtime/Host, Progress/Guide/Journal/navigation or dependency. Product build remains byte-identical. See `docs/SANDBOX_LANDSCAPE_REVIEW.md`; R2c and P22-B remain unimplemented.
+
+R2b-R1 adds `src/sandbox/landscape/artDirection.ts` as a presentation-only owner of local
+instance crowns, blooms, valley forest, mountains and waterfall rock meshes. Geometry/materials
+remain in the world's existing `ResourceBag`; authored positions that can obstruct the player
+come from `plan.ts` and use its normal obstacle query. `createLandscape.ts` still owns the sole
+orthographic camera/renderer and `main.ts` only supplies controlled initial-view URL parameters
+to the existing mount. No bindings or resources are added outside `src/sandbox/**`; the 13 GLBs
+and formal product architecture are unchanged.

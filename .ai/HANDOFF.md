@@ -1,44 +1,66 @@
 # Latest handoff
 
-Task: `CT-P22A-R2B-SANDBOX-LANDSCAPE-001`
+Task: `CT-P22A-R2B-R1-SCENE-ART-DIRECTION-001`
 
-Starting baseline: `0b54598258cc027406ff76df333e439ae4041567` on `codex/p22a-sandbox-prototype`; stable `main` / `origin/main` remained `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
+Starting baseline: `925744ff50ed29fd3a6f36c235814f58f228c052` on
+`codex/p22a-sandbox-prototype`; stable main/origin/main is
+`ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
 
-Delivery state: **COMPLETE pending ChatGPT engineering review and independent user visual acceptance**
+Delivery state: **Gate 4a COMPLETE; REWORK_REQUIRED pending independent visual review;
+Gate 4b intentionally not run**
 
-## Implementation
+## Delivered
 
-- Added dev-only `sandbox-landscape-preview.html` and `src/sandbox/landscape/{plan,assets,world,createLandscape,main,style}`. It provides one continuous deterministic 104×104 heightfield, circular Temple plaza/main road/branch/bridge route, creek/pond/two cascades/waterfall foam/lily pads/lotuses, real arched walkable stone bridge, five visual landscape zones, 49 trees/18 shrubs/23 flowers/26 grass/9 rocks/6 stone lanterns, GLTFLoader instancing and lod0/1/2 hysteresis, original R1 Q traveler, single orthographic camera, real click/WASD movement, water/obstacle/cliff/boundary blocking, exact shared-surface grounding and real-time 3.4s six-group Temple preview.
-- `plan.ts` is the sole geometry/surface authority for visible terrain, `waterAt`, `bridgeHeight`, `landscapeSurfaceAt`, click eligibility, keyboard substeps and tests. Bridge surface overrides riverbed only on the deck; bank radius is enforced; destinations stop at water instead of entering. The complete main→plaza→branch→bridge→west-bank→return route is browser-tested with real input.
-- `tools/art/blender/build_landscape_assets.py` derives a locally corrected Temple (`hall/drums +10%`, lifted eaves, roof radius −4%, new height 10.612) while preserving exact six nodes/58,936 triangles, plus shared-texture lod0/1/2 environment GLBs. Historical R2a assets stay byte-identical. Runtime GLBs total **12,952,260 bytes** (<15 MiB); no new download/dependency/asset was added.
-- `assets.ts` uses existing Three.js 0.187 GLTFLoader/color spaces, adapts the pink tree in browser material space, and exposes Set-owned geometries/materials/textures. `world.ts` owns procedural textures/geometry in one ResourceBag; async cancellation, visible failure, idempotent dispose and remount exact counts are tested. One renderer/canvas/RAF/ResizeObserver/input set; no formal Runtime/Host/Lease/Progress/Guide/hotspot/product integration.
+- Added local `artDirection.ts` and integrated it into the existing R2b page/world. It owns
+  instanced round broadleaf/blossom/pine crowns, low-poly ground blooms, far conifer belt, real
+  cone mountains and grass-capped waterfall rock shelves through the existing ResourceBag.
+- Camera default/reset is yaw 4°, pitch 27°, view 36 and target near (-1.3, 5.0, -3.3). The same
+  OrthographicCamera retains drag, 18–52 wheel zoom, movement follow, reset and projected click.
+- `plan.ts` opens the far non-walkable terrain into a valley floor, adds authored tree groups
+  (68 trees total), exports eleven rock-garden anchors as ordinary obstacles, and keeps nine
+  base rocks. The bridge shore probe was moved clear of one rock without changing the water
+  rejection semantic.
+- `world.ts` supplies curved two-level waterfall meshes, landing rings/spray, calmer animated
+  water, visible lilies, softer paving, terrain/rock/grass/material changes and read/write
+  shadow control. Covered hi-poly bark and tiny ground meshes use lower source detail while all
+  instances/counts and real LOD selection remain.
+- No GLB, Blender file, CC0 provenance, dependency or formal-product asset changed. Runtime GLB
+  total remains 12,952,260 bytes. R1/R2a previews and historical assets are untouched.
 
-## Visual evidence
+## Evidence and review
 
-- Reference was opened and verified at 1671×941, 2,231,057 bytes, SHA-256 `32988eb776dfe3ed78159e7b6821d88bb6b71cc023e5cca929eb52928a5a32a9`; ignored copy `frames/p22a-r2b-review/reference.png`.
-- Two actual-browser revision cycles corrected path terrain poke-through, bridge placement/winding/raycast, water seams/normals/endpoints, fog/framing, pink foliage brightness, LOD/budget, shoreline/lilies, continuity of rear heights and skyline/terrain color. The final scene was inspected at 1600×900, 1440×900 default/UI/side/back/near/temple/bridge/construction/return, 1024×768 and DPR2.
-- Ignored `/Users/zhl/Documents/ChatGPT/craftTravel/frames/p22a-r2b-review/` includes `contact-overview.png`, `contact-assets-fix.png`, `contact-exploration.png`, `reference.png`, Blender same-camera/light Temple/flower A/B originals, and all clean-name real browser PNGs. `review-manifest.json` records sizes/hashes/dimensions/capture metadata/delivery commit.
-- Conservative self-score is **85/100** (game art21, composition20, landmark14, terrain/water13, vegetation8, light/material9). User acceptance remains pending. Residual subjective gaps: rear tree belt less dense than concept, distant hills soft rather than dramatic, waterfall/foam simple, broadleaf more textured than smooth painted concept, no clouds/sky panorama.
+- Reference hash verified: `32988eb...a32a9`; pixels were not used in scene content.
+- `frames/p22a-r2b-r1-review/` is ignored and contains four contact sheets, reference copy,
+  manifest, performance JSON, all original browser PNGs and the required clean 1600×900 hero
+  `browser/overview-clean-1600x900.png`.
+- `docs/SANDBOX_SCENE_ART_DIRECTION_REVIEW.md` records the camera A/B, actual changes, hashes,
+  sample table, verification and honest gaps.
+- Codex self-score **78/100**, below suggested 85. Main residuals: broad simplified hills,
+  geometric pale mountains, pillarlike rock shelves, somewhat uniform crowns with some twigs,
+  subtle water highlights and residual diorama-board depth. Status is REWORK_REQUIRED, not
+  accepted. Independent reviewers should inspect the real full-res images before deciding the
+  next bounded correction.
 
 ## Verification
 
-- Final freeze `/tmp/p22a-r2b-source-freeze.sha256`: **266 entries**, hash `0ed8c06f830ca8b0f9f4572ac857a32174d4eddb73e8beb3c46de0e1260600d7`; identical before/between/after both complete runs.
-- `npm ci` exit0 (219 packages, existing ESLint deprecation/zero audit); patch forward/reverse identical, six vendor files unchanged; typecheck/lint/build/dual audit/diff/protected checks pass.
-- Unit **382/382 across46 files** (374 old unchanged +8 new). E2E list **77 tests/19 files** (72 old unchanged +5 new).
-- Final R2b targeted spec **5/5**, **3.4m**, zero retries: `/tmp/p22a-r2b-targeted-final.log`.
-- Full run1 **77/77**, **22.3m**, zero retries: `/tmp/p22a-r2b-full-1.log`, `/tmp/p22a-r2b-full-1-{results,report}/`.
-- Full run2 **77/77**, **22.6m**, zero retries: `/tmp/p22a-r2b-full-2.log`, `/tmp/p22a-r2b-full-2-{results,report}/`.
-- Production build equals baseline **18 resources /1,293,137 bytes /390,863 gzip**, delta0. Large shared-chunk warning remains ISSUE-008.
+- Gate 4a: npm ci, Papercraft forward/reverse verify, final typecheck/lint/build, dual audit and
+  diff check exit 0. Unit **383/383 in 46 files**. E2E inventory **77/19**, config untouched.
+- Final targeted `sandboxLandscape.e2e.ts`: **5/5 in 3.0m, zero retries**; two earlier
+  diagnostic failures were fixed and the full final spec rerun. Logs:
+  `/tmp/p22a-r2b-r1-gate4a/`.
+- The targeted spec exercises real clicks/WASD main→plaza→branch→bridge→west-bank→return,
+  water/rock collision, exact grounding, real-time construction and settle, zoom/rotation,
+  DPR cap, budgets and failure/late/unmount resource behavior.
+- Final production build per-file SHA-256 equals a temporary build of baseline `925744ff`:
+  **18 files / 1,293,137 bytes**. Protected paths/R1/R2a assets/dependencies have zero diff.
+- Software Chromium ten-snapshot maxima: default 164 draws/184,985 triangles; near 120/164,448;
+  far and rotation 164/184,075; construction mid 161/182,363; complete and bridge
+  164/184,985; DPR2 request gives effective 1.5 and 1536×1152. 10s static software rAF sample:
+  67 intervals, median 150.0ms, p95 166.6ms. No hardware FPS claim.
 
-## Performance
+## Boundary
 
-- Host Mac16,12 Apple M4/24GiB/macOS15.6 arm64. Browser evidence intentionally uses Chromium160.0.8195.19 + SwiftShader/ANGLE software WebGL.
-- `renderer.info.autoReset=true`; counts include main+shadow, no extra pass. Default/side/back/near/bridge/water-bank/1024/DPR2: **152 draws /186,678 renderer triangles /118 geometries /33 textures**, one2048 shadow map, DPR cap1.5. Construction mid:139/175,302; completed152/186,678. DPR2 request produces effectiveDPR1.5 and1536×1152 backing at1024×768 CSS.
-- At view size36 LOD instances=2/34/89 high/mid/far; raw instanced foliage/rock submission87,544 triangles. Scene totals49 trees/18 shrubs/23 flowers/26 grass/9 rocks/6 lanterns=131 vegetation+lantern instances plus six lantern assemblies.
-- Fresh-context local full load2,483–2,565ms; 10s static software RAF54 intervals, median183.4ms, p95200ms. Cold-device/network and Apple M4 hardware FPS are not established; 30s sustained hardware walking remains for R2c/manual validation.
-
-## Remaining boundary
-
-- R2b is COMPLETE pending ChatGPT engineering and user visual acceptance, not ACCEPTED/release. R2c camera/exploration polish, P22-B Runtime/Lease, formal content/hotspot/papercraft-copy migration and product replacement are not started.
-- `ISSUE-021` remains OPEN. Existing issue/geography/third-city statuses unchanged. No main merge.
-- Delivery is one scoped commit on `codex/p22a-sandbox-prototype`, pushed only to that branch and verified equal/clean. User should inspect real Three.js `contact-overview.png` and `contact-exploration.png` before approving R2c.
+Gate 4b two full-run E2E cycles, R2c, P22-B Runtime/Lease, formal content/hotspot migration and
+product replacement are not started. ISSUE-021 remains OPEN; new ISSUE-022 records the visual
+rework state. A scoped commit and push only to `codex/p22a-sandbox-prototype` are authorized;
+main merge and force-push are not. Existing work must be preserved.

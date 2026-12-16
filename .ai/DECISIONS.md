@@ -1,5 +1,17 @@
 # Confirmed decisions
 
+## DEC-021 — R2b-R1 art stays inside the single isolated landscape
+
+- Status: Confirmed by `CT-P22A-R2B-R1-SCENE-ART-DIRECTION-001`.
+- Date: 2026-12-16.
+- Decision: Keep the existing orthographic camera, movement/surface authority, CC0 GLB lineage,
+  formal-product isolation and 15 MiB/250-call/200k-triangle budgets. Use local instanced
+  procedural crowns, rocks, blooms and three-dimensional mountain meshes to improve read while
+  preserving authored paths, bridge sampling and six Temple nodes.
+- Consequences: Approved R2b fixed camera/tree-count test values are updated; R1/R2a/formal tests
+  and assets stay untouched. Direction remains pending visual acceptance and does not authorize
+  R2c or P22-B.
+
 ## DEC-020 — Journal V1 is local and separate from Progress
 
 - Status: Confirmed by `CT-P20A-JOURNAL-FOUNDATION-001` task.

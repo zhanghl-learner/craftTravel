@@ -27,7 +27,20 @@ function sync(snapshot?: LandscapeSnapshot): void {
 function mount(): void {
   handle?.dispose()
   mountRoot.replaceChildren()
-  handle = mountLandscape(mountRoot, { onState: sync })
+  const numberParam = (name: string): number | undefined => {
+    const raw = params.get(name)
+    if (raw === null) return undefined
+    const value = Number(raw)
+    return Number.isFinite(value) ? value : undefined
+  }
+  handle = mountLandscape(mountRoot, {
+    onState: sync,
+    initialView: {
+      yawDeg: numberParam('yaw'),
+      pitchDeg: numberParam('pitch'),
+      viewSize: numberParam('view'),
+    },
+  })
   sync(handle.getSnapshot())
 }
 

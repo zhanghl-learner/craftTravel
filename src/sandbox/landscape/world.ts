@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { ResourceBag } from '../scene/resources'
 import { createTraveler, type TravelerModel } from '../scene/traveler'
 import type { LandscapeAssetBundle } from './assets'
+import { buildLandscapeArtDirection, usesOriginalCanopy } from './artDirection'
 import {
   LANDSCAPE_BRIDGE,
   LANDSCAPE_PATHS,
@@ -94,13 +95,13 @@ function makeCanvasTexture(
 function createTextures(bag: ResourceBag): LandscapeTextures {
   const grass = makeCanvasTexture(bag, [256, 256], (ctx, width, height) => {
     const random = seeded(112)
-    ctx.fillStyle = '#a5cc84'
+    ctx.fillStyle = '#d1ddb4'
     ctx.fillRect(0, 0, width, height)
     for (let index = 0; index < 1600; index++) {
       const x = random() * width
       const y = random() * height
       const light = random() > 0.48
-      ctx.strokeStyle = light ? 'rgba(215,238,135,0.12)' : 'rgba(55,110,61,0.10)'
+      ctx.strokeStyle = light ? 'rgba(244,245,197,0.16)' : 'rgba(68,112,65,0.11)'
       ctx.lineWidth = 0.7 + random() * 1.2
       ctx.beginPath()
       ctx.moveTo(x, y)
@@ -111,7 +112,7 @@ function createTextures(bag: ResourceBag): LandscapeTextures {
 
   const paver = makeCanvasTexture(bag, [256, 256], (ctx, width, height) => {
     const random = seeded(214)
-    ctx.fillStyle = '#d6c09d'
+    ctx.fillStyle = '#d9c7a7'
     ctx.fillRect(0, 0, width, height)
     const columns = 4
     const rows = 4
@@ -125,8 +126,8 @@ function createTextures(bag: ResourceBag): LandscapeTextures {
         const shade = 205 + Math.floor(random() * 28)
         ctx.fillStyle = `rgb(${shade + 8}, ${shade - 8}, ${shade - 35})`
         ctx.fillRect(x + 2, y + 2, cellW - 4, cellH - 4)
-        ctx.strokeStyle = 'rgba(112,91,65,0.34)'
-        ctx.lineWidth = 2
+        ctx.strokeStyle = 'rgba(121,103,82,0.22)'
+        ctx.lineWidth = 1.4
         ctx.strokeRect(x + 1, y + 1, cellW - 2, cellH - 2)
         ctx.strokeStyle = 'rgba(255,246,218,0.38)'
         ctx.lineWidth = 1
@@ -150,12 +151,12 @@ function createTextures(bag: ResourceBag): LandscapeTextures {
   })
 
   const ripple = makeCanvasTexture(bag, [256, 256], (ctx, width, height) => {
-    ctx.fillStyle = '#3fbac8'
+    ctx.fillStyle = '#69b9bd'
     ctx.fillRect(0, 0, width, height)
     for (let row = 0; row < 14; row++) {
       const y = row * 19 + 4
-      ctx.strokeStyle = row % 2 ? 'rgba(180,244,237,0.24)' : 'rgba(18,116,145,0.15)'
-      ctx.lineWidth = 2
+      ctx.strokeStyle = row % 2 ? 'rgba(229,249,230,0.46)' : 'rgba(30,111,136,0.28)'
+      ctx.lineWidth = 2.4
       ctx.beginPath()
       for (let x = 0; x <= width; x += 12) {
         const wave = Math.sin((x / width) * Math.PI * 4 + row) * 3
@@ -168,15 +169,15 @@ function createTextures(bag: ResourceBag): LandscapeTextures {
 
   const cascade = makeCanvasTexture(bag, [128, 256], (ctx, width, height) => {
     const gradient = ctx.createLinearGradient(0, 0, 0, height)
-    gradient.addColorStop(0, '#8ce1e2')
-    gradient.addColorStop(0.35, '#50c7d6')
-    gradient.addColorStop(1, '#b9f0ec')
+    gradient.addColorStop(0, '#b8e5df')
+    gradient.addColorStop(0.3, '#5bbfc5')
+    gradient.addColorStop(1, '#d8f5ea')
     ctx.fillStyle = gradient
     ctx.fillRect(0, 0, width, height)
     const random = seeded(918)
     for (let index = 0; index < 22; index++) {
       const x = (index + 0.3) * width / 22
-      ctx.strokeStyle = `rgba(255,255,250,${0.22 + random() * 0.46})`
+      ctx.strokeStyle = `rgba(255,255,247,${0.3 + random() * 0.48})`
       ctx.lineWidth = 1.5 + random() * 4
       ctx.beginPath()
       ctx.moveTo(x, 0)
@@ -201,13 +202,13 @@ function buildTerrain(grid: LandscapeGrid, textures: LandscapeTextures, bag: Res
   const positions = new Float32Array(grid.columns * grid.columns * 3)
   const colors = new Float32Array(grid.columns * grid.columns * 3)
   const uvs = new Float32Array(grid.columns * grid.columns * 2)
-  const grassLight = new THREE.Color('#a9d273')
-  const grassMid = new THREE.Color('#83b96c')
-  const grassDark = new THREE.Color('#659d63')
-  const shore = new THREE.Color('#82aa7d')
-  const rock = new THREE.Color('#a6aa96')
-  const submerged = new THREE.Color('#577f79')
-  const distantMountain = new THREE.Color('#66989d')
+  const grassLight = new THREE.Color('#b4ca72')
+  const grassMid = new THREE.Color('#91b85f')
+  const grassDark = new THREE.Color('#709b59')
+  const shore = new THREE.Color('#8fa773')
+  const rock = new THREE.Color('#b7aa91')
+  const submerged = new THREE.Color('#477a7c')
+  const distantMountain = new THREE.Color('#739fa3')
   const color = new THREE.Color()
   for (let row = 0; row < grid.columns; row++) {
     const z = -grid.half + row * grid.cell
@@ -222,11 +223,21 @@ function buildTerrain(grid: LandscapeGrid, textures: LandscapeTextures, bag: Res
       uvs[index * 2 + 1] = z / grid.size + 0.5
       const variation = 0.5 + 0.24 * Math.sin(x * 0.18 + z * 0.07) + 0.16 * Math.cos(z * 0.21 - x * 0.04)
       color.copy(grassMid).lerp(variation > 0.5 ? grassLight : grassDark, Math.abs(variation - 0.5) * 1.55)
-      if (height > 3.9) color.lerp(rock, Math.min(0.62, (height - 3.9) * 0.22))
-      if (z < -12 && height > 3.2) color.lerp(distantMountain, Math.min(0.82, (height - 3.2) * 0.27))
       const water = waterAt(x, z)
       if (water.distance < water.width + 1.35) color.lerp(shore, 1 - Math.max(0, water.distance - water.width) / 1.35)
       if (height < water.y - 0.05 && water.distance < water.width + 0.15) color.lerp(submerged, 0.64)
+      if (water.distance > water.width + 1.1) {
+        const left = grid.heights[index - (column > 0 ? 1 : 0)]
+        const right = grid.heights[index + (column < grid.segments ? 1 : 0)]
+        const front = grid.heights[index - (row > 0 ? grid.columns : 0)]
+        const back = grid.heights[index + (row < grid.segments ? grid.columns : 0)]
+        const slope = Math.hypot(right - left, back - front) / (grid.cell * 2)
+        if (height > 4.25 || slope > 0.62) {
+          color.lerp(rock, THREE.MathUtils.clamp((height - 4.05) * 0.18 + (slope - 0.45) * 0.42, 0, 0.78))
+        }
+      }
+      const distanceWeight = THREE.MathUtils.clamp((-z - 21) / 18, 0, 1)
+      if (distanceWeight > 0) color.lerp(distantMountain, distanceWeight * (0.28 + Math.max(0, height - 4.5) * 0.04))
       colors[index * 3] = color.r
       colors[index * 3 + 1] = color.g
       colors[index * 3 + 2] = color.b
@@ -254,11 +265,12 @@ function buildTerrain(grid: LandscapeGrid, textures: LandscapeTextures, bag: Res
     color: '#ffffff',
     map: textures.grass,
     vertexColors: true,
-    roughness: 0.97,
+    roughness: 0.98,
     metalness: 0,
   }))
   const mesh = new THREE.Mesh(geometry, material)
   mesh.name = 'landscape-terrain'
+  mesh.castShadow = true
   mesh.receiveShadow = true
   return mesh
 }
@@ -318,10 +330,10 @@ function ribbonGeometry<TCurve extends LandscapeCurvePoint>(
 function buildPaths(grid: LandscapeGrid, textures: LandscapeTextures, bag: ResourceBag): THREE.Group {
   const group = new THREE.Group()
   group.name = 'landscape-paths'
-  const edgeMaterial = bag.track(new THREE.MeshStandardMaterial({ color: '#a88e6c', roughness: 0.95 }))
-  const paverMaterial = bag.track(new THREE.MeshStandardMaterial({ color: '#f2dfbe', map: textures.paver, roughness: 0.92 }))
+  const edgeMaterial = bag.track(new THREE.MeshStandardMaterial({ color: '#c1ae87', roughness: 0.97 }))
+  const paverMaterial = bag.track(new THREE.MeshStandardMaterial({ color: '#ead8b2', map: textures.paver, roughness: 0.96 }))
   for (const curve of LANDSCAPE_PATHS) {
-    const edge = new THREE.Mesh(bag.track(ribbonGeometry(curve, grid, 0.18, 0.026)), edgeMaterial)
+    const edge = new THREE.Mesh(bag.track(ribbonGeometry(curve, grid, 0.24, 0.026)), edgeMaterial)
     edge.receiveShadow = true
     const top = new THREE.Mesh(bag.track(ribbonGeometry(curve, grid, 0, 0.052)), paverMaterial)
     top.receiveShadow = true
@@ -337,7 +349,7 @@ function buildPaths(grid: LandscapeGrid, textures: LandscapeTextures, bag: Resou
   plaza.position.set(LANDSCAPE_TEMPLE.x, LANDSCAPE_TEMPLE.padHeight + 0.052, LANDSCAPE_TEMPLE.z)
   plaza.receiveShadow = true
   plaza.name = 'landscape-plaza'
-  const rim = new THREE.Mesh(bag.track(new THREE.RingGeometry(11.58, 11.9, 80, 1)), bag.track(new THREE.MeshStandardMaterial({ color: '#b99f7b', roughness: 0.96 })))
+  const rim = new THREE.Mesh(bag.track(new THREE.RingGeometry(11.58, 11.9, 80, 1)), bag.track(new THREE.MeshStandardMaterial({ color: '#c4ad87', roughness: 0.97 })))
   rim.rotation.x = -Math.PI / 2
   rim.position.set(LANDSCAPE_TEMPLE.x, LANDSCAPE_TEMPLE.padHeight + 0.068, LANDSCAPE_TEMPLE.z)
   rim.receiveShadow = true
@@ -505,19 +517,46 @@ function cascadeGeometry(top: LandscapeCurvePoint, bottom: LandscapeCurvePoint, 
   const tx = bottom.x - top.x
   const tz = bottom.z - top.z
   const length = Math.hypot(tx, tz) || 1
-  const px = -tz / length
-  const pz = tx / length
-  const topHalf = top.width * widthScale
-  const bottomHalf = bottom.width * widthScale
+  const forwardX = tx / length
+  const forwardZ = tz / length
+  const sideX = -forwardZ
+  const sideZ = forwardX
+  const rows = 10
+  const columns = 6
+  const positions: number[] = []
+  const uvs: number[] = []
+  const indices: number[] = []
+  for (let row = 0; row <= rows; row++) {
+    const t = row / rows
+    const ease = t * t * (3 - 2 * t)
+    const halfWidth = THREE.MathUtils.lerp(top.width, bottom.width, t) * widthScale * (1 + Math.sin(t * Math.PI) * 0.08)
+    const belly = Math.sin(t * Math.PI) * 0.34 + t * 0.12
+    const centerX = THREE.MathUtils.lerp(top.x, bottom.x, ease) + forwardX * belly
+    const centerZ = THREE.MathUtils.lerp(top.z, bottom.z, ease) + forwardZ * belly
+    const centerY = THREE.MathUtils.lerp(top.y + 0.08, bottom.y + 0.035, t) - Math.sin(t * Math.PI) * 0.025
+    for (let column = 0; column <= columns; column++) {
+      const fraction = column / columns
+      const across = fraction * 2 - 1
+      const curtain = Math.sin(fraction * Math.PI * 3 + t * 0.6) * 0.055 * Math.sin(t * Math.PI)
+      positions.push(
+        centerX + sideX * across * halfWidth + forwardX * curtain,
+        centerY + Math.cos(fraction * Math.PI * 4) * 0.025 * Math.sin(t * Math.PI),
+        centerZ + sideZ * across * halfWidth + forwardZ * curtain,
+      )
+      uvs.push(fraction, 1 - t)
+    }
+  }
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const base = row * (columns + 1) + column
+      const next = base + columns + 1
+      indices.push(base, next, base + 1, base + 1, next, next + 1)
+    }
+  }
   const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute([
-    top.x + px * topHalf, top.y + 0.07, top.z + pz * topHalf,
-    top.x - px * topHalf, top.y + 0.07, top.z - pz * topHalf,
-    bottom.x + px * bottomHalf, bottom.y + 0.055, bottom.z + pz * bottomHalf,
-    bottom.x - px * bottomHalf, bottom.y + 0.055, bottom.z - pz * bottomHalf,
-  ], 3))
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2))
-  geometry.setIndex([0, 2, 1, 1, 2, 3])
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+  geometry.setIndex(indices)
   geometry.computeVertexNormals()
   geometry.computeBoundingSphere()
   return geometry
@@ -527,22 +566,22 @@ function buildWater(textures: LandscapeTextures, bag: ResourceBag): { group: THR
   const group = new THREE.Group()
   group.name = 'landscape-water'
   const shallowMaterial = bag.track(new THREE.MeshStandardMaterial({
-    color: '#8fe0d2',
+    color: '#9ad7c8',
     transparent: true,
-    opacity: 0.46,
-    roughness: 0.25,
+    opacity: 0.5,
+    roughness: 0.36,
     depthWrite: false,
     side: THREE.DoubleSide,
   }))
   const surfaceMaterial = bag.track(new THREE.MeshStandardMaterial({
-    color: '#38b8c8',
+    color: '#c1ded6',
     map: textures.ripple,
     transparent: true,
-    opacity: 0.84,
-    roughness: 0.2,
+    opacity: 0.86,
+    roughness: 0.34,
     metalness: 0,
-    emissive: '#0d5262',
-    emissiveIntensity: 0.12,
+    emissive: '#245f68',
+    emissiveIntensity: 0.07,
     depthWrite: false,
     side: THREE.DoubleSide,
     polygonOffset: true,
@@ -560,17 +599,22 @@ function buildWater(textures: LandscapeTextures, bag: ResourceBag): { group: THR
   group.add(shallow, surface)
 
   const cascadeMaterial = bag.track(new THREE.MeshStandardMaterial({
-    color: '#d9fbf5',
+    color: '#e4f4ec',
     map: textures.cascade,
     transparent: true,
-    opacity: 0.9,
-    roughness: 0.3,
+    opacity: 0.94,
+    roughness: 0.42,
     depthWrite: false,
     side: THREE.DoubleSide,
-    emissive: '#4dc9d6',
-    emissiveIntensity: 0.16,
+    emissive: '#6ec7c8',
+    emissiveIntensity: 0.1,
   }))
-  const foamMaterial = bag.track(new THREE.MeshBasicMaterial({ color: '#f3ffff', transparent: true, opacity: 0.78, depthWrite: false, side: THREE.DoubleSide }))
+  const foamMaterial = bag.track(new THREE.MeshBasicMaterial({ color: '#edf7ee', transparent: true, opacity: 0.82, depthWrite: false, side: THREE.DoubleSide }))
+  const ringGeometry = bag.track(new THREE.TorusGeometry(1, 0.075, 5, 22))
+  const sprayGeometry = bag.track(new THREE.IcosahedronGeometry(0.13, 0))
+  const spray = new THREE.InstancedMesh(sprayGeometry, foamMaterial, 24)
+  const sprayDummy = new THREE.Object3D()
+  let sprayIndex = 0
   const cascades: readonly [number, number, number, number, number][] = [
     [-13.8, -13.4, -13.45, -11.45, 0.92],
     [-13.4, -11.45, -13.1, -8.9, 0.96],
@@ -588,10 +632,41 @@ function buildWater(textures: LandscapeTextures, bag: ResourceBag): { group: THR
     foam.scale.set(bottom.width * 1.1, bottom.width * 0.42, 1)
     foam.renderOrder = 4
     group.add(foam)
+    const ring = new THREE.Mesh(ringGeometry, foamMaterial)
+    ring.rotation.x = Math.PI / 2
+    ring.position.set(bottom.x, bottom.y + 0.075, bottom.z)
+    ring.scale.set(bottom.width * 1.18, bottom.width * 0.48, 1)
+    ring.renderOrder = 5
+    group.add(ring)
+    for (let index = 0; index < 12; index++) {
+      const angle = index * 2.399
+      const radius = bottom.width * (0.28 + (index % 4) * 0.16)
+      sprayDummy.position.set(
+        bottom.x + Math.cos(angle) * radius,
+        bottom.y + 0.16 + (index % 3) * 0.075,
+        bottom.z + Math.sin(angle) * radius * 0.58,
+      )
+      sprayDummy.rotation.set(index * 0.37, angle, 0)
+      sprayDummy.scale.setScalar(0.6 + (index % 4) * 0.15)
+      sprayDummy.updateMatrix()
+      spray.setMatrixAt(sprayIndex++, sprayDummy.matrix)
+    }
   }
+  spray.instanceMatrix.needsUpdate = true
+  spray.computeBoundingSphere()
+  spray.renderOrder = 5
+  spray.name = 'waterfall-splash'
+  group.add(spray)
   const padGeometry = bag.track(new THREE.CircleGeometry(0.58, 10))
   padGeometry.rotateX(-Math.PI / 2)
-  const padMaterial = bag.track(new THREE.MeshStandardMaterial({ color: '#72ae63', roughness: 0.78, side: THREE.DoubleSide }))
+  const padMaterial = bag.track(new THREE.MeshStandardMaterial({
+    color: '#72ae63',
+    roughness: 0.84,
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 1,
+    depthWrite: false,
+  }))
   const pads = new THREE.InstancedMesh(padGeometry, padMaterial, 8)
   const padsAt: readonly [number, number, number, number][] = [
     [-13.2, 1.18, 9.4, 1.0],
@@ -616,7 +691,15 @@ function buildWater(textures: LandscapeTextures, bag: ResourceBag): { group: THR
   pads.renderOrder = 3
   group.add(pads)
   const lotusGeometry = bag.track(new THREE.ConeGeometry(0.25, 0.34, 7))
-  const lotusMaterial = bag.track(new THREE.MeshStandardMaterial({ color: '#ffb5cb', emissive: '#7d2947', emissiveIntensity: 0.16, roughness: 0.72 }))
+  const lotusMaterial = bag.track(new THREE.MeshStandardMaterial({
+    color: '#ffb5cb',
+    emissive: '#7d2947',
+    emissiveIntensity: 0.1,
+    roughness: 0.82,
+    transparent: true,
+    opacity: 1,
+    depthWrite: false,
+  }))
   const lotuses = new THREE.InstancedMesh(lotusGeometry, lotusMaterial, 2)
   ;[[-11.3, 1.38, 9.3, 1], [-9.8, 1.35, 8.1, 0.82]].forEach(([x, y, z, scale], index) => {
     padDummy.position.set(x, y, z)
@@ -678,7 +761,16 @@ function buildVegetation(
     if (!template) throw new Error(`Missing environment template ${assetId}`)
     const meshes: { level: VegetationBand; mesh: THREE.InstancedMesh }[] = []
     for (let level = 0; level < 3; level++) {
-      for (const primitive of template.lods[level]) {
+      // Unified crowns and ground-garden blossoms carry near-field detail. Original bark can use
+      // its lowest source, while tiny flower/grass meshes start at the middle source; instances,
+      // counts and real LOD switching remain unchanged.
+      const sourceLevel = items[0].category === 'tree'
+        ? 2
+        : ['shrub', 'flower', 'grass'].includes(items[0].category) ? Math.max(level, 1) : level
+      const primitives = template.lods[sourceLevel].filter((primitive) => (
+        items[0].category !== 'tree' || !usesOriginalCanopy(primitive.material)
+      ))
+      for (const primitive of primitives) {
         const mesh = new THREE.InstancedMesh(primitive.geometry, primitive.material, items.length)
         mesh.name = `instances:${assetId}:band${band}:lod${level}`
         mesh.castShadow = false
@@ -777,13 +869,14 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
   const bridge = buildBridge(textures, bag)
   const water = buildWater(textures, bag)
   const vegetation = buildVegetation(assets, plan, grid)
+  const artDirection = buildLandscapeArtDirection(plan, grid, bag)
   const lanterns = buildLanterns(plan, bag)
   const distant = buildDistantRidges(bag)
   const traveler = createTraveler(bag)
   traveler.root.name = 'landscape-traveler'
   assets.temple.position.set(LANDSCAPE_TEMPLE.x, LANDSCAPE_TEMPLE.padHeight + 0.055, LANDSCAPE_TEMPLE.z)
   assets.temple.rotation.y = 0
-  root.add(distant, terrain, paths, bridge.group, water.group, vegetation.group, lanterns, assets.temple, traveler.root)
+  root.add(distant, terrain, paths, bridge.group, water.group, artDirection, vegetation.group, lanterns, assets.temple, traveler.root)
   const blobMaterial = new THREE.MeshBasicMaterial({ map: textures.blob, color: '#405a40', transparent: true, opacity: 0.22, depthWrite: false })
   const shadowMesh = vegetation.group.getObjectByName('tree-contact-shadows') as THREE.InstancedMesh | undefined
   if (shadowMesh) {
@@ -816,6 +909,11 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
       group.current = selectLandscapeLod(group.band, viewSize, group.current)
       for (const entry of group.meshes) entry.mesh.visible = entry.level === group.current
     }
+    const castBroadShadows = viewSize > 22.5
+    terrain.castShadow = castBroadShadows
+    artDirection.traverse((object) => {
+      if (object instanceof THREE.Mesh) object.castShadow = castBroadShadows
+    })
   }
 
   return {
