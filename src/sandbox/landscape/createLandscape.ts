@@ -468,6 +468,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       pitchDeg: orbitView.pitchDeg,
       viewSize: orbitView.viewSize,
       aspect,
+      viewportHeight: cssHeight,
       effectiveDpr: pixelRatio,
       quality,
     }))

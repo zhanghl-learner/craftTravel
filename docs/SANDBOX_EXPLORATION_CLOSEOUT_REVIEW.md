@@ -16,3 +16,14 @@ pending. Raw measurements are in `frames/p22a-r2c-review/performance-{m4,dpr2-m4
 Final source passed typecheck/lint, 385 unit tests, build, targeted browser route and two complete
 77/77 regressions (21.3m/22.0m, zero retries). Production dist remains per-file identical to the
 18-file/1,293,137-byte baseline. Status: **PENDING_HARDWARE_REVIEW**, not final closeout.
+
+## Final verification follow-up (incomplete)
+
+Follow-up source replaces the hard-coded 900px projection estimate with actual CSS viewport
+height, reuses one scratch level array per spatial group, and projects a conservative complete
+tree radius on both orthographic axes. Unit coverage now includes 1440×900, 1024×768, DPR and
+viewport-height cases. After these source changes the earlier two E2E runs are historical and
+must not be represented as final-source evidence. A 1440×900 device-DPR2 instantaneous state
+after the correction measured 243 draws / 174,473 triangles, but the complete standard/high
+exploration matrix did not finish. Task remains **PENDING_HARDWARE_REVIEW / REWORK_REQUIRED**;
+final type/lint/unit pass is 385, while final full regression and hardware matrices remain open.

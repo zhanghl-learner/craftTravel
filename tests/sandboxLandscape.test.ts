@@ -198,7 +198,7 @@ describe('P22-A R2b deterministic five-zone landscape plan', () => {
   it('selects spatial tree LOD from player proximity, camera projection, DPR and valid bounds', () => {
     const item = { x: 2, y: 1, z: 2, scale: 1 }
     const base = { playerX: 2, playerZ: 2, targetX: 0, targetY: 2, targetZ: 0, yawDeg: 0, pitchDeg: 27,
-      viewSize: 36, aspect: 16 / 9, effectiveDpr: 1, quality: 'standard' as const }
+      viewSize: 36, aspect: 16 / 9, viewportHeight: 900, effectiveDpr: 1, quality: 'standard' as const }
     expect(selectSpatialLandscapeLod(item, 3, base)).toBe(0)
     expect(selectSpatialLandscapeLod(item, 0, { ...base, playerX: 30, playerZ: 30 })).toBe(1)
     expect(selectSpatialLandscapeLod(item, 2, { ...base, playerX: 30, playerZ: 30, targetX: 60 })).toBe(3)
@@ -208,6 +208,13 @@ describe('P22-A R2b deterministic five-zone landscape plan', () => {
     expect(selectSpatialLandscapeLod(item, 3, { ...base, effectiveDpr: 2, quality: 'high' })).toBe(0)
     expect(selectSpatialLandscapeLod(item, 3, { ...base, playerX: 18, playerZ: 2, targetX: 2 })).toBe(1)
     expect(selectSpatialLandscapeLod(item, 1, { ...base, playerX: 18, playerZ: 2, targetX: 2 })).toBe(1)
+    const small = { x: 0, y: 1, z: 0, scale: 0.4 }
+    const farView = { ...base, playerX: 25, playerZ: 0, targetX: 0 }
+    expect(selectSpatialLandscapeLod(small, 3, farView)).toBe(2)
+    expect(selectSpatialLandscapeLod(small, 3, { ...farView, viewportHeight: 768 })).toBe(2)
+    expect(selectSpatialLandscapeLod(small, 3, { ...farView, effectiveDpr: 2, quality: 'high' })).toBe(1)
+    expect(selectSpatialLandscapeLod(small, 3, { ...farView, aspect: 4 / 3, viewportHeight: 768, effectiveDpr: 2, quality: 'high' })).toBe(1)
+    expect(selectSpatialLandscapeLod(small, 3, { ...farView, viewportHeight: 0 })).toBe(3)
   })
 })
 

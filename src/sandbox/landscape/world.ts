@@ -40,6 +40,7 @@ interface LodGroup {
   readonly items: readonly VegetationInstance[]
   readonly dynamic: boolean
   readonly assignments: Uint8Array | null
+  readonly scratch: Uint8Array | null
 }
 
 export interface LandscapeWorld {
@@ -800,6 +801,7 @@ function buildVegetation(
       items,
       dynamic,
       assignments: dynamic ? new Uint8Array(items.length).fill(255) : null,
+      scratch: dynamic ? new Uint8Array(items.length) : null,
     })
   }
 
@@ -923,7 +925,7 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
     for (const group of vegetation.lodGroups) {
       if (group.dynamic && group.assignments && lastSpatialView) {
         let changed = false
-        const next = new Uint8Array(group.items.length)
+        const next = group.scratch!
         group.items.forEach((item, index) => {
           const previous = group.assignments![index]
           const level = selectSpatialLandscapeLod(item, previous as VegetationBand | 3, lastSpatialView!)
