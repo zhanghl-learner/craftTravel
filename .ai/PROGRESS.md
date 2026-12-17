@@ -1,5 +1,8 @@
 # Engineering progress
 
+V1 evidence closeout on34777d1: delayed RAF lifecycle5/5 and actual visual evidence complete.
+V1 COMPLETE pending ChatGPT independent review; V2/V3/P22-B not started.
+
 Post-batch34777d1 replay: all completed Standard/High exploration and boundary windows pass
 budgets;10 quality switches stable. Remount immediate RAF observation and final visual evidence
 remain pending, so V1 stays INCOMPLETE.

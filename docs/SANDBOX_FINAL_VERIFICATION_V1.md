@@ -117,3 +117,25 @@ originals/contact sheets were NOT_RUN.
 
 **Current result: V1 INCOMPLETE pending delayed RAF lifecycle confirmation and visual evidence.**
 V2 and V3 remain NOT_RUN. No business source, test, asset or configuration changed in replay.
+
+## Evidence closeout on frozen 34777d1
+
+Delayed lifecycle confirmation now passes five independent cycles. Each unmount reports
+`rafActive=false`, unchanged frame count, one canvas before release, and zero canvas/draw/
+geometry resources after release. The first post-remount snapshot still reports RAF false as
+expected; conditional waiting then confirms `status=mounted`, `rafActive=true`, frameCount≥2,
+drawCalls>0, one canvas and one observer. Two reads 350ms apart show real frame growth in every
+cycle, while resources settle to the same 136 geometries/18 textures. Evidence:
+`post-batch-34777d1/raf-lifecycle.json`.
+
+Final-source visual evidence was captured from the actual Three.js page:
+`overview-clean-1600x900.png`, UI, near/far, rotation, construction mid/complete, Standard/High
+Retina, and a three-frame continuous wheel+movement+rotation LOD-boundary sequence. The four
+lightweight sheets are `contact-lod-boundary.png`, `contact-shadow-protection.png`,
+`contact-quality-comparison.png`, and `contact-exploration.png`. The inspected LOD sheet shows intact crowns/trunks, no duplicate trees,
+no missing bridge/landmark, and no composition regression. No pixel beauty scoring was redone.
+
+**V1: COMPLETE pending ChatGPT independent visual/engineering review. V2: NOT_RUN. V3: NOT_RUN.**
+All business source/assets/tests/config remain frozen at
+`34777d10bd72c2f44cd73b9a2437abb54f4930`; this closeout adds ignored evidence and acceptance
+documentation only. ISSUE-021 remains OPEN and P22-B has not started.

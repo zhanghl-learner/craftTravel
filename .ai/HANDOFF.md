@@ -1,41 +1,20 @@
 # Latest handoff
 
-Post-batch replay34777d1: exploration/boundary budgets pass (standard exploration max207/174473,
-high196/177889; 1024 standard215/high196). Ten quality switches stable. Five remount counts
-stable, but immediate post-mount snapshot RAF=false pending delayed assertion; visual captures
-NOT_RUN. V1 INCOMPLETE; V2/V3 not started. Evidence post-batch-34777d1/.
+Task `CT-P22A-FINAL-VERIFY-003-V1-EVIDENCE-CLOSEOUT`.
+Frozen business source `34777d10bd72c2f44cd73b9a2437abb54fdb4930`; branch
+`codex/p22a-sandbox-prototype`. Source/assets/tests/config unchanged.
 
-Draw-budget fix complete pending V1: dynamic trees now batch across legacy bands by assetId;
-static ground cover unchanged. M4 Metal 1024×768 DPR2 standard 252→215 draws and high196 at
-real DPR2, both60FPS/P9516.7ms. Targeted5/5, unit385, build unchanged. Status
-DRAW_BUDGET_FIX_PASS_PENDING_V1; source changed so remaining V1/V2/V3 NOT_RUN. Report
-`docs/SANDBOX_FINAL_DRAW_BUDGET_FIX.md`.
+**V1 COMPLETE pending ChatGPT independent visual/engineering review. V2 NOT_RUN. V3 NOT_RUN.**
 
-Final-verify-003 V1-R1 boundary attempt on frozen4a2205b: **V1 FAIL**. Metal M4 standard
-1024×768 device DPR2 measured252 draws/153,473 triangles over30s (60FPS/P9516.8ms), exceeding
-hard250 draws. Stopped remaining V1 checks per instruction. High-labelled rows were invalid
-because script omitted quality query; remaining High/R2 lifecycle/R3 visual NOT_RUN. Evidence
-`frames/p22a-final-verify-003/boundary-performance.json`. V2/V3 not started; source untouched.
+- Reused passing M4 matrices: Standard/High real exploration and boundaries, maximum Standard
+  215 draws and High 196 in completed new-baseline windows; all hard budgets pass.
+- Five unmount/remount cycles passed delayed confirmation: first mounted snapshot may have
+  RAF=false, then conditional wait proved RAF=true, frameCount growth between reads, drawCalls>0,
+  one canvas/observer, and stable136 geometries/18 textures. Disposed state stops frames and
+  zeroes canvas/draw/geometry resources. Evidence `post-batch-34777d1/raf-lifecycle.json`.
+- Actual frozen-source screenshots, three-frame continuous movement/zoom LOD sequence and four
+  contact sheets are under `frames/p22a-final-verify-003/post-batch-34777d1/`. The inspected LOD
+  sheet shows intact crowns/trunks and no missing landmark/bridge or composition regression.
+- Full report `docs/SANDBOX_FINAL_VERIFICATION_V1.md`.
 
-Task: `CT-P22A-FINAL-VERIFY-003` (evidence handoff only).
-
-Frozen source and current HEAD: `4a2205b9ab9890aa298163714f77ece84b7f474d` on
-`codex/p22a-sandbox-prototype`; main remains `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
-Worktree was clean before documentation updates; no source, test, asset or config changed.
-
-**V1 INCOMPLETE · V2 NOT_RUN · V3 NOT_RUN.** P22-A final acceptance remains pending.
-
-- Completed: real Apple M4 Metal, Chromium 160 headless, 1440×900 CSS device DPR2, real mouse
-  route with 145 waypoint arrivals per quality. Standard: three 30s windows, 59.14/59.24/59.27
-  FPS, P95 16.8ms, max243 draws/174,473 triangles. High: 59.24/59.27/59.20 FPS, P95 16.8ms,
-  max232/177,889. Moving ratio99.2% each, path/plaza/land/bridge, no blocked states.
-- Raw accepted matrix: `frames/p22a-final-verify-003/performance.json`; rejected idle-tail
-  first attempt: `performance-idle-tail-failed.json`.
-- NOT_RUN for final source: near/far/rotation/construction/DPR1/1024 matrices, 10 quality
-  switches, 5 lifecycle cycles, final visual contacts, complete regression. Earlier-source
-  passes are historical and cannot close these.
-- Published evidence summary: `docs/SANDBOX_FINAL_VERIFICATION_V1.md`.
-
-Sandbox Art V1.0 is user/ChatGPT accepted at 85/100 and Gate 4b statically accepted; ISSUE-022
-records that stage acceptance and non-blocking art debt. ISSUE-021 remains OPEN. Do not start
-V2, P22-B or claim final acceptance without the missing V1 evidence.
+ISSUE-022 remains accepted Sandbox Art V1.0 at85/100; ISSUE-021 OPEN. No V2/full E2E/P22-B yet.
