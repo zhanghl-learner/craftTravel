@@ -19,4 +19,10 @@ Evidence: `frames/p22a-final-verify-003/post-batch-34777d1/v2/base/`.
 
 ## V2-B/C full regressions
 
-**NOT_RUN at this stage summary.**
+## Round 1
+
+Original configuration, one worker, zero retries, default Chromium software WebGL, no CT_E2E
+overrides. Result: **77/77 passed in 22.0m**, exit 0, no skip/failure/retry. Protected manifest
+unchanged. Evidence: `.../v2/round1/`.
+
+Round 2: **NOT_RUN at this stage summary.**
