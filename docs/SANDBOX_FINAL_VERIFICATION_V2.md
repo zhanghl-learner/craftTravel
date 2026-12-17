@@ -1,0 +1,22 @@
+# Sandbox final verification V2
+
+Frozen business source: `34777d10bd72c2f44cd73b9a2437abb54fdb4930`.
+Documentation baseline: `02dec15`.
+
+## V2-A base checks
+
+Protected-file manifest: 319 non-document files, SHA-256
+`deb96817b8a3b3bd8cd93d96a8a3e4228795c95e166ab231a8537e0b041dc00d`.
+Changes from frozen source to baseline were documentation/context only.
+
+Commands exit 0: npm ci; Papercraft forward/reverse with six vendor files unchanged;
+typecheck; lint; unit **385/385 in 46 files**; build; complete and production audits with zero
+findings; E2E inventory **77 tests in 19 files**; git diff check. Build retained only the known
+shared-chunk warning. Production dist is per-file identical to the protected baseline:
+**18 files / 1,293,137 bytes**, diff 0.
+
+Evidence: `frames/p22a-final-verify-003/post-batch-34777d1/v2/base/`.
+
+## V2-B/C full regressions
+
+**NOT_RUN at this stage summary.**
