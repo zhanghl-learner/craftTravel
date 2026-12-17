@@ -1,5 +1,11 @@
 # Latest handoff
 
+R2c-R1 in progress on baseline22deaf0: spatial per-tree LOD implemented with deterministic
+projection/player/DPR decisions, in-place active compaction, hysteresis and shadow-safe culling.
+Art/formal boundaries unchanged. Unit385, targeted route and complete77/77×2 pass. M4 DPR2
+samples hit60FPS but pre-final shadow subset had254 draws; final state243 draws needs repeat
+30s matrix. Status PENDING_HARDWARE_REVIEW. Evidence `frames/p22a-r2c-r1-review/`.
+
 Task `CT-P22A-R2C-SANDBOX-EXPLORATION-POLISH-001`; starting baseline
 `e04cf5e9426a31d5ff655bf0a377f85213c947ab`.
 

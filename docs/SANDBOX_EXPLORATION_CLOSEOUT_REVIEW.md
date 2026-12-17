@@ -1,0 +1,18 @@
+# R2c-R1 performance closeout
+
+Baseline `22deaf0`; Art V1.0 and formal product unchanged. Spatial LOD now selects each complete tree
+from player distance, orthographic projection, aspect, effective DPR and quality with hysteresis.
+Visible instances are compacted in place into existing paired LOD buffers only when levels change;
+no geometry/material/buffer allocation occurs. Out-of-frustum instances are removed except a
+conservative shadow-safety radius. Pure tests cover proximity, target/camera movement, invalid input,
+DPR and determinism. Cliff instances leave the shadow pass and only nearest-tree LOD casts shadows;
+all visible geometry and tree shadows at the player remain. M4 samples before the final shadow
+draw-budget adjustment: DPR2 standard 60 FPS, P95 16.7ms, DPR1.5/backing2160×1350, 254 draws;
+high 60 FPS, P99 16.8ms, DPR2/backing2880×1800. The observed 254 exceeded budget, so the final shadow
+subset was adjusted; final instantaneous DPR2 state is 243 draws/175,625 triangles. A final 30s M4
+matrix and effective-route trace were not rerun after that adjustment, so hardware closeout remains
+pending. Raw measurements are in `frames/p22a-r2c-review/performance-{m4,dpr2-m4}.json`.
+
+Final source passed typecheck/lint, 385 unit tests, build, targeted browser route and two complete
+77/77 regressions (21.3m/22.0m, zero retries). Production dist remains per-file identical to the
+18-file/1,293,137-byte baseline. Status: **PENDING_HARDWARE_REVIEW**, not final closeout.

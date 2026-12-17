@@ -17,6 +17,7 @@ import {
   pathSurfaceAt,
   sampleLandscapeTerrain,
   selectLandscapeLod,
+  selectSpatialLandscapeLod,
   stepLandscapeMovement,
   terrainSlope,
   waterAt,
@@ -192,6 +193,21 @@ describe('P22-A R2b deterministic five-zone landscape plan', () => {
     expect(selectLandscapeLod(1, 22, 2)).toBe(2)
     expect(selectLandscapeLod(1, 21.3, 2)).toBe(1)
     expect(selectLandscapeLod(1, 20.5, 1)).toBe(0)
+  })
+
+  it('selects spatial tree LOD from player proximity, camera projection, DPR and valid bounds', () => {
+    const item = { x: 2, y: 1, z: 2, scale: 1 }
+    const base = { playerX: 2, playerZ: 2, targetX: 0, targetY: 2, targetZ: 0, yawDeg: 0, pitchDeg: 27,
+      viewSize: 36, aspect: 16 / 9, effectiveDpr: 1, quality: 'standard' as const }
+    expect(selectSpatialLandscapeLod(item, 3, base)).toBe(0)
+    expect(selectSpatialLandscapeLod(item, 0, { ...base, playerX: 30, playerZ: 30 })).toBe(1)
+    expect(selectSpatialLandscapeLod(item, 2, { ...base, playerX: 30, playerZ: 30, targetX: 60 })).toBe(3)
+    expect(selectSpatialLandscapeLod(item, 3, { ...base, targetX: 100 })).toBe(3)
+    expect(selectSpatialLandscapeLod(item, 3, { ...base, playerX: Number.NaN })).toBe(3)
+    expect(selectSpatialLandscapeLod(item, 3, { ...base, viewSize: 0 })).toBe(3)
+    expect(selectSpatialLandscapeLod(item, 3, { ...base, effectiveDpr: 2, quality: 'high' })).toBe(0)
+    expect(selectSpatialLandscapeLod(item, 3, { ...base, playerX: 18, playerZ: 2, targetX: 2 })).toBe(1)
+    expect(selectSpatialLandscapeLod(item, 1, { ...base, playerX: 18, playerZ: 2, targetX: 2 })).toBe(1)
   })
 })
 

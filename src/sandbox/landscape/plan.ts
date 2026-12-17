@@ -732,3 +732,46 @@ export function selectLandscapeLod(baseBand: VegetationBand, viewSize: number, p
   if (viewSize > (previous === baseBand ? 38 : 40)) return Math.min(2, previous + 1) as VegetationBand
   return previous
 }
+
+export interface SpatialLandscapeLodView {
+  readonly playerX: number
+  readonly playerZ: number
+  readonly targetX: number
+  readonly targetY: number
+  readonly targetZ: number
+  readonly yawDeg: number
+  readonly pitchDeg: number
+  readonly viewSize: number
+  readonly aspect: number
+  readonly effectiveDpr: number
+  readonly quality: 'standard' | 'high'
+}
+
+/** Pure per-instance display decision. Collision and surface data never consume this result. */
+export function selectSpatialLandscapeLod(
+  item: Pick<VegetationInstance, 'x' | 'y' | 'z' | 'scale'>,
+  previous: VegetationBand | 3,
+  view: SpatialLandscapeLodView,
+): VegetationBand | 3 {
+  const values = [item.x, item.y, item.z, item.scale, view.playerX, view.playerZ, view.targetX, view.targetY,
+    view.targetZ, view.yawDeg, view.pitchDeg, view.viewSize, view.aspect, view.effectiveDpr]
+  if (values.some((value) => !Number.isFinite(value)) || view.viewSize <= 0 || view.aspect <= 0 || view.effectiveDpr <= 0) return previous
+  const yaw = view.yawDeg * Math.PI / 180
+  const pitch = view.pitchDeg * Math.PI / 180
+  const dx = item.x - view.targetX
+  const dy = item.y - view.targetY
+  const dz = item.z - view.targetZ
+  const right = dx * Math.cos(yaw) - dz * Math.sin(yaw)
+  const up = -Math.sin(yaw) * Math.sin(pitch) * dx + Math.cos(pitch) * dy - Math.cos(yaw) * Math.sin(pitch) * dz
+  const margin = 1.14
+  if (Math.abs(right) > view.viewSize * view.aspect * 0.5 * margin || Math.abs(up) > view.viewSize * 0.5 * margin) {
+    return Math.hypot(dx, dz) <= 12 * view.viewSize / 36 ? 2 : 3
+  }
+  const playerDistance = Math.hypot(item.x - view.playerX, item.z - view.playerZ)
+  const projectedPixels = item.scale * view.effectiveDpr * 900 * (view.quality === 'high' ? 1.12 : 1) / view.viewSize
+  const nearLimit = previous === 0 ? 8.8 : 8.0
+  const midLimit = previous === 2 ? 19.8 : 18.0
+  if (playerDistance <= nearLimit || projectedPixels >= 37) return 0
+  if (playerDistance <= midLimit || projectedPixels >= 18) return 1
+  return 2
+}

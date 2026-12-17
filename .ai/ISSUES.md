@@ -1,5 +1,10 @@
 # Known issues and risks
 
+ISSUE-022 current status: Art V1.0 was user/ChatGPT accepted at 85/100 and Gate 4b statically
+accepted; remaining water/light/landscape richness is non-blocking art debt. Older
+REWORK_REQUIRED entries are historical. R2c-R1 spatial LOD is implemented, but final M4 matrix
+after the last shadow-budget adjustment remains pending; ISSUE-021 stays OPEN.
+
 R2c note: click targets now clear after 0.35s without progress; standard/high quality and
 explicit InstancedMesh disposal are verified. Real M4 Metal sustained exploration measured
 60 FPS (three 30s samples, P95 16.7ms). Advisory 180 draws not reached (233), while hard

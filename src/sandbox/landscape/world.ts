@@ -12,6 +12,7 @@ import {
   createLandscapeGrid,
   sampleLandscapeTerrain,
   selectLandscapeLod,
+  selectSpatialLandscapeLod,
   waterAt,
   type LandscapeAssetId,
   type LandscapeCurvePoint,
@@ -19,6 +20,7 @@ import {
   type LandscapePlan,
   type VegetationInstance,
   type VegetationBand,
+  type SpatialLandscapeLodView,
 } from './plan'
 
 interface LandscapeTextures {
@@ -35,6 +37,9 @@ interface LodGroup {
   readonly band: VegetationBand
   readonly meshes: readonly { readonly level: VegetationBand; readonly mesh: THREE.InstancedMesh }[]
   current: VegetationBand
+  readonly items: readonly VegetationInstance[]
+  readonly dynamic: boolean
+  readonly assignments: Uint8Array | null
 }
 
 export interface LandscapeWorld {
@@ -56,9 +61,9 @@ export interface LandscapeWorld {
     readonly lanterns: number
     readonly instances: number
   }
-  updateVisuals(elapsedSeconds: number, dtSeconds: number, viewSize: number): void
+  updateVisuals(elapsedSeconds: number, dtSeconds: number, viewSize: number, context: SpatialLandscapeLodView): void
+  refreshVisibility(viewSize: number, context?: SpatialLandscapeLodView): void
   visibleGeometrySummary(viewSize: number): { readonly lodCounts: readonly number[]; readonly submittedTriangles: number }
-  refreshVisibility(viewSize: number): void
   dispose(): void
 }
 
@@ -768,7 +773,9 @@ function buildVegetation(
       for (const primitive of primitives) {
         const mesh = new THREE.InstancedMesh(primitive.geometry, primitive.material, items.length)
         mesh.name = `instances:${assetId}:band${band}:lod${level}`
-        mesh.castShadow = items[0].category === 'tree' && level <= 1
+        // Only the nearest complete-tree LOD enters the shadow pass. Mid/far instances retain
+        // grounded contact discs, keeping mixed spatial buckets inside the hard draw budget.
+        mesh.castShadow = items[0].category === 'tree' && level === 0
         mesh.receiveShadow = level === 0
         items.forEach((item, index) => {
           dummy.position.set(item.x, item.y + 0.015, item.z)
@@ -779,12 +786,21 @@ function buildVegetation(
         })
         mesh.instanceMatrix.needsUpdate = true
         mesh.computeBoundingSphere()
-        mesh.visible = level === band
+        mesh.visible = items[0].category !== 'tree' && level === band
         group.add(mesh)
         meshes.push({ level: level as VegetationBand, mesh })
       }
     }
-    lodGroups.push({ key: `${assetId}:${band}`, band, meshes, current: band })
+    const dynamic = items[0].category === 'tree'
+    lodGroups.push({
+      key: `${assetId}:${band}`,
+      band,
+      meshes,
+      current: band,
+      items,
+      dynamic,
+      assignments: dynamic ? new Uint8Array(items.length).fill(255) : null,
+    })
   }
 
   const trees = plan.vegetation.filter((item) => item.category === 'tree')
@@ -880,29 +896,65 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
   }
 
   const visibleSummary = (viewSize: number): { lodCounts: number[]; submittedTriangles: number } => {
-    const nextByGroup = new Map<LodGroup, VegetationBand>()
-    for (const group of vegetation.lodGroups) {
-      nextByGroup.set(group, selectLandscapeLod(group.band, viewSize, group.current))
-    }
     const lodCounts = [0, 0, 0]
     let submittedTriangles = 0
-    const counts = new Map<string, number>()
-    for (const item of plan.vegetation) counts.set(`${item.assetId}:${item.band}`, (counts.get(`${item.assetId}:${item.band}`) ?? 0) + 1)
     for (const group of vegetation.lodGroups) {
-      const key = group.key
-      const level = nextByGroup.get(group)!
-      lodCounts[level] += counts.get(key) ?? 0
-      const [assetId] = key.split(':')
+      const [assetId] = group.key.split(':')
       const template = assets.environment.get(assetId as LandscapeAssetId)
-      submittedTriangles += (template?.triangles[level] ?? 0) * (counts.get(key) ?? 0)
+      if (group.dynamic && group.assignments) {
+        for (const value of group.assignments) {
+          if (value >= 3) continue
+          lodCounts[value] += 1
+          submittedTriangles += template?.triangles[value] ?? 0
+        }
+      } else {
+        const level = selectLandscapeLod(group.band, viewSize, group.current)
+        lodCounts[level] += group.items.length
+        submittedTriangles += (template?.triangles[level] ?? 0) * group.items.length
+      }
     }
     return { lodCounts, submittedTriangles }
   }
 
-  const refreshVisibility = (viewSize: number): void => {
+  const spatialDummy = new THREE.Object3D()
+  let lastSpatialView: SpatialLandscapeLodView | null = null
+  const refreshVisibility = (viewSize: number, context?: SpatialLandscapeLodView): void => {
+    if (context) lastSpatialView = context
     for (const group of vegetation.lodGroups) {
-      group.current = selectLandscapeLod(group.band, viewSize, group.current)
-      for (const entry of group.meshes) entry.mesh.visible = entry.level === group.current
+      if (group.dynamic && group.assignments && lastSpatialView) {
+        let changed = false
+        const next = new Uint8Array(group.items.length)
+        group.items.forEach((item, index) => {
+          const previous = group.assignments![index]
+          const level = selectSpatialLandscapeLod(item, previous as VegetationBand | 3, lastSpatialView!)
+          next[index] = level
+          if (level !== previous) changed = true
+        })
+        if (!changed) continue
+        const counts = [0, 0, 0]
+        group.items.forEach((item, index) => {
+          const level = next[index]
+          if (level >= 3) return
+          spatialDummy.position.set(item.x, item.y + 0.015, item.z)
+          spatialDummy.rotation.set(0, item.rotation, 0)
+          spatialDummy.scale.setScalar(item.scale)
+          spatialDummy.updateMatrix()
+          for (const entry of group.meshes) {
+            if (entry.level === level) entry.mesh.setMatrixAt(counts[level], spatialDummy.matrix)
+          }
+          counts[level] += 1
+        })
+        for (const entry of group.meshes) {
+          entry.mesh.count = counts[entry.level]
+          entry.mesh.visible = counts[entry.level] > 0
+          entry.mesh.instanceMatrix.needsUpdate = true
+          entry.mesh.computeBoundingSphere()
+        }
+        group.assignments.set(next)
+      } else if (!group.dynamic) {
+        group.current = selectLandscapeLod(group.band, viewSize, group.current)
+        for (const entry of group.meshes) entry.mesh.visible = entry.level === group.current
+      }
     }
     const castBroadShadows = viewSize > 22.5
     terrain.castShadow = castBroadShadows
@@ -936,12 +988,12 @@ export function buildLandscapeWorld(assets: LandscapeAssetBundle, plan: Landscap
     }),
     refreshVisibility,
     visibleGeometrySummary: visibleSummary,
-    updateVisuals(elapsedSeconds: number, dtSeconds: number, viewSize: number): void {
+    updateVisuals(elapsedSeconds: number, dtSeconds: number, viewSize: number, context: SpatialLandscapeLodView): void {
       textures.ripple.offset.x = (elapsedSeconds * 0.018) % 1
       textures.ripple.offset.y = (elapsedSeconds * 0.032) % 1
       textures.cascade.offset.y = -(elapsedSeconds * 0.72) % 1
       water.shallowMaterial.opacity = 0.44 + Math.sin(elapsedSeconds * 1.4) * 0.025
-      refreshVisibility(viewSize)
+      refreshVisibility(viewSize, context)
     },
     dispose(): void {
       root.traverse((object) => {

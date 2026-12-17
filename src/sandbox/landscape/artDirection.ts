@@ -366,9 +366,10 @@ function buildNaturalLandforms(assets: LandscapeAssetBundle, grid: LandscapeGrid
       })
       mesh.instanceMatrix.needsUpdate = true
       mesh.computeBoundingSphere()
-      mesh.castShadow = true
+      // Cliff shadows are already painted by terrain contact and kept out of the shadow pass;
+      // this funds spatial tree LOD without dropping any visible geometry or tree shadow.
+      mesh.castShadow = false
       mesh.receiveShadow = true
-      mesh.userData.naturalShadowCaster = true
       mesh.name = `instances:${moduleId}:${object.material.name}`
       group.add(mesh)
     })

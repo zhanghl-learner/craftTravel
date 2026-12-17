@@ -458,7 +458,19 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     simulationTime += dt
     updatePlayer(dt)
     updateConstruction(dt)
-    world.updateVisuals(simulationTime, dt, orbitView.viewSize)
+    world.updateVisuals(simulationTime, dt, orbitView.viewSize, Object.freeze({
+      playerX: movement.x,
+      playerZ: movement.z,
+      targetX: cameraTarget.x,
+      targetY: cameraTarget.y,
+      targetZ: cameraTarget.z,
+      yawDeg: orbitView.yawDeg,
+      pitchDeg: orbitView.pitchDeg,
+      viewSize: orbitView.viewSize,
+      aspect,
+      effectiveDpr: pixelRatio,
+      quality,
+    }))
     renderer.render(scene, camera)
     renderStats = {
       drawCalls: renderer.info.render.calls,
