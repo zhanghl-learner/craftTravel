@@ -1,13 +1,15 @@
-# Current Codex task
+# Current task
 
-- `CT-P22A-R2C-SANDBOX-EXPLORATION-POLISH-001`
-- Baseline `e04cf5e9426a31d5ff655bf0a377f85213c947ab`
-- **R2c COMPLETE pending ChatGPT engineering and independent review**
+- `CT-P22A-FINAL-VERIFY-003`
+- Frozen source `4a2205b9ab9890aa298163714f77ece84b7f474d`
+- **V1 INCOMPLETE · V2 NOT_RUN · V3 NOT_RUN**
 
-Delivered stale click-target cancellation, session high quality at DPR2, blocked feedback,
-camera behavior protection and explicit instance-buffer disposal. Real M4 samples sustain
-60FPS/P9516.7ms. Hard budgets pass; advisory180 draws not reached (233).
+Evidence handoff only; no new tests or source changes. The final-source M4 route matrix passed:
+standard maximum 243 draws/174,473 triangles, 59.14–59.27 FPS; high maximum 232/177,889,
+59.20–59.27 FPS; all six windows had 99.2% moving and P95 16.8ms.
 
-Final typed/lint/unit384/build/audits pass; targeted5/5; two complete77/77 runs zero retries;
-frozen hashes stable; production unchanged. Evidence in `frames/p22a-r2c-review/`; report
-`docs/SANDBOX_EXPLORATION_POLISH_REVIEW.md`. ISSUE-021 OPEN; no P22-B.
+Final-source near/far/rotation/construction/DPR1/1024 matrix, 10 quality switches, 5 mount cycles,
+final visual protection and complete regression are NOT_RUN. Therefore V1 remains INCOMPLETE.
+P22-B not started; ISSUE-021 OPEN.
+
+Summary: `docs/SANDBOX_FINAL_VERIFICATION_V1.md`.

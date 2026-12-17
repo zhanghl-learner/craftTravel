@@ -1,0 +1,72 @@
+# Sandbox final verification V1 evidence
+
+Task: `CT-P22A-FINAL-VERIFY-003`
+
+Branch: `codex/p22a-sandbox-prototype`
+Frozen source: `4a2205b9ab9890aa298163714f77ece84b7f474d`
+
+## Git and freeze
+
+At evidence handoff, local HEAD and remote branch equal the frozen source above. The worktree
+is clean. No source, test, asset, dependency or configuration was changed during V1 sampling;
+only ignored evidence under `frames/p22a-final-verify-003/` was written.
+
+## Completed M4 exploration matrix
+
+Verified GPU: `ANGLE (Apple, ANGLE Metal Renderer: Apple M4)`. Browser: headless Chromium 160,
+1440×900 CSS, device DPR2. Each quality used real mouse input for 145 waypoint arrivals over
+five repeated route cycles through path, plaza, land, bridge and west-bank return. Every sample
+window contained no blocked states.
+
+Standard effective DPR1.5, backing 2160×1350:
+
+| Window | Duration | Frames / FPS | Median / P95 / P99 | >25 / >50ms | Moving | Max draws / triangles |
+| --- | ---: | --- | --- | --- | ---: | --- |
+| 1 | 30.0s | 1774 / 59.14 | 16.7 / 16.8 / 33.3ms | 26 / 0 | 99.2% | 243 / 174,473 |
+| 2 | 30.0s | 1776 / 59.24 | 16.7 / 16.8 / 33.3ms | 23 / 0 | 99.2% | 243 / 174,473 |
+| 3 | 30.0s | 1777 / 59.27 | 16.7 / 16.8 / 33.3ms | 22 / 0 | 99.2% | 243 / 174,473 |
+
+High effective DPR2, backing 2880×1800:
+
+| Window | Duration | Frames / FPS | Median / P95 / P99 | >25 / >50ms | Moving | Max draws / triangles |
+| --- | ---: | --- | --- | --- | ---: | --- |
+| 1 | 30.0s | 1777 / 59.24 | 16.7 / 16.8 / 33.3ms | 23 / 0 | 99.2% | 232 / 177,889 |
+| 2 | 30.0s | 1777 / 59.27 | 16.7 / 16.8 / 33.3ms | 22 / 0 | 99.2% | 232 / 177,889 |
+| 3 | 30.0s | 1775 / 59.20 | 16.7 / 16.8 / 33.3ms | 24 / 0 | 99.2% | 232 / 177,889 |
+
+Window path lengths were approximately 98–104 world units. Both qualities stay below the hard
+250 draws / 200,000 whole-frame triangle budgets. Runtime assets remain 11 GLBs / 5,485,952
+bytes, below 15 MiB. Both meet their frame-rate targets; these are rAF frame intervals, not
+GPU timer queries.
+
+The first exploration attempt stopped moving after its first route cycle; its later windows had
+idle tails and were rejected. It remains preserved as
+`performance-idle-tail-failed.json`. The accepted matrix is `performance.json`; no slow frames
+were removed.
+
+## Remaining checklist
+
+| Item | Current result |
+| --- | --- |
+| Static, near, far, rotation, construction, combined edge matrix | **NOT_RUN** |
+| Final-version 1024×768 and DPR1 control matrix | **NOT_RUN** |
+| Ten consecutive same-instance quality switches | **NOT_RUN** for final source |
+| Five mount/unmount, loading-cancel, failure/late-resource cycles | **NOT_RUN** for final source |
+| LOD boundary visual comparison, shadows and final contact sheets | **NOT_RUN** |
+| Final-version complete engineering regression | **NOT_RUN**; older-source results are historical only |
+| V2 two full E2E runs | **NOT_RUN** |
+| V3 final documentation closeout | **NOT_RUN**; this file records current evidence only |
+
+The spatial LOD pure logic and earlier implementation tests are implementation evidence, not
+substitutes for the missing final-source browser and lifecycle checks. No hardware failure was
+observed in the completed matrix; the blockers are incomplete evidence windows, not a measured
+frame-rate or budget failure.
+
+## Conclusion
+
+**V1: INCOMPLETE.** **V2: NOT_RUN.** **V3: NOT_RUN.** P22-A is not finally accepted.
+ISSUE-022 is accepted for Sandbox Art V1.0 at the independent 85/100 score; remaining art debt
+is non-blocking. ISSUE-021 remains OPEN. P22-B was not started.
+
+Evidence index: `frames/p22a-final-verify-003/V1-SUMMARY.md`,
+`performance.json`, `performance-idle-tail-failed.json`, and `measure.mjs`.

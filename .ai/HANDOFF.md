@@ -1,29 +1,24 @@
 # Latest handoff
 
-R2c-R1 in progress on baseline22deaf0: spatial per-tree LOD implemented with deterministic
-projection/player/DPR decisions, in-place active compaction, hysteresis and shadow-safe culling.
-Art/formal boundaries unchanged. Unit385, targeted route and complete77/77×2 pass. M4 DPR2
-samples hit60FPS but pre-final shadow subset had254 draws; final state243 draws needs repeat
-30s matrix. Status PENDING_HARDWARE_REVIEW. Evidence `frames/p22a-r2c-r1-review/`.
+Task: `CT-P22A-FINAL-VERIFY-003` (evidence handoff only).
 
-Task `CT-P22A-R2C-SANDBOX-EXPLORATION-POLISH-001`; starting baseline
-`e04cf5e9426a31d5ff655bf0a377f85213c947ab`.
+Frozen source and current HEAD: `4a2205b9ab9890aa298163714f77ece84b7f474d` on
+`codex/p22a-sandbox-prototype`; main remains `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
+Worktree was clean before documentation updates; no source, test, asset or config changed.
 
-Status: **R2c COMPLETE pending ChatGPT engineering and independent interaction/performance review.**
+**V1 INCOMPLETE · V2 NOT_RUN · V3 NOT_RUN.** P22-A final acceptance remains pending.
 
-- Added 0.35s no-progress destination cancellation with velocity cleanup; invalid clicks clear
-  old targets, real progress resets the timer, keyboard takeover unchanged.
-- Session-only standard/high quality: standard DPR1.5/shadow2.4; high DPR2/shadow3.2. DPR2
-  browser check proves 1536×1152→2048×1536 on the same canvas and back.
-- All root InstancedMesh buffers now explicitly dispose before shared resources.
-- Real Metal M4 30s×3: static/moving/near all1801 frames,60.0FPS, P9516.7ms, P9916.8ms,
-  >25ms zero. Draws default233, near227; triangles145,797/186,564. Advisory180 misses;
-  hard budgets pass. Evidence `frames/p22a-r2c-review/performance-m4.json`.
-- Final source freeze c8970ebb…efb3 unchanged through both full runs. Targeted5/5 in2.9m;
-  complete77/77 in22.0m and77/77 in22.3m, zero retries. Unit384/384 and all base checks pass.
-  Production per-file matches e04 baseline18files/1,293,137bytes.
-- Report: `docs/SANDBOX_EXPLORATION_POLISH_REVIEW.md`. Logs/reports/results under
-  `frames/p22a-r2c-review/`.
+- Completed: real Apple M4 Metal, Chromium 160 headless, 1440×900 CSS device DPR2, real mouse
+  route with 145 waypoint arrivals per quality. Standard: three 30s windows, 59.14/59.24/59.27
+  FPS, P95 16.8ms, max243 draws/174,473 triangles. High: 59.24/59.27/59.20 FPS, P95 16.8ms,
+  max232/177,889. Moving ratio99.2% each, path/plaza/land/bridge, no blocked states.
+- Raw accepted matrix: `frames/p22a-final-verify-003/performance.json`; rejected idle-tail
+  first attempt: `performance-idle-tail-failed.json`.
+- NOT_RUN for final source: near/far/rotation/construction/DPR1/1024 matrices, 10 quality
+  switches, 5 lifecycle cycles, final visual contacts, complete regression. Earlier-source
+  passes are historical and cannot close these.
+- Published evidence summary: `docs/SANDBOX_FINAL_VERIFICATION_V1.md`.
 
-Only sandbox source/tests/docs changed. ISSUE-021 OPEN; P22-B/Runtime/product migration not
-started. No main merge.
+Sandbox Art V1.0 is user/ChatGPT accepted at 85/100 and Gate 4b statically accepted; ISSUE-022
+records that stage acceptance and non-blocking art debt. ISSUE-021 remains OPEN. Do not start
+V2, P22-B or claim final acceptance without the missing V1 evidence.

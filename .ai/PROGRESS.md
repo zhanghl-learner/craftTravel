@@ -1,5 +1,10 @@
 # Engineering progress
 
+Final-verify-003 evidence handoff (frozen `4a2205b`): M4 standard/high effective exploration
+matrices pass performance and hard budgets, with 99.2% moving and P95 16.8ms. V1 remains
+INCOMPLETE because supplemental state, lifecycle and final visual evidence are NOT_RUN; V2/V3
+not started. P22-A final acceptance pending; P22-B not started.
+
 R2c (2026-12-16): exploration input cleanup, session quality, explicit instancing disposal and
 blocked feedback delivered. Real M4 sustained60FPS; hard budgets pass, advisory draw target
 remiss. Final targeted5/5 and two complete77/77 runs pass with stable freeze/production.
