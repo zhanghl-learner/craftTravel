@@ -1,5 +1,8 @@
 # Engineering progress
 
+Dynamic-tree cross-band batching fix: failed M4 standard1024×768 DPR2 state improved252→215
+draws at60FPS, high196 at DPR2. Targeted5/5 and unit385 pass; DRAW_BUDGET_FIX_PASS_PENDING_V1.
+
 Final-verify V1 remaining: standard 1024×768 device DPR2 boundary state failed the 250-draw hard
 budget at252 draws (153,473 triangles). V1 final FAIL; remaining High/lifecycle/visual checks
 stopped and V2/V3 not run. No source changes.

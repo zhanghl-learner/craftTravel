@@ -752,7 +752,9 @@ function buildVegetation(
   group.name = 'landscape-vegetation'
   const grouped = new Map<string, { assetId: LandscapeAssetId; band: VegetationBand; items: VegetationInstance[] }>()
   for (const item of plan.vegetation) {
-    const key = `${item.assetId}:${item.band}`
+    // Dynamic tree LOD is chosen per stable instance, so the historical spatial band no longer
+    // owns a separate GPU batch. Static ground cover keeps its original band grouping.
+    const key = item.category === 'tree' ? `${item.assetId}:dynamic` : `${item.assetId}:${item.band}`
     const existing = grouped.get(key)
     if (existing) {
       existing.items.push(item)
@@ -793,8 +795,9 @@ function buildVegetation(
       }
     }
     const dynamic = items[0].category === 'tree'
+    const key = items[0].category === 'tree' ? `${assetId}:dynamic` : `${assetId}:${band}`
     lodGroups.push({
-      key: `${assetId}:${band}`,
+      key,
       band,
       meshes,
       current: band,

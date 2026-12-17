@@ -1,5 +1,9 @@
 # Current task
 
+`CT-P22A-FINAL-VERIFY-003-V1-DRAW-BUDGET-FIX`: **DRAW_BUDGET_FIX_PASS_PENDING_V1**.
+Standard1024×768 DPR2 improved252→215 draws; high196 at real DPR2. Targeted5/5/unit385 pass.
+Remaining V1, V2 and V3 NOT_RUN; P22-B not started.
+
 `CT-P22A-FINAL-VERIFY-003-V1-REMAINING`: **V1 FAIL** on frozen4a2205b. Standard1024×768 DPR2
 hard budget failure:252 draws >250 (153,473 triangles,60FPS,P9516.8ms). Remaining tests stopped.
 V2/V3 NOT_RUN; P22-B not started.

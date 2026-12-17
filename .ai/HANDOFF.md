@@ -1,5 +1,11 @@
 # Latest handoff
 
+Draw-budget fix complete pending V1: dynamic trees now batch across legacy bands by assetId;
+static ground cover unchanged. M4 Metal 1024×768 DPR2 standard 252→215 draws and high196 at
+real DPR2, both60FPS/P9516.7ms. Targeted5/5, unit385, build unchanged. Status
+DRAW_BUDGET_FIX_PASS_PENDING_V1; source changed so remaining V1/V2/V3 NOT_RUN. Report
+`docs/SANDBOX_FINAL_DRAW_BUDGET_FIX.md`.
+
 Final-verify-003 V1-R1 boundary attempt on frozen4a2205b: **V1 FAIL**. Metal M4 standard
 1024×768 device DPR2 measured252 draws/153,473 triangles over30s (60FPS/P9516.8ms), exceeding
 hard250 draws. Stopped remaining V1 checks per instruction. High-labelled rows were invalid
