@@ -1,5 +1,11 @@
 # Latest handoff
 
+Final-verify-003 V1-R1 boundary attempt on frozen4a2205b: **V1 FAIL**. Metal M4 standard
+1024×768 device DPR2 measured252 draws/153,473 triangles over30s (60FPS/P9516.8ms), exceeding
+hard250 draws. Stopped remaining V1 checks per instruction. High-labelled rows were invalid
+because script omitted quality query; remaining High/R2 lifecycle/R3 visual NOT_RUN. Evidence
+`frames/p22a-final-verify-003/boundary-performance.json`. V2/V3 not started; source untouched.
+
 Task: `CT-P22A-FINAL-VERIFY-003` (evidence handoff only).
 
 Frozen source and current HEAD: `4a2205b9ab9890aa298163714f77ece84b7f474d` on

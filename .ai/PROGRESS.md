@@ -1,5 +1,9 @@
 # Engineering progress
 
+Final-verify V1 remaining: standard 1024×768 device DPR2 boundary state failed the 250-draw hard
+budget at252 draws (153,473 triangles). V1 final FAIL; remaining High/lifecycle/visual checks
+stopped and V2/V3 not run. No source changes.
+
 Final-verify-003 evidence handoff (frozen `4a2205b`): M4 standard/high effective exploration
 matrices pass performance and hard budgets, with 99.2% moving and P95 16.8ms. V1 remains
 INCOMPLETE because supplemental state, lifecycle and final visual evidence are NOT_RUN; V2/V3

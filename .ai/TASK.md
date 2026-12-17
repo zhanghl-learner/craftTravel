@@ -1,5 +1,9 @@
 # Current task
 
+`CT-P22A-FINAL-VERIFY-003-V1-REMAINING`: **V1 FAIL** on frozen4a2205b. Standard1024×768 DPR2
+hard budget failure:252 draws >250 (153,473 triangles,60FPS,P9516.8ms). Remaining tests stopped.
+V2/V3 NOT_RUN; P22-B not started.
+
 - `CT-P22A-FINAL-VERIFY-003`
 - Frozen source `4a2205b9ab9890aa298163714f77ece84b7f474d`
 - **V1 INCOMPLETE · V2 NOT_RUN · V3 NOT_RUN**

@@ -70,3 +70,24 @@ is non-blocking. ISSUE-021 remains OPEN. P22-B was not started.
 
 Evidence index: `frames/p22a-final-verify-003/V1-SUMMARY.md`,
 `performance.json`, `performance-idle-tail-failed.json`, and `measure.mjs`.
+
+## Remaining V1 verification attempt
+
+The frozen source remained `4a2205b`; only ignored evidence scripts/files were added. A real
+Metal M4 boundary run completed standard quality at 1440×900 device DPR2 and DPR1. Standard
+static, near, far, rotated and completed-construction states stayed within budget. The short
+construction midpoint was sampled at its real animation phase, not extended.
+
+**FAIL:** standard quality at 1024×768 CSS with device DPR2 (effective DPR1.5, backing
+1536×1152) measured **252 whole-frame draw calls / 153,473 triangles** over 30.016 seconds
+(1801 frames, 60.00 FPS, P95 16.8ms). This exceeds the hard **250 draw calls** ceiling even
+though frame rate and triangle budget pass. Evidence:
+`frames/p22a-final-verify-003/boundary-performance.json`.
+
+The sampling script did not pass the High query parameter to boundary-state pages. Its rows
+labelled high are therefore invalid and are not used as High evidence. Per the stop condition,
+the remaining High boundary matrix, same-instance quality/lifecycle checks and final visual
+capture were not continued after the Standard budget failure.
+
+**Current final conclusion: V1 FAIL.** V2 and V3 remain NOT_RUN. A separate authorized fix is
+required before re-running invalidated slices; no threshold, scene or source was changed here.
