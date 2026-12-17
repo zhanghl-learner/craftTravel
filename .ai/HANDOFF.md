@@ -1,5 +1,8 @@
 # Latest handoff
 
+V2 COMPLETE pending ChatGPT review: base checks and two final77/77 rounds22.0m/22.5m pass.
+First round2 timing failure preserved; clean rerun passed. Protected hashes stable; V3 not run.
+
 Task `CT-P22A-FINAL-VERIFY-003-V1-EVIDENCE-CLOSEOUT`.
 Frozen business source `34777d10bd72c2f44cd73b9a2437abb54fdb4930`; branch
 `codex/p22a-sandbox-prototype`. Source/assets/tests/config unchanged.

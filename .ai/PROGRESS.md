@@ -1,5 +1,7 @@
 # Engineering progress
 
+V2 COMPLETE pending review: base pass; final full77/77 runs22.0m/22.5m, hashes stable. V3 not run.
+
 V1 evidence closeout on34777d1: delayed RAF lifecycle5/5 and actual visual evidence complete.
 V1 COMPLETE pending ChatGPT independent review; V2/V3/P22-B not started.
 

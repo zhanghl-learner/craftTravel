@@ -25,4 +25,13 @@ Original configuration, one worker, zero retries, default Chromium software WebG
 overrides. Result: **77/77 passed in 22.0m**, exit 0, no skip/failure/retry. Protected manifest
 unchanged. Evidence: `.../v2/round1/`.
 
-Round 2: **NOT_RUN at this stage summary.**
+## Round 2
+
+First attempt (preserved as `round2-attempt1-failed/`): 76 passed, one software-WebGL timing
+assertion in unchanged legacy `sandboxPrototype` failed because median interval was exactly
+100ms while its expectation is `<100`; protected hashes were unchanged. This was not a
+functional regression. With no code/config/assertion change and the extra local dev server
+stopped, an independent complete rerun passed **77/77 in 22.5m**, exit 0, zero retries/skips.
+Protected hashes before/between/after were identical.
+
+**V2 COMPLETE pending ChatGPT review.** V3 NOT_RUN.
