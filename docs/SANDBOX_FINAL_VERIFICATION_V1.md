@@ -91,3 +91,29 @@ capture were not continued after the Standard budget failure.
 
 **Current final conclusion: V1 FAIL.** V2 and V3 remain NOT_RUN. A separate authorized fix is
 required before re-running invalidated slices; no threshold, scene or source was changed here.
+
+## Post-batch replay on 34777d1
+
+Draw-budget fix merged dynamic tree batches by `assetId`; source `34777d1` was then treated as
+a new frozen baseline. Previous 4a2205b measurements remain historical.
+
+| Matrix | Standard | High |
+| --- | --- | --- |
+| 1440×900 DPR2 exploration, 3×30s | 59.10–59.20 FPS, P95 16.8ms, max207/174,473 | 59.14–59.34 FPS, P95 16.8ms, max196/177,889 |
+| 1024×768 device DPR2 control | 60.00 FPS, max215/153,473 | 60.00 FPS, max196/169,249 |
+| Boundary states | max207 draws | max207 draws |
+
+Exploration completed 145 real waypoint arrivals per quality, 99.2% moving in all six windows,
+path/land/plaza/bridge, no blocked states. Boundary checks asserted actual quality before each
+window. All completed new-baseline windows satisfy 250 draws, 200,000 triangles and frame-rate
+targets. Evidence: `frames/p22a-final-verify-003/post-batch-34777d1/`.
+
+Ten consecutive same-page quality switches preserved DPR, player position, camera, one canvas,
+RAF and observer with fixed 155 geometries/18 textures. Five unmount/remount cycles had zero
+canvas/draw calls/resources after dispose and identical 117 geometries/18 textures after mount;
+the immediate post-mount snapshot reported RAF false before the next frame, so RAF recovery
+requires a delayed assertion and is not counted as complete lifecycle evidence. Final visual
+originals/contact sheets were NOT_RUN.
+
+**Current result: V1 INCOMPLETE pending delayed RAF lifecycle confirmation and visual evidence.**
+V2 and V3 remain NOT_RUN. No business source, test, asset or configuration changed in replay.

@@ -1,5 +1,8 @@
 # Current task
 
+Post-batch V1 replay on34777d1: performance/boundary windows and10 switches pass. Mount RAF
+recovery requires delayed confirmation; visual evidence NOT_RUN. **V1 INCOMPLETE**; V2/V3 not started.
+
 `CT-P22A-FINAL-VERIFY-003-V1-DRAW-BUDGET-FIX`: **DRAW_BUDGET_FIX_PASS_PENDING_V1**.
 Standard1024×768 DPR2 improved252→215 draws; high196 at real DPR2. Targeted5/5/unit385 pass.
 Remaining V1, V2 and V3 NOT_RUN; P22-B not started.

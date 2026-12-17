@@ -1,5 +1,9 @@
 # Engineering progress
 
+Post-batch34777d1 replay: all completed Standard/High exploration and boundary windows pass
+budgets;10 quality switches stable. Remount immediate RAF observation and final visual evidence
+remain pending, so V1 stays INCOMPLETE.
+
 Dynamic-tree cross-band batching fix: failed M4 standard1024×768 DPR2 state improved252→215
 draws at60FPS, high196 at DPR2. Targeted5/5 and unit385 pass; DRAW_BUDGET_FIX_PASS_PENDING_V1.
 

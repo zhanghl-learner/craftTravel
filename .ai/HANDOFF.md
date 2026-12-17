@@ -1,5 +1,10 @@
 # Latest handoff
 
+Post-batch replay34777d1: exploration/boundary budgets pass (standard exploration max207/174473,
+high196/177889; 1024 standard215/high196). Ten quality switches stable. Five remount counts
+stable, but immediate post-mount snapshot RAF=false pending delayed assertion; visual captures
+NOT_RUN. V1 INCOMPLETE; V2/V3 not started. Evidence post-batch-34777d1/.
+
 Draw-budget fix complete pending V1: dynamic trees now batch across legacy bands by assetId;
 static ground cover unchanged. M4 Metal 1024×768 DPR2 standard 252→215 draws and high196 at
 real DPR2, both60FPS/P9516.7ms. Targeted5/5, unit385, build unchanged. Status
