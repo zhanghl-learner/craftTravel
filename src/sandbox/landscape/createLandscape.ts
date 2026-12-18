@@ -557,8 +557,10 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     }
     frameCount += 1
     emit(false)
+    // onState may restart the loop synchronously. Only its current generation owns rafId.
+    if (generation !== loopGeneration) return
     setStatusText()
-    if (!disposed && interactionState === 'ACTIVE' && generation === loopGeneration && !document.hidden) {
+    if (!disposed && interactionState === 'ACTIVE' && !document.hidden) {
       rafId = requestAnimationFrame((time) => renderFrame(time, generation))
     }
     else rafId = null

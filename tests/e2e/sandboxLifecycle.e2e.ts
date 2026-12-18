@@ -40,9 +40,26 @@ test('landscape lifecycle freezes all advancement and resumes without catch-up o
   expect(await controlHandle.evaluate((control: { resume(): boolean }) => control.resume())).toBe(true)
   expect(await controlHandle.evaluate((control: { resume(): boolean }) => control.resume())).toBe(true)
   await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(3)
-  await page.keyboard.down('KeyW')
+  const routePoint = await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/plan.ts'
+    const { createLandscapeGrid, createLandscapePlan, landscapeSurfaceAt } = await import(modulePath) as typeof import('../../src/sandbox/landscape/plan')
+    const grid = createLandscapeGrid()
+    const sample = window.__sandboxLifecycleHarness!.handle.getSnapshot()
+    const { camera, render } = sample
+    const x = 6.5, z = 19.2
+    const y = landscapeSurfaceAt(grid, createLandscapePlan(grid), x, z, 0).y
+    const dx = x - camera.target.x, dy = y - camera.target.y, dz = z - camera.target.z
+    const yaw = camera.yawDeg * Math.PI / 180, pitch = camera.pitchDeg * Math.PI / 180
+    const right = dx * Math.cos(yaw) - dz * Math.sin(yaw)
+    const up = dy * Math.cos(pitch) - (dx * Math.sin(yaw) + dz * Math.cos(yaw)) * Math.sin(pitch)
+    return {
+      x: render.canvasCssWidth / 2 + right * render.canvasCssHeight / camera.viewSize,
+      y: render.canvasCssHeight / 2 - up * render.canvasCssHeight / camera.viewSize,
+    }
+  })
+  await page.mouse.click(routePoint.x, routePoint.y)
   await expect.poll(async () => (await state(page)).player.speed).toBeGreaterThan(0.2)
-  await page.keyboard.up('KeyW')
+  expect((await state(page)).destination).not.toBeNull()
 
   await controlHandle.evaluate((control: { suspend(): boolean }) => control.suspend())
   const frozen = await state(page)
@@ -157,4 +174,124 @@ test('loading exposes no capability and cancelled loads retain no canvas', async
   await page.waitForTimeout(500)
   expect(await page.locator('div[style*="z-index: 99999"] canvas').count()).toBe(0)
 
+})
+
+test('reentrant resume keeps the new frame cancellable by disposal', async ({ page }) => {
+  await page.goto('/sandbox-landscape-preview.html?ui=0')
+  const result = await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+    const { mountLandscape } = await import(modulePath) as typeof import('../../src/sandbox/landscape/createLandscape')
+    const host = document.createElement('div')
+    host.style.cssText = 'width:500px;height:300px'
+    document.body.append(host)
+
+    const request = window.requestAnimationFrame.bind(window)
+    const cancel = window.cancelAnimationFrame.bind(window)
+    const pending = new Set<number>()
+    let track = false
+    window.requestAnimationFrame = (callback) => {
+      if (!track) return request(callback)
+      const id = request((time) => { pending.delete(id); callback(time) })
+      pending.add(id)
+      return id
+    }
+    window.cancelAnimationFrame = (id) => { pending.delete(id); cancel(id) }
+
+    return new Promise<{ beforeDispose: number; afterDispose: number; state: string }>((resolve) => {
+      let checked = false
+      const handle = mountLandscape(host, {
+        onState(snapshot) {
+          if (checked || snapshot.status !== 'mounted' || snapshot.frameCount < 3) return
+          checked = true
+          track = true
+          handle.interaction!.suspend()
+          handle.interaction!.resume()
+          track = false
+          // Observe ownership after the old frame has returned.
+          queueMicrotask(() => {
+            const beforeDispose = pending.size
+            handle.dispose()
+            const afterDispose = pending.size
+            window.requestAnimationFrame = request
+            window.cancelAnimationFrame = cancel
+            host.remove()
+            resolve({ beforeDispose, afterDispose, state: handle.getSnapshot().interactionState })
+          })
+        },
+      })
+    })
+  })
+  expect(result).toEqual({ beforeDispose: 1, afterDispose: 0, state: 'DISPOSED' })
+})
+
+test('held input, visibility and reduced motion respect the suspension gate', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await mount(page)
+  const canvas = page.locator('div[style*="z-index: 99999"] canvas')
+  const rect = (await canvas.boundingBox())!
+  const x = rect.x + rect.width * 0.7, y = rect.y + rect.height * 0.6
+  await canvas.evaluate((node) => {
+    node.addEventListener('pointerdown', (event) => {
+      node.dataset.testPointer = String((event as PointerEvent).pointerId)
+    }, { once: true })
+  })
+  await page.keyboard.down('KeyW')
+  await expect.poll(async () => (await state(page)).player.speed).toBeGreaterThan(0.2)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 20, y + 5)
+  const captured = () => canvas.evaluate((node) => node.hasPointerCapture(Number(node.dataset.testPointer)))
+  expect(await captured()).toBe(true)
+  await page.evaluate(() => {
+    const handle = window.__sandboxLifecycleHarness!.handle
+    handle.previewConstruction()
+    handle.interaction!.suspend()
+  })
+  expect(await captured()).toBe(false)
+  const frozen = await state(page)
+  await page.keyboard.up('KeyW')
+  await page.mouse.up()
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  const visibility = (hidden: boolean) => page.evaluate((hidden) => {
+    // Controlled visibility transition. The browser remains in the foreground.
+    Object.defineProperty(document, 'hidden', { configurable: true, value: hidden })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, hidden)
+  await visibility(true)
+  await visibility(false)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.waitForTimeout(850)
+  const paused = await state(page)
+  expect(paused).toMatchObject({
+    interactionState: 'SUSPENDED', rafActive: false, frameCount: frozen.frameCount,
+    simulationTime: frozen.simulationTime, camera: frozen.camera,
+    construction: frozen.construction, player: frozen.player,
+    reducedMotion: false, destination: null,
+  })
+  await visibility(true)
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.interaction!.resume())
+  expect(await state(page)).toMatchObject({
+    interactionState: 'ACTIVE', rafActive: false, simulationTime: frozen.simulationTime,
+    frameCount: frozen.frameCount, reducedMotion: true, construction: { completed: true },
+  })
+  const first = await page.evaluate(async () => {
+    const handle = window.__sandboxLifecycleHarness!.handle
+    Reflect.deleteProperty(document, 'hidden')
+    document.dispatchEvent(new Event('visibilitychange'))
+    await new Promise(requestAnimationFrame)
+    return handle.getSnapshot()
+  })
+  expect(first.frameCount).toBe(frozen.frameCount + 1)
+  expect(first.simulationTime).toBe(frozen.simulationTime)
+  await page.waitForTimeout(850)
+  const idle = await state(page)
+  expect(idle.simulationTime).toBeGreaterThan(frozen.simulationTime)
+  expect(idle.camera).toEqual(frozen.camera)
+  expect(idle.player).toMatchObject({ x: frozen.player.x, y: frozen.player.y, z: frozen.player.z, speed: 0 })
+  await page.mouse.move(x, y)
+  await page.mouse.wheel(0, -350)
+  await expect.poll(async () => (await state(page)).camera.viewSize).toBeLessThan(frozen.camera.viewSize)
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.resetView())
+  expect((await state(page)).camera.yawDeg).toBe(idle.cameraPreset.yawDeg)
 })
