@@ -24,3 +24,11 @@ Base checks pass with unit 385/385; production remains byte-identical.
 Evidence: `frames/p22b0-lifecycle/`. Two-round full regression is tracked separately. B1,
 SceneHost/Lease, formal storage/content/hotspot migration and product integration are not
 implemented.
+
+Final candidate results: npm ci, Papercraft forward/reverse (six vendor unchanged), typecheck,
+lint, unit385/385, build, both zero-finding audits and diff check all exit0. Complete default
+SwiftShader regressions passed **80/80 in23.1m** and **80/80 in23.6m**, zero retries/skips.
+Protected candidate manifest hash
+`67eae72958bd0bc3356585fefca14d9cebac7ca8d5d7bcafb89c918d76bccce7` was unchanged.
+Production dist is per-file identical,18files/1,293,137bytes. B0 COMPLETE pending ChatGPT review;
+P22-A remains accepted; this is not formal Runtime integration.
