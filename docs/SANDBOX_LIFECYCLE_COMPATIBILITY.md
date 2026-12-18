@@ -30,5 +30,8 @@ lint, unit385/385, build, both zero-finding audits and diff check all exit0. Com
 SwiftShader regressions passed **80/80 in23.1m** and **80/80 in23.6m**, zero retries/skips.
 Protected candidate manifest hash
 `67eae72958bd0bc3356585fefca14d9cebac7ca8d5d7bcafb89c918d76bccce7` was unchanged.
-Production dist is per-file identical,18files/1,293,137bytes. B0 COMPLETE pending ChatGPT review;
-P22-A remains accepted; this is not formal Runtime integration.
+Production dist is per-file identical,18files/1,293,137bytes. B0 engineering implementation
+and regression are complete, but candidate-source M4 Standard/High 30s matrices and final
+candidate visual captures were **NOT_RUN** after this source change. Final status is therefore
+**PENDING_HARDWARE_REVIEW**, not complete acceptance. P22-A remains accepted; this is not
+formal Runtime integration.

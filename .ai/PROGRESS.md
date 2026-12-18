@@ -1,7 +1,7 @@
 # Engineering progress
 
-P22-B0 lifecycle compatibility complete pending review: targeted3/3+5/5, complete80/80×2,
-unit385, audits/build and production protection pass. Single-instance only; B1 not started.
+P22-B0 lifecycle implementation/regression pass but hardware review pending: targeted3/3+5/5,
+complete80/80×2, unit385, audits/build/production pass; candidate M4/photos NOT_RUN.
 
 V3 documentation closeout on `e6e2989`/frozen `34777d1`: V1 engineering and V2 accepted
 (software RAF timing sensitivity preserved); evidence and protected hash audited. V3 COMPLETE
