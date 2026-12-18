@@ -69,3 +69,8 @@ P22-A R2a (2026-12-15): asset benchmark COMPLETE pending engineering/asset visua
 P22-A R2b (2026-12-16): isolated five-zone walkable landscape COMPLETE pending ChatGPT engineering review and independent user visual acceptance. Locally refined Temple, shared-texture LOD vegetation, continuous terrain, paths/plaza, creek/pond/falls, walkable bridge, instancing, construction/camera/resource lifecycles and real browser evidence are delivered under the 15 MiB runtime budget. R2c, P22-B and formal migration remain unstarted.
 
 P22-A R2b-R1 (2026-12-16): scene art-direction rework Gate 4a complete, **REWORK_REQUIRED pending independent visual review**. Single-camera composition, unified crowns, valley/mountain depth, curved falls and collidable rock shelves are evidenced in `frames/p22a-r2b-r1-review/`; 383 unit and final targeted 5/5 pass, production hashes unchanged. Self-score 78/100; Gate 4b/R2c/P22-B are gated and not started.
+
+P22-B0 (2026-12-18) is COMPLETE pending ChatGPT review. P22-A was accepted with Art V1.0
+at 85/100 and the software RAF timing risk retained. B0 delivers single-instance
+landscape suspension and verifies it through two 82/82 browser runs and an M4 Metal
+matrix. ISSUE-021 remains open for the separate integration work.

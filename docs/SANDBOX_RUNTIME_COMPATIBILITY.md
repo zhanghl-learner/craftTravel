@@ -77,4 +77,6 @@ Before any formal replacement, a separately approved P22-B task should provide:
 5. A separately reviewed visual/content mapping for any hotspot/anchor rerouting and papercraft-copy corrections.
 6. Real-browser lifecycle evidence for StrictMode, Back/Forward, Desk/city switching, resize/DPR, remount and disposal, plus storage-isolation checks.
 
-None of these capabilities is implemented or claimed by P22-A.
+P22-A preceded these capabilities. P22-B0 adds the single-instance suspension control on
+`mountLandscape` and validates it in isolation. The remaining adapter and product integration
+work is tracked separately under ISSUE-021. See [lifecycle compatibility](SANDBOX_LIFECYCLE_COMPATIBILITY.md).

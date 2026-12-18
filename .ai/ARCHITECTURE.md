@@ -349,3 +349,12 @@ come from `plan.ts` and use its normal obstacle query. `createLandscape.ts` stil
 orthographic camera/renderer and `main.ts` only supplies controlled initial-view URL parameters
 to the existing mount. No bindings or resources are added outside `src/sandbox/**`; the 13 GLBs
 and formal product architecture are unchanged.
+
+### P22-B0 landscape suspension
+
+The mounted landscape handle owns its interaction capability. Each scheduled frame
+belongs to its loop generation. A state observer may synchronously restart that loop,
+so the previous callback checks generation before changing the pending frame ID.
+Viewport and motion-preference changes defer to resume. Disposal invalidates the
+capability and releases the mount's existing resources. The shared contract enters
+the sandbox as a type-only import.

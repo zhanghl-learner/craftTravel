@@ -1,7 +1,11 @@
 # Engineering progress
 
-P22-B0 lifecycle implementation/regression pass but hardware review pending: targeted3/3+5/5,
-complete80/80×2, unit385, audits/build/production pass; candidate M4/photos NOT_RUN.
+P22-B0 original candidate passed targeted 3/3 and legacy landscape 5/5, full 80/80 twice,
+385 unit, audits/build/production checks and subsequent M4 Metal/visual follow-up. The
+follow-up found a reentrant frame cancellation bug. Revised ownership guard and test
+coverage pass targeted 5/5, 385 unit, typecheck, lint, build and production comparison.
+Revised M4/visual matrix passed. Both complete 82/82 regression runs passed in
+23.9m and 25.0m with zero retries. B0 is COMPLETE pending ChatGPT review.
 
 V3 documentation closeout on `e6e2989`/frozen `34777d1`: V1 engineering and V2 accepted
 (software RAF timing sensitivity preserved); evidence and protected hash audited. V3 COMPLETE

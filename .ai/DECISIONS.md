@@ -985,3 +985,15 @@ Source: `CT-P22A-R2A-ASSET-BENCHMARK-001`, baseline `672f3c4addd77e08c182a4ef94f
 ## P22-A R2b confirmed landscape implementation
 
 Source: `CT-P22A-R2B-SANDBOX-LANDSCAPE-001`, baseline `0b54598258cc027406ff76df333e439ae4041567`. R2a is statically accepted with conditional user closure, not unconditional visual acceptance. R2b keeps the confirmed single high-angle orthographic/cozy stylized direction and implements only an isolated five-zone walkable landscape with derived local assets. Old R1/R2a previews/assets/tests remain unchanged. The Temple derivative may locally lengthen hall/eaves/tighten radii while retaining six actual nodes; environmental derivatives must retain CC0 provenance and shared texture/LOD identity. One surface definition owns visible geometry, click/keyboard movement, bridge precedence and obstacles. No second camera, R2c, P22-B Runtime/Lease, formal content/hotspot/Progress/product integration, dependency/config or main merge is authorized.
+
+## P22-B0 confirmed single-instance control
+
+The task records P22-A as accepted, with Art V1.0 at 85/100 and V2's software
+RAF timing sensitivity retained. The original V3 report preserves its historical
+review status.
+
+The approved B0 scope gives the independent landscape mount a synchronous,
+type-only-compatible `CityInteractionLifecycle` capability. Suspension cancels
+transient input and frame advancement while retaining the current pose. Resume
+starts with zero delta and keeps the camera target until fresh movement or reset.
+Host adapter, Lease ownership and product migration require separate authorization.

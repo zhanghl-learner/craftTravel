@@ -1,7 +1,10 @@
 # Current task
 
-`CT-P22B0-SANDBOX-LIFECYCLE-001`: **PENDING_HARDWARE_REVIEW**.
+`CT-P22B0-SANDBOX-LIFECYCLE-001`: **COMPLETE pending ChatGPT review**.
 
-Single-instance landscape pause/resume compatibility implemented and fully regression-tested;
-candidate-source M4 matrices and final candidate screenshots remain NOT_RUN.
-Production unchanged; ISSUE-021 OPEN. B1/P22-B Runtime integration not authorized or started.
+The original candidate passed both 80-test regressions and the later Metal matrix. During
+closeout, browser reproduction found that an old frame could erase the cancellation handle
+for a reentrant resume. The generation ownership fix and expanded lifecycle spec pass 5/5
+targeted tests. Revised Metal and matched screenshot verification passed. Both full
+Chromium runs passed 82/82 in 23.9m and 25.0m, with zero retries on the same freeze.
+ISSUE-021 remains OPEN. B1/P22-B integration remains outside this task.

@@ -194,3 +194,18 @@ Starting baseline `925744ff50ed29fd3a6f36c235814f58f228c052`; preserved two pre-
 Evolved through two bounded visual revision cycles after baseline. Codex inspected final clean/detail originals; four contact sheets and all raw PNGs, manifest and software performance JSON are in ignored `frames/p22a-r2b-r1-review/`. Final self-score78/100: local gains are real but idealized hills, geometric mountains, regular rock columns and somewhat uniform crowns remain. This is **REWORK_REQUIRED pending independent review**, not visual acceptance.
 
 Gate4a final:383/383unit(46files), targeted5/5(3.0m,zero retries), npm ci/patch/type/lint/build/dual-audit/diff pass. Production per-file hashes equal baseline18files/1,293,137bytes. Ten-snapshot software maxima default164 draws/184,985 triangles; near120/164,448; far/rotated164/184,075; construction mid161/182,363; bridge/complete164/184,985; DPR2 request effective1.5 at1536×1152. 10s software rAF67 intervals median150ms/p95166.6ms; no hardware claim. Gate4b deliberately not run; R2c/P22-B not started.
+
+## 2026-12-18 — CT-P22B0-SANDBOX-LIFECYCLE-001
+
+The independent landscape handle exposes synchronous, per-instance pause and resume.
+A real Chromium follow-up reproduced a reentrant frame ownership bug. Disposing
+after an immediate resume left a pending callback when the previous frame cleared
+the new handle. The generation guard fixes cancellation and the new regression
+test verifies disposal removes that frame.
+
+The revised candidate passed 385 unit tests, 5 targeted browser tests, and two full
+82/82 runs in 23.9 and 25.0 minutes with zero retries. Production output matched
+the 18-file baseline byte for byte. On Apple M4 Metal, four 31.88–31.90-second
+movement samples ran at 59.10–59.32 FPS with P95 16.8ms and draws/triangles
+within the hard budgets. Seven matched screenshot pairs showed no visible
+regression in static review. [Lifecycle evidence](SANDBOX_LIFECYCLE_COMPATIBILITY.md).

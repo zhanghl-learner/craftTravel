@@ -1,6 +1,9 @@
 # Known issues and risks
 
 P22-B0 note: isolated landscape lifecycle capability is implemented and browser-verified.
+The follow-up found a reentrant RAF cancellation issue in the original candidate. The
+generation guard passes the targeted reproduction and both revised full suites.
+Hardware and visual evidence is recorded in HANDOFF.
 ISSUE-021 remains OPEN: no SceneHost adapter, Lease/token ownership, formal migration or
 production integration exists.
 
