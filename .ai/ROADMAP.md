@@ -1,5 +1,8 @@
 # AI collaboration roadmap
 
+V3 documentation closeout (2026-12-18): evidence audit complete, V3 COMPLETE pending ChatGPT
+review; P22-A PENDING_REVIEW, P22-B not started.
+
 R2c (2026-12-16): COMPLETE pending engineering/interaction/performance review. M4 60FPS
 evidenced; P22-B remains unstarted.
 

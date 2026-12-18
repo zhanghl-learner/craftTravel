@@ -1,5 +1,9 @@
 # Engineering progress
 
+V3 documentation closeout on `e6e2989`/frozen `34777d1`: V1 engineering and V2 accepted
+(software RAF timing sensitivity preserved); evidence and protected hash audited. V3 COMPLETE
+pending ChatGPT review; P22-A PENDING_REVIEW awaiting independent final visual sign-off.
+
 V2 COMPLETE pending review: base pass; final full77/77 runs22.0m/22.5m, hashes stable. V3 not run.
 
 V1 evidence closeout on34777d1: delayed RAF lifecycle5/5 and actual visual evidence complete.

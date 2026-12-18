@@ -1,5 +1,10 @@
 # Confirmed decisions
 
+DEC-025 V3: accept Gate4b and V1 engineering evidence, accept V2 with the preserved software
+WebGL timing-sensitivity risk, and keep P22-A pending final independent visual sign-off.
+Art V1.0 remains accepted; no further code/config/test change is authorized by documentation
+closeout. P22-B remains separate.
+
 DEC-024 R2c: use a 0.35s no-progress cancellation window without changing speed/substeps or
 surface authority; keep standard DPR1.5 and add session-only high DPR2/softer shadow radius;
 explicitly dispose all InstancedMesh buffers. Keep measured M4 60 FPS evidence separate from

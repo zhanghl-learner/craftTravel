@@ -1,5 +1,12 @@
 # Development log
 
+## 2026-12-18 — V3 final documentation closeout
+
+Audited frozen34777d1 evidence without rerunning tests: protected manifest unchanged, V1
+engineering accepted with independent final visual sign-off pending, V2 accepted with preserved
+software timing failure/success sequence, production unchanged. V3 complete pending ChatGPT review;
+P22-A pending review, P22-B not started.
+
 2026-12-16 R2c: added stale-target cancellation, session quality switch, explicit instance
 buffer disposal and blocked feedback. Real M4 Metal 30s×3 samples all60FPS/P9516.7ms; hard
 budgets pass, advisory180 draws remains233. Final targeted5/5 and complete runs77/77 in22.0m/

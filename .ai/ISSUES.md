@@ -1,5 +1,10 @@
 # Known issues and risks
 
+Current ISSUE-022 status (V3): **ACCEPTED FOR THIS STAGE** at Art V1.0 independent85/100;
+remaining art debt non-blocking. Historic REWORK_REQUIRED text is retained only as history.
+ISSUE-021 remains OPEN (sandbox is dev-only; no formal SceneHost/Runtime/Lease/Progress/Guide/
+hotspot integration). Software-WebGL legacy RAF timing sensitivity remains a V2 test risk.
+
 ISSUE-022 current status: Art V1.0 was user/ChatGPT accepted at 85/100 and Gate 4b statically
 accepted; remaining water/light/landscape richness is non-blocking art debt. Older
 REWORK_REQUIRED entries are historical. R2c-R1 spatial LOD is implemented, but final M4 matrix

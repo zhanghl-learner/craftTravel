@@ -1,5 +1,10 @@
 # R2c-R1 performance closeout
 
+> Latest status is consolidated in `docs/SANDBOX_FINAL_VERIFICATION_V3.md`. V3 documentation
+> closeout is complete pending ChatGPT review; V1 engineering and V2 are accepted (V2 retains
+> software-WebGL timing sensitivity). P22-A remains pending independent final visual sign-off.
+> The older pending/failure sections below are preserved as historical records.
+
 Baseline `22deaf0`; Art V1.0 and formal product unchanged. Spatial LOD now selects each complete tree
 from player distance, orthographic projection, aspect, effective DPR and quality with hysteresis.
 Visible instances are compacted in place into existing paired LOD buffers only when levels change;
