@@ -1,0 +1,160 @@
+import { test, expect, type Page } from '@playwright/test'
+import type { LandscapeHandle, LandscapeSnapshot } from '../../src/sandbox/landscape/createLandscape'
+
+type Harness = { handle: LandscapeHandle; host: HTMLElement }
+declare global {
+  interface Window { __sandboxLifecycleHarness?: Harness }
+}
+
+async function state(page: Page): Promise<LandscapeSnapshot> {
+  return page.evaluate(() => window.__sandboxLifecycleHarness!.handle.getSnapshot())
+}
+
+async function mount(page: Page) {
+  await page.goto('/sandbox-landscape-preview.html?ui=0')
+  const host = await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+    const module = await import(modulePath)
+    const host = document.createElement('div')
+    host.style.cssText = 'position:fixed;inset:0;width:50vw;height:50vh;z-index:99999'
+    document.body.append(host)
+    const handle = module.mountLandscape(host)
+    window.__sandboxLifecycleHarness = { handle, host }
+    return host.tagName
+  })
+  expect(host).toBe('DIV')
+  await expect.poll(async () => (await state(page)).status).toBe('mounted')
+  await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(2)
+}
+
+test('landscape lifecycle freezes all advancement and resumes without catch-up or camera residual', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await mount(page)
+  expect((await state(page)).interactionState).toBe('ACTIVE')
+  const controlHandle = await page.evaluateHandle(() => window.__sandboxLifecycleHarness!.handle.interaction!)
+  expect(await controlHandle.evaluate((control: { suspend(): boolean; suspend2?: boolean }) => control.suspend())).toBe(true)
+  expect((await state(page)).interactionState).toBe('SUSPENDED')
+  expect((await state(page)).rafActive).toBe(false)
+  expect(await controlHandle.evaluate((control: { suspend(): boolean }) => control.suspend())).toBe(true)
+  expect(await controlHandle.evaluate((control: { resume(): boolean }) => control.resume())).toBe(true)
+  expect(await controlHandle.evaluate((control: { resume(): boolean }) => control.resume())).toBe(true)
+  await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(3)
+  await page.keyboard.down('KeyW')
+  await expect.poll(async () => (await state(page)).player.speed).toBeGreaterThan(0.2)
+  await page.keyboard.up('KeyW')
+
+  await controlHandle.evaluate((control: { suspend(): boolean }) => control.suspend())
+  const frozen = await state(page)
+  await page.waitForTimeout(900)
+  const still = await state(page)
+  expect(still.frameCount).toBe(frozen.frameCount)
+  expect(still.simulationTime).toBe(frozen.simulationTime)
+  expect(still.player).toMatchObject({ x: frozen.player.x, y: frozen.player.y, z: frozen.player.z, yaw: frozen.player.yaw, speed: 0 })
+  expect(still.destination).toBeNull()
+  expect(still.camera).toEqual(frozen.camera)
+  expect(still.construction.groups).toEqual(frozen.construction.groups)
+  expect(still.rafActive).toBe(false)
+
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.resetView())
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.previewConstruction())
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.setQuality('high'))
+  await page.keyboard.press('KeyD')
+  await page.mouse.move(100, 100); await page.mouse.down(); await page.mouse.move(160, 130); await page.mouse.up()
+  await page.mouse.wheel(0, -500)
+  expect(await state(page)).toMatchObject({ interactionState: 'SUSPENDED', quality: frozen.quality, destination: null })
+  expect((await state(page)).camera).toEqual(frozen.camera)
+
+  await page.setViewportSize({ width: 1000, height: 700 })
+  await page.waitForTimeout(500)
+  expect((await state(page)).render.canvasCssWidth).toBe(frozen.render.canvasCssWidth)
+  await controlHandle.evaluate((control: { resume(): boolean }) => control.resume())
+  await expect.poll(async () => (await state(page)).render.canvasCssWidth).toBe(500)
+
+  const resumed = await state(page)
+  await page.waitForTimeout(900)
+  const idle = await state(page)
+  expect(idle.frameCount).toBeGreaterThan(resumed.frameCount)
+  expect(idle.simulationTime).toBeGreaterThan(resumed.simulationTime)
+  expect(idle.player).toMatchObject({ x: resumed.player.x, z: resumed.player.z, yaw: resumed.player.yaw })
+  expect(idle.camera.target).toEqual(resumed.camera.target)
+  expect(idle.camera.position).toEqual(resumed.camera.position)
+
+  await page.keyboard.down('KeyD')
+  await expect.poll(async () => Math.hypot((await state(page)).player.x - resumed.player.x, (await state(page)).player.z - resumed.player.z)).toBeGreaterThan(0.25)
+  await page.keyboard.up('KeyD')
+  await expect.poll(async () => (await state(page)).camera.target.x).not.toBe(resumed.camera.target.x)
+})
+
+test('construction pauses without replay, rapid toggles stay single-loop and old controls dispose', async ({ page }) => {
+  test.setTimeout(150_000)
+  await page.setViewportSize({ width: 1000, height: 700 })
+  await mount(page)
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.previewConstruction())
+  await expect.poll(async () => (await state(page)).construction.elapsed).toBeGreaterThan(0.45)
+  const control = await page.evaluateHandle(() => window.__sandboxLifecycleHarness!.handle.interaction!)
+  await control.evaluate((item: { suspend(): boolean }) => item.suspend())
+  const mid = await state(page)
+  await page.waitForTimeout(900)
+  const paused = await state(page)
+  expect(paused.construction.elapsed).toBe(mid.construction.elapsed)
+  expect(paused.construction.groups).toEqual(mid.construction.groups)
+  expect(paused.simulationTime).toBe(mid.simulationTime)
+  await control.evaluate((item: { resume(): boolean }) => item.resume())
+  await expect.poll(async () => (await state(page)).construction.completed, { timeout: 10000 }).toBe(true)
+  const complete = await state(page)
+  expect(complete.construction.elapsed).toBe(3.4)
+  expect(complete.construction.groups.every((group) => group.progress === 1 && group.offsetY === 0 && group.scale === 1)).toBe(true)
+
+  for (let index = 0; index < 10; index++) {
+    expect(await control.evaluate((item: { suspend(): boolean }) => item.suspend())).toBe(true)
+    expect(await control.evaluate((item: { resume(): boolean }) => item.resume())).toBe(true)
+  }
+  await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(complete.frameCount + 1)
+  const stable = await state(page)
+  expect(stable).toMatchObject({ interactionState: 'ACTIVE', canvasCount: 1, observerCount: 1, rafActive: true })
+
+  for (let cycle = 0; cycle < 5; cycle++) {
+    await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.dispose())
+    await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.dispose())
+    expect(await control.evaluate((item: { state: string }) => item.state)).toBe('DISPOSED')
+    expect(await control.evaluate((item: { resume(): boolean }) => item.resume())).toBe(false)
+    expect((await state(page)).interactionState).toBe('DISPOSED')
+    await page.evaluate(async () => {
+      const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+      const module = await import(modulePath)
+      const old = window.__sandboxLifecycleHarness!
+      old.host.remove()
+      const host = document.createElement('div')
+      host.style.cssText = 'position:fixed;inset:0;width:50vw;height:50vh;z-index:99999'
+      document.body.append(host)
+      old.host = host
+      old.handle = module.mountLandscape(host)
+    })
+    await expect.poll(async () => (await state(page)).status).toBe('mounted')
+    await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(1)
+    await expect.poll(async () => (await state(page)).rafActive).toBe(true)
+  }
+})
+
+test('loading exposes no capability and cancelled loads retain no canvas', async ({ page }) => {
+  await page.goto('/sandbox-landscape-preview.html?ui=0')
+  const loading = await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+    const module = await import(modulePath)
+    const host = document.createElement('div')
+    host.style.cssText = 'position:fixed;inset:0;width:500px;height:300px;z-index:99999'
+    document.body.append(host)
+    const handle = module.mountLandscape(host)
+    window.__sandboxLifecycleHarness = { handle, host }
+    const loadingState = handle.getSnapshot().status
+    const capability = handle.interaction
+    handle.dispose()
+    handle.dispose()
+    return { loadingState, capability: capability === undefined, after: handle.getSnapshot().interactionState }
+  })
+  expect(loading).toEqual({ loadingState: 'loading', capability: true, after: 'DISPOSED' })
+  await page.waitForTimeout(500)
+  expect(await page.locator('div[style*="z-index: 99999"] canvas').count()).toBe(0)
+
+})

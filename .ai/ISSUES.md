@@ -1,5 +1,9 @@
 # Known issues and risks
 
+P22-B0 note: isolated landscape lifecycle capability is implemented and browser-verified.
+ISSUE-021 remains OPEN: no SceneHost adapter, Lease/token ownership, formal migration or
+production integration exists.
+
 Current ISSUE-022 status (V3): **ACCEPTED FOR THIS STAGE** at Art V1.0 independent85/100;
 remaining art debt non-blocking. Historic REWORK_REQUIRED text is retained only as history.
 ISSUE-021 remains OPEN (sandbox is dev-only; no formal SceneHost/Runtime/Lease/Progress/Guide/

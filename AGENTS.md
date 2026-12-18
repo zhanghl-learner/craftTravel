@@ -59,6 +59,13 @@ The user-approved `CT-P22A-R2A-ASSET-BENCHMARK-001` allows license-verified, sel
 
 The user-approved `CT-P22A-R2B-SANDBOX-LANDSCAPE-001` permits a separate `sandbox-landscape-preview.html` and `src/sandbox/landscape/**` real-time single-camera landscape prototype, its derived Temple/LOD GLBs under `src/sandbox/assets/landscape/`, native Blender derivation tools, new sandbox-only tests and documentation. It may reuse existing sandbox visual/movement helpers without altering their old behavior. It does not authorize official app/scene/runtime integration, second cameras, R2c polish, P22-B/C/D/E/F, production asset loading, dependency/config changes or replacement of the formal papercraft product. Old R1/R2a previews, historical assets and tests remain protected.
 
+## P22-B0 isolated landscape lifecycle
+
+`CT-P22B0-SANDBOX-LIFECYCLE-001` permits a per-instance, type-only-compatible
+`CityInteractionLifecycle` pause/resume capability only in `mountLandscape` under
+`src/sandbox/landscape/`, with sandbox-only tests/docs. It adds no Lease, Host, formal Runtime,
+production entry, storage or public debug writer and does not authorize B1 or later migration.
+
 ## Quality and current status
 
 - Do not claim a test or visual check passed unless it was executed.

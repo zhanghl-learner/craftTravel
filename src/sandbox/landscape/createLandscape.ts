@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import type { CityInteractionLifecycle, InteractionState } from '../../runtime/cityInteractionLifecycle'
 import { MOVEMENT_KEY_CODES, keyboardAxes } from '../interaction/movement'
 import { CONSTRUCTION_DURATION, advanceConstruction, evaluateConstruction, type ConstructionGroupName, type GroupConstructionPose } from '../scene/construction'
 import { loadLandscapeAssets, type LandscapeAssetBundle } from './assets'
@@ -36,6 +37,8 @@ export type LandscapeLastInput =
 
 export interface LandscapeSnapshot {
   readonly status: LandscapeStatus
+  readonly interactionState: InteractionState
+  readonly simulationTime: number
   readonly quality: LandscapeQuality
   readonly loading: { readonly loaded: number; readonly total: number; readonly error: string | null; readonly durationMs: number | null }
   readonly canvasCount: number
@@ -130,6 +133,7 @@ export interface LandscapeHandle {
   readonly resetView: () => void
   readonly setQuality: (quality: LandscapeQuality) => void
   readonly dispose: () => void
+  readonly interaction?: CityInteractionLifecycle
 }
 
 export type LandscapeQuality = 'standard' | 'high'
@@ -192,6 +196,11 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   })
 
   let status: LandscapeStatus = 'loading'
+  let interactionState: InteractionState = 'ACTIVE'
+  let loopGeneration = 0
+  let pendingResize = false
+  let pendingReducedMotion = false
+  let cameraFollowHeld = false
   let loadedAssets = 0
   const totalAssets = 11
   const loadStartedAt = performance.now()
@@ -240,6 +249,65 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   let constructionSnapshot = evaluateConstruction(CONSTRUCTION_DURATION, reducedMotion)
   let renderStats = { drawCalls: 0, triangles: 0, geometries: 0, textures: 0 }
 
+  const interactionControl: CityInteractionLifecycle = Object.freeze({
+    get state(): InteractionState {
+      return disposed ? 'DISPOSED' : interactionState
+    },
+    suspend(): boolean {
+      if (disposed || status !== 'mounted' || interactionState === 'DISPOSED') return false
+      if (interactionState === 'SUSPENDED') return true
+      interactionState = 'SUSPENDED'
+      loopGeneration += 1
+      if (rafId !== null) cancelAnimationFrame(rafId)
+      rafId = null
+      lastTimestamp = null
+      cameraFollowHeld = true
+      pressedKeys.clear()
+      const pointerId = gesture?.id
+      gesture = null
+      if (pointerId !== undefined) {
+        try {
+          if (canvas?.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId)
+        } catch {
+          // Synthetic pointers may not support capture release.
+        }
+      }
+      movement = Object.freeze({ ...movement, destination: null, vx: 0, vz: 0, blockedSeconds: 0 })
+      lastInput = 'idle'
+      blocked = 'none'
+      atBoundary = false
+      emit(true)
+      return true
+    },
+    resume(): boolean {
+      if (disposed || status !== 'mounted' || interactionState === 'DISPOSED') return false
+      if (interactionState === 'ACTIVE') return true
+      interactionState = 'ACTIVE'
+      lastTimestamp = null
+      pressedKeys.clear()
+      gesture = null
+      if (pendingReducedMotion) {
+        pendingReducedMotion = false
+        reducedMotion = mediaQuery.matches
+        if (reducedMotion && constructionPlaying) {
+          constructionElapsed = CONSTRUCTION_DURATION
+          constructionPlaying = false
+          syncConstruction()
+        }
+      }
+      if (pendingResize) {
+        pendingResize = false
+        resize()
+      }
+      startLoop()
+      emit(true)
+      return true
+    },
+    isSuspended(): boolean {
+      return !disposed && interactionState === 'SUSPENDED'
+    },
+  })
+
   const app = container.closest<HTMLElement>('[data-landscape-app]')
   const snapshot = (): LandscapeSnapshot => {
     const cameraState = camera
@@ -252,6 +320,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     const lod = world ? world.visibleGeometrySummary(orbitView.viewSize) : { lodCounts: [0, 0, 0], submittedTriangles: 0 }
     return Object.freeze({
       status,
+      interactionState: disposed ? 'DISPOSED' : interactionState,
+      simulationTime,
       quality,
       loading: Object.freeze({ loaded: loadedAssets, total: totalAssets, error: errorMessage, durationMs: loadDurationMs === null ? null : Number(loadDurationMs.toFixed(2)) }),
       canvasCount: container.querySelectorAll('canvas').length,
@@ -390,6 +460,10 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
 
   const resize = (): void => {
     if (disposed || !renderer || !canvas || !camera) return
+    if (interactionState === 'SUSPENDED') {
+      pendingResize = true
+      return
+    }
     const rect = canvas.getBoundingClientRect()
     cssWidth = Math.max(1, Math.round(rect.width))
     cssHeight = Math.max(1, Math.round(rect.height))
@@ -434,8 +508,10 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     gaitPhase += speed * dt * 3.15
     world.traveler.applyGait(gaitPhase, gaitIntensity, simulationTime, reducedMotion)
     const desired = followTarget()
-    if (reducedMotion) cameraTarget.copy(desired)
-    else cameraTarget.lerp(desired, 1 - Math.exp(-dt * 6))
+    if (!cameraFollowHeld) {
+      if (reducedMotion) cameraTarget.copy(desired)
+      else cameraTarget.lerp(desired, 1 - Math.exp(-dt * 6))
+    }
     applyCamera()
   }
 
@@ -451,8 +527,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     syncConstruction()
   }
 
-  const renderFrame = (timestamp: number): void => {
-    if (disposed || !renderer || !scene || !camera || !world) return
+  const renderFrame = (timestamp: number, generation: number): void => {
+    if (generation !== loopGeneration || interactionState !== 'ACTIVE' || disposed || !renderer || !scene || !camera || !world) return
     const dt = lastTimestamp === null ? 0 : Math.min(0.05, Math.max(0, (timestamp - lastTimestamp) / 1000))
     lastTimestamp = timestamp
     simulationTime += dt
@@ -482,23 +558,36 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     frameCount += 1
     emit(false)
     setStatusText()
-    if (!disposed && !document.hidden) rafId = requestAnimationFrame(renderFrame)
+    if (!disposed && interactionState === 'ACTIVE' && generation === loopGeneration && !document.hidden) {
+      rafId = requestAnimationFrame((time) => renderFrame(time, generation))
+    }
     else rafId = null
   }
 
   const startLoop = (): void => {
-    if (disposed || rafId !== null || document.hidden) return
+    if (disposed || interactionState !== 'ACTIVE' || rafId !== null || document.hidden) return
     lastTimestamp = null
-    rafId = requestAnimationFrame(renderFrame)
+    loopGeneration += 1
+    const generation = loopGeneration
+    rafId = requestAnimationFrame((time) => renderFrame(time, generation))
   }
 
   const clearTransientInput = (): void => {
     pressedKeys.clear()
+    const pointerId = gesture?.id
     gesture = null
+    if (pointerId !== undefined) {
+      try {
+        if (canvas?.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId)
+      } catch {
+        // Synthetic pointers may not support capture release.
+      }
+    }
+    movement = Object.freeze({ ...movement, destination: null, vx: 0, vz: 0, blockedSeconds: 0 })
   }
 
   const handleClick = (clientX: number, clientY: number): void => {
-    if (!camera || !canvas || !world || !plan) return
+    if (interactionState !== 'ACTIVE' || !camera || !canvas || !world || !plan) return
     const rect = canvas.getBoundingClientRect()
     const pointer = new THREE.Vector2((clientX - rect.left) / rect.width * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1)
     const raycaster = new THREE.Raycaster()
@@ -525,6 +614,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       return
     }
     movement = Object.freeze({ ...movement, destination: Object.freeze({ x: hit.point.x, z: hit.point.z }) })
+    cameraFollowHeld = false
     lastInput = 'click'
     blocked = 'none'
     emit(true)
@@ -581,7 +671,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
 
     listen(canvas, 'pointerdown', (event) => {
       const pointer = event as PointerEvent
-      if (pointer.button !== 0 || disposed) return
+      if (pointer.button !== 0 || disposed || interactionState !== 'ACTIVE') return
       canvas?.focus({ preventScroll: true })
       gesture = { id: pointer.pointerId, startX: pointer.clientX, startY: pointer.clientY, lastX: pointer.clientX, lastY: pointer.clientY, dragged: false }
       try {
@@ -592,7 +682,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     })
     listen(canvas, 'pointermove', (event) => {
       const pointer = event as PointerEvent
-      if (!gesture || gesture.id !== pointer.pointerId) return
+      if (interactionState !== 'ACTIVE' || !gesture || gesture.id !== pointer.pointerId) return
       const dx = pointer.clientX - gesture.lastX
       const dy = pointer.clientY - gesture.lastY
       gesture.lastX = pointer.clientX
@@ -626,6 +716,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     listen(canvas, 'pointercancel', (event) => endPointer(event, true))
     listen(canvas, 'wheel', (event) => {
       const wheel = event as WheelEvent
+      if (interactionState !== 'ACTIVE') return
       wheel.preventDefault()
       orbitView = Object.freeze({
         ...orbitView,
@@ -638,11 +729,13 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     }, { passive: false })
     listen(window, 'keydown', (event) => {
       const keyboard = event as KeyboardEvent
+      if (interactionState !== 'ACTIVE') return
       if (!MOVEMENT_KEY_CODES.includes(keyboard.code)) return
       if (keyboard.ctrlKey || keyboard.metaKey || keyboard.altKey) return
       keyboard.preventDefault()
       pressedKeys.add(keyboard.code)
       if (movement.destination) movement = Object.freeze({ ...movement, destination: null })
+      cameraFollowHeld = false
       lastInput = 'keyboard'
     })
     listen(window, 'keyup', (event) => pressedKeys.delete((event as KeyboardEvent).code))
@@ -661,6 +754,10 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       }
     })
     listen(mediaQuery, 'change', () => {
+      if (interactionState === 'SUSPENDED') {
+        pendingReducedMotion = true
+        return
+      }
       reducedMotion = mediaQuery.matches
       if (reducedMotion && constructionPlaying) {
         constructionElapsed = CONSTRUCTION_DURATION
@@ -718,6 +815,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   const dispose = (): void => {
     if (disposed) return
     disposed = true
+    interactionState = 'DISPOSED'
+    loopGeneration += 1
     if (rafId !== null) cancelAnimationFrame(rafId)
     rafId = null
     resizeObserver?.disconnect()
@@ -751,8 +850,11 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
 
   return {
     getSnapshot: snapshot,
+    get interaction(): CityInteractionLifecycle | undefined {
+      return status === 'mounted' && !disposed ? interactionControl : undefined
+    },
     previewConstruction(): void {
-      if (disposed || status !== 'mounted') return
+      if (disposed || status !== 'mounted' || interactionState !== 'ACTIVE') return
       lastInput = 'construction'
       if (reducedMotion) {
         constructionElapsed = CONSTRUCTION_DURATION
@@ -765,7 +867,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       emit(true)
     },
     resetView(): void {
-      if (disposed || status !== 'mounted') return
+      if (disposed || status !== 'mounted' || interactionState !== 'ACTIVE') return
+      cameraFollowHeld = false
       orbitView = Object.freeze({ yawDeg: cameraConfig.yawDeg, pitchDeg: cameraConfig.pitchDeg, viewSize: cameraConfig.viewSize })
       lastInput = 'reset'
       const desired = followTarget()
@@ -775,7 +878,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       emit(true)
     },
     setQuality(nextQuality: LandscapeQuality): void {
-      if (disposed || status !== 'mounted' || nextQuality === quality) return
+      if (disposed || status !== 'mounted' || interactionState !== 'ACTIVE' || nextQuality === quality) return
       quality = nextQuality
       if (sun) sun.shadow.radius = quality === 'high' ? 3.2 : 2.4
       resize()
