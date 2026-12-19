@@ -77,3 +77,60 @@ mid-build and settled, and near/far LOD compositions showed no visible regressio
 Water and construction frames can differ by animation phase. The comparison
 is a static inspection and awaits independent review. Raw PNGs, `matrix.json`,
 and the traces are in `frames/p22b0-lifecycle/revised-metal/`.
+
+## R1 acceptance repair (CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT)
+
+Starting baseline: `56d9a9de505f2cb985549791f4ba38a38b1ba940`. The earlier 82/82 runs,
+M4 matrix and seven pairs above belong to the B0 candidate before this R1 change.
+ChatGPT marked B0 `REWORK_REQUIRED` for the scoped lifecycle evidence; P22-A and Art V1.0
+are accepted, while ISSUE-021 remains open for a separate production integration.
+
+- **A1, reproduced and corrected:** `ui=0` hides preview controls but `main.ts` still mounts
+  the preview scene. The old test then mounted a second instance, so its per-host canvas
+  assertions missed a whole-document second canvas and second input/RAF owner. The R1 spec
+  uses a test-side same-origin blank response, dynamically imports the real runtime, and
+  checks document-wide zero/one canvas before, during and after mount/remount.
+- **A2, source-level risk corrected:** a held movement key could be repeated after resume and
+  restart movement before a fresh key press. The instance now quarantines keys held across
+  suspension, including movement keydowns delivered while paused, until their keyup. Normal
+  active long-press and a fresh key press after release still work. The browser test keeps
+  the key held, records a real `KeyboardEvent.repeat === true`, checks at least 850 ms of
+  stationary player/camera after resume, then verifies movement after release and new down.
+- **A3, fault path corrected:** an external `onState` exception during suspend left
+  the operation without a safe failure result; a controlled `ResizeObserver.observe`
+  exception after partial setup exercised the incomplete bootstrap cleanup. The local
+  fail-closed path disposes the one instance, cancels RAF, removes listeners/observer/canvas,
+  records the original error, invalidates the old control and permits a fresh mount.
+  Test-only fault injection does not add a production switch.
+- **A4, strengthened:** the previously fixed generation guard remains. Five remount cycles
+  now include active and suspended disposal with whole-document canvas checks; loading
+  cancellation, callback-error remount, partial-setup-error remount and repeated dispose
+  have dedicated checks. A delayed real GLB fetch is held, the mount is disposed, then
+  the fetch is released and observed to finish; the scene remains disposed with zero
+  document canvases. Browser visibility/blur events remain controlled simulations,
+  not evidence of actual OS background behavior.
+
+R1 evidence is under ignored `frames/p22b0-lifecycle/r1/` and the real-browser image
+contacts under `frames/p22b0-lifecycle/visual-closeout/`. The source/test freeze is the
+SHA-256 manifest in `r1/frozen.sha256`; later gate outcomes and any remaining limits are
+recorded in `.ai/HANDOFF.md`. Visual contacts are for independent ChatGPT review, not a
+claim of independent sign-off.
+
+R1 final frozen manifest SHA-256: `25fde5ff52d67dd3cd5af2dbb3705104fff6eef9f3bac770493d2cab6a564a16`
+(269 source/test paths). After `npm ci`, two complete default Chromium runs passed
+85/85 in 21.6m and 22.4m, zero configured retries/skips. A preceding full run
+failed 2 existing product cases (83/85): composition preview stayed in layout,
+and a Summer Palace hotspot snapshot had one label. Both passed in isolated
+replay and both later full runs; the failed screenshot/trace remains in
+`r1/failed-round1/`. This is a residual timing stability risk, not a hidden pass.
+Unit 385/385, typecheck, lint, build, Papercraft verification and both zero-finding
+audits passed. Formal production `dist` matches frozen P22-A per file (18 files,
+1,293,137 bytes).
+
+On Apple M4 Metal, four Standard/High 1440×900 and 1024×768 DPR2 routes each
+sampled about 31.85s effective walking at 59.19–59.38 FPS and P95 16.8ms.
+Sampled maximum was 215 draws / 177,889 triangles, assets 5,485,952 bytes.
+Near/far boundary windows are in `r1/metal/matrix.json`. Actual R1 candidate
+PNG and paused/resumed lifecycle frames are in `visual-closeout/`; the three JPEG
+contacts are 93–156 KiB at 1420–1450px width. Contact sheets preserve the
+original scene images; water and build phases can differ by animation time.

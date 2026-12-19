@@ -1,5 +1,17 @@
 # Roadmap
 
+2026-12-19: B0 R1 engineering gates complete on isolated sandbox. Two frozen
+85/85 regressions and M4 Metal/visual capture passed; one earlier 83/85 round
+is preserved as a timing-stability risk. Independent ChatGPT visual review
+remains pending. P22-A ACCEPTED; ISSUE-021 OPEN; B1 not started.
+
+2026-12-18: P22-A is ACCEPTED and Sandbox Art V1.0 remains accepted (85/100).
+`CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` is the active, isolated B0 acceptance repair
+after ChatGPT marked the prior B0 candidate REWORK_REQUIRED. Two frozen full
+regressions, fresh M4/visual evidence and independent visual sign-off remain the
+closeout gates. ISSUE-021 stays OPEN and B1/formal integration has not started.
+Older status entries below are historical.
+
 R2c (2026-12-16): exploration/performance polish complete pending review; M4 sustained60FPS,
 two complete77/77 regressions pass. P22-B gated.
 

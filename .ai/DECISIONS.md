@@ -1,5 +1,11 @@
 # Confirmed decisions
 
+DEC-026 R1: accept the scoped `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` repair of the
+isolated B0 landscape capability and its evidence. The prior B0 result is
+`REWORK_REQUIRED` until this R1 engineering gate and independent visual review finish.
+P22-A and Sandbox Art V1.0 are accepted; ISSUE-021 remains open. This decision does not
+authorize B1, Host/Lease, formal product integration or an art redesign.
+
 DEC-025 V3: accept Gate4b and V1 engineering evidence, accept V2 with the preserved software
 WebGL timing-sensitivity risk, and keep P22-A pending final independent visual sign-off.
 Art V1.0 remains accepted; no further code/config/test change is authorized by documentation

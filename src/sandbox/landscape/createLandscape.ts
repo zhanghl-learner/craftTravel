@@ -243,6 +243,8 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   let lastInput: LandscapeLastInput = 'idle'
   let surfaceType: LandscapeSurfaceType | 'unavailable' = 'unavailable'
   const pressedKeys = new Set<string>()
+  const heldAcrossSuspension = new Set<string>()
+  let failClosed: ((error: unknown) => void) | null = null
   let gesture: PointerGesture | null = null
   let constructionElapsed = CONSTRUCTION_DURATION
   let constructionPlaying = false
@@ -262,6 +264,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       rafId = null
       lastTimestamp = null
       cameraFollowHeld = true
+      for (const code of pressedKeys) heldAcrossSuspension.add(code)
       pressedKeys.clear()
       const pointerId = gesture?.id
       gesture = null
@@ -277,7 +280,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       blocked = 'none'
       atBoundary = false
       emit(true)
-      return true
+      return !disposed
     },
     resume(): boolean {
       if (disposed || status !== 'mounted' || interactionState === 'DISPOSED') return false
@@ -301,7 +304,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       }
       startLoop()
       emit(true)
-      return true
+      return !disposed
     },
     isSuspended(): boolean {
       return !disposed && interactionState === 'SUSPENDED'
@@ -402,7 +405,11 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     lastEmit = now
     const value = snapshot()
     app?.setAttribute('data-landscape-state', JSON.stringify(value))
-    options.onState?.(value)
+    try {
+      options.onState?.(value)
+    } catch (error) {
+      failClosed?.(error)
+    }
   }
 
   const setStatusText = (): void => {
@@ -731,7 +738,11 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     }, { passive: false })
     listen(window, 'keydown', (event) => {
       const keyboard = event as KeyboardEvent
-      if (interactionState !== 'ACTIVE') return
+      if (interactionState === 'SUSPENDED') {
+        if (MOVEMENT_KEY_CODES.includes(keyboard.code)) heldAcrossSuspension.add(keyboard.code)
+        return
+      }
+      if (interactionState !== 'ACTIVE' || heldAcrossSuspension.has(keyboard.code)) return
       if (!MOVEMENT_KEY_CODES.includes(keyboard.code)) return
       if (keyboard.ctrlKey || keyboard.metaKey || keyboard.altKey) return
       keyboard.preventDefault()
@@ -740,7 +751,11 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       cameraFollowHeld = false
       lastInput = 'keyboard'
     })
-    listen(window, 'keyup', (event) => pressedKeys.delete((event as KeyboardEvent).code))
+    listen(window, 'keyup', (event) => {
+      const code = (event as KeyboardEvent).code
+      pressedKeys.delete(code)
+      heldAcrossSuspension.delete(code)
+    })
     listen(window, 'blur', clearTransientInput)
     listen(window, 'resize', resize)
     listen(document, 'visibilitychange', () => {
@@ -805,12 +820,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       setupRuntime(loaded)
     } catch (error) {
       if (disposed || (error instanceof DOMException && error.name === 'AbortError')) return
-      status = 'error'
-      errorMessage = error instanceof Error ? error.message : String(error)
-      bundle?.dispose()
-      bundle = null
-      emit(true)
-      setStatusText()
+      failClosed?.(error)
     }
   }
 
@@ -843,6 +853,15 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
     renderStats = { drawCalls: 0, triangles: 0, geometries: 0, textures: 0 }
     status = 'disposed'
     emit(true)
+    setStatusText()
+  }
+
+  failClosed = (error: unknown): void => {
+    if (disposed) return
+    errorMessage = error instanceof Error ? error.message : String(error)
+    dispose()
+    status = 'error'
+    app?.setAttribute('data-landscape-state', JSON.stringify(snapshot()))
     setStatusText()
   }
 

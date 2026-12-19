@@ -10,8 +10,16 @@ async function state(page: Page): Promise<LandscapeSnapshot> {
   return page.evaluate(() => window.__sandboxLifecycleHarness!.handle.getSnapshot())
 }
 
+async function emptyPage(page: Page) {
+  await page.route('**/__b0_lifecycle_empty', (route) => route.fulfill({
+    status: 200, contentType: 'text/html', body: '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>.landscape-canvas{width:100%;height:100%;display:block}</style></head><body></body></html>',
+  }))
+  await page.goto('/__b0_lifecycle_empty')
+  expect(await page.locator('canvas').count()).toBe(0)
+}
+
 async function mount(page: Page) {
-  await page.goto('/sandbox-landscape-preview.html?ui=0')
+  await emptyPage(page)
   const host = await page.evaluate(async () => {
     const modulePath = '/src/sandbox/landscape/createLandscape.ts'
     const module = await import(modulePath)
@@ -25,6 +33,7 @@ async function mount(page: Page) {
   expect(host).toBe('DIV')
   await expect.poll(async () => (await state(page)).status).toBe('mounted')
   await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(2)
+  await expect(page.locator('canvas')).toHaveCount(1)
 }
 
 test('landscape lifecycle freezes all advancement and resumes without catch-up or camera residual', async ({ page }) => {
@@ -132,11 +141,16 @@ test('construction pauses without replay, rapid toggles stay single-loop and old
   expect(stable).toMatchObject({ interactionState: 'ACTIVE', canvasCount: 1, observerCount: 1, rafActive: true })
 
   for (let cycle = 0; cycle < 5; cycle++) {
+    if (cycle % 2 === 1) {
+      expect(await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.interaction!.suspend())).toBe(true)
+      expect((await state(page)).interactionState).toBe('SUSPENDED')
+    }
     await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.dispose())
     await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.dispose())
     expect(await control.evaluate((item: { state: string }) => item.state)).toBe('DISPOSED')
     expect(await control.evaluate((item: { resume(): boolean }) => item.resume())).toBe(false)
     expect((await state(page)).interactionState).toBe('DISPOSED')
+    await expect(page.locator('canvas')).toHaveCount(0)
     await page.evaluate(async () => {
       const modulePath = '/src/sandbox/landscape/createLandscape.ts'
       const module = await import(modulePath)
@@ -151,11 +165,12 @@ test('construction pauses without replay, rapid toggles stay single-loop and old
     await expect.poll(async () => (await state(page)).status).toBe('mounted')
     await expect.poll(async () => (await state(page)).frameCount).toBeGreaterThan(1)
     await expect.poll(async () => (await state(page)).rafActive).toBe(true)
+    await expect(page.locator('canvas')).toHaveCount(1)
   }
 })
 
 test('loading exposes no capability and cancelled loads retain no canvas', async ({ page }) => {
-  await page.goto('/sandbox-landscape-preview.html?ui=0')
+  await emptyPage(page)
   const loading = await page.evaluate(async () => {
     const modulePath = '/src/sandbox/landscape/createLandscape.ts'
     const module = await import(modulePath)
@@ -172,12 +187,45 @@ test('loading exposes no capability and cancelled loads retain no canvas', async
   })
   expect(loading).toEqual({ loadingState: 'loading', capability: true, after: 'DISPOSED' })
   await page.waitForTimeout(500)
-  expect(await page.locator('div[style*="z-index: 99999"] canvas').count()).toBe(0)
+  await expect(page.locator('canvas')).toHaveCount(0)
 
 })
 
+test('a cancelled load stays disposed after its delayed GLB request finishes', async ({ page }) => {
+  let release: () => void = () => {}
+  const gate = new Promise<void>((resolve) => { release = resolve })
+  let delayed = 0
+  let finished = 0
+  await page.route('**/*.glb*', async (route) => {
+    if (route.request().resourceType() !== 'fetch') { await route.continue(); return }
+    if (delayed++ === 0) await gate
+    await route.continue()
+  })
+  page.on('requestfinished', (request) => {
+    if (request.url().includes('.glb') && request.resourceType() === 'fetch') finished++
+  })
+  await emptyPage(page)
+  await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+    const { mountLandscape } = await import(modulePath) as typeof import('../../src/sandbox/landscape/createLandscape')
+    const host = document.createElement('div')
+    host.style.cssText = 'width:500px;height:300px'
+    document.body.append(host)
+    window.__sandboxLifecycleHarness = { handle: mountLandscape(host), host }
+  })
+  await expect.poll(() => delayed).toBeGreaterThan(0)
+  expect((await state(page)).status).toBe('loading')
+  expect(await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.interaction)).toBeUndefined()
+  await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.dispose())
+  release()
+  await expect.poll(() => finished).toBeGreaterThan(0)
+  await page.waitForTimeout(500)
+  expect((await state(page))).toMatchObject({ status: 'disposed', interactionState: 'DISPOSED', canvasCount: 0, rafActive: false })
+  await expect(page.locator('canvas')).toHaveCount(0)
+})
+
 test('reentrant resume keeps the new frame cancellable by disposal', async ({ page }) => {
-  await page.goto('/sandbox-landscape-preview.html?ui=0')
+  await emptyPage(page)
   const result = await page.evaluate(async () => {
     const modulePath = '/src/sandbox/landscape/createLandscape.ts'
     const { mountLandscape } = await import(modulePath) as typeof import('../../src/sandbox/landscape/createLandscape')
@@ -250,7 +298,6 @@ test('held input, visibility and reduced motion respect the suspension gate', as
   })
   expect(await captured()).toBe(false)
   const frozen = await state(page)
-  await page.keyboard.up('KeyW')
   await page.mouse.up()
   await page.evaluate(() => window.dispatchEvent(new Event('blur')))
   const visibility = (hidden: boolean) => page.evaluate((hidden) => {
@@ -284,14 +331,109 @@ test('held input, visibility and reduced motion respect the suspension gate', as
   })
   expect(first.frameCount).toBe(frozen.frameCount + 1)
   expect(first.simulationTime).toBe(frozen.simulationTime)
+  await page.keyboard.down('KeyW')
+  await page.evaluate(() => {
+    window.addEventListener('keydown', (event) => {
+      if (event.code === 'KeyW') document.body.dataset.testRepeatedKey = String(event.repeat)
+    }, { once: true })
+  })
+  await page.keyboard.down('KeyW')
   await page.waitForTimeout(850)
+  expect(await page.locator('body').getAttribute('data-test-repeated-key')).toBe('true')
   const idle = await state(page)
   expect(idle.simulationTime).toBeGreaterThan(frozen.simulationTime)
   expect(idle.camera).toEqual(frozen.camera)
   expect(idle.player).toMatchObject({ x: frozen.player.x, y: frozen.player.y, z: frozen.player.z, speed: 0 })
+  await page.keyboard.up('KeyW')
+  await page.keyboard.down('KeyW')
+  await expect.poll(async () => (await state(page)).player.speed).toBeGreaterThan(0.2)
+  await page.keyboard.up('KeyW')
   await page.mouse.move(x, y)
   await page.mouse.wheel(0, -350)
   await expect.poll(async () => (await state(page)).camera.viewSize).toBeLessThan(frozen.camera.viewSize)
   await page.evaluate(() => window.__sandboxLifecycleHarness!.handle.resetView())
   expect((await state(page)).camera.yawDeg).toBe(idle.cameraPreset.yawDeg)
+})
+
+test('throwing state observer fails closed and a new mount still works', async ({ page }) => {
+  await emptyPage(page)
+  const result = await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+    const { mountLandscape } = await import(modulePath) as typeof import('../../src/sandbox/landscape/createLandscape')
+    const host = document.createElement('div')
+    host.style.cssText = 'width:500px;height:300px'
+    document.body.append(host)
+    let throwOnPause = false
+    const first = mountLandscape(host, {
+      onState() { if (throwOnPause) throw new Error('observer failure') },
+    })
+    await new Promise<void>((resolve) => {
+      const poll = () => first.getSnapshot().status === 'mounted' ? resolve() : setTimeout(poll, 20)
+      poll()
+    })
+    const control = first.interaction!
+    throwOnPause = true
+    const success = control.suspend()
+    const failed = first.getSnapshot()
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    const stable = first.getSnapshot()
+    const second = mountLandscape(host)
+    await new Promise<void>((resolve) => {
+      const poll = () => second.getSnapshot().status === 'mounted' ? resolve() : setTimeout(poll, 20)
+      poll()
+    })
+    const replacement = second.getSnapshot()
+    second.dispose()
+    return { success, failed, stable, oldState: control.state, replacement,
+      canvasesAfter: document.querySelectorAll('canvas').length }
+  })
+  expect(result.success).toBe(false)
+  expect(result.failed).toMatchObject({
+    status: 'error', interactionState: 'DISPOSED', canvasCount: 0, rafActive: false,
+    listenerCount: 0, observerCount: 0, loading: { error: 'observer failure' },
+  })
+  expect(result.stable.frameCount).toBe(result.failed.frameCount)
+  expect(result.oldState).toBe('DISPOSED')
+  expect(result.replacement).toMatchObject({ status: 'mounted', canvasCount: 1 })
+  expect(result.canvasesAfter).toBe(0)
+})
+
+test('partial initialization error releases resources and permits remount', async ({ page }) => {
+  await emptyPage(page)
+  const result = await page.evaluate(async () => {
+    const modulePath = '/src/sandbox/landscape/createLandscape.ts'
+    const { mountLandscape } = await import(modulePath) as typeof import('../../src/sandbox/landscape/createLandscape')
+    const host = document.createElement('div')
+    host.style.cssText = 'width:500px;height:300px'
+    document.body.append(host)
+    const observe = ResizeObserver.prototype.observe
+    let injected = false
+    ResizeObserver.prototype.observe = function (target, options) {
+      if (!injected) { injected = true; throw new Error('observe failure') }
+      return observe.call(this, target, options)
+    }
+    const failedHandle = mountLandscape(host)
+    await new Promise<void>((resolve) => {
+      const poll = () => failedHandle.getSnapshot().status === 'error' ? resolve() : setTimeout(poll, 20)
+      poll()
+    })
+    ResizeObserver.prototype.observe = observe
+    const failed = failedHandle.getSnapshot()
+    failedHandle.dispose()
+    const second = mountLandscape(host)
+    await new Promise<void>((resolve) => {
+      const poll = () => second.getSnapshot().status === 'mounted' ? resolve() : setTimeout(poll, 20)
+      poll()
+    })
+    const replacement = second.getSnapshot()
+    second.dispose()
+    return { injected, failed, replacement, canvasesAfter: document.querySelectorAll('canvas').length }
+  })
+  expect(result.injected).toBe(true)
+  expect(result.failed).toMatchObject({
+    status: 'error', interactionState: 'DISPOSED', canvasCount: 0, rafActive: false,
+    listenerCount: 0, observerCount: 0, loading: { error: 'observe failure' },
+  })
+  expect(result.replacement).toMatchObject({ status: 'mounted', canvasCount: 1 })
+  expect(result.canvasesAfter).toBe(0)
 })

@@ -1,5 +1,30 @@
 # Engineering progress
 
+2026-12-19 R1 closeout: `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` is ENGINEERING COMPLETE
+pending independent ChatGPT visual review. Two frozen 85/85 full runs passed
+(21.6m/22.4m), zero retries. A prior 83/85 failed run is retained as a
+timing-stability risk; both failed legacy cases passed targeted and both later
+full rounds. M4 Metal four routes: 59.19–59.38 FPS, P95 16.8ms, max 215 draws /
+177,889 triangles; real candidate and lifecycle contacts captured. Production
+dist remains identical. ISSUE-021 OPEN; B1 not started.
+
+2026-12-18 R1 intake: `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` was started on
+`56d9a9d` (origin synchronized at start). The earlier B0 82/82 and M4 evidence is
+historical for its prior candidate; ChatGPT marked B0 REWORK_REQUIRED for scoped
+acceptance gaps. R1 repairs test isolation, held-key resume and fail-closed cleanup.
+Targeted lifecycle 7/7 plus one suspended-remount replay and one delayed GLB
+completion test, unit385, typecheck, lint,
+patch verification, build and both zero-finding audits passed. An 84/84 pre-A4
+complete run was retained; its second run was stopped to add actual late-load
+completion proof. A new 85-case frozen
+full regression first returned 83/85: existing composition image generation and
+Summer hotspot label visibility failed, with screenshots/traces retained. Both
+cases passed a separate targeted 2/2 replay. `npm ci` exit0 was then verified;
+the unchanged 85-case manifest is undergoing another two full runs. Fresh
+visual/hardware evidence remains pending. P22-A is ACCEPTED,
+Art V1.0 is accepted85/100, ISSUE-021 OPEN, and B1 has not started. Earlier
+P22-A/B0 pending-review lines below are historical snapshots.
+
 P22-B0 original candidate passed targeted 3/3 and legacy landscape 5/5, full 80/80 twice,
 385 unit, audits/build/production checks and subsequent M4 Metal/visual follow-up. The
 follow-up found a reentrant frame cancellation bug. Revised ownership guard and test
