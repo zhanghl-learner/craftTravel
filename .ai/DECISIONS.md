@@ -1,5 +1,11 @@
 # Confirmed decisions
 
+DEC-027 B1: Use a sandbox-only SceneModule and stable loading-aware lifecycle
+bridge with the existing SceneHost and SuspensionLease. Keep the production
+loader, Runtime, city registry, routes, content, Progress and frozen landscape
+unchanged. This Gate validates ownership only; B2 product migration requires a
+separate decision. B0 R1 has independent visual acceptance per B1 intake.
+
 DEC-026 R1: accept the scoped `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` repair of the
 isolated B0 landscape capability and its evidence. The prior B0 result is
 `REWORK_REQUIRED` until this R1 engineering gate and independent visual review finish.

@@ -1,5 +1,11 @@
 # Roadmap
 
+2026-12-19: B0 R1 is ACCEPTED after independent visual review (per B1 task
+intake). B1 isolated SceneHost adapter Gate is BLOCKED by the explicit legacy
+timing-failure stop condition: final freeze one 91/91 and two 90/91 full runs.
+The adapter does not enter the formal product. ISSUE-021 remains OPEN;
+B2 has not started. See `docs/SANDBOX_SCENEHOST_ADAPTER.md`.
+
 2026-12-19: B0 R1 engineering gates complete on isolated sandbox. Two frozen
 85/85 regressions and M4 Metal/visual capture passed; one earlier 83/85 round
 is preserved as a timing-stability risk. Independent ChatGPT visual review

@@ -197,6 +197,19 @@ P21-D closeout gate: 357/357 unit and consecutive 59/59 Chromium full runs passe
 - Impact: The prototype is suitable only for visual review at `/sandbox-preview.html`; it is not a production replacement. 375×667 covers only the control/instruction surface, not mobile 3D.
 - Current action: P22-B must separately design and prove the runtime adapter, pause/resume semantics, camera/input ownership, storage isolation and content/anchor migration. No automatic next task is authorized.
 
+B1 intake (2026-12-19): B0 R1 has independent visual acceptance. B1 adds only an
+isolated SceneHost adapter Gate and tests; it does not add a production loader,
+route, content/Progress/Guide/hotspot mapping or migration. ISSUE-021 remains OPEN.
+The B0 historical 83/85 timing failure and controlled-visibility limit remain.
+
+B1 stop (2026-12-19): on the unchanged final 91-case freeze, one complete
+round passed and two rounds failed distinct existing timing assertions
+(`cityLifecycle.e2e.ts` Beijing construction delta 1.5666 vs >1.6;
+`culturalExperiencePolish.e2e.ts` Summer hotspot count 1 vs 2). The B0
+historical timing risk may have risen; causation by B1 is unproven because
+the adapter is dev-only and the failing formal code was unchanged. Preserve
+traces and request a separate baseline/stability decision before B1 acceptance.
+
 R1 boundary note (2026-12-18): the isolated B0 lifecycle is undergoing the approved
 `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` acceptance repair. Its test isolation,
 held-key quarantine and fail-closed paths do not create a SceneHost/Lease adapter,

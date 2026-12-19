@@ -1,5 +1,22 @@
 # Engineering progress
 
+2026-12-19 B1 STOP/BLOCKED: final 91-case freeze passed one full round
+(91/91) and failed two full rounds (90/91 each) on separate existing timing
+assertions: Beijing construction simulation advanced 1.5666 rather than >1.6
+within 15s; Summer hotspot snapshot had one label rather than two. Targeted
+Beijing replay passed 1/1. Traces/screenshots preserved; source/test manifest
+unchanged. The task's increased legacy timing-failure stop condition applies.
+No old assertion, timeout or production code was changed. The blocked Gate is
+being pushed for review under the user's follow-up instruction; B2 is untouched.
+
+2026-12-19 B1 intake: `CT-P22B1-SCENEHOST-ADAPTER-GATE-001` started on clean
+`6629c7d`. Sandbox-only SceneModule/bridge passes 5/5 targeted real Chromium
+cases: loading Lease, reverse release, delayed GLB, supersession, failure and
+remount. Typecheck, lint, 385 unit and build pass; production dist remains
+identical. Frozen 91-case full regressions running. B0 R1 is ACCEPTED by the
+new task intake; its historical 83/85 timing failure and controlled-visibility
+limit remain recorded. ISSUE-021 OPEN; no product integration or B2.
+
 2026-12-19 R1 closeout: `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` is ENGINEERING COMPLETE
 pending independent ChatGPT visual review. Two frozen 85/85 full runs passed
 (21.6m/22.4m), zero retries. A prior 83/85 failed run is retained as a

@@ -1,5 +1,19 @@
 # Current task
 
+`CT-P22B1-SCENEHOST-ADAPTER-GATE-001`: **BLOCKED — full regression timing gate** on clean starting baseline
+`6629c7d6ddec82fe0b12c5e333ab52dfabf8f69f`. The sandbox-only SceneModule
+and stable loading-aware lifecycle bridge are implemented. Real Chromium targeted
+adapter coverage passed 6/6. Final 91-case freeze passed one full round and
+failed two full rounds on distinct legacy timing assertions (Beijing build
+simulation delta 1.5666 vs >1.6; Summer hotspot one visible label vs two).
+Host visual/Metal evidence passed. The task's stop condition for increased
+legacy timing failure frequency applies. This blocked Gate and its evidence are
+being committed and pushed for ChatGPT review; B2 remains untouched.
+B0 R1 is ACCEPTED
+per the new task intake; P22-A/Art V1.0 remain ACCEPTED, ISSUE-021 OPEN.
+
+## Previous task
+
 `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT`: **ENGINEERING COMPLETE, pending independent ChatGPT visual review**.
 
 Starting baseline `56d9a9de505f2cb985549791f4ba38a38b1ba940` on
