@@ -1,5 +1,14 @@
 # Confirmed decisions
 
+DEC-029 B2: The user-approved B2 task accepts the B1 visual gate and permits
+only an explicit Beijing sandbox product variant. `?city=beijing&runtime=sandbox`
+selects the preview; missing or unsupported runtime normalizes to the existing
+product location. The ordinary Beijing entry remains Papercraft. A narrow
+sandbox SceneModule readiness/quality bridge belongs to its mounted instance;
+the single SceneHost and Lease semantics remain unchanged. The sandbox offers
+exploration without Progress, Journal, Guide, hotspot or discovery integration.
+B3 and later content migration remain separate decisions.
+
 DEC-028 B1 R1: Keep the legacy Beijing 15 s window and >1.6 simulation
 threshold, and the Summer two-label geometry requirement; stabilize only the
 test sampling/ready condition based on captured failures. Confirm real GLB

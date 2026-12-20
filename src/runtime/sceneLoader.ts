@@ -4,6 +4,7 @@ import { getCityDefinition } from '../cities'
 import { SYNTHETIC_JOURNEY_ID, type JourneySession } from '../regional-journey/types'
 import type { SceneLocation } from './travelSceneState'
 import type { SceneModuleLoader } from './sceneTypes'
+import type { SandboxLandscapeMountedScene } from '../sandbox/landscape/sceneModule'
 
 export function createRegionalJourneyLoader(session: JourneySession): SceneModuleLoader {
   if (session.journeyId !== SYNTHETIC_JOURNEY_ID) {
@@ -15,7 +16,7 @@ export function createRegionalJourneyLoader(session: JourneySession): SceneModul
   }
 }
 
-export function loadSceneModule(location: SceneLocation, journeySession?: JourneySession): SceneModuleLoader {
+export function loadSceneModule(location: SceneLocation, journeySession?: JourneySession, onSandboxMounted?: (scene: SandboxLandscapeMountedScene) => void): SceneModuleLoader {
   if (location.type === 'WORLD_MAP') return () => import('../world-map/scene.js')
 
   if (location.type === 'REGIONAL_JOURNEY') {
@@ -31,6 +32,18 @@ export function loadSceneModule(location: SceneLocation, journeySession?: Journe
 
   const city = getCityDefinition(location.cityId)
   if (!city) throw new Error(`Unsupported CraftTravel city scene: ${location.cityId}`)
+  if (location.runtime === 'sandbox') {
+    if (city.id !== BEIJING_CITY_ID) throw new Error(`Unsupported CraftTravel sandbox scene: ${location.cityId}`)
+    return async () => {
+      const module = await import('../sandbox/landscape/sceneModule')
+      const sceneModule = module.createSandboxLandscapeSceneModule()
+      return { mount(context) {
+        const scene = sceneModule.mount(context) as SandboxLandscapeMountedScene
+        onSandboxMounted?.(scene)
+        return scene
+      } }
+    }
+  }
   if (city.id === BEIJING_CITY_ID) return () => import('../papercraft/scene.js')
   if (city.id === GUANGZHOU_CITY_ID) return () => import('../cities/guangzhou/scene.js')
   throw new Error(`Unsupported CraftTravel city scene: ${location.cityId}`)

@@ -1,5 +1,75 @@
 # Current handoff
 
+`CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
+independent ChatGPT visual/video review** (2026-12-20). Started from clean
+`codex/p22a-sandbox-prototype` at `d8ceff7ab0435c383b414dced91a3ee79d91eb5e`
+with matching origin; main baseline
+`ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`. B1 R1 visual review is
+ACCEPTED per approved B2 intake. Delivery uses a normal commit on the same
+development branch; obtain its live SHA with `git log -1`, not this document.
+No main merge or B3 work. ISSUE-021 stays OPEN for later content/Progress work.
+
+B2 adds explicit Beijing `?city=beijing&runtime=sandbox`; missing/invalid
+runtime retains paper Beijing, and non-Beijing combinations normalize to their
+existing product locations. `src/runtime/travelSceneState.ts`,
+`src/navigation/productLocation.ts`, `src/runtime/sceneLoader.ts`,
+`src/runtime/productSceneMount.ts`, `src/main.tsx`, `src/app/{App,TravelDesk}.tsx`,
+`src/styles.css`, and `src/sandbox/landscape/sceneModule.ts` provide variant
+navigation, initial/deep-link and history handling, 30 s real readiness,
+AbortSignal invalidation, source rollback, safe zero-canvas recovery, explicit
+entry/return and instance-owned Standard/High quality. The sandbox UI truthfully
+describes its limited Temple-area preview. Unit URL/state cases and 11 browser
+cases live in `tests/`. No SceneHost/Lease, Papercraft, createLandscape,
+art/GLB, city/content, Progress/Journal schema/write, dependency or global
+test-config change. Default product imports only the old scenes.
+
+Gate B: Added browser cases cover five alternating switches, direct/refresh/
+Back/Forward URLs, Desk/Guangzhou, invalid combinations, late/failed GLBs,
+module rejection, initial fallback, failed source recovery, old Reader cleanup,
+real WASD/pointer-to-bridge input, quality and Progress/localStorage/IndexedDB
+photo Blob equality. An early transient first-RAF assertion was corrected to
+wait for a stable rendered frame. A real old-card close-button overlap was
+captured in `diagnostics/old-card-overlap/`, fixed by moving the new entry into
+the top row, and its old test passed on targeted replay and both full rounds.
+The failed early/partial scoped runs are historical diagnostics, not passing
+gate claims. No regression remained on the final frozen candidate.
+
+Gate C: `npm ci`, typecheck, lint, Vitest **387/387**, build, Papercraft
+forward/reverse verifier, `npm audit`, production-only audit and
+`git diff --check` passed; both audits found zero vulnerabilities. Final
+source/test/config/asset freeze: **273 paths**, manifest SHA256
+`a52f8c4e28ccfb82b0dabec1cd8202a426d348f56f560f1daaa4b283c16be89a`,
+`frames/p22b2-beijing-integration/frozen.sha256`; no protected art/GLB/Host
+file differs. Canonical 4184, single-worker, zero-retry/skips SwiftShader
+full suites passed **102/102** twice on this exact freeze in **28.8 min** and
+**28.6 min**. Logs, HTML and raw results are in
+`frames/p22b2-beijing-integration/round1/` and `round2/`, with
+`full-round1.log` and `full-round2.log` at the evidence root. The existing Three.js >500 kB
+bundle warning remains. Final sandbox JS chunk is 113.00 kB/38.45 kB gzip.
+
+Gate D: Fresh production-preview contexts recorded paper Beijing
+14 requests/1 canvas/0 sandbox chunk/0 GLB, Guangzhou 14/1/0/0, Desk
+10/0/0/0, explicit sandbox 23/1/1 chunk/11 GLBs; see `production/network.json`.
+Apple M4 ANGLE Metal formal-entry Standard/High at 1440×900 and 1024×768
+DPR2 each ran 30.02 s of keyboard exploration. All were about 60 FPS,
+P95 16.7 ms; observed maxima **215 draws**, **177,889 triangles**,
+5,485,952 asset bytes. Standard DPR 1.5, High DPR 2. Each returned to Desk
+with zero canvases and no page errors. Metal pointer travel separately reached
+the bridge surface and cleaned to zero canvas. Raw matrix, screenshots and
+bridge JSON: `frames/p22b2-beijing-integration/{metal,visual}/`. Contact sheets:
+`visual/contact-b2-overview.jpg`, `visual/contact-b2-detail.jpg`,
+`visual/contact-b2-navigation.jpg`. Formal transition recording and 20 ms
+timeline: `transition-video/formal-transitions.webm`/`timeline.json`;
+max canvas 1, Desk 0, no page errors. The UI visibly leaves the main
+exploration area clear. Static sheets cannot prove frame-perfect absence of
+flicker; the video awaits independent review. Actual OS background/resume
+was not tested. See `docs/BEIJING_SANDBOX_INTEGRATION.md`.
+
+---
+
+The following B1 handoff is historical. Its pending visual state was
+subsequently accepted by the independent review recorded in the B2 intake.
+
 `CT-P22B1-R1-REGRESSION-STABILITY-001`: **ENGINEERING COMPLETE, pending independent ChatGPT visual review**. Started from clean `codex/p22a-sandbox-prototype` at `4ad55f6a87008a453ca5662397924e86e2d472c1` (remote matched); B0 control `6629c7d6ddec82fe0b12c5e333ab52dfabf8f69f`, main `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`. Delivery is a normal commit on the development branch; determine live HEAD with `git log -1`, never infer it from this document. P22-A/Art V1.0/B0 R1 remain accepted; ISSUE-021 OPEN; B2 has not started.
 
 Changed code: only `tests/e2e/cityLifecycle.e2e.ts`, `tests/e2e/culturalExperiencePolish.e2e.ts`, and `tests/e2e/sandboxSceneHostAdapter.e2e.ts`. Beijing retains the 15 s timeout and `>1.6` simulation threshold but polls every 500 ms after the initial intervals; the historical failure trace sampled 1.5666 roughly one second before deadline with no later sample. Summer waits for both labels and zero collisions after UI fold/expand before its unchanged 2-label geometry assertion. The Adapter loading-supersession test now uses a real sandbox replacement, observes the delayed GLB request finish, then verifies old Lease STALE, disposed old RAF/listeners/observer, one live replacement canvas and final zero canvases. `AGENTS.md` records the observed Vite artifact-output isolation rule. No production runtime, asset, config, dependency or Papercraft code changed.

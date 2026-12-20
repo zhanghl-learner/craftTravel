@@ -20,4 +20,17 @@ describe('product URL navigation', () => {
     expect(serializeProductLocation({ type: 'TRAVEL_DESK' })).toBe('?view=desk')
     expect(serializeProductLocation({ type: 'CITY_LOCAL', cityId: 'guangzhou' })).toBe('?city=guangzhou')
   })
+  it('admits only an explicit Beijing sandbox URL and preserves old URLs', () => {
+    const sandbox = { type: 'CITY_LOCAL' as const, cityId: 'beijing' as const, runtime: 'sandbox' as const }
+    expect(parseProductLocation('?city=beijing&runtime=sandbox')).toEqual(sandbox)
+    expect(serializeProductLocation(sandbox)).toBe('?city=beijing&runtime=sandbox')
+    expect(needsProductNormalization('?city=beijing&runtime=sandbox')).toBe(false)
+    expect(parseProductLocation('?city=guangzhou&runtime=sandbox')).toEqual({ type: 'CITY_LOCAL', cityId: 'guangzhou' })
+    expect(parseProductLocation('?runtime=sandbox')).toEqual({ type: 'CITY_LOCAL', cityId: 'beijing' })
+    expect(parseProductLocation('?city=beijing&runtime=unknown')).toEqual({ type: 'CITY_LOCAL', cityId: 'beijing' })
+    expect(needsProductNormalization('?city=guangzhou&runtime=sandbox')).toBe(true)
+    expect(needsProductNormalization('?runtime=sandbox')).toBe(true)
+    expect(serializeProductLocation({ type: 'CITY_LOCAL', cityId: 'beijing' })).toBe('?city=beijing')
+    expect(serializeProductLocation({ type: 'CITY_LOCAL', cityId: 'guangzhou' })).toBe('?city=guangzhou')
+  })
 })

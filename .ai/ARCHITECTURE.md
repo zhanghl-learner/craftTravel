@@ -1,5 +1,24 @@
 # Current architecture
 
+## B2 opt-in Beijing product runtime
+
+The existing `beijing` CityDefinition has two location variants: the default
+Papercraft scene and an explicit sandbox preview at
+`?city=beijing&runtime=sandbox`. Product URL parsing, history equality and
+travel transitions carry the variant; no second city or preference store exists.
+`src/runtime/productSceneMount.ts` delegates normal scenes to the existing
+SceneHost loader and waits for the sandbox instance's `whenReady()` promise.
+The sandbox adapter resolves readiness only after real `mounted` state and
+lifecycle synchronization, and rejects on error/dispose. An independent 30 s
+deadline or AbortSignal invalidates the Host request; transition success needs
+the same active instance. Initial direct-link failure restores paper Beijing;
+transition failure restores its source, with a zero-canvas recovery panel if
+that source also fails. A per-instance quality method serves the sandbox-only
+Standard/High UI after active owner validation. `createLandscape` art, the
+generic SceneHost/Lease, Progress and Journal remain unchanged. The sandbox
+module and local GLBs load only through the explicit dynamic import. See
+`docs/BEIJING_SANDBOX_INTEGRATION.md` for verification and limits.
+
 Sandbox Art V1.0 is frozen on `06fefdc`. Gate 4b changed no architecture, assets, runtime,
 tests or configuration; only acceptance/context documents are added. Runtime/Lease and formal
 product boundaries are unchanged.

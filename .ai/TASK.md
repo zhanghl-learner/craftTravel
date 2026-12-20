@@ -1,5 +1,23 @@
 # Current task
 
+`CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
+independent ChatGPT visual/video review**. Starting baseline
+`d8ceff7ab0435c383b414dced91a3ee79d91eb5e` on
+`codex/p22a-sandbox-prototype`, with matching origin. Explicit Beijing sandbox
+opt-in, URL/history variant, instance readiness and 30 s deadline, source
+rollback, safe error recovery, one-Host UI and Standard/High quality are
+implemented. The default paper product is preserved. Two unchanged-freeze
+102/102 full E2E suites, 387/387 unit, static/build/patch/audits, production
+request isolation and four-cell M4 Metal budget passed. Original raw evidence,
+video and three contact sheets are listed in `.ai/HANDOFF.md` and
+`docs/BEIJING_SANDBOX_INTEGRATION.md`. ISSUE-021 remains OPEN for later content
+and persistence migration. B3 is not started; main is not merged. Do not mark
+visual ACCEPTED before independent review.
+
+## Previous task (historical)
+
+The B1 visual review noted below was subsequently ACCEPTED per the B2 intake.
+
 `CT-P22B1-R1-REGRESSION-STABILITY-001`: **ENGINEERING COMPLETE — pending independent ChatGPT visual review**. Starting baseline `4ad55f6a87008a453ca5662397924e86e2d472c1` on `codex/p22a-sandbox-prototype`. Controlled original B0/B1 targeted comparison, test-only legacy synchronization repair and real late-GLB completion proof are delivered. Final unchanged 91-case freeze passed two consecutive full rounds (91/91, 91/91); 385/385 unit, static/build/patch/audits and byte-identical B0 production dist passed. Existing B1 visual/M4 evidence remains applicable because runtime/assets did not change. See `.ai/HANDOFF.md` and `docs/SANDBOX_SCENEHOST_ADAPTER.md` for limitations and evidence. P22-A/Art V1.0/B0 R1 remain ACCEPTED; ISSUE-021 OPEN; B2 has not started.
 
 ## Previous task

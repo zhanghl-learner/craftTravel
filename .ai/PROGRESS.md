@@ -1,5 +1,25 @@
 # Engineering progress
 
+2026-12-20 B2 Beijing sandbox formal opt-in: B1 independent visual review
+ACCEPTED per approved intake. Explicit `runtime=sandbox` for Beijing now uses
+the one existing SceneHost with per-instance mounted/lifecycle readiness, 30 s
+deadline and source rollback. Default Beijing/Guangzhou/Desk remain paper/React
+and fetch no sandbox chunk or GLB; the explicit sandbox fetched one chunk and
+11 GLBs in production preview. Limited sandbox UI includes return, Desk and
+Standard/High quality without Progress/Journal/Guide/hotspot writes. A real
+old paper card close-button overlap was captured and fixed, then passed both
+final suites. Final 273-path freeze SHA256
+`a52f8c4e28ccfb82b0dabec1cd8202a426d348f56f560f1daaa4b283c16be89a`:
+387/387 Vitest, type/lint/build/patch/npm ci/audits/diff pass; two consecutive
+102/102 full E2E rounds (28.8/28.6 min, zero retry/skip) pass. Formal M4
+Metal Standard/High at 1440×900 and 1024×768 DPR2 each ran 30.02 s,
+~60 FPS/P95 16.7 ms, peak 215 draws/177,889 triangles, 5,485,952 asset
+bytes; bridge click and zero-canvas cleanup verified. Three visual contacts,
+raw PNG/JSON and formal transition video/timeline are saved under
+`frames/p22b2-beijing-integration/`. Engineering COMPLETE pending independent
+visual/video review; no B3 or main merge. ISSUE-021 OPEN for deferred content,
+discovery and personal-memory migration. OS background/resume untested.
+
 2026-12-20 B1 R1 engineering closeout: controlled original B0/B1 comparison
 with isolated test output gave Beijing 5/5 vs 5/5, Summer 4/5 vs 5/5; the B0
 Summer failure exactly matches the prior B1 one-label trace. A five-case

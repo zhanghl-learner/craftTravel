@@ -183,6 +183,18 @@ button { font: inherit; }
 .return-map-button { position: absolute; top: 28px; right: 28px; z-index: 2; }
 .travel-desk-button { position: absolute; top: 28px; right: 28px; z-index: 2; }
 .travel-desk-button-with-debug { top: 76px; }
+.sandbox-entry-button { position: absolute; top: 28px; right: 142px; z-index: 2; pointer-events: auto; }
+.sandbox-product-shell { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.sandbox-product-card { position: absolute; top: 24px; left: 26px; width: min(350px, calc(100vw - 52px)); padding: 18px 20px; color: #312a22; background: #f2e8d7ed; border: 1px solid #927a5e; border-radius: 14px; box-shadow: 0 12px 32px #28241945; pointer-events: auto; }
+.sandbox-product-card h1 { margin: 4px 0 12px; font-size: 21px; }
+.sandbox-product-card p:not(.eyebrow) { margin: 0 0 10px; font-size: 13px; line-height: 1.65; }
+.sandbox-product-card small { display: block; color: #665444; font-size: 11px; line-height: 1.55; }
+.sandbox-product-actions { position: absolute; top: 24px; right: 28px; display: flex; gap: 8px; pointer-events: auto; }
+.sandbox-product-actions .paper-button { min-height: 42px; }
+.sandbox-boot-status, .sandbox-recovery { position: fixed; z-index: 20; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 36px)); padding: 24px; text-align: center; color: #392b20; background: #f2e8d7; border: 1px solid #927a5e; border-radius: 14px; box-shadow: 0 15px 40px #28241955; }
+.sandbox-recovery h1 { margin: 0 0 12px; font-size: 22px; }
+.sandbox-recovery p { line-height: 1.7; }
+.sandbox-recovery .paper-button { margin: 6px; }
 
 .travel-desk-shell {
   position: fixed; inset: 0; z-index: 10; overflow: auto; padding: 8vh 7vw 10vh;
@@ -270,6 +282,10 @@ button { font: inherit; }
   .return-map-button { top: 24px; right: 16px; }
   .travel-desk-button { top: 24px; right: 16px; }
   .travel-desk-button-with-debug { top: 70px; }
+  .sandbox-entry-button { top: 70px; right: 16px; }
+  .sandbox-product-card { top: 14px; left: 14px; width: min(300px, calc(100vw - 28px)); padding: 12px 14px; }
+  .sandbox-product-actions { top: auto; bottom: 14px; right: 14px; left: 14px; justify-content: center; }
+  .sandbox-product-actions .paper-button { font-size: 11px; }
   .travel-desk-shell { padding: 5vh 18px 8vh; }
   .travel-desk-header { margin-bottom: 22px; padding: 18px; }
   .travel-desk-rack { grid-template-columns: 1fr; gap: 18px; }

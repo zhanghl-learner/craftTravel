@@ -4,12 +4,14 @@ import { listCityDefinitions } from '../cities'
 import { progressRepository } from '../progress/runtime'
 import { buildTravelDeskCities } from '../travel-desk/model'
 import { JournalPanel } from './journal/JournalPanel'
+import { BEIJING_CITY_ID } from '../cities/beijing/data'
 
-export function TravelDesk({ transitioning, onEnterCity, journalIntent, onIntentConsumed }: {
+export function TravelDesk({ transitioning, onEnterCity, onEnterSandbox, journalIntent, onIntentConsumed }: {
   readonly journalIntent?: LandmarkJournalIntent | null
   readonly onIntentConsumed?: () => void
   readonly transitioning: boolean
   readonly onEnterCity: (cityId: string) => void
+  readonly onEnterSandbox: () => void
 }) {
   const [prefill, setPrefill] = useState<LandmarkJournalIntent | undefined>()
   const [consumed, setConsumed] = useState<LandmarkJournalIntent | null>(null)
@@ -56,6 +58,7 @@ export function TravelDesk({ transitioning, onEnterCity, journalIntent, onIntent
             <button type="button" className="paper-button ticket-enter" disabled={transitioning} onClick={() => onEnterCity(card.cityId)}>
               进入城市
             </button>
+            {card.cityId === BEIJING_CITY_ID && <button type="button" className="paper-button ticket-sandbox" disabled={transitioning} onClick={onEnterSandbox}>北京沙盘体验（试验）</button>}
           </article>
         ))}
       </section>

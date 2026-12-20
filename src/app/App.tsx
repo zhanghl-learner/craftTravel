@@ -21,8 +21,9 @@ import { TravelDesk } from './TravelDesk'
 import { listenToHistory, pushProductLocation, replaceProductLocation } from '../navigation/browserHistory'
 import { needsProductNormalization, parseProductLocation, resolveInitialLocation, type ProductLocation } from '../navigation/productLocation'
 import type { JourneySession } from '../regional-journey/types'
-import { loadSceneModule } from '../runtime/sceneLoader'
+import { mountProductScene } from '../runtime/productSceneMount'
 import type { SceneHost } from '../runtime/sceneHost'
+import type { SandboxLandscapeMountedScene } from '../sandbox/landscape/sceneModule'
 import {
   cancelSceneTransition,
   completeSceneTransition,
@@ -32,6 +33,8 @@ import {
   requestSyntheticJourney,
   requestTravelDeskReturn,
   requestWorldMapReturn,
+  requestBeijingRuntime,
+  sameSceneLocation,
   type SceneLocation,
   type TravelSceneState,
 } from '../runtime/travelSceneState'
@@ -163,7 +166,7 @@ function RegionalJourneyApp({ onComplete }: { readonly onComplete: () => void })
   )
 }
 
-function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransitioning, generationCurrent, transitionPrototype, transitioning, onOpenTravelDesk, onRecordMemory, onReturnToWorldMap }: { readonly generation: SceneSuspensionAccess | undefined; readonly guideBinding: ReturnType<typeof bindSceneSuspension>; readonly guideOwner: GuideSessionOwner; readonly generationCurrent: () => boolean; readonly isTransitioning: () => boolean; readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
+function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransitioning, generationCurrent, transitionPrototype, transitioning, onOpenTravelDesk, onOpenSandbox, onRecordMemory, onReturnToWorldMap }: { readonly generation: SceneSuspensionAccess | undefined; readonly guideBinding: ReturnType<typeof bindSceneSuspension>; readonly guideOwner: GuideSessionOwner; readonly generationCurrent: () => boolean; readonly isTransitioning: () => boolean; readonly cityId: string; readonly transitionPrototype: boolean; readonly transitioning: boolean; readonly onOpenTravelDesk: () => void; readonly onOpenSandbox: () => void; readonly onRecordMemory: (intent: LandmarkJournalIntent) => void; readonly onReturnToWorldMap: () => void }) {
   const city = getCityDefinition(cityId)
   if (!city) throw new Error(`Unknown CraftTravel city UI: ${cityId}`)
   const [status, setStatus] = useState(createInitialStatus)
@@ -249,6 +252,7 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
         <button className="return-map-button paper-button" type="button" disabled={transitioning} onClick={onReturnToWorldMap}>返回纸艺地图（测试）</button>
       )}
       <button className={`travel-desk-button paper-button ${transitionPrototype ? 'travel-desk-button-with-debug' : ''}`} type="button" disabled={transitioning} onClick={onOpenTravelDesk}>旅行目的地</button>
+      {cityId === BEIJING_CITY_ID && <button className="sandbox-entry-button paper-button" type="button" disabled={transitioning} onClick={onOpenSandbox}>北京沙盘体验（试验）</button>}
 
       <section className="status-ribbon" aria-live="polite">
         <span className="location-pin">{city.name.slice(0, 1)}</span>
@@ -303,6 +307,30 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
   )
 }
 
+function BeijingSandboxApp({ transitioning, quality, onToggleQuality, onReturnToPaper, onOpenTravelDesk }: { readonly transitioning: boolean; readonly quality: 'standard' | 'high'; readonly onToggleQuality: () => void; readonly onReturnToPaper: () => void; readonly onOpenTravelDesk: () => void }) {
+  return <main className="sandbox-product-shell" aria-label="北京沙盘体验（试验）">
+    <header className="sandbox-product-card">
+      <p className="eyebrow">北京 · 局部探索预览</p>
+      <h1>北京沙盘体验（试验）</h1>
+      <p>游走祈年殿周边的立体沙盘。使用 WASD 或方向键移动，点击地面前往目标；可沿道路与桥梁探索。</p>
+      <small>这是局部场景试验，不包含颐和园、文化手册、虚拟发现印章或实地打卡，也不代表完整北京地图。</small>
+    </header>
+    <nav className="sandbox-product-actions" aria-label="北京沙盘导航">
+      <button type="button" className="paper-button" aria-pressed={quality === 'high'} disabled={transitioning} onClick={onToggleQuality}>画质：{quality === 'high' ? '高' : '标准'}</button>
+      <button type="button" className="paper-button primary" disabled={transitioning} onClick={onReturnToPaper}>返回纸艺北京</button>
+      <button type="button" className="paper-button" disabled={transitioning} onClick={onOpenTravelDesk}>旅行目的地</button>
+    </nav>
+  </main>
+}
+
+function RecoveryPanel({ message, transitioning, onRetry, onReturn }: { readonly message: string; readonly transitioning: boolean; readonly onRetry: () => void; readonly onReturn: () => void }) {
+  return <main className="sandbox-recovery" role="alert">
+    <h1>场景暂时无法打开</h1><p>{message}</p>
+    <button type="button" className="paper-button primary" disabled={transitioning} onClick={onRetry}>重试返回原场景</button>
+    <button type="button" className="paper-button" disabled={transitioning} onClick={onReturn}>返回旅行目的地</button>
+  </main>
+}
+
 function TransitionOverlay({ phase, destination }: { readonly phase: TransitionPhase; readonly destination: SceneLocation }) {
   if (phase === 'IDLE') return null
   const destinationLabel = destination.type === 'WORLD_MAP'
@@ -311,29 +339,36 @@ function TransitionOverlay({ phase, destination }: { readonly phase: TransitionP
       ? '旅行目的地'
       : destination.type === 'REGIONAL_JOURNEY'
       ? '折页旅行长卷'
-      : `${getCityDefinition(destination.cityId)?.name ?? destination.cityId}纸艺场景`
+      : destination.runtime === 'sandbox'
+        ? '北京沙盘体验（试验）'
+        : `${getCityDefinition(destination.cityId)?.name ?? destination.cityId}纸艺场景`
   return (
     <div className={`paper-transition paper-transition-${phase.toLowerCase()}`} role="status" aria-live="polite">
       <div className="paper-transition-sheet">
         <i className="paper-transition-crease" aria-hidden="true" />
         <span>正在展开{destinationLabel}</span>
-        <small>PAPER SCENE TRANSITION</small>
+        <small>{destination.type === 'CITY_LOCAL' && destination.runtime === 'sandbox' ? 'SANDBOX SCENE LOADING' : 'PAPER SCENE TRANSITION'}</small>
       </div>
     </div>
   )
 }
 
-export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocation; readonly sceneHost: SceneHost }) {
+export function App({ sceneMode, sceneHost, initialError = null, initialRecoveryFailed = false, initialSandboxScene }: { readonly sceneMode: SceneLocation; readonly sceneHost: SceneHost; readonly initialError?: string | null; readonly initialRecoveryFailed?: boolean; readonly initialSandboxScene?: SandboxLandscapeMountedScene }) {
   const [journalIntent, setJournalIntent] = useState<LandmarkJournalIntent | null>(null)
   const intentGeneration = useRef(0)
   const [sceneState, setSceneState] = useState<TravelSceneState>(() => initialTravelSceneState(sceneMode))
   const [displayLocation, setDisplayLocation] = useState<SceneLocation>(sceneMode)
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('IDLE')
-  const [transitionError, setTransitionError] = useState<string | null>(null)
+  const [transitionError, setTransitionError] = useState<string | null>(initialError)
+  const [recoveryFailed, setRecoveryFailed] = useState(initialRecoveryFailed)
+  const [recoveryTarget, setRecoveryTarget] = useState<SceneLocation>({ type: 'CITY_LOCAL', cityId: BEIJING_CITY_ID })
+  const sandboxSceneRef = useRef<SandboxLandscapeMountedScene | undefined>(initialSandboxScene)
+  const [sandboxQuality, setSandboxQuality] = useState<'standard' | 'high'>(initialSandboxScene?.getLandscapeSnapshot().quality ?? 'standard')
   const [debugPrototypeActive, setDebugPrototypeActive] = useState(sceneMode.type === 'WORLD_MAP')
   const sceneStateRef = useRef(sceneState)
   sceneStateRef.current = sceneState
   const transitionLock = useRef(false)
+  const transitionAbort = useRef<AbortController | null>(null)
   const [guideError, setGuideError] = useState<string | null>(null)
   const [guideOwner] = useState(() => new GuideSessionOwner(() => sceneHost.getSuspensionAccess(), () => transitionLock.current, setGuideError))
   const generation = sceneHost.getSuspensionAccess()
@@ -353,6 +388,8 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   const runTransition = async (transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }>, source: 'USER' | 'HISTORY' | 'DEBUG' = 'DEBUG') => {
     if (transitionLock.current) return
     transitionLock.current = true
+    const controller = new AbortController()
+    transitionAbort.current = controller
     if (generation) window.dispatchEvent(new CustomEvent('crafttravel:hotspots-gate', { detail: { instanceId: generation.instanceId, suppressed: true } }))
     guideOwner.hideForNavigation()
     setTransitionError(null)
@@ -364,11 +401,17 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
       setTransitionPhase('COVERED')
       if (transition.to.type === 'TRAVEL_DESK') {
         sceneHost.dispose()
+        sandboxSceneRef.current = undefined
       } else {
-        const mounted = await sceneHost.mount(loadSceneModule(transition.to, journeySession.current ?? undefined))
+        const mounted = await mountProductScene(sceneHost, transition.to, journeySession.current ?? undefined, controller.signal, (scene) => {
+          sandboxSceneRef.current = scene
+          setSandboxQuality(scene.getLandscapeSnapshot().quality)
+        })
         if (!mounted) throw new Error('Scene mount was superseded')
+        if (transition.to.type !== 'CITY_LOCAL' || transition.to.runtime !== 'sandbox') sandboxSceneRef.current = undefined
       }
       setDisplayLocation(transition.to)
+      setRecoveryFailed(false)
       setTransitionPhase('REVEALING')
       await delay(350)
       sceneStateRef.current = completeSceneTransition(transition)
@@ -378,29 +421,42 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
       return true
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown scene transition error'
+      let restored = false
       try {
         if (transition.from.type === 'TRAVEL_DESK') {
           sceneHost.dispose()
+          sandboxSceneRef.current = undefined
         } else {
-          await sceneHost.mount(loadSceneModule(transition.from, journeySession.current ?? undefined))
+          if (!await mountProductScene(sceneHost, transition.from, journeySession.current ?? undefined, undefined, (scene) => {
+            sandboxSceneRef.current = scene
+            setSandboxQuality(scene.getLandscapeSnapshot().quality)
+          })) throw new Error('Scene recovery was superseded')
+          if (transition.from.type !== 'CITY_LOCAL' || transition.from.runtime !== 'sandbox') sandboxSceneRef.current = undefined
         }
         setDisplayLocation(transition.from)
+        restored = true
       } catch {
-        // Keep the error visible if restoring the previous scene also fails.
+        sceneHost.dispose()
+        sandboxSceneRef.current = undefined
+        setRecoveryTarget(transition.from)
+        setRecoveryFailed(true)
+        setDisplayLocation({ type: 'TRAVEL_DESK' })
       }
-      sceneStateRef.current = cancelSceneTransition(transition)
+      sceneStateRef.current = restored ? cancelSceneTransition(transition) : initialTravelSceneState({ type: 'TRAVEL_DESK' })
       setSceneState(sceneStateRef.current)
-      if (source === 'HISTORY') {
-        if (transition.from.type === 'WORLD_MAP') window.history.replaceState(null, '', `${window.location.pathname}?scene=world-map-test${window.location.hash}`)
-        else replaceProductLocation(transition.from as ProductLocation)
+      if (source === 'HISTORY' && !pendingHistoryLocation.current) {
+        if (restored && transition.from.type === 'WORLD_MAP') window.history.replaceState(null, '', `${window.location.pathname}?scene=world-map-test${window.location.hash}`)
+        else replaceProductLocation((restored ? transition.from : { type: 'TRAVEL_DESK' }) as ProductLocation)
       }
-      setTransitionError(`场景切换失败：${message}`)
+      else if (!restored && !pendingHistoryLocation.current) replaceProductLocation({ type: 'TRAVEL_DESK' })
+      if (!controller.signal.aborted || !restored) setTransitionError(`场景切换失败：${message}${restored ? '' : '；原场景也无法恢复'}`)
       setTransitionPhase('REVEALING')
       await delay(350)
       setTransitionPhase('IDLE')
       return false
     } finally {
       transitionLock.current = false
+      if (transitionAbort.current === controller) transitionAbort.current = null
       if (generation) window.dispatchEvent(new CustomEvent('crafttravel:hotspots-gate', { detail: { instanceId: generation.instanceId, suppressed: false } }))
       guideOwner.finishNavigation()
       const pending = pendingHistoryLocation.current
@@ -412,10 +468,10 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
   const navigateHistory = (target: SceneLocation) => {
     intentGeneration.current += 1
     setJournalIntent(null)
-    if (transitionLock.current) { pendingHistoryLocation.current = target; return }
+    if (transitionLock.current) { pendingHistoryLocation.current = target; transitionAbort.current?.abort(); return }
     const current = sceneStateRef.current
     if (current.status !== 'ACTIVE') { pendingHistoryLocation.current = target; return }
-    if (current.location.type === target.type && (target.type !== 'CITY_LOCAL' || (current.location.type === 'CITY_LOCAL' && current.location.cityId === target.cityId))) return
+    if (sameSceneLocation(current.location, target)) return
     if (target.type === 'WORLD_MAP') setDebugPrototypeActive(true)
     const transition: Extract<TravelSceneState, { status: 'TRANSITIONING' }> = { status: 'TRANSITIONING', from: current.location, to: target, travelMode: 'FAST_TRAVEL' }
     void runTransition(transition, 'HISTORY')
@@ -438,6 +494,25 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
     const currentState = sceneStateRef.current
     const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: GUANGZHOU_CITY_ID })
     if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition)
+  }
+
+  const enterBeijingSandbox = () => {
+    const current = sceneStateRef.current
+    const transition = requestBeijingRuntime(current, 'sandbox')
+    if (transition.status === 'TRANSITIONING' && transition !== current) void runTransition(transition, 'USER')
+  }
+
+  const returnToPaperBeijing = () => {
+    const current = sceneStateRef.current
+    const transition = requestBeijingRuntime(current, 'papercraft')
+    if (transition.status === 'TRANSITIONING' && transition !== current) void runTransition(transition, 'USER')
+  }
+
+  const toggleSandboxQuality = () => {
+    const scene = sandboxSceneRef.current
+    if (transitionLock.current || !scene || sceneHost.activeInstanceId !== scene.instanceId || scene.interaction?.state !== 'ACTIVE') return
+    scene.setQuality(scene.getLandscapeSnapshot().quality === 'standard' ? 'high' : 'standard')
+    setSandboxQuality(scene.getLandscapeSnapshot().quality)
   }
 
   const openTravelDesk = (intent?: LandmarkJournalIntent) => {
@@ -464,6 +539,31 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
     const currentState = sceneStateRef.current
     const transition = requestTravel(currentState, { mode: 'FAST_TRAVEL', destinationCityId: cityId })
     if (transition.status === 'TRANSITIONING' && transition !== currentState) void runTransition(transition, 'USER')
+  }
+
+  const enterSandboxFromDesk = () => {
+    intentGeneration.current += 1
+    setJournalIntent(null)
+    const current = sceneStateRef.current
+    const transition = requestTravel(current, { mode: 'FAST_TRAVEL', destinationCityId: BEIJING_CITY_ID, runtime: 'sandbox' })
+    if (transition.status === 'TRANSITIONING' && transition !== current) void runTransition(transition, 'USER')
+  }
+
+  const retryRecovery = () => {
+    const current = sceneStateRef.current
+    if (!recoveryFailed || current.status !== 'ACTIVE' || current.location.type !== 'TRAVEL_DESK') return
+    void runTransition({ status: 'TRANSITIONING', from: current.location, to: recoveryTarget, travelMode: 'FAST_TRAVEL' }, 'USER')
+  }
+
+  const leaveRecovery = () => {
+    if (transitionLock.current) return
+    sceneHost.dispose()
+    setRecoveryFailed(false)
+    setTransitionError(null)
+    setDisplayLocation({ type: 'TRAVEL_DESK' })
+    sceneStateRef.current = initialTravelSceneState({ type: 'TRAVEL_DESK' })
+    setSceneState(sceneStateRef.current)
+    replaceProductLocation({ type: 'TRAVEL_DESK' })
   }
 
   const returnToWorldMap = () => {
@@ -500,13 +600,17 @@ export function App({ sceneMode, sceneHost }: { readonly sceneMode: SceneLocatio
 
   return (
     <div className="app-runtime" aria-busy={transitioning}>
-      {displayLocation.type === 'TRAVEL_DESK'
-        ? <TravelDesk transitioning={transitioning} onEnterCity={enterCityFromDesk} journalIntent={journalIntent} onIntentConsumed={() => setJournalIntent(null)} />
+      {recoveryFailed
+        ? <RecoveryPanel message={transitionError ?? '原场景未能恢复，当前没有活动画布。'} transitioning={transitioning} onRetry={retryRecovery} onReturn={leaveRecovery} />
+        : displayLocation.type === 'TRAVEL_DESK'
+        ? <TravelDesk transitioning={transitioning} onEnterCity={enterCityFromDesk} onEnterSandbox={enterSandboxFromDesk} journalIntent={journalIntent} onIntentConsumed={() => setJournalIntent(null)} />
         : displayLocation.type === 'WORLD_MAP'
         ? <WorldMapPrototypeUi transitioning={transitioning} onEnterBeijing={enterBeijing} onEnterGuangzhou={enterGuangzhou} onSyntheticJourney={enterSyntheticJourney} />
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
-          : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} generation={generation} guideBinding={guideBinding} guideOwner={guideOwner} isTransitioning={isTransitioning} generationCurrent={generationCurrent} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
+          : displayLocation.runtime === 'sandbox'
+            ? <BeijingSandboxApp transitioning={transitioning} quality={sandboxQuality} onToggleQuality={toggleSandboxQuality} onReturnToPaper={returnToPaperBeijing} onOpenTravelDesk={() => openTravelDesk()} />
+            : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} generation={generation} guideBinding={guideBinding} guideOwner={guideOwner} isTransitioning={isTransitioning} generationCurrent={generationCurrent} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onOpenSandbox={enterBeijingSandbox} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {guideError && <div className="cultural-guide-feedback" role="alert">{guideError}<button type="button" className="paper-button" onClick={() => setGuideError(null)}>知道了</button></div>}
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}

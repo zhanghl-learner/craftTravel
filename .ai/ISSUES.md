@@ -1,5 +1,17 @@
 # Known issues and risks
 
+B2 closeout (2026-12-20): B1 adapter and its independent visual review are
+ACCEPTED per the approved B2 task. ISSUE-021 remains OPEN for the deferred
+Progress, Guide, hotspot, Journal, content and discovery migration. Its older
+statements that no adapter or production entry exists describe historical
+P22-A/B0 snapshots; B2 now adds only the explicit Beijing sandbox preview.
+The 30 s readiness deadline, failure recovery, default lazy-load isolation and
+real-hardware budget passed the final B2 engineering gates (HANDOFF). The
+preview still has no Progress/Guide/hotspot/Journal migration; it is not a
+complete Beijing replacement. Independent dynamic visual/video review and
+actual OS background/resume remain unverified. The existing >500 kB Three.js
+bundle warning and hardcoded E2E 4184 port remain. No B3 work is implied.
+
 P22-B0 note: isolated landscape lifecycle capability is implemented and browser-verified.
 The follow-up found a reentrant RAF cancellation issue in the original candidate. The
 generation guard passes the targeted reproduction and both revised full suites.

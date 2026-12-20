@@ -8,9 +8,25 @@ import {
   requestSyntheticJourney,
   requestTravelDeskReturn,
   requestWorldMapReturn,
+  requestBeijingRuntime,
+  sameSceneLocation,
 } from '../src/runtime/travelSceneState'
 
 describe('travel scene state', () => {
+  it('distinguishes Beijing runtimes without creating a second city', () => {
+    const paper = { type: 'CITY_LOCAL' as const, cityId: 'beijing' }
+    const sandbox = { type: 'CITY_LOCAL' as const, cityId: 'beijing' as const, runtime: 'sandbox' as const }
+    expect(sameSceneLocation(paper, { ...paper, runtime: 'papercraft' })).toBe(true)
+    expect(sameSceneLocation(paper, sandbox)).toBe(false)
+    expect(canExecuteTravelIntent({ mode: 'FAST_TRAVEL', destinationCityId: 'beijing', runtime: 'sandbox' })).toBe(true)
+    expect(canExecuteTravelIntent({ mode: 'FAST_TRAVEL', destinationCityId: 'guangzhou', runtime: 'sandbox' })).toBe(false)
+    const fromDesk = requestTravel(initialTravelSceneState({ type: 'TRAVEL_DESK' }), { mode: 'FAST_TRAVEL', destinationCityId: 'beijing', runtime: 'sandbox' })
+    expect(fromDesk).toMatchObject({ status: 'TRANSITIONING', to: sandbox })
+    const toSandbox = requestBeijingRuntime(initialTravelSceneState(paper), 'sandbox')
+    expect(toSandbox).toMatchObject({ status: 'TRANSITIONING', from: paper, to: sandbox })
+    expect(requestBeijingRuntime(initialTravelSceneState(sandbox), 'sandbox')).toEqual(initialTravelSceneState(sandbox))
+    expect(requestBeijingRuntime(initialTravelSceneState(sandbox), 'papercraft')).toMatchObject({ status: 'TRANSITIONING', to: paper })
+  })
   it('creates active Beijing and World Map initial states', () => {
     expect(initialTravelSceneState({ type: 'CITY_LOCAL', cityId: 'beijing' })).toEqual({
       status: 'ACTIVE', location: { type: 'CITY_LOCAL', cityId: 'beijing' },

@@ -1,5 +1,26 @@
 # Development log
 
+## 2026-12-20 — B2 opt-in Beijing sandbox integration
+
+The accepted B1 sandbox Adapter now has a narrow formal product entry for
+Beijing only. The default city remains complete Papercraft; explicit
+`?city=beijing&runtime=sandbox` opens the limited Temple-area preview and
+returns through the existing App/SceneHost transition. Per-instance readiness
+waits for real mounted/lifecycle state with a 30 s deadline and safe rollback.
+The dedicated UI exposes truthful scope, return/Desk navigation and
+Standard/High quality without writing Progress or Journal.
+
+An old paper landmark-card close button was briefly covered by the new entry;
+the browser trace exposed the overlap, the entry moved to the top row, and the
+old test plus both frozen full suites passed. The final 273-path manifest
+`a52f8c4e28ccfb82b0dabec1cd8202a426d348f56f560f1daaa4b283c16be89a`
+passed 387/387 unit and consecutive 102/102 E2E rounds (28.8/28.6 min).
+Production network isolation was measured, and four 30 s M4 Metal matrix
+cells met the frame/draw/triangle/asset budgets. Raw capture, transition
+video, three contact sheets, limits and pending independent review are in
+`docs/BEIJING_SANDBOX_INTEGRATION.md` and `.ai/HANDOFF.md`. ISSUE-021 remains
+open; no B3 or main merge.
+
 ## 2026-12-18 — V3 final documentation closeout
 
 Audited frozen34777d1 evidence without rerunning tests: protected manifest unchanged, V1

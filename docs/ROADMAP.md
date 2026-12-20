@@ -1,5 +1,15 @@
 # Roadmap
 
+2026-12-20: `CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001` is ENGINEERING COMPLETE
+pending independent ChatGPT visual/video review. B1 R1 was independently
+accepted per B2 intake. Beijing now has an explicit sandbox preview URL and
+return path while default paper Beijing, Guangzhou, Desk, World/Journey remain
+as before. Two frozen 102/102 browser rounds, 387/387 unit and four formal
+entry M4 Metal 30 s budget cells passed; production requests confirm default
+paths load zero sandbox chunks/GLBs. The sandbox preview has no Progress,
+Journal, Guide, hotspot or discovery migration. ISSUE-021 remains OPEN; B3 is
+not started and main is not merged. See `docs/BEIJING_SANDBOX_INTEGRATION.md`.
+
 2026-12-20: `CT-P22B1-R1-REGRESSION-STABILITY-001` is ENGINEERING COMPLETE
 pending independent ChatGPT visual review. Original B0/B1 targeted comparison
 reproduced the Summer label race on B0; two test-only sync fixes and a real

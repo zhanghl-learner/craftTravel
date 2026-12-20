@@ -66,6 +66,18 @@ The user-approved `CT-P22A-R2B-SANDBOX-LANDSCAPE-001` permits a separate `sandbo
 `src/sandbox/landscape/`, with sandbox-only tests/docs. It adds no Lease, Host, formal Runtime,
 production entry, storage or public debug writer and does not authorize B1 or later migration.
 
+## P22-B2 controlled Beijing sandbox product entry
+
+`CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001` explicitly permits the existing Beijing
+city to opt into its sandbox runtime through `?city=beijing&runtime=sandbox`, the
+minimal Beijing/Travel Desk entry and return controls, and an instance-owned
+readiness and quality bridge. Missing `runtime` remains the complete Papercraft
+product. Keep the sandbox dynamically imported, with one SceneHost owner and no
+Progress, Journal, Guide, hotspot or discovery writes in the sandbox. This
+exception does not authorize art/asset/LOD, Papercraft/vendor, SceneHost/Lease,
+city/content definition, storage schema, global debug writer, dependency or
+test configuration changes. B3 and later migration still need separate approval.
+
 ## Quality and current status
 
 - Do not claim a test or visual check passed unless it was executed.

@@ -4,13 +4,15 @@ import { mountLandscape, type LandscapeSnapshot } from './createLandscape'
 
 let nextInstance = 0
 
-/** Sandbox preview controls remain on the owned scene, never on SceneHost or a global. */
+/** Sandbox controls remain on the owned scene, never on SceneHost or a global. */
 export interface SandboxLandscapeMountedScene extends MountedScene {
   previewConstruction(): void
   getLandscapeSnapshot(): LandscapeSnapshot
+  whenReady(): Promise<void>
+  setQuality(quality: 'standard' | 'high'): void
 }
 
-/** Dev-only adapter. SceneHost and the production loader do not import this module. */
+/** The product imports this adapter only for the explicit Beijing sandbox variant. */
 export function createSandboxLandscapeSceneModule(): SceneModule & { mount(context: SceneMountContext): SandboxLandscapeMountedScene } {
   return {
     mount(context) {
@@ -18,11 +20,28 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
       let state: InteractionState = 'ACTIVE'
       let disposed = false
       let syncQueued = false
+      let readySettled = false
+      let resolveReady!: () => void
+      let rejectReady!: (reason: Error) => void
+      const ready = new Promise<void>((resolve, reject) => { resolveReady = resolve; rejectReady = reject })
+      // B1 consumers do not observe readiness; disposal must not create an unhandled rejection.
+      void ready.catch(() => {})
+      const failReady = (reason: Error): void => {
+        if (readySettled) return
+        readySettled = true
+        rejectReady(reason)
+      }
+      const completeReady = (): void => {
+        if (readySettled) return
+        readySettled = true
+        resolveReady()
+      }
 
       const dispose = (): void => {
         if (disposed) return
         disposed = true
         state = 'DISPOSED'
+        failReady(new Error('Beijing sandbox scene was disposed before readiness'))
         handle?.dispose()
       }
 
@@ -42,6 +61,7 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
           if (expected === 'SUSPENDED' && real.state === 'ACTIVE' && real.suspend() !== true) { dispose(); return false }
           if (expected === 'ACTIVE' && real.state === 'SUSPENDED' && real.resume() !== true) { dispose(); return false }
           if (real.state !== expected || real.isSuspended() !== (expected === 'SUSPENDED')) { dispose(); return false }
+          completeReady()
           return true
         } catch { dispose(); return false }
       }
@@ -72,6 +92,7 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
       const onState = (snapshot: LandscapeSnapshot): void => {
         // The initial callback runs before mountLandscape returns its handle.
         if (snapshot.status === 'error' || snapshot.status === 'disposed') {
+          failReady(new Error(snapshot.loading.error ?? `Beijing sandbox scene ${snapshot.status} before readiness`))
           disposed = true
           state = 'DISPOSED'
           return
@@ -84,6 +105,8 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
       return { instanceId, interaction, dispose,
         previewConstruction: () => { if (!disposed) handle.previewConstruction() },
         getLandscapeSnapshot: () => handle.getSnapshot(),
+        whenReady: () => ready,
+        setQuality: (quality) => { if (!disposed) handle.setQuality(quality) },
       }
     },
   }
