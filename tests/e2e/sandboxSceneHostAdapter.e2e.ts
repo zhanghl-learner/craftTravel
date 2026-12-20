@@ -1,7 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
 
 declare global {
-  interface Window { __sandboxHost?: { host: import('../../src/runtime/sceneHost').SceneHost; container: HTMLElement } }
+  interface Window {
+    __sandboxHost?: { host: import('../../src/runtime/sceneHost').SceneHost; container: HTMLElement }
+    __oldSandboxScene?: import('../../src/sandbox/landscape/sceneModule').SandboxLandscapeMountedScene
+  }
 }
 
 async function blank(page: Page) {
@@ -102,27 +105,64 @@ test('loading supersession rejects late GLB and leaves only the replacement canv
   let release: () => void = () => {}
   const gate = new Promise<void>((resolve) => { release = resolve })
   let delayed = 0
+  let delayedRequest: import('@playwright/test').Request | undefined
   await page.route('**/*.glb*', async (route) => {
     if (route.request().resourceType() !== 'fetch') { await route.continue(); return }
-    if (delayed++ === 0) await gate
+    if (delayed++ === 0) {
+      delayedRequest = route.request()
+      await gate
+    }
     await route.continue()
   })
   await blank(page)
-  await mount(page)
-  await expect.poll(() => delayed).toBeGreaterThan(0)
+  await page.evaluate(async () => {
+    const hostPath = '/src/runtime/sceneHost.ts'
+    const adapterPath = '/src/sandbox/landscape/sceneModule.ts'
+    const { SceneHost } = await import(hostPath) as typeof import('../../src/runtime/sceneHost')
+    const { createSandboxLandscapeSceneModule } = await import(adapterPath) as typeof import('../../src/sandbox/landscape/sceneModule')
+    const container = document.createElement('div')
+    container.dataset.landscapeApp = ''
+    container.style.cssText = 'position:fixed;inset:0'
+    document.body.append(container)
+    const host = new SceneHost(container)
+    window.__sandboxHost = { host, container }
+    const module = createSandboxLandscapeSceneModule()
+    await host.mount(async () => ({ async mount(context) {
+      const scene = await module.mount(context) as import('../../src/sandbox/landscape/sceneModule').SandboxLandscapeMountedScene
+      window.__oldSandboxScene = scene
+      return scene
+    } }))
+  })
+  await expect.poll(() => delayedRequest?.url()).toMatch(/\.glb(?:\?|$)/)
   const stale = await page.evaluate(async () => {
     const access = window.__sandboxHost!.host.getSuspensionAccess()!
     const result = access.acquire()
     if (!result.ok) throw Error(result.code)
     const host = window.__sandboxHost!.host
-    await host.mount(async () => ({ mount: () => ({ instanceId: 'fake', dispose() {} }) }))
+    const path = '/src/sandbox/landscape/sceneModule.ts'
+    const { createSandboxLandscapeLoader } = await import(path) as typeof import('../../src/sandbox/landscape/sceneModule')
+    await host.mount(createSandboxLandscapeLoader())
     return { id: host.activeInstanceId, release: result.lease.release() }
   })
-  expect(stale).toEqual({ id: 'fake', release: { ok: true, outcome: 'STALE' } })
+  expect(stale.id).toMatch(/^sandbox-landscape-\d+$/)
+  expect(stale.release).toEqual({ ok: true, outcome: 'STALE' })
+  const disposed = await page.evaluate(() => window.__oldSandboxScene!.getLandscapeSnapshot())
+  expect(disposed).toMatchObject({ status: 'disposed', interactionState: 'DISPOSED', canvasCount: 0, rafActive: false, listenerCount: 0, observerCount: 0 })
+  const finished = page.waitForEvent('requestfinished', { predicate: (request) => request === delayedRequest })
   release()
-  await page.waitForTimeout(500)
-  await expect(page.locator('canvas')).toHaveCount(0)
+  const completed = await finished
+  expect((await completed.response())?.ok()).toBe(true)
+  await expect.poll(async () => (await snapshot(page)).status).toBe('mounted')
+  const replacement = await snapshot(page)
+  await expect(page.locator('canvas')).toHaveCount(1)
+  const old = await page.evaluate(() => window.__oldSandboxScene!.getLandscapeSnapshot())
+  expect(old).toMatchObject({ status: 'disposed', interactionState: 'DISPOSED', rafActive: false, listenerCount: 0, observerCount: 0, frameCount: disposed.frameCount })
+  await expect.poll(async () => (await snapshot(page)).frameCount).toBeGreaterThan(replacement.frameCount)
+  expect((await page.evaluate(() => window.__oldSandboxScene!.getLandscapeSnapshot())).frameCount).toBe(old.frameCount)
+  expect((await snapshot(page)).status).toBe('mounted')
+  await expect(page.locator('canvas')).toHaveCount(1)
   await page.evaluate(() => window.__sandboxHost!.host.dispose())
+  await expect(page.locator('canvas')).toHaveCount(0)
 })
 
 test('failed GLB keeps Host access unavailable and a new mount succeeds', async ({ page }) => {

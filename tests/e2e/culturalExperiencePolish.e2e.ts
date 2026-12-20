@@ -121,10 +121,17 @@ for (const landmark of landmarks) {
     }, secondId)).toBe(true)
 
     await page.getByRole('button', { name: '收起', exact: true }).click()
-    await expect.poll(async () => (await hotspotGeometry(page)).labels.every((label) => label.collisions.length === 0)).toBe(true)
+    await expect.poll(async () => {
+      const geometry = await hotspotGeometry(page)
+      return geometry.labels.length === 2 && geometry.labels.every((label) => label.collisions.length === 0)
+    }).toBe(true)
     const collapsed = await hotspotGeometry(page)
     expectSafeGeometry(collapsed)
     await page.getByRole('button', { name: '玩法', exact: true }).click()
+    await expect.poll(async () => {
+      const geometry = await hotspotGeometry(page)
+      return geometry.labels.length === 2 && geometry.labels.every((label) => label.collisions.length === 0)
+    }).toBe(true)
     expectSafeGeometry(await hotspotGeometry(page))
 
     if (landmark.id === 'temple-of-heaven') {

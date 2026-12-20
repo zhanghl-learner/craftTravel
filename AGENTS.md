@@ -69,6 +69,7 @@ production entry, storage or public debug writer and does not authorize B1 or la
 ## Quality and current status
 
 - Do not claim a test or visual check passed unless it was executed.
+- While Vite serves browser tests, write Playwright output and HTML reports outside the served repository tree, then copy evidence into ignored `frames/` after the server stops. Vite can reload pages when trace artifacts appear under its root; keep fixed ports, timeouts, retries and assertions unchanged when isolating output.
 - Validate every registered CityDefinition and add pure unit coverage when city identity, landmark identity, coordinates, mechanisms, or radii change.
 - A city with multiple landmarks must keep lifecycle, proximity, reveal timing, hit resolution, and Progress writes independent by stable Landmark ID. Preserve existing debug aliases when extending a scene.
 - Capture settled, mid-rise, close, and walking frames after meaningful visual changes.

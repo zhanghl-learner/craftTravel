@@ -32,3 +32,81 @@ timing paths; B0's earlier 83/85 followed by two 85/85 rounds is kept as
 historical context. The B1 task explicitly requires stopping if old timing
 failure frequency rises. B1 is BLOCKED pending a baseline/stability decision;
 no assertion, retry, timeout, product Runtime or frozen landscape was changed.
+
+## R1 regression stability closeout (2026-12-20)
+
+`CT-P22B1-R1-REGRESSION-STABILITY-001` started from clean B1 `4ad55f6` and
+kept B0 `6629c7d` in a detached comparison worktree. The old BLOCKED result
+above remains historical. R1 changes only three E2E files: Beijing lifecycle,
+Summer cultural-experience geometry, and this Adapter's loading-supersession
+test. Formal product runtime, frozen Sandbox Art, assets, dependencies and
+Playwright configuration are unchanged.
+
+### A/B diagnosis and minimal fixes
+
+The original Beijing/Summer tests, lockfile and Playwright config hash identically
+on B0 and original B1. Node 22.20.0, npm 10.9.3, Playwright 1.66.0, Chromium
+SwiftShader, 1440×900, one worker and zero retries were used serially with
+separate ports 4185/4186 and output outside both Vite roots. Five samples per
+case/baseline, alternating start order: Beijing B0 5/5, B1 5/5; Summer B0
+4/5, B1 5/5. The B0 Summer failure was exactly the prior B1 failure at the
+post-`玩法` geometry assertion: one pavilion label at assertion time, two
+labels in the later Playwright page snapshot. A preceding five-case Beijing
+sequence passed on both baselines. A B0 full diagnostic was 84/85; its one
+failure was an unchanged `sandboxLandscape.e2e.ts` URL assertion hardcoded to
+port 4184, whereas the independent B0 server was on 4185. Beijing/Summer
+passed in that run. Logs and raw traces are in ignored
+`frames/p22b1-regression-stability/baseline-isolated/` and `baseline/`.
+
+The first A/B sample round wrote B1 trace artifacts inside its served Vite
+root. Vite logged client page reloads on those files, so that round is
+preserved but not used for baseline attribution. The isolated repeat above
+removes this confound. Neither five-sample comparison proves the old Beijing
+timeout's incidence or excludes every B1 effect; the historical B1 failure
+trace does show simulation progress to 1.5666 at its last poll, about one
+second before the unchanged 15 s deadline. The subsequent poll was not taken
+before timeout. R1 uses 500 ms final polling intervals while keeping the
+same `>1.6` threshold and 15 s limit. Summer's wait now requires both labels
+and zero collisions after fold and expand before the same strict geometry
+assertions. No renderer speed, pause behavior, label occlusion, retry or timeout
+was changed.
+
+The loading-supersession test now blocks an actual first GLB fetch, mounts a
+second real sandbox scene through SceneHost, confirms the old Lease is `STALE`,
+releases the gate, awaits that exact request's `requestfinished` with a good
+response, then checks old RAF/listener/observer disposal, the new scene's
+advancing frames and exactly one document canvas. Host dispose leaves zero
+canvases. A first draft waited for the replacement before releasing a shared
+asset request and deadlocked; a second draft read shared-container canvasCount
+as old ownership. Both failed diagnostics remain in `targeted/`; the corrected
+six-case Adapter suite passed. The fixture remains a blank same-origin page.
+
+### Final gates and evidence
+
+Post-fix, the two legacy cases passed five consecutive serial 2/2 targeted
+rounds; Adapter passed 6/6 and B0 lifecycle 8/8. `npm ci`, `npm run typecheck`,
+`npm run lint`, `npm test` (385/385), `npm run build`, the Papercraft verifier
+(forward/reverse identical), `npm audit`, `npm audit --omit=dev` (both zero
+findings), and `git diff --check` passed. Fresh B0 and B1 production builds
+have 18 byte-identical files. The final 271-path source/test/config/asset
+manifest is `frames/p22b1-regression-stability/frozen.sha256`, SHA256
+`4a40016a6c180a62d3af0651a0307eab5acd91765c95a972faa00ac2ad93b439`;
+only the three E2E files changed from the prior B1 freeze. Inventory: 91 tests
+in 21 files. Two consecutive canonical `npm run test:e2e` SwiftShader runs on
+that same verified freeze passed 91/91 in 23.9 and 25.8 minutes, with zero
+retries/skips. Playwright output and HTML were written outside Vite root while
+running, then copied to ignored `frames/p22b1-regression-stability/round1/`
+and `round2/`; logs, HTML and failures from earlier phases remain separate.
+The initial sandboxed audits could not resolve npm's registry; network-enabled
+reruns both passed, so the first network errors are not audit findings.
+
+Existing B1 Host visual contacts under
+`frames/p22b1-scenehost-adapter/visual/contact-b1-{overview,detail,lifecycle}.jpg`
+and raw PNG/state JSON were checksum-verified. Existing real M4 Metal Host
+evidence remains applicable because R1 did not alter runtime/assets: Standard
+1440×900 DPR2, 31.9 s moving, 59.35 FPS, P95 16.8 ms, max 207 draws /
+174,473 triangles, 11 GLB / 5,485,952 bytes and final canvas zero. This
+is evidence reuse, not a new hardware run or independent visual approval.
+Controlled visibility is not OS background testing. **Engineering status:
+COMPLETE pending independent ChatGPT visual review.** ISSUE-021 remains OPEN;
+B2 and formal product migration remain outside this task.

@@ -1,5 +1,22 @@
 # Engineering progress
 
+2026-12-20 B1 R1 engineering closeout: controlled original B0/B1 comparison
+with isolated test output gave Beijing 5/5 vs 5/5, Summer 4/5 vs 5/5; the B0
+Summer failure exactly matches the prior B1 one-label trace. A five-case
+Beijing preceding sequence passed on both; a B0 84/85 full diagnostic failed
+only an old hardcoded-4184 URL assertion under its isolated 4185 port. The
+historical B1 Beijing failure sampled 1.5666 one second before its 15 s
+deadline, motivating denser polling without changing the threshold or timeout.
+Summer now waits for the complete two-label geometry after UI transitions.
+The Adapter late GLB request now verifies actual completion and real replacement
+ownership. Five post-fix serial 2/2 targeted rounds, Adapter 6/6, B0 lifecycle
+8/8, 385/385 unit, static/build/patch/audits and byte-identical B0 production
+dist passed. The 271-path freeze `4a40016a6c180a62d3af0651a0307eab5acd91765c95a972faa00ac2ad93b439`
+passed two consecutive 91/91 full E2E rounds (23.9m/25.8m), zero retries/skips.
+Visual/M4 evidence hashes were rechecked and reused because runtime/assets are
+unchanged. Status ENGINEERING COMPLETE pending independent ChatGPT visual
+review; ISSUE-021 OPEN, B2 unstarted. Evidence and limits are in HANDOFF.
+
 2026-12-19 B1 STOP/BLOCKED: final 91-case freeze passed one full round
 (91/91) and failed two full rounds (90/91 each) on separate existing timing
 assertions: Beijing construction simulation advanced 1.5666 rather than >1.6

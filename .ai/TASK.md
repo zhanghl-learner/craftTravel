@@ -1,18 +1,10 @@
 # Current task
 
-`CT-P22B1-SCENEHOST-ADAPTER-GATE-001`: **BLOCKED — full regression timing gate** on clean starting baseline
-`6629c7d6ddec82fe0b12c5e333ab52dfabf8f69f`. The sandbox-only SceneModule
-and stable loading-aware lifecycle bridge are implemented. Real Chromium targeted
-adapter coverage passed 6/6. Final 91-case freeze passed one full round and
-failed two full rounds on distinct legacy timing assertions (Beijing build
-simulation delta 1.5666 vs >1.6; Summer hotspot one visible label vs two).
-Host visual/Metal evidence passed. The task's stop condition for increased
-legacy timing failure frequency applies. This blocked Gate and its evidence are
-being committed and pushed for ChatGPT review; B2 remains untouched.
-B0 R1 is ACCEPTED
-per the new task intake; P22-A/Art V1.0 remain ACCEPTED, ISSUE-021 OPEN.
+`CT-P22B1-R1-REGRESSION-STABILITY-001`: **ENGINEERING COMPLETE — pending independent ChatGPT visual review**. Starting baseline `4ad55f6a87008a453ca5662397924e86e2d472c1` on `codex/p22a-sandbox-prototype`. Controlled original B0/B1 targeted comparison, test-only legacy synchronization repair and real late-GLB completion proof are delivered. Final unchanged 91-case freeze passed two consecutive full rounds (91/91, 91/91); 385/385 unit, static/build/patch/audits and byte-identical B0 production dist passed. Existing B1 visual/M4 evidence remains applicable because runtime/assets did not change. See `.ai/HANDOFF.md` and `docs/SANDBOX_SCENEHOST_ADAPTER.md` for limitations and evidence. P22-A/Art V1.0/B0 R1 remain ACCEPTED; ISSUE-021 OPEN; B2 has not started.
 
 ## Previous task
+
+`CT-P22B1-SCENEHOST-ADAPTER-GATE-001`: **historically BLOCKED before R1**. The original B1 freeze had one 91/91 full pass and two 90/91 failures on the old Beijing/Summer timing paths. R1 evidence and repairs above supersede this as the current engineering state; original failures remain preserved.
 
 `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT`: **ENGINEERING COMPLETE, pending independent ChatGPT visual review**.
 

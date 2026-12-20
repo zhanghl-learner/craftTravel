@@ -92,7 +92,9 @@ for (const city of ['beijing', 'guangzhou']) {
     await call('prepare', id)
     await expect.poll(async () => (await call('snapshot')).lifecycle?.revealState).toBe('REVEALING')
     const starting = await call('snapshot')
-    await expect.poll(async () => (await call('snapshot')).time - starting.time).toBeGreaterThan(1.6)
+    // Keep sampling inside the same 15s deadline: the software renderer can
+    // advance one last simulation frame between the default 1s polls.
+    await expect.poll(async () => (await call('snapshot')).time - starting.time, { intervals: [100, 250, 500, 500] }).toBeGreaterThan(1.6)
     await call('suspend')
     const before = await call('snapshot')
     expect(before.lifecycle.revealState).toBe('REVEALING')

@@ -210,6 +210,19 @@ historical timing risk may have risen; causation by B1 is unproven because
 the adapter is dev-only and the failing formal code was unchanged. Preserve
 traces and request a separate baseline/stability decision before B1 acceptance.
 
+B1 R1 closeout (2026-12-20): old Summer one-label failure reproduced twice on
+detached B0, including an output-isolated A/B sample; Beijing's old B1 trace
+showed a one-second polling gap before its 15 s deadline but its targeted B0/B1
+samples did not reproduce the timeout. The two original cases retain their
+thresholds and timeout after test-only synchronization fixes. A/B attribution
+is limited by small samples and the first B1 comparison's Vite artifact reloads;
+that run is retained only as historical evidence. A B0 full diagnostic 84/85
+failed solely because an unchanged sandbox test hardcodes port 4184 while the
+separate B0 server used 4185. Two final 91/91 candidate runs with output
+outside Vite root passed; this closes the R1 engineering regression gate, not
+the dev-only product boundary. ISSUE-021 remains OPEN; independent visual review
+is pending, and B2 is unstarted.
+
 R1 boundary note (2026-12-18): the isolated B0 lifecycle is undergoing the approved
 `CT-P22B0-R1-LIFECYCLE-VISUAL-CLOSEOUT` acceptance repair. Its test isolation,
 held-key quarantine and fail-closed paths do not create a SceneHost/Lease adapter,

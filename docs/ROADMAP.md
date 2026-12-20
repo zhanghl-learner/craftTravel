@@ -1,5 +1,12 @@
 # Roadmap
 
+2026-12-20: `CT-P22B1-R1-REGRESSION-STABILITY-001` is ENGINEERING COMPLETE
+pending independent ChatGPT visual review. Original B0/B1 targeted comparison
+reproduced the Summer label race on B0; two test-only sync fixes and a real
+late-GLB Adapter completion proof passed two frozen 91/91 full regressions.
+Production dist remains byte-identical to B0. B1 stays dev-only; ISSUE-021
+OPEN, B2 has not started. See `docs/SANDBOX_SCENEHOST_ADAPTER.md`.
+
 2026-12-19: B0 R1 is ACCEPTED after independent visual review (per B1 task
 intake). B1 isolated SceneHost adapter Gate is BLOCKED by the explicit legacy
 timing-failure stop condition: final freeze one 91/91 and two 90/91 full runs.

@@ -1,5 +1,15 @@
 # Confirmed decisions
 
+DEC-028 B1 R1: Keep the legacy Beijing 15 s window and >1.6 simulation
+threshold, and the Summer two-label geometry requirement; stabilize only the
+test sampling/ready condition based on captured failures. Confirm real GLB
+request completion and old/new ownership in the dev-only Adapter test. Keep
+Playwright artifacts outside the served Vite root during full regression, then
+copy evidence after the server stops; Vite was observed reloading pages when
+trace HTML appeared under `frames/`. No product Runtime, visual, dependency or
+global test-config decision is made by this R1. Independent B1 visual approval
+and any B2 migration remain separate.
+
 DEC-027 B1: Use a sandbox-only SceneModule and stable loading-aware lifecycle
 bridge with the existing SceneHost and SuspensionLease. Keep the production
 loader, Runtime, city registry, routes, content, Progress and frozen landscape
