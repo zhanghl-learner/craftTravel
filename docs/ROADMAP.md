@@ -1,5 +1,14 @@
 # Roadmap
 
+2026-12-21: `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001` is ENGINEERING
+COMPLETE pending independent visual/video review. Explicit Beijing sandbox
+Temple uses real player proximity and the existing construction timeline,
+marks shared Progress only on completion, and restores in sandbox/paper/Desk.
+396 unit and two frozen 106/106 browser rounds passed; M4 Metal budgets pass.
+ISSUE-021 remains OPEN for other content-domain migration. B4/main merge have
+not started. See `docs/SANDBOX_LANDMARK_PROGRESS.md`.
+
+
 2026-12-20: `CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001` is ENGINEERING COMPLETE
 pending independent ChatGPT visual/video review. B1 R1 was independently
 accepted per B2 intake. Beijing now has an explicit sandbox preview URL and

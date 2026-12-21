@@ -1,5 +1,57 @@
 # Current handoff
 
+`CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
+independent ChatGPT review** (2026-12-21). Started clean/equal origin on
+`codex/p22a-sandbox-prototype` at
+`4db21221e492a35b4144e81df5e3839983b76a9f`; main baseline
+`ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`. B2 visual/video was
+ACCEPTED per B3 intake. Delivery is a normal commit/push to this branch;
+obtain live HEAD from Git. ISSUE-021 OPEN, no B4/main merge.
+
+Formal sandbox only: `sceneLoader` injects the existing `progressRepository`
+into `sceneModule`'s per-instance `SandboxTempleDiscovery`.
+`productSceneMount` activates it after real readiness, current Host ID and
+ACTIVE interaction. `createLandscape` samples actual player position per
+ACTIVE frame; the 11.7-unit plaza radius starts the existing 3.4 s six-group
+construction. Completion marks shared `temple-of-heaven` once; restored
+progress starts fully built. Unfinished exit, disposal, pause and failed
+candidate do not commit. Reduced motion still requires proximity. `App`
+reports saved/restored/unsaved. Isolated previews and B0/B1 adapter mounts
+remain full/replayable without repository. No schema/store, SceneHost/Lease,
+art/GLB, Papercraft or other product domain changes. The existing repository
+may best-effort write the Temple legacy marker even when a future-version
+main document is blocked. Failed saves remain session-only without retry.
+
+`npm ci`, typecheck, lint, **396/396** Vitest, build, Papercraft
+forward/reverse verifier, both zero-finding audits and `git diff --check`
+passed. Scoped B3 E2E **4/4**, B2 regression **11/11**. Frozen **263**
+source/test/config/asset paths; manifest SHA256
+`fb1d65ab48699b725677096ae583f10badaed22b07a6f92228fbf58d0a357d5f`,
+post-test hashes match. Canonical 4184, one worker, zero retry/skip full E2E
+passed **106/106** twice in **32.8 m** and **32.1 m**. An exploratory full
+round stopped after a B3 test read activation telemetry too early; the test
+now waits for `landmark.enabled`, and both final rounds pass. Logs, results
+and HTML: `frames/p22b3-landmark-progress/{round1,round2}/`; interrupted
+diagnostic log retained. Existing >500 kB Three chunk warning persists.
+
+Production requests/canvases/sandbox chunk/GLBs: paper Beijing **16/1/0/0**,
+Guangzhou **16/1/0/0**, Desk **20/0/0/0**, sandbox **49/1/1/11**. M4 ANGLE
+Metal Standard/High at 1440×900 and 1024×768 each ran 30 s exploration at
+~60 FPS, P95 **16.7–16.8 ms**, max **185 draws/111,753 triangles** in those
+four runs, 5,485,952 asset bytes; final canvases/errors zero. Real build
+snapshots: initial **177/108,337**, trigger **181/134,877**, mid
+**194/163,097**, completed **207/174,473** draws/triangles. Contacts/raw
+PNG, two real-trigger videos and timelines:
+`frames/p22b3-landmark-progress/visual/`; Metal and network JSON alongside.
+Independent visual/video approval and actual OS background/resume remain
+unverified. See `docs/SANDBOX_LANDMARK_PROGRESS.md`.
+
+---
+
+The B2 handoff below is historical; its visual/video gate was accepted by
+the approved B3 intake.
+
+
 `CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
 independent ChatGPT visual/video review** (2026-12-20). Started from clean
 `codex/p22a-sandbox-prototype` at `d8ceff7ab0435c383b414dced91a3ee79d91eb5e`

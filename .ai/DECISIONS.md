@@ -1,5 +1,16 @@
 # Confirmed decisions
 
+DEC-030 B3: Per user-approved `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001`,
+the formal Beijing sandbox variant alone consumes the existing authoritative
+Progress repository. Per-instance discovery activates only after SceneHost
+accepts a ready landscape; actual player crossing the 11.7-unit plaza radius
+starts the existing 3.4 s Temple construction. Completion alone records
+globally stable `temple-of-heaven`; restored progress is fully built.
+Unfinished/disposed instances do not commit, and save failure is reported as
+unsaved. Isolated previews remain full/replayable without a repository. This
+does not authorize B4 or other domain migration.
+
+
 DEC-029 B2: The user-approved B2 task accepts the B1 visual gate and permits
 only an explicit Beijing sandbox product variant. `?city=beijing&runtime=sandbox`
 selects the preview; missing or unsupported runtime normalizes to the existing

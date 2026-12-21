@@ -36,7 +36,8 @@ export function loadSceneModule(location: SceneLocation, journeySession?: Journe
     if (city.id !== BEIJING_CITY_ID) throw new Error(`Unsupported CraftTravel sandbox scene: ${location.cityId}`)
     return async () => {
       const module = await import('../sandbox/landscape/sceneModule')
-      const sceneModule = module.createSandboxLandscapeSceneModule()
+      const { progressRepository } = await import('../progress/runtime')
+      const sceneModule = module.createSandboxLandscapeSceneModule(progressRepository)
       return { mount(context) {
         const scene = sceneModule.mount(context) as SandboxLandscapeMountedScene
         onSandboxMounted?.(scene)

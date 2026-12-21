@@ -1,6 +1,7 @@
 import type { CityInteractionLifecycle, InteractionState } from '../../runtime/cityInteractionLifecycle'
 import type { MountedScene, SceneModule, SceneModuleLoader, SceneMountContext } from '../../runtime/sceneTypes'
 import { mountLandscape, type LandscapeSnapshot } from './createLandscape'
+import { SandboxTempleDiscovery, type SandboxDiscoveryRepository } from './landmarkDiscovery'
 
 let nextInstance = 0
 
@@ -10,10 +11,12 @@ export interface SandboxLandscapeMountedScene extends MountedScene {
   getLandscapeSnapshot(): LandscapeSnapshot
   whenReady(): Promise<void>
   setQuality(quality: 'standard' | 'high'): void
+  activateDiscovery(): void
+  subscribeDiscovery(listener: (state: NonNullable<LandscapeSnapshot['landmark']>) => void): () => void
 }
 
 /** The product imports this adapter only for the explicit Beijing sandbox variant. */
-export function createSandboxLandscapeSceneModule(): SceneModule & { mount(context: SceneMountContext): SandboxLandscapeMountedScene } {
+export function createSandboxLandscapeSceneModule(repository?: SandboxDiscoveryRepository): SceneModule & { mount(context: SceneMountContext): SandboxLandscapeMountedScene } {
   return {
     mount(context) {
       const instanceId = `sandbox-landscape-${++nextInstance}`
@@ -21,6 +24,9 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
       let disposed = false
       let syncQueued = false
       let readySettled = false
+      const discovery = repository ? new SandboxTempleDiscovery(repository) : undefined
+      const discoveryListeners = new Set<(state: NonNullable<LandscapeSnapshot['landmark']>) => void>()
+      let lastDiscovery = ''
       let resolveReady!: () => void
       let rejectReady!: (reason: Error) => void
       const ready = new Promise<void>((resolve, reject) => { resolveReady = resolve; rejectReady = reject })
@@ -90,6 +96,13 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
       })
 
       const onState = (snapshot: LandscapeSnapshot): void => {
+        if (snapshot.landmark && !disposed) {
+          const signature = `${snapshot.landmark.lifecycle.revealState}:${snapshot.landmark.saveState}:${snapshot.landmark.enabled}`
+          if (signature !== lastDiscovery) {
+            lastDiscovery = signature
+            for (const listener of discoveryListeners) listener(snapshot.landmark)
+          }
+        }
         // The initial callback runs before mountLandscape returns its handle.
         if (snapshot.status === 'error' || snapshot.status === 'disposed') {
           failReady(new Error(snapshot.loading.error ?? `Beijing sandbox scene ${snapshot.status} before readiness`))
@@ -99,7 +112,7 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
         }
         if (snapshot.status === 'mounted') scheduleSync()
       }
-      const handle = mountLandscape(context.container, { onState })
+      const handle = mountLandscape(context.container, { onState, discovery })
       if (disposed) handle.dispose()
       else scheduleSync()
       return { instanceId, interaction, dispose,
@@ -107,6 +120,14 @@ export function createSandboxLandscapeSceneModule(): SceneModule & { mount(conte
         getLandscapeSnapshot: () => handle.getSnapshot(),
         whenReady: () => ready,
         setQuality: (quality) => { if (!disposed) handle.setQuality(quality) },
+        activateDiscovery: () => { if (!disposed && readySettled) { discovery?.activate(); for (const listener of discoveryListeners) listener(handle.getSnapshot().landmark!) } },
+        subscribeDiscovery: (listener) => {
+          if (disposed || !discovery) return () => {}
+          discoveryListeners.add(listener)
+          const current = handle.getSnapshot().landmark
+          if (current) listener(current)
+          return () => { discoveryListeners.delete(listener) }
+        },
       }
     },
   }

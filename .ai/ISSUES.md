@@ -1,5 +1,16 @@
 # Known issues and risks
 
+B3 closeout (2026-12-21): B2 visual/video was ACCEPTED per B3 intake. Formal
+Beijing sandbox Temple discovery and shared Progress V1 passed engineering
+gates; ISSUE-021 remains OPEN for Guide, hotspots, Journal, other landmarks,
+content and broader migration. Storage failure/future-version sessions can
+finish visually without persisting the main Progress document; the existing
+best-effort Temple legacy marker may still be written. Cross-tab live sync,
+actual OS background/resume and independent visual/video approval remain
+outside observed B3 evidence. Existing >500 kB Three chunk warning and
+hardcoded E2E port remain.
+
+
 B2 closeout (2026-12-20): B1 adapter and its independent visual review are
 ACCEPTED per the approved B2 task. ISSUE-021 remains OPEN for the deferred
 Progress, Guide, hotspot, Journal, content and discovery migration. Its older

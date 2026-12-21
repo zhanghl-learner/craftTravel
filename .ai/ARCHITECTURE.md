@@ -1,5 +1,21 @@
 # Current architecture
 
+## P22-B3 formal sandbox Temple discovery
+
+Only the explicit Beijing sandbox branch in `sceneLoader` passes the existing
+Progress repository into `createSandboxLandscapeSceneModule`. Each mounted
+instance owns a pure `SandboxTempleDiscovery` using the existing Landmark
+lifecycle reducer and Temple ID. `mountProductScene` activates it after
+`whenReady`, current Host instance-ID and ACTIVE checks. `mountLandscape`
+samples the actual player each ACTIVE simulation frame against the 11.7-unit
+plaza radius, advances six construction groups over 3.4 s, and marks Progress
+only on `REVEAL_COMPLETED`. Disposal gates late callbacks. Saved discovery
+initializes at completed pose. Preview/B0/B1 mounts omit the repository and
+retain original full/replay behavior. Optional snapshot/subscription feed a
+read-only accessible React status, never a persistence authority. SceneHost,
+Lease, schema/store, art and other content domains are unchanged.
+
+
 ## B2 opt-in Beijing product runtime
 
 The existing `beijing` CityDefinition has two location variants: the default

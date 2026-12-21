@@ -33,6 +33,7 @@ export async function mountProductScene(host: SceneHost, location: SceneLocation
         if (!scene) throw new Error('北京沙盘实例未注册就绪状态')
         await scene.whenReady()
         if (host.activeInstanceId !== scene.instanceId || scene.interaction?.state !== 'ACTIVE') throw new Error('北京沙盘实例已失效')
+        scene.activateDiscovery()
         onSandboxReady?.(scene)
         return true
       })(),

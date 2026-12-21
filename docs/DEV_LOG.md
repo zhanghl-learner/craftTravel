@@ -1,5 +1,23 @@
 # Development log
 
+## 2026-12-21 — B3 Temple discovery and shared Progress
+
+Starting baseline `4db21221e492a35b4144e81df5e3839983b76a9f`, clean and
+equal to origin on `codex/p22a-sandbox-prototype`; B2 visual/video accepted by
+the B3 intake. Added a pure per-instance controller, explicit formal-only
+repository injection, readiness/Host activation, actual player proximity,
+existing six-group build-to-save lifecycle, restored completed pose, and
+accessible saved/unsaved UI. Independent previews remain full/replayable.
+No art/GLB, Progress schema/store, Host/Lease, Guide/Journal/hotspot or
+Papercraft changes. `npm ci`, type/lint/build/patch/diff and zero-finding
+audits pass; 396 unit and two unchanged-freeze 106/106 E2E rounds pass in
+32.8/32.1 m. First exploratory full round caught a new test sampling a
+pre-activation snapshot; corrected readiness, then both final rounds passed.
+M4 Metal four-cell 30 s checks and real build/restore/exit video/screenshots
+are under ignored `frames/p22b3-landmark-progress/`. Engineering complete,
+independent visual/video review pending, ISSUE-021 open, B4 not started.
+
+
 ## 2026-12-20 — B2 opt-in Beijing sandbox integration
 
 The accepted B1 sandbox Adapter now has a narrow formal product entry for

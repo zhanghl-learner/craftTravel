@@ -20,6 +20,8 @@ import {
   type LandscapeSurfaceType,
 } from './plan'
 import { buildLandscapeWorld, type LandscapeWorld } from './world'
+import type { SandboxTempleDiscovery, DiscoverySaveState } from './landmarkDiscovery'
+import type { LandmarkLifecycleState } from '../../landmarks/lifecycle'
 
 export type LandscapeStatus = 'loading' | 'mounted' | 'disposed' | 'error'
 export type LandscapeLastInput =
@@ -36,6 +38,7 @@ export type LandscapeLastInput =
   | 'quality'
 
 export interface LandscapeSnapshot {
+  readonly landmark?: { readonly lifecycle: LandmarkLifecycleState; readonly saveState: DiscoverySaveState; readonly enabled: boolean }
   readonly status: LandscapeStatus
   readonly interactionState: InteractionState
   readonly simulationTime: number
@@ -118,6 +121,7 @@ export interface LandscapeSnapshot {
 }
 
 export interface LandscapeOptions {
+  readonly discovery?: SandboxTempleDiscovery
   readonly onState?: (snapshot: LandscapeSnapshot) => void
   readonly initialQuality?: LandscapeQuality
   readonly initialView?: {
@@ -246,9 +250,9 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   const heldAcrossSuspension = new Set<string>()
   let failClosed: ((error: unknown) => void) | null = null
   let gesture: PointerGesture | null = null
-  let constructionElapsed = CONSTRUCTION_DURATION
+  let constructionElapsed = options.discovery?.elapsed ?? CONSTRUCTION_DURATION
   let constructionPlaying = false
-  let constructionSnapshot = evaluateConstruction(CONSTRUCTION_DURATION, reducedMotion)
+  let constructionSnapshot = evaluateConstruction(constructionElapsed, options.discovery ? false : reducedMotion)
   let renderStats = { drawCalls: 0, triangles: 0, geometries: 0, textures: 0 }
 
   const interactionControl: CityInteractionLifecycle = Object.freeze({
@@ -322,6 +326,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       : []
     const lod = world ? world.visibleGeometrySummary(orbitView.viewSize) : { lodCounts: [0, 0, 0], submittedTriangles: 0 }
     return Object.freeze({
+      ...(options.discovery ? { landmark: Object.freeze({ lifecycle: options.discovery.lifecycle, saveState: options.discovery.saveState, enabled: options.discovery.enabled }) } : {}),
       status,
       interactionState: disposed ? 'DISPOSED' : interactionState,
       simulationTime,
@@ -483,7 +488,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
 
   const syncConstruction = (): void => {
     if (!world) return
-    constructionSnapshot = evaluateConstruction(constructionElapsed, reducedMotion)
+    constructionSnapshot = evaluateConstruction(constructionElapsed, options.discovery ? false : reducedMotion)
     for (const pose of constructionSnapshot.groups) {
       const group = world.templeGroups[pose.name]
       group.visible = pose.visible
@@ -523,6 +528,15 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
   }
 
   const updateConstruction = (dt: number): void => {
+    if (options.discovery) {
+      const distance = Math.hypot(movement.x - LANDSCAPE_TEMPLE.x, movement.z - LANDSCAPE_TEMPLE.z)
+      const changed = options.discovery.step(distance, dt, reducedMotion)
+      constructionElapsed = options.discovery.elapsed
+      constructionPlaying = options.discovery.lifecycle.revealState === 'REVEALING'
+      if (changed || constructionPlaying) syncConstruction()
+      if (changed) emit(true)
+      return
+    }
     if (!constructionPlaying) return
     if (reducedMotion) {
       constructionElapsed = CONSTRUCTION_DURATION
@@ -776,7 +790,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
         return
       }
       reducedMotion = mediaQuery.matches
-      if (reducedMotion && constructionPlaying) {
+      if (!options.discovery && reducedMotion && constructionPlaying) {
         constructionElapsed = CONSTRUCTION_DURATION
         constructionPlaying = false
         syncConstruction()
@@ -826,6 +840,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
 
   const dispose = (): void => {
     if (disposed) return
+    options.discovery?.dispose()
     disposed = true
     interactionState = 'DISPOSED'
     loopGeneration += 1
@@ -875,6 +890,7 @@ export function mountLandscape(container: HTMLElement, options: LandscapeOptions
       return status === 'mounted' && !disposed ? interactionControl : undefined
     },
     previewConstruction(): void {
+      if (options.discovery) return
       if (disposed || status !== 'mounted' || interactionState !== 'ACTIVE') return
       lastInput = 'construction'
       if (reducedMotion) {

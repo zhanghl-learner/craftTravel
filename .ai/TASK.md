@@ -1,5 +1,20 @@
 # Current task
 
+`CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
+independent ChatGPT review** (2026-12-21). Started clean/equal origin at
+`4db21221e492a35b4144e81df5e3839983b76a9f` on
+`codex/p22a-sandbox-prototype`. Formal sandbox Temple now starts unbuilt when
+undiscovered, builds after real player proximity, persists only on completion,
+and restores fully built through shared Progress. Save failures show unsaved;
+independent previews stay unchanged. `npm ci`, static/build/patch/audits,
+396/396 unit and two unchanged-freeze 106/106 browser rounds passed. M4 Metal
+budgets passed; visual/video evidence awaits independent review. ISSUE-021
+OPEN, B4 and main merge not started. See HANDOFF and
+`docs/SANDBOX_LANDMARK_PROGRESS.md`.
+
+## Previous task (historical)
+
+
 `CT-P22B2-BEIJING-SANDBOX-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
 independent ChatGPT visual/video review**. Starting baseline
 `d8ceff7ab0435c383b414dced91a3ee79d91eb5e` on

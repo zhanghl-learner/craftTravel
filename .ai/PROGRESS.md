@@ -1,5 +1,18 @@
 # Engineering progress
 
+## CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001 — 2026-12-21
+
+Started clean/equal origin at `4db21221e492a35b4144e81df5e3839983b76a9f`.
+Formal Beijing sandbox Temple now uses actual player proximity, existing
+six-group timeline and shared Progress V1 ID; completed discovery restores in
+both sandbox and paper Beijing. Unknown-version/write-failure sessions show
+unsaved. Preview mounts retain replay/storage isolation. `npm ci`,
+typecheck/lint/build/patch/diff/audits, 396 unit, scoped 4/4 and two frozen
+106/106 full browser rounds passed. M4 Metal four-cell budget and real visual
+captures recorded. ENGINEERING COMPLETE pending independent review. ISSUE-021
+OPEN; B4 not started. Evidence and limits in HANDOFF and the B3 doc.
+
+
 2026-12-20 B2 Beijing sandbox formal opt-in: B1 independent visual review
 ACCEPTED per approved intake. Explicit `runtime=sandbox` for Beijing now uses
 the one existing SceneHost with per-instance mounted/lifecycle readiness, 30 s

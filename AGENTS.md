@@ -80,6 +80,19 @@ test configuration changes. B3 and later migration still need separate approval.
 
 ## Quality and current status
 
+### P22-B3 formal sandbox discovery boundary
+
+The approved `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001` permits only the
+explicit Beijing sandbox product variant to inject the existing Progress
+repository into an instance-owned Temple discovery controller. Real player
+proximity within the 11.7-unit plaza radius starts the existing 3.4-second
+six-group construction; only completion marks `temple-of-heaven`. A restored
+discovery starts fully built. Activation follows SceneHost readiness and
+current-instance acceptance. Isolated previews and B0/B1 adapter mounts stay
+full/replayable without Progress writes. This does not authorize B4, Guide,
+hotspots, Journal, schema/store, art/assets, SceneHost/Lease or debug writers.
+
+
 - Do not claim a test or visual check passed unless it was executed.
 - While Vite serves browser tests, write Playwright output and HTML reports outside the served repository tree, then copy evidence into ignored `frames/` after the server stops. Vite can reload pages when trace artifacts appear under its root; keep fixed ports, timeouts, retries and assertions unchanged when isolating output.
 - Validate every registered CityDefinition and add pure unit coverage when city identity, landmark identity, coordinates, mechanisms, or radii change.
