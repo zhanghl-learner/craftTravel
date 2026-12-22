@@ -16,8 +16,8 @@ function Evidence({ evidence }: { readonly evidence: GuideEvidence }) {
     </li>)}</ul>
   </details>
 }
-export function CulturalGuidePanel({ guide, onClose, onDisplayFailure, initialTarget, origin = 'card' }: {
-  readonly initialTarget?: GuideTarget; readonly origin?: 'card' | 'hotspot'; readonly guide: LandmarkGuide; readonly onClose: () => void; readonly onDisplayFailure: () => void
+export function CulturalGuidePanel({ guide, onClose, onDisplayFailure, initialTarget, origin = 'card', presentation = 'paper' }: {
+  readonly initialTarget?: GuideTarget; readonly origin?: 'card' | 'hotspot'; readonly presentation?: 'paper' | 'sandbox'; readonly guide: LandmarkGuide; readonly onClose: () => void; readonly onDisplayFailure: () => void
 }) {
   const target = resolveGuideTarget(guide, initialTarget)
   if (!target) throw new Error('Invalid cultural Guide target')
@@ -61,17 +61,18 @@ export function CulturalGuidePanel({ guide, onClose, onDisplayFailure, initialTa
     }}
     onCancel={(event) => { event.preventDefault(); event.stopPropagation(); onClose() }}>
     <header className="cultural-guide-header"><div><p className="cultural-guide-kicker">纸间旅行 · 文化手册</p><h2 id="cultural-guide-title">{guide.title}</h2></div>
-      <button ref={close} type="button" className="paper-button" onClick={onClose}>{origin === 'card' ? '返回地标介绍' : '返回纸艺场景'}</button></header>
+      <button ref={close} type="button" className="paper-button" onClick={onClose}>{presentation === 'sandbox' ? '返回沙盘场景' : origin === 'card' ? '返回地标介绍' : '返回纸艺场景'}</button></header>
     <nav className="cultural-guide-nav" aria-label="文化手册章节">{guide.chapters.map((item, i) =>
       <button className="paper-button" type="button" key={item.id} aria-current={i === index ? 'page' : undefined} onClick={() => turn(i)}>{chapterLabels[item.kind]}</button>)}</nav>
     <div ref={scroll} className="cultural-guide-scroll" tabIndex={0} role="region" aria-label="文化手册正文">
       <p className="cultural-guide-introduction">{guide.introduction}</p>
+      {presentation === 'sandbox' && <p className="cultural-guide-context-note">“纸艺观察”是项目既有内容表述；当前沙盘暂不提供对应三维热点入口。</p>}
       {highlight && <p className="cultural-guide-target-note" role="status">已定位到观察点：{chapter.observations.find((item) => item.id === highlight)?.title}</p>}
       <article key={chapter.id} className="cultural-guide-chapter"><p className="cultural-guide-kicker">{chapterLabels[chapter.kind]} · {index + 1} / {guide.chapters.length}</p>
         <h3>{chapter.title}</h3><p>{chapter.body}</p><Evidence evidence={chapter.evidence} />
         <div className="cultural-guide-observations">{chapter.observations.map((observation) => <section key={observation.id} data-observation-id={observation.id} data-target={highlight === observation.id} className={`cultural-guide-observation cultural-guide-${observation.kind}`}>
           <strong className="cultural-guide-kind">{observationLabels[observation.kind]}</strong><h4>{observation.title}</h4><p>{observation.body}</p>
-          {observation.evidence ? <Evidence evidence={observation.evidence} /> : <small>项目纸艺表达，非真实建筑复原；{listHotspots().some((item) => item.observationId === observation.id && item.landmarkId === guide.landmarkId) ? '可在纸艺场景观察。' : '此观察点尚未关联三维热点。'}</small>}
+          {observation.evidence ? <Evidence evidence={observation.evidence} /> : <small>项目纸艺表达，非真实建筑复原；{presentation === 'sandbox' ? '当前沙盘暂未提供三维观察入口。' : listHotspots().some((item) => item.observationId === observation.id && item.landmarkId === guide.landmarkId) ? '可在纸艺场景观察。' : '此观察点尚未关联三维热点。'}</small>}
         </section>)}</div>
       </article>
     </div>

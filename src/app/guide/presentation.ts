@@ -8,6 +8,10 @@ export const chapterIndex = (index: number, count: number) => Math.max(0, Math.m
 export function eligibleGuide(city: CityDefinition, id: string | null, discovered: boolean, guide: LandmarkGuide | undefined): guide is LandmarkGuide {
   return !!id && discovered && city.landmarks.some((landmark) => landmark.id === id) && guide?.cityId === city.id && guide.landmarkId === id
 }
+export function eligibleSandboxGuide(city: CityDefinition | undefined, id: string, landmark: { readonly enabled: boolean; readonly lifecycle: { readonly revealState: string }; readonly saveState: string } | undefined, persisted: boolean, guide: LandmarkGuide | undefined): guide is LandmarkGuide {
+  return !!city && landmark?.enabled === true && landmark.lifecycle.revealState === 'REVEALED'
+    && eligibleGuide(city, id, persisted || landmark.saveState === 'unsaved', guide)
+}
 export function referenceHref(reference: string): string | undefined {
   try { const url = new URL(reference); return ['http:', 'https:'].includes(url.protocol) ? url.href : undefined } catch { return undefined }
 }

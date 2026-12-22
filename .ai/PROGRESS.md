@@ -1,5 +1,20 @@
 # Engineering progress
 
+## CT-P22B4A-CULTURAL-GUIDE-INTEGRATION-001 — 2026-12-22
+
+Started clean/equal origin at `9a1d28baa36a1d8d64810f5854a6eeee87634df4`;
+B3 independent review accepted per B4A intake. Explicit Beijing sandbox now
+offers the existing Temple Guide only after completed, restored or current
+session-unsaved discovery. One GuideSessionOwner/Lease owns Reader focus,
+pause, close and navigation cleanup; paper cities and isolated previews keep
+their behavior. `npm ci`, typecheck/lint/build/patch/diff, 397 unit,
+production-only audit and two frozen 110/110 full browser rounds passed.
+Full `npm audit` could not complete because the registry failed. Four 30 s
+M4 Metal cells met budgets; network and visual/video evidence recorded in
+HANDOFF and the B4A doc. ENGINEERING COMPLETE pending independent visual/video
+review. ISSUE-021 OPEN; B4B/C and main merge not started.
+
+
 ## CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001 — 2026-12-21
 
 Started clean/equal origin at `4db21221e492a35b4144e81df5e3839983b76a9f`.

@@ -1,5 +1,54 @@
 # Current handoff
 
+`CT-P22B4A-CULTURAL-GUIDE-INTEGRATION-001`: **ENGINEERING COMPLETE — PENDING
+INDEPENDENT VISUAL REVIEW** (2026-12-22). Started clean/equal origin on
+`codex/p22a-sandbox-prototype` at
+`9a1d28baa36a1d8d64810f5854a6eeee87634df4`; main baseline
+`ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`. B3 was accepted by the
+approved B4A intake. Delivery is a normal commit/push on the development
+branch; obtain live HEAD with Git. No main merge or B4B/C work.
+
+Only the explicit Beijing sandbox product entry gains a user-triggered Temple
+Guide button after completed/restored discovery (or completed current-session
+unsaved discovery). `App` shares one GuideSessionOwner with paper cities and
+rechecks current SceneHost instance, generation, ACTIVE/mounted state,
+landmark lifecycle, Progress and Guide identity at click time. The existing
+Reader and suspension Lease provide three chapters, evidence, dialog/focus and
+paused simulation; sandbox context copy does not promise 3D hotspots. Navigation
+hides the Reader. Default paper Beijing, Guangzhou, Desk and previews remain
+unchanged. No assets, Host/Lease, Progress/Journal, cultural facts or hotspot
+registry changed.
+
+`npm ci`, typecheck, lint, **397/397** unit, build, Papercraft verifier,
+production-only audit (zero findings), `git diff --check` passed. Scoped new
+E2E **4/4** and related B2/B3/Guide/hotspot **26/26** passed. The **264-path**
+source/test/config/asset freeze SHA256 is
+`18441233e28e5cb6f8f3906167a7d36e95b3fe9206eb5bcd7e7ec16eec8a3b52`;
+post-test checks match. Two consecutive unchanged-candidate canonical 4184,
+one-worker, zero-retry/skip full browser rounds passed **110/110** in **29.7 m**
+and **30.3 m**. Logs, traces and reports are in ignored
+`frames/p22b4a-cultural-guide/{round1,round2}/`. Full `npm audit` did not
+complete: registry quick-audit returned HTTP 400, then timeout, then DNS
+ENOTFOUND. `npm ci` reported zero findings; this is not a completed full audit.
+
+Production preview requests/canvas/sandbox chunk/GLBs: paper Beijing
+**16/1/0/0**, Guangzhou **16/1/0/0**, Desk **20/0/0/0**, sandbox
+**49/1/1/11**. Four 30 s Apple M4 ANGLE Metal Standard/High cells at
+1440×900 and 1024×768 measured **59.97–60.00 FPS**, P95 **16.7–16.8 ms**,
+peak **215 draws/177,889 triangles**, 5,485,952 asset bytes. Each Guide
+pause stopped RAF and froze simulation/player/camera; close resumed; Desk
+ended at zero canvas/errors. Metal requests **55** include Reader/Desk after
+initial sandbox load. Raw matrix/network, three contact sheets, PNGs and
+real-operation `guide-and-resume.webm`/timeline are under
+`frames/p22b4a-cultural-guide/`; see
+`docs/SANDBOX_CULTURAL_GUIDE_INTEGRATION.md`. Independent visual/video approval
+and actual OS background/resume remain unverified. ISSUE-021 OPEN.
+
+---
+
+The B3 handoff below is historical; its independent review was accepted by
+the approved B4A intake.
+
 `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
 independent ChatGPT review** (2026-12-21). Started clean/equal origin on
 `codex/p22a-sandbox-prototype` at

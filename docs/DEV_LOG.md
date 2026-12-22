@@ -1,5 +1,23 @@
 # Development log
 
+## 2026-12-22 — B4A Beijing sandbox cultural Guide
+
+Starting clean/equal origin `9a1d28baa36a1d8d64810f5854a6eeee87634df4`;
+B3 accepted by the B4A intake. The existing Temple Reader is available from
+the formal sandbox card after completed/restored or current-session unsaved
+discovery. App reuses one GuideSessionOwner and Lease, rechecks the committed
+scene on click, and uses sandbox context copy to avoid promising 3D hotspots.
+Normal close restores opener focus; navigation invalidates the session.
+No art/assets, scene/Host/Lease, Progress/Journal, hotspot registry or
+cultural facts changed. The final 264-path freeze passed 397 unit and two
+consecutive 110/110 full E2E rounds (29.7/30.3 m); M4 Metal four-cell
+30 s exploration met frame and geometry budgets. Production-only audit passed
+with zero findings; full audit remained unavailable after registry failures.
+Visual PNGs, contacts and real-operation video await independent review.
+See HANDOFF and `docs/SANDBOX_CULTURAL_GUIDE_INTEGRATION.md`. ISSUE-021 OPEN;
+no B4B/C or main merge.
+
+
 ## 2026-12-21 — B3 Temple discovery and shared Progress
 
 Starting baseline `4db21221e492a35b4144e81df5e3839983b76a9f`, clean and

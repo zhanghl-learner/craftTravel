@@ -1,5 +1,14 @@
 # Confirmed decisions
 
+DEC-031 B4A: The approved task permits only the explicit Beijing sandbox
+variant to open the existing Temple cultural Reader after completed/restored
+or current-session unsaved discovery. Reuse the single App-owned
+GuideSessionOwner and SceneSuspensionLease, revalidate the committed instance
+and discovery on click, and provide sandbox context text without claiming 3D
+hotspots. The paper Reader remains the default presentation. B4B hotspots,
+B4C Journal, new facts, Host/Lease/Progress contracts and art remain separate.
+
+
 DEC-030 B3: Per user-approved `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001`,
 the formal Beijing sandbox variant alone consumes the existing authoritative
 Progress repository. Per-instance discovery activates only after SceneHost

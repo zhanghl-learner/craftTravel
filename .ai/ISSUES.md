@@ -1,5 +1,16 @@
 # Known issues and risks
 
+B4A closeout (2026-12-22): The explicit Beijing sandbox Temple Reader passed
+engineering, browser, performance and local visual capture gates. ISSUE-021
+remains OPEN for B4B 3D hotspots, B4C Journal and broader content migration.
+The Reader permits a finished unsaved session to read but does not turn it
+into persisted discovery. No cross-tab live sync or OS background/resume was
+verified. Independent visual/video acceptance is pending. Full `npm audit`
+was blocked by registry HTTP 400, timeout and DNS failure; production-only
+audit succeeded with zero findings. Existing >500 kB Three chunk warning and
+hardcoded E2E port remain.
+
+
 B3 closeout (2026-12-21): B2 visual/video was ACCEPTED per B3 intake. Formal
 Beijing sandbox Temple discovery and shared Progress V1 passed engineering
 gates; ISSUE-021 remains OPEN for Guide, hotspots, Journal, other landmarks,

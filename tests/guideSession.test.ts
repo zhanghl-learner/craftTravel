@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { GuideSessionOwner, suspensionMessages } from '../src/app/guide/guideSession'
-import { chapterIndex, chapterLabels, eligibleGuide, evidenceSources, observationLabels, referenceHref } from '../src/app/guide/presentation'
+import { chapterIndex, chapterLabels, eligibleGuide, eligibleSandboxGuide, evidenceSources, observationLabels, referenceHref } from '../src/app/guide/presentation'
 import { getCityDefinition } from '../src/cities'
 import { getLandmarkGuide } from '../src/content/guide/registry'
 import type { SceneSuspensionAccess, SuspensionAcquireResult, SuspensionFailure, SuspensionReleaseResult } from '../src/runtime/sceneSuspension'
@@ -95,6 +95,17 @@ describe('Guide presentation boundaries', () => {
     expect(eligibleGuide(city, guide.landmarkId, false, guide)).toBe(false)
     expect(eligibleGuide(city, guide.landmarkId, true, undefined)).toBe(false)
     expect(eligibleGuide(getCityDefinition('guangzhou')!, guide.landmarkId, true, guide)).toBe(false)
+  })
+  it('opens the sandbox Guide only for a completed, enabled Temple with a real or session-only discovery', () => {
+    const city = getCityDefinition('beijing')!, guide = getLandmarkGuide('temple-of-heaven')!
+    const landmark = (revealState: string, saveState = 'resting', enabled = true) => ({ enabled, lifecycle: { revealState }, saveState })
+    expect(eligibleSandboxGuide(city, guide.landmarkId, landmark('REVEALED', 'restored'), true, guide)).toBe(true)
+    expect(eligibleSandboxGuide(city, guide.landmarkId, landmark('REVEALED', 'unsaved'), false, guide)).toBe(true)
+    for (const state of ['RESTING', 'REVEALING']) expect(eligibleSandboxGuide(city, guide.landmarkId, landmark(state), true, guide)).toBe(false)
+    expect(eligibleSandboxGuide(city, guide.landmarkId, landmark('REVEALED', 'saved', false), true, guide)).toBe(false)
+    expect(eligibleSandboxGuide(city, guide.landmarkId, landmark('REVEALED', 'restored'), false, guide)).toBe(false)
+    expect(eligibleSandboxGuide(city, guide.landmarkId, landmark('REVEALED', 'unsaved'), false, getLandmarkGuide('summer-palace'))).toBe(false)
+    expect(eligibleSandboxGuide(getCityDefinition('guangzhou'), guide.landmarkId, landmark('REVEALED', 'unsaved'), false, guide)).toBe(false)
   })
   it('accepts only parsed absolute http(s) links and represents other references as text', () => {
     for (const value of ['javascript:alert(1)', 'data:text/html,x', 'file:///tmp/a', '//example.com', 'book page 9', 'not a URL']) expect(referenceHref(value)).toBeUndefined()

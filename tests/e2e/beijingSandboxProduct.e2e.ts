@@ -68,7 +68,7 @@ async function sandboxReady(page: Page) {
   }).toBe(true)
   await expect(page.locator('#scene-root canvas')).toHaveCount(1)
   await expect(page).toHaveURL(sandboxUrl)
-  await expect(page.getByText('不包含颐和园、文化手册', { exact: false })).toBeVisible()
+  await expect(page.getByText('不包含颐和园、三维文化热点', { exact: false })).toBeVisible()
   await expect(page.locator('.landmark-card, .cultural-guide-panel, .journal-shell')).toHaveCount(0)
   await expect(page.getByRole('button', { name: '画质：标准' })).toBeVisible()
 }

@@ -1,5 +1,20 @@
 # Current task
 
+`CT-P22B4A-CULTURAL-GUIDE-INTEGRATION-001`: **ENGINEERING COMPLETE — PENDING
+INDEPENDENT VISUAL REVIEW** (2026-12-22). Starting baseline
+`9a1d28baa36a1d8d64810f5854a6eeee87634df4` on
+`codex/p22a-sandbox-prototype`. The explicit Beijing sandbox now opens the
+existing Temple Reader only after completed/restored or session-unsaved
+discovery, with current-instance checks and shared suspension owner. Three
+chapters/evidence, focus, navigation cleanup and resumed input were verified.
+397 unit and consecutive frozen 110/110 browser rounds passed; four M4 cells
+met budgets. Full `npm audit` remained unverified because the registry failed;
+production-only audit passed. Independent visual/video review and OS
+background/resume remain pending. ISSUE-021 OPEN, B4B/C and main merge not
+started. See HANDOFF and `docs/SANDBOX_CULTURAL_GUIDE_INTEGRATION.md`.
+
+## Previous task (historical)
+
 `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001`: **ENGINEERING COMPLETE — pending
 independent ChatGPT review** (2026-12-21). Started clean/equal origin at
 `4db21221e492a35b4144e81df5e3839983b76a9f` on

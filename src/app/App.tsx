@@ -9,10 +9,10 @@ import { getLandmarkGuide, type LandmarkGuide } from '../content/guide/registry'
 import type { SceneSuspensionAccess } from '../runtime/sceneSuspension'
 import { bindSceneSuspension } from './sceneSuspensionAccess'
 import { GuideSessionOwner } from './guide/guideSession'
-import { eligibleGuide } from './guide/presentation'
+import { eligibleGuide, eligibleSandboxGuide } from './guide/presentation'
 import { CulturalGuidePanel } from './guide/CulturalGuidePanel'
 import { getCityDefinition } from '../cities'
-import { BEIJING_CITY_ID } from '../cities/beijing/data'
+import { BEIJING_CITY_ID, TEMPLE_OF_HEAVEN_ID } from '../cities/beijing/data'
 import { GUANGZHOU_CITY_ID } from '../cities/guangzhou/data'
 import { getLandmarkContent } from '../content/registry'
 import { getLandmarkContentEvidence } from '../content/evidence'
@@ -180,7 +180,6 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
   const onHotspotReturned = useCallback(() => setReturningHotspot(null), [])
   const closeGuide = useCallback(() => { if (openedGuide) guideOwner.close(openedGuide.identity) }, [guideOwner, openedGuide])
   const failGuide = useCallback(() => { if (openedGuide) guideOwner.displayFailed(openedGuide.identity) }, [guideOwner, openedGuide])
-  useEffect(() => guideOwner.attach(), [guideOwner])
 
   useEffect(() => {
     const onStatus = (event: CustomEvent<CraftTravelStatusDetail>) => setStatus(event.detail)
@@ -308,7 +307,7 @@ function CityLocalApp({ cityId, generation, guideBinding, guideOwner, isTransiti
   )
 }
 
-function BeijingSandboxApp({ transitioning, quality, landmark, onToggleQuality, onReturnToPaper, onOpenTravelDesk }: { readonly transitioning: boolean; readonly quality: 'standard' | 'high'; readonly landmark?: LandscapeSnapshot['landmark']; readonly onToggleQuality: () => void; readonly onReturnToPaper: () => void; readonly onOpenTravelDesk: () => void }) {
+function BeijingSandboxApp({ transitioning, quality, landmark, canRead, guideOpen, onOpenGuide, onToggleQuality, onReturnToPaper, onOpenTravelDesk }: { readonly transitioning: boolean; readonly quality: 'standard' | 'high'; readonly landmark?: LandscapeSnapshot['landmark']; readonly canRead: boolean; readonly guideOpen: boolean; readonly onOpenGuide: (opener: HTMLButtonElement) => void; readonly onToggleQuality: () => void; readonly onReturnToPaper: () => void; readonly onOpenTravelDesk: () => void }) {
   const discoveryText = landmark?.lifecycle.revealState === 'RESTING' ? '祈年殿尚未营建；走近广场可开始。'
     : landmark?.lifecycle.revealState === 'REVEALING' ? '祈年殿正在营建。'
     : landmark?.saveState === 'unsaved' ? '祈年殿已建成，本次探索已完成；存档未能永久保存。'
@@ -319,8 +318,9 @@ function BeijingSandboxApp({ transitioning, quality, landmark, onToggleQuality, 
       <p className="eyebrow">北京 · 局部探索预览</p>
       <h1>北京沙盘体验（试验）</h1>
       <p>游走祈年殿周边的立体沙盘。使用 WASD 或方向键移动，点击地面前往目标；可沿道路与桥梁探索。</p>
-      <small>这是局部场景试验，不包含颐和园、文化手册或实地打卡，也不代表完整北京地图。</small>
+      <small>这是局部场景试验，不包含颐和园、三维文化热点或实地打卡，也不代表完整北京地图。</small>
       <p className="sandbox-discovery-status" role="status" aria-live="polite">{discoveryText}</p>
+      {canRead && <button type="button" className="paper-button sandbox-guide-entry" aria-haspopup="dialog" aria-expanded={guideOpen} disabled={transitioning} onClick={(event) => onOpenGuide(event.currentTarget)}>翻开文化手册</button>}
     </header>
     <nav className="sandbox-product-actions" aria-label="北京沙盘导航">
       <button type="button" className="paper-button" aria-pressed={quality === 'high'} disabled={transitioning} onClick={onToggleQuality}>画质：{quality === 'high' ? '高' : '标准'}</button>
@@ -381,6 +381,9 @@ export function App({ sceneMode, sceneHost, initialError = null, initialRecovery
   const transitionAbort = useRef<AbortController | null>(null)
   const [guideError, setGuideError] = useState<string | null>(null)
   const [guideOwner] = useState(() => new GuideSessionOwner(() => sceneHost.getSuspensionAccess(), () => transitionLock.current, setGuideError))
+  const [openedSandboxGuide, setOpenedSandboxGuide] = useState<{ readonly identity: object; readonly sequence: number; readonly guide: LandmarkGuide } | null>(null)
+  const sandboxGuideSequence = useRef(0)
+  useEffect(() => guideOwner.attach(), [guideOwner])
   const generation = sceneHost.getSuspensionAccess()
   const guideBinding = useMemo(() => {
     // The facade identity participates even for a same-city rollback/remount.
@@ -389,6 +392,8 @@ export function App({ sceneMode, sceneHost, initialError = null, initialRecovery
   }, [sceneHost, generation])
   const generationCurrent = useCallback(() => generation !== undefined && generation === sceneHost.getSuspensionAccess() && !transitionLock.current, [generation, sceneHost])
   const isTransitioning = useCallback(() => transitionLock.current, [])
+  const closeSandboxGuide = useCallback(() => { if (openedSandboxGuide) guideOwner.close(openedSandboxGuide.identity) }, [guideOwner, openedSandboxGuide])
+  const failSandboxGuide = useCallback(() => { if (openedSandboxGuide) guideOwner.displayFailed(openedSandboxGuide.identity) }, [guideOwner, openedSandboxGuide])
   const pendingHistoryLocation = useRef<SceneLocation | null>(null)
   const navigateHistoryRef = useRef<(target: SceneLocation) => void>(() => {})
   const journeyStartLock = useRef(false)
@@ -610,6 +615,29 @@ export function App({ sceneMode, sceneHost, initialError = null, initialRecovery
     void runTransition(transition)
   }
 
+  const sandboxCity = getCityDefinition(BEIJING_CITY_ID)
+  const sandboxGuide = getLandmarkGuide(TEMPLE_OF_HEAVEN_ID)
+  const sandboxGuideEligible = sandboxSceneRef.current === sandboxScene && !!sandboxScene
+    && sceneHost.activeInstanceId === sandboxScene.instanceId && generationCurrent()
+    && eligibleSandboxGuide(sandboxCity, TEMPLE_OF_HEAVEN_ID, sandboxLandmark,
+      progressRepository.get().landmarks[TEMPLE_OF_HEAVEN_ID]?.discovered === true, sandboxGuide)
+  const openSandboxGuide = (opener: HTMLButtonElement) => {
+    const scene = sandboxSceneRef.current
+    if (!scene || scene !== sandboxScene || !generationCurrent()
+      || sceneHost.activeInstanceId !== scene.instanceId || scene.interaction?.state !== 'ACTIVE') return
+    const snapshot = scene.getLandscapeSnapshot()
+    if (snapshot.status !== 'mounted' || !eligibleSandboxGuide(sandboxCity, TEMPLE_OF_HEAVEN_ID,
+      snapshot.landmark, progressRepository.get().landmarks[TEMPLE_OF_HEAVEN_ID]?.discovered === true, sandboxGuide)) return
+    const identity = {}
+    const opened = guideOwner.open({ identity, generation, acquire: guideBinding.acquire, hide: (restoreFocus) => {
+      setOpenedSandboxGuide(null)
+      if (restoreFocus) queueMicrotask(() => {
+        if (opener.isConnected && sandboxSceneRef.current === scene && generationCurrent()) opener.focus()
+      })
+    } })
+    if (opened) setOpenedSandboxGuide({ identity, sequence: ++sandboxGuideSequence.current, guide: sandboxGuide })
+  }
+
   const transitioning = sceneState.status === 'TRANSITIONING'
   const transitionDestination = sceneState.status === 'TRANSITIONING' ? sceneState.to : displayLocation
 
@@ -624,8 +652,9 @@ export function App({ sceneMode, sceneHost, initialError = null, initialRecovery
         : displayLocation.type === 'REGIONAL_JOURNEY'
           ? <RegionalJourneyApp onComplete={completeSyntheticJourney} />
           : displayLocation.runtime === 'sandbox'
-            ? <BeijingSandboxApp transitioning={transitioning} quality={sandboxQuality} landmark={sandboxLandmark} onToggleQuality={toggleSandboxQuality} onReturnToPaper={returnToPaperBeijing} onOpenTravelDesk={() => openTravelDesk()} />
+            ? <BeijingSandboxApp transitioning={transitioning} quality={sandboxQuality} landmark={sandboxLandmark} canRead={sandboxGuideEligible} guideOpen={!!openedSandboxGuide} onOpenGuide={openSandboxGuide} onToggleQuality={toggleSandboxQuality} onReturnToPaper={returnToPaperBeijing} onOpenTravelDesk={() => openTravelDesk()} />
             : <CityLocalApp key={displayLocation.cityId} cityId={displayLocation.cityId} generation={generation} guideBinding={guideBinding} guideOwner={guideOwner} isTransitioning={isTransitioning} generationCurrent={generationCurrent} transitionPrototype={transitionPrototype && debugPrototypeActive} transitioning={transitioning} onOpenTravelDesk={() => openTravelDesk()} onOpenSandbox={enterBeijingSandbox} onRecordMemory={openTravelDesk} onReturnToWorldMap={returnToWorldMap} />}
+      {openedSandboxGuide && <CulturalGuidePanel key={openedSandboxGuide.sequence} guide={openedSandboxGuide.guide} presentation="sandbox" onClose={closeSandboxGuide} onDisplayFailure={failSandboxGuide} />}
       <TransitionOverlay phase={transitionPhase} destination={transitionDestination} />
       {guideError && <div className="cultural-guide-feedback" role="alert">{guideError}<button type="button" className="paper-button" onClick={() => setGuideError(null)}>知道了</button></div>}
       {transitionError && <div className="transition-error" role="alert">{transitionError}</div>}

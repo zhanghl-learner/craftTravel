@@ -92,6 +92,18 @@ current-instance acceptance. Isolated previews and B0/B1 adapter mounts stay
 full/replayable without Progress writes. This does not authorize B4, Guide,
 hotspots, Journal, schema/store, art/assets, SceneHost/Lease or debug writers.
 
+### P22-B4A Beijing sandbox cultural Guide boundary
+
+`CT-P22B4A-CULTURAL-GUIDE-INTEGRATION-001` permits the explicit Beijing
+sandbox product variant to open the existing Temple cultural Guide after
+completed or restored discovery. Reuse the single GuideSessionOwner, existing
+SceneSuspensionLease, Guide content and Reader with sandbox-specific context
+copy. The opener rechecks the current ready instance, generation, completed
+landmark and Progress/session-unsaved eligibility. The Reader is user-initiated
+and does not create discovery or Journal writes. This approval does not include
+three-dimensional hotspots, Journal integration, new cultural facts,
+art/assets, Progress/Host/Lease contracts, other cities or B4B/C.
+
 
 - Do not claim a test or visual check passed unless it was executed.
 - While Vite serves browser tests, write Playwright output and HTML reports outside the served repository tree, then copy evidence into ignored `frames/` after the server stops. Vite can reload pages when trace artifacts appear under its root; keep fixed ports, timeouts, retries and assertions unchanged when isolating output.

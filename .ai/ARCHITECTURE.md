@@ -1,5 +1,20 @@
 # Current architecture
 
+## P22-B4A sandbox cultural Guide consumer
+
+The explicit Beijing sandbox product variant consumes the existing Temple
+Guide definitions and React Reader. `App` retains one GuideSessionOwner across
+paper and sandbox locations. A pure eligibility helper checks city/Guide
+identity, REVEALED lifecycle, enabled landmark and persisted or current-session
+unsaved discovery. At click time App also checks the current SceneHost instance,
+generation, ACTIVE interaction and mounted snapshot before acquiring its
+existing suspension Lease. The native dialog owns chapter/focus behavior;
+normal close restores a connected opener, while navigation hides without old
+focus restoration. Sandbox presentation copy clarifies that existing paper
+observations do not provide sandbox 3D hotspots. No new scene event, debug
+writer, content fact, persistence store or renderer integration is introduced.
+
+
 ## P22-B3 formal sandbox Temple discovery
 
 Only the explicit Beijing sandbox branch in `sceneLoader` passes the existing

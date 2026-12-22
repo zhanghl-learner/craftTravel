@@ -185,6 +185,7 @@ button { font: inherit; }
 .travel-desk-button-with-debug { top: 76px; }
 .sandbox-entry-button { position: absolute; top: 28px; right: 142px; z-index: 2; pointer-events: auto; }
 .sandbox-discovery-status { margin: 8px 0 0; font-size: 12px; font-weight: 700; color: #315d49; }
+.sandbox-guide-entry { margin-top: 8px; min-height: 40px; }
 .sandbox-product-shell { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
 .sandbox-product-card { position: absolute; top: 24px; left: 26px; width: min(350px, calc(100vw - 52px)); padding: 18px 20px; color: #312a22; background: #f2e8d7ed; border: 1px solid #927a5e; border-radius: 14px; box-shadow: 0 12px 32px #28241945; pointer-events: auto; }
 .sandbox-product-card h1 { margin: 4px 0 12px; font-size: 21px; }

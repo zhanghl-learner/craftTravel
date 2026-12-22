@@ -1,5 +1,16 @@
 # Roadmap
 
+2026-12-22: `CT-P22B4A-CULTURAL-GUIDE-INTEGRATION-001` is ENGINEERING
+COMPLETE pending independent visual/video review. The explicit Beijing
+sandbox can open the existing Temple Reader after completed/restored or
+session-unsaved discovery. One existing Guide owner pauses/resumes the scene;
+three chapters and source evidence are retained. 397 unit, two frozen
+110/110 browser rounds and four M4 Metal budget cells passed. Full npm audit
+was blocked by registry failures; production-only audit passed. ISSUE-021
+OPEN; B4B/C and main merge not started. See
+`docs/SANDBOX_CULTURAL_GUIDE_INTEGRATION.md`.
+
+
 2026-12-21: `CT-P22B3-LANDMARK-PROGRESS-INTEGRATION-001` is ENGINEERING
 COMPLETE pending independent visual/video review. Explicit Beijing sandbox
 Temple uses real player proximity and the existing construction timeline,
