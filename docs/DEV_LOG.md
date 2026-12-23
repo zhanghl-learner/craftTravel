@@ -1,5 +1,17 @@
 # Development log
 
+## 2026-12-23 — P23-A1 independent paper Temple, visual Gate A
+
+Main-based P23 worktree created without touching P22. Verified frozen V2 ZIP
+manifest; generated original editable Blender source and 0.94 MB GLB with six
+component roots. Built a separate local preview, captured actual browser and
+Blender views and two compressed contact sheets. Fixed rotated rail placement,
+opened up the three roof tiers, coloured the clerestory paper faces and
+synchronized screenshot capture after initial visual inspection. GLB inspector
+and M4 Metal 30 s budget check passed. Candidate awaits independent visual
+approval before Gate B; paper grain/detail remain a visual concern.
+
+
 ## 2026-12-07 — Phase 0 start
 
 - Confirmed empty Git repository; Node 22.20.0, npm 10.9.3, Git 2.39.5.

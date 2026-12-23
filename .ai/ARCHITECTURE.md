@@ -1,5 +1,16 @@
 # Current architecture
 
+## P23-A1 independent benchmark
+
+`p23-landmark-preview.html` is a Vite dev-only HTML entry, outside the formal
+index build and product router. `src/p23/landmark/preview.ts` owns one Three
+renderer/camera/OrbitControls, local GLB fetch, ResizeObserver and RAF.
+Disposal aborts fetch, invalidates late parse callbacks, releases geometry,
+materials, controls, observer and renderer. `tools/art/blender/p23/` produces
+an editable .blend and GLB with six stable component roots. No existing city,
+SceneHost, Progress, Guide, Journal or P22 asset import is involved.
+
+
 ## Local Journal V1 boundary
 
 `src/journal/` is a separate local-first personal-memory domain. Native IndexedDB `crafttravel-journal` v1 stores entries and original photo Blobs in two object stores with atomic cross-store transactions. Pure validation uses injected city/landmark lookups; the production adapter reads existing CityDefinitions. Journal does not own virtual discovery, touch `crafttravel:progress`, or depend on React/Three.js/SceneHost. P20-B adds a text-only `JournalPanel` inside Travel Desk, using the repository result API and registry-derived city/landmark options. Opening or closing it does not change URL/history or mount a canvas. P20-C adds a local photo gallery using the existing Repository photo operations and temporary object URLs. No network upload, cloud or AI processing exists. See `docs/JOURNAL_ARCHITECTURE.md`.

@@ -1,5 +1,17 @@
 # Current Codex task
 
+- Task: `CT-P23A1-PAPER-LANDMARK-BENCHMARK-001`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`, starting from
+  clean main `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
+- Status: **GATE A CANDIDATE — PENDING INDEPENDENT VISUAL REVIEW**.
+- Delivered: original static Blender Temple and GLB, six stable groups, matte
+  local browser preview, native Blender/browser screenshots, two contacts,
+  GLB inspection and M4 Metal 30 s measurement.
+- Gate B is not authorized until visual acceptance. Do not start A2–A5 or
+  P22-B4B/C. See HANDOFF and `docs/P23_LANDMARK_BENCHMARK.md`.
+
+## Historical main task
+
 - Task: `CT-P21D-CULTURAL-EXPERIENCE-POLISH-001`
 - Starting baseline: `341994e2283c4dccaecff64fce4cba80281f5027`; clean/equal fetched `origin/main`.
 - Working branch: `codex/ds-dev` in a user-requested transitional worktree; original `main` untouched.

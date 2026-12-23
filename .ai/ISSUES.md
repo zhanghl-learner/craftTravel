@@ -1,5 +1,13 @@
 # Known issues and risks
 
+P23-A1 Gate A: independent visual review is pending. The current geometric
+paper model has no fibre texture/print; close inspection may still read as
+faceted low-poly rather than handcrafted card. The old main product is not
+integrated or replaced. Gate B production-build byte comparison, full tests,
+audit and lifecycle stress are deferred until visual approval. The 141 draw
+count leaves only 9 calls below the A1 preview suggestion of 150.
+
+
 ## ISSUE-015 — Local Journal recovery and photo privacy remain limited
 
 - Status: PARTIALLY MITIGATED by P20-F complete Journal backup/restore within its supported budget.

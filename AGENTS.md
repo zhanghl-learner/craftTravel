@@ -49,6 +49,16 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 ## Quality and current status
 
+### P23-A1 independent paper landmark benchmark
+
+`CT-P23A1-PAPER-LANDMARK-BENCHMARK-001` starts from main in an independent
+`codex/p23-paper-world` worktree. Only a static original Temple GLB, editable
+Blender source, dev-only preview, local tests/evidence and P23 documentation are
+authorized. Art Direction V2.0 references are the visual target, not runtime
+textures. P22-B4B/C, production routes, old city scenes and product domains
+remain untouched. Gate A must stop for independent visual approval before
+Gate B full regression or later P23 tasks.
+
 - Do not claim a test or visual check passed unless it was executed.
 - Validate every registered CityDefinition and add pure unit coverage when city identity, landmark identity, coordinates, mechanisms, or radii change.
 - A city with multiple landmarks must keep lifecycle, proximity, reveal timing, hit resolution, and Progress writes independent by stable Landmark ID. Preserve existing debug aliases when extending a scene.

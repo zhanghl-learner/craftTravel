@@ -1,0 +1,14 @@
+:root { font-family: Georgia, 'Noto Serif SC', serif; color: #4b392d; background: #efe7d9; }
+* { box-sizing: border-box; }
+html, body, #p23-root { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+.p23-preview { position: relative; width: 100%; height: 100%; overflow: hidden; background: #efe7d9; }
+.p23-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.p23-panel { position: absolute; top: 18px; left: 18px; max-width: 340px; padding: 16px 18px;
+  background: rgba(250, 244, 232, .94); border: 1px solid #bba98e; box-shadow: 0 6px 24px #685d4929; }
+.p23-panel h1 { margin: 0 0 8px; font-size: 19px; }
+.p23-panel p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; }
+.p23-panel button { border: 1px solid #80644b; background: #f2e8d5; color: #4b392d; padding: 7px 10px;
+  margin: 0 6px 6px 0; font: inherit; font-size: 12px; cursor: pointer; }
+.p23-panel button:focus-visible { outline: 3px solid #365e8d; outline-offset: 2px; }
+.p23-panel [role=status] { display: block; font-size: 12px; }
+.p23-preview[data-clean='true'] .p23-panel { display: none; }

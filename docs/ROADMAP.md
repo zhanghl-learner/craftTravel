@@ -1,5 +1,12 @@
 # Roadmap
 
+2026-12-23: P23-A1 independent static paper Temple Gate A candidate awaits
+user/ChatGPT visual review. Original Blender/GLB, browser/Blender frames and
+M4 budget evidence exist on `codex/p23-paper-world`, based on main without
+P22 cherry-pick. Gate B full regression and P23-A2–A5 remain unstarted;
+P22-B4B/C paused. See `docs/P23_LANDMARK_BENCHMARK.md`.
+
+
 ## Phase 0 — implementation and context closeout complete; awaiting product/architecture sign-off
 
 - [x] Environment and empty-repository audit

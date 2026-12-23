@@ -1,5 +1,14 @@
 # Engineering progress
 
+2026-12-23 P23-A1 Gate A candidate on independent main-based P23 branch:
+Art V2.0 ZIP/manifest verified. Original Blender parametric Temple, editable
+.blend, local GLB and dev-only single-scene viewer built. Six fixed views,
+native Blender frame and two small contacts captured. GLB inspection passed
+six-node/material/triangle/resource budgets; M4 Metal 30 s rotation/zoom
+measured 60 FPS/P95 16.8 ms, 141 draws/36,988 shadow-inclusive triangles.
+Visual approval pending; full Gate B intentionally not run. P22-B4B/C paused.
+
+
 Updated: 2026-12-14
 Phase 0 implementation baseline: `714f82c384933334eb6cda8949b1a92c5817b324`
 CT-P0-CLOSEOUT-001 task starting baseline: `714f82c384933334eb6cda8949b1a92c5817b324`

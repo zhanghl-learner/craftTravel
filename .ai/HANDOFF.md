@@ -1,5 +1,39 @@
 # Latest handoff
 
+Task: `CT-P23A1-PAPER-LANDMARK-BENCHMARK-001`, **Gate A candidate — PENDING
+INDEPENDENT VISUAL REVIEW** (2026-12-23). Independent worktree
+`/Users/zhl/Documents/ChatGPT/craftTravel-p23`, branch `codex/p23-paper-world`,
+started clean at main `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd`.
+P22 development branch stayed at `fdea7d783ca3782d67ad7f55be299fac1e7f07e8`.
+Obtain delivery HEAD from Git, not this text. No main/P22 merge or B4B/C.
+
+Frozen V2 reference ZIP SHA256 `048783c57b2b439075728709909932b6b79dcf042c9f299bf6f577f975d49081`;
+all six manifest original/light pairs matched. `A-LANDMARK` is the primary
+silhouette, `V4-DETAIL` material/detail, `V4-GAME` game-view check. Blender
+5.3.1 generated original `temple_paper_v1.blend` and 938,796-byte GLB from
+`tools/art/blender/p23/build_temple.py`. Six roots: base, hall, roofLower,
+roofMiddle, roofUpper, finial. Source/GLB SHA256: `8aef6ed3921f7693f143dfcd676745a14e0d5c72b4f1eed91c30ecf8b980c49f` /
+`b8365a556ee7c41467dd0dede3e93e03dadf1e9f7b34d33b7edb4c97775fcf5d`.
+Blender Z-up/front -Y maps to glTF Y-up/front +Z; geometry has 18,488
+triangles, 15 matte materials, no textures/external resources. Six fixed
+browser views and native Blender Workbench render are in ignored
+`frames/p23a1-landmark/`; contacts `contact-overview.jpg` and
+`contact-details.jpg` are below 200 kB each. Early blank front/back shots were
+replaced after waiting two rendered frames.
+
+Observed local checks: typecheck and lint PASS; lint initially found one
+unused import, removed and rechecked; GLB inspector PASS;
+browser six views 1 canvas, 0 page errors. M4 ANGLE Metal 1440×900 DPR2,
+30 s rotation/zoom: 60 FPS, P95 16.8 ms, max 141 draws/36,988 triangles
+including shadow pass. No full Gate B tests, build comparison, audits or
+canonical E2E ran before independent visual approval. The model uses geometric
+paper folds/edges but has no fibre print; roof silhouette/material finish
+remain a visual review decision. See `docs/P23_LANDMARK_BENCHMARK.md`.
+
+---
+
+The P21-D handoff below is historical main context; P23 task supersedes it.
+
 Task: `CT-P21D-CULTURAL-EXPERIENCE-POLISH-001`
 Starting baseline: `341994e2283c4dccaecff64fce4cba80281f5027`; clean and equal to fetched `origin/main` at start.
 Delivery state: **COMPLETE pending ChatGPT engineering review and independent visual acceptance**. Final commit SHA, branch/remote equality and clean state must be read from terminal `git log -1`, `git status --short --branch` and remote checks; this file does not claim a self-referential SHA.

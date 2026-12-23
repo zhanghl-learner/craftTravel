@@ -1,5 +1,13 @@
 # Confirmed decisions
 
+DEC-032 P23-A1: User-frozen Art Direction V2.0 selects V4 synthesis, with
+`A-LANDMARK` primary for the Temple, `V4-DETAIL` for detail/material and
+`V4-GAME` for game-view inspection. Build only a separate static Blender/GLB
+benchmark and dev-only preview from main. Gate A visual approval precedes
+Gate B regression and later P23/P22 work. This is a confirmed task boundary,
+not acceptance of the candidate visual.
+
+
 ## DEC-020 — Journal V1 is local and separate from Progress
 
 - Status: Confirmed by `CT-P20A-JOURNAL-FOUNDATION-001` task.
