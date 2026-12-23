@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-033 P23-A1 R1: User task authorizes only three local craft samples and shared Paper Material V1, followed by independent Gate A1 visual approval. Full Temple V2 and Gate B remain blocked until separate approval. This records the task boundary, not acceptance of the sample's appearance.
+
+
 DEC-032 P23-A1: User-frozen Art Direction V2.0 selects V4 synthesis, with
 `A-LANDMARK` primary for the Temple, `V4-DETAIL` for detail/material and
 `V4-GAME` for game-view inspection. Build only a separate static Blender/GLB

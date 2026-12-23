@@ -49,6 +49,11 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 ## Quality and current status
 
+### P23-A1 R1 local craft gate
+
+`CT-P23A1-R1-PAPER-CRAFT-REFINEMENT-001` authorizes only independent roof, door and stair paper samples, shared material, local preview, diagnosis, targeted checks and review evidence on `codex/p23-paper-world`. Preserve the original V1 Temple. Gate A1 remains pending independent visual approval; do not begin the complete V2 (Gate A2), full Gate B or product integration from this candidate alone. See `docs/P23_R1_CRAFT_REVIEW.md`.
+
+
 ### P23-A1 independent paper landmark benchmark
 
 `CT-P23A1-PAPER-LANDMARK-BENCHMARK-001` starts from main in an independent

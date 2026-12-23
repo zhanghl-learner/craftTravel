@@ -1,0 +1,22 @@
+{
+  "version": "Paper Material V1 / R1 Gate A1",
+  "seed": 231,
+  "units": "metres",
+  "nodes": [
+    "roofSample",
+    "doorSample",
+    "stairSample"
+  ],
+  "fibreTexture": "paper_atlas_256x512.png",
+  "textureSize": [
+    256,
+    512
+  ],
+  "cardThicknessMetres": 0.038,
+  "rebuild": "Blender --background --python tools/art/blender/p23/craft_samples/build.py",
+  "files": {
+    "craft_samples_v1.glb": "dac5492b3c0208347e360a71d5e82282f8943dbae5d21a49660c431127c0947c",
+    "paper_atlas_256x512.png": "e78e3397d3ec4037487f54199951d2d8d4f265656d228bcc96fb60ac8cc68e2f",
+    "craft_samples_v1.blend": "4f81870e5e4d4200c156911f48226475325f32e7ba64e178c645ea1c8ad005ab"
+  }
+}

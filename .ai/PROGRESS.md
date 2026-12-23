@@ -1,5 +1,8 @@
 # Engineering progress
 
+2026-12-23 `CT-P23A1-R1-PAPER-CRAFT-REFINEMENT-001` Gate A1 candidate: diagnosed V1 base's brown upper face as a `ring()` face/material-index error using a Blender ray and neutral-shadow render. Built three independent roof/door/stair craft samples with one generated fibre atlas; retained V1 model/script. GLB inspector, typecheck, lint, 10 browser mount/dispose cycles and local screenshots passed. Gate A1 awaits independent visual approval; Gate A2/B not started. Details in `docs/P23_R1_CRAFT_REVIEW.md`.
+
+
 2026-12-23 P23-A1 Gate A candidate on independent main-based P23 branch:
 Art V2.0 ZIP/manifest verified. Original Blender parametric Temple, editable
 .blend, local GLB and dev-only single-scene viewer built. Six fixed views,

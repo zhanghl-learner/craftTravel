@@ -1,5 +1,17 @@
 # Latest handoff
 
+Task `CT-P23A1-R1-PAPER-CRAFT-REFINEMENT-001` **Gate A1 candidate — PENDING INDEPENDENT VISUAL REVIEW** (2026-12-23). Independent worktree `craftTravel-p23`, branch `codex/p23-paper-world`, starting baseline `e5f128d415380ba3fa46756abc7a6140935ff80f` equal to fetched origin. At start origin/main `ac516fb9c6ec36fa24e6ad8e9376d339d15d7edd` and P22 `fdea7d783ca3782d67ad7f55be299fac1e7f07e8`. Obtain delivery SHA with Git; do not use a self-referential handoff SHA. No main/P22 merge.
+
+V1 diagnosis: horizontal upper base at two ray points has `cut edge umber` material because `ring()` interleaves faces before assigning an edge range at `2*n`; neutral-shadow render retains brown. V1 source/model untouched. New independent `roofSample`, `doorSample`, `stairSample`, shared generated fibre atlas, editable blend, GLB, manifest and isolated `p23-craft-preview.html` are described in `docs/P23_R1_CRAFT_REVIEW.md`. Only `src/p23/landmark/preview.ts` was extended for an opt-in sample URL/part/neutral setting; default V1 URL and shadow behavior remain. No formal product entry, dependency or lockfile edit.
+
+Actual targeted checks: typecheck/lint/GLB inspector/git diff --check exit 0. Inspector reports 272,616-byte GLB SHA256 `dac5492b3c0208347e360a71d5e82282f8943dbae5d21a49660c431127c0947c`, 3 roots, 15 meshes, 11 materials, 1,740 model triangles, one 256×512 image. Chromium SwiftShader captured 13 fixed sample views, one canvas, zero page errors; combined max 42 draws/3,506 triangles including shadow. Ten sequential mount/dispose cycles passed; forced 404 displayed error; immediate double-dispose left no host nodes. Actual Blender Workbench render completed after allowing local Metal access. Contact JPGs are 38,565/37,605 B. Evidence is ignored under `frames/p23a1-r1-review/`; raw images remain local. These numbers are local coupon checks, not full Temple/M4 claims.
+
+Gate A1 visual acceptance is still open, and the small roof sector may need tuning in the future six-group silhouette. Gate A2 complete V2, Gate B full regression/build comparison/audits, P23 A2+ and P22 follow-ups remain unstarted. The DeepSeek 413 short-context control stays in effect. Review the two contacts and originals, then request explicit Gate A1 approval before any A2 work.
+
+---
+
+Previous P23-A1 V1 handoff follows for historical context.
+
 Task: `CT-P23A1-PAPER-LANDMARK-BENCHMARK-001`, **Gate A candidate — PENDING
 INDEPENDENT VISUAL REVIEW** (2026-12-23). Independent worktree
 `/Users/zhl/Documents/ChatGPT/craftTravel-p23`, branch `codex/p23-paper-world`,

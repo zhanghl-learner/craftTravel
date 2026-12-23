@@ -1,5 +1,8 @@
 # Known issues and risks
 
+P23-A1 R1: V1's brown base top is confirmed as a `ring()` face/material-index error. R1 corrects indexing in its independent arc coupon, while V1 remains intact for comparison. The coupons are not a complete six-group Temple; full silhouette, actual device performance and product isolation are unverified until approved later gates. Independent Gate A1 art review is pending.
+
+
 P23-A1 Gate A: independent visual review is pending. The current geometric
 paper model has no fibre texture/print; close inspection may still read as
 faceted low-poly rather than handcrafted card. The old main product is not
