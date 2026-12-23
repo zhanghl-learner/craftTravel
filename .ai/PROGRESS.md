@@ -1,5 +1,8 @@
 # Engineering progress
 
+2026-12-23 `CT-P23A1-R2-PAPER-FIRST-BENCHMARK-001` Gate R2-A candidate: built four paper-first coupons (continuous mountain/valley fold, seven separate cards, five through apertures, assembled/separated tab and slot) with one 512² Paper Material V2 atlas and an independent viewer. R1 60/100 visual rejection remains the reason for this work, not a passing score. GLB/PNG deterministic across two rebuilds, editable `.blend`, targeted asset/browser/typecheck/lint/build checks passed. Local GLB 436,216 B, 6,368 model triangles; browser SwiftShader 41 draws/12,748 shadow-inclusive triangles. Independent visual review pending; no R2-B/A2/Gate B. See `docs/P23_PAPER_FIRST_REVIEW.md`.
+
+
 2026-12-23 `CT-P23A1-R1-PAPER-CRAFT-REFINEMENT-001` Gate A1 candidate: diagnosed V1 base's brown upper face as a `ring()` face/material-index error using a Blender ray and neutral-shadow render. Built three independent roof/door/stair craft samples with one generated fibre atlas; retained V1 model/script. GLB inspector, typecheck, lint, 10 browser mount/dispose cycles and local screenshots passed. Gate A1 awaits independent visual approval; Gate A2/B not started. Details in `docs/P23_R1_CRAFT_REVIEW.md`.
 
 

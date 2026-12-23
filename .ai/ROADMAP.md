@@ -1,5 +1,8 @@
 # AI collaboration roadmap
 
+2026-12-23 P23-A1 R2-A Paper Craft Lab engineering candidate awaits independent visual review. R1 visual 60/100 failed; R2-B, full Temple A2 and Gate B are blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.
+
+
 ## Phase 0 — Beijing paper-core validation
 
 Status:

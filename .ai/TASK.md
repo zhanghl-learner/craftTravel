@@ -1,5 +1,12 @@
 # Current Codex task
 
+- Task: `CT-P23A1-R2-PAPER-FIRST-BENCHMARK-001`, **Gate R2-A only**.
+- Starting baseline: `72e78a51e54139d5f6048890b43a653fbb30c605`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING CANDIDATE / PENDING INDEPENDENT VISUAL REVIEW**. Four independent Paper Craft Lab coupons and Paper Material V2 are delivered. R1 visual 60/100 remains failed. R2-B, full Temple A2 and Gate B are blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.
+
+## Prior R1 task
+
 - Task: `CT-P23A1-R1-PAPER-CRAFT-REFINEMENT-001` Gate A1 only.
 - Baseline: `e5f128d415380ba3fa46756abc7a6140935ff80f`, branch `codex/p23-paper-world` in independent `craftTravel-p23` worktree.
 - Status: **GATE A1 CANDIDATE — PENDING INDEPENDENT VISUAL REVIEW**. Three local craft samples and Paper Material V1 are delivered; full Temple V2 (Gate A2) and full Gate B are not authorized. See `docs/P23_R1_CRAFT_REVIEW.md` and current HANDOFF.

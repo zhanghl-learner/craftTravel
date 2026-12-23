@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-034 P23-A1 R2: The user task authorizes only Gate R2-A: four foundational Paper Craft Lab coupons and Paper Material V2, with independent visual review before R2-B. Keep the V1 Temple and R1 samples frozen; do not infer approval of the R2-A visual from engineering checks. R2-B, full A2 and Gate B require later decisions.
+
+
 DEC-033 P23-A1 R1: User task authorizes only three local craft samples and shared Paper Material V1, followed by independent Gate A1 visual approval. Full Temple V2 and Gate B remain blocked until separate approval. This records the task boundary, not acceptance of the sample's appearance.
 
 

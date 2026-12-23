@@ -1,0 +1,318 @@
+{
+  "version": "P23 R2-A Paper Material V2",
+  "seed": 2302,
+  "units": "metres",
+  "license": "Original CraftTravel procedural work",
+  "roots": [
+    "foldedSheet",
+    "layeredCard",
+    "cutoutSheet",
+    "tabAndSlot"
+  ],
+  "palette": [
+    {
+      "hex": "#F2E8D5",
+      "name": "ivory face"
+    },
+    {
+      "hex": "#365E8D",
+      "name": "mineral blue"
+    },
+    {
+      "hex": "#B34D40",
+      "name": "cinnabar red"
+    },
+    {
+      "hex": "#38694F",
+      "name": "pine teal"
+    },
+    {
+      "hex": "#D5A44D",
+      "name": "ginkgo gold"
+    },
+    {
+      "hex": "#E6D8BD",
+      "name": "warm paper core"
+    }
+  ],
+  "texture": {
+    "file": "paper_material_v2_512.png",
+    "size": [
+      512,
+      512
+    ],
+    "channels": "sRGB base colour + alpha",
+    "source": "deterministic generated fibre, low frequency pulp and sparse fleck"
+  },
+  "thicknessMetres": [
+    0.038,
+    0.04,
+    0.042,
+    0.045
+  ],
+  "folds2D": [
+    -1.05,
+    -0.25,
+    0.6
+  ],
+  "cutoutRemovedCells": [
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      17,
+      3
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      18,
+      3
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      18,
+      13
+    ]
+  ],
+  "slotMetres": [
+    0.36,
+    0.24
+  ],
+  "tongueMetres": [
+    0.23,
+    0.038
+  ],
+  "rebuild": "Blender --background --python tools/art/blender/p23/paper_lab/build.py",
+  "files": {
+    "paper_lab_v2.blend": "0dc93ce0c1d8c38e3a9f8ce4192305690ae47e3f4b62e2ae5533c9ce5ae4f92b",
+    "paper_lab_v2.glb": "6440e1af0c83d0d215f2889e5ee9749191c9a88627622aab389d0e651a5e007d",
+    "paper_material_v2_512.png": "55afcf49af20340db45b929c6bdb2a4fe300376b3ab5d3ffe1268ce1c4172904"
+  }
+}

@@ -1,5 +1,8 @@
 # Roadmap
 
+2026-12-23: P23-A1 R2-A Paper Craft Lab delivered as an independent visual-review candidate. R1 60/100 failed; R2-B, full Temple A2 and Gate B remain blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.
+
+
 2026-12-23: P23-A1 independent static paper Temple Gate A candidate awaits
 user/ChatGPT visual review. Original Blender/GLB, browser/Blender frames and
 M4 budget evidence exist on `codex/p23-paper-world`, based on main without

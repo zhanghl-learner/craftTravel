@@ -1,5 +1,8 @@
 # Known issues and risks
 
+P23-A1 R2-A: R1's independent visual score was 60/100, so the previous roof and door remain rejected. The new abstract lab's cardstock impression at game scale is unapproved; its material comparison is a runtime repack of the frozen R1 atlas, not a rebuild of R1 geometry. Blender 5.3.1 saved different `.blend` bytes on repeated runs although GLB and PNG hashes matched; the current manifest hashes the delivered editable file. Hardware M4 performance and full-product regression are deferred by the visual gate.
+
+
 P23-A1 R1: V1's brown base top is confirmed as a `ring()` face/material-index error. R1 corrects indexing in its independent arc coupon, while V1 remains intact for comparison. The coupons are not a complete six-group Temple; full silhouette, actual device performance and product isolation are unverified until approved later gates. Independent Gate A1 art review is pending.
 
 
