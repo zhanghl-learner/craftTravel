@@ -23,9 +23,9 @@ const palette: Record<string, { hex: string; band: number; oldBand: number }> = 
   'warm paper core': { hex: '#E6D8BD', band: 5, oldBand: 10 },
 }
 
-function release(object: Object3D) {
+function release(object: Object3D, ownedTextures: Iterable<Texture> = []) {
   const materials = new Set<Material>()
-  const textures = new Set<Texture>()
+  const textures = new Set<Texture>(ownedTextures)
   object.traverse(node => {
     if (!(node instanceof Mesh)) return
     node.geometry.dispose()
@@ -87,6 +87,7 @@ export function mountPaperLab(host: HTMLElement) {
   scene.add(board)
   let model: Group | null = null
   let oldAtlas: Texture | null = null
+  const ownedTextures = new Set<Texture>()
   let disposed = false
   let raf = 0
   let generation = 1
@@ -159,6 +160,7 @@ export function mountPaperLab(host: HTMLElement) {
       oldAtlas=new CanvasTexture(canvas)
       oldAtlas.colorSpace=SRGBColorSpace
       oldAtlas.flipY=false
+      ownedTextures.add(oldAtlas)
     }
     await new Promise<void>((resolve,reject) => new GLTFLoader().parse(buffer,'',gltf=>{
       if(disposed||generation!==current) {release(gltf.scene);resolve();return}
@@ -168,6 +170,9 @@ export function mountPaperLab(host: HTMLElement) {
         if(!(node instanceof Mesh)) return
         node.castShadow=true;node.receiveShadow=true
         const mats=Array.isArray(node.material)?node.material:[node.material]
+        for(const material of mats)
+          for(const value of Object.values(material))
+            if(value && typeof value==='object' && (value as Texture).isTexture) ownedTextures.add(value as Texture)
         if(mode==='v2') return
         for(const material of mats) {
           if(!(material instanceof MeshStandardMaterial)) continue
@@ -198,8 +203,8 @@ export function mountPaperLab(host: HTMLElement) {
     if(disposed) return
     disposed=true;generation++;abort.abort();cancelAnimationFrame(raf)
     resize.disconnect();controls.dispose()
-    if(model) release(model)
-    oldAtlas?.dispose()
+    if(model) release(model,ownedTextures)
+    else ownedTextures.forEach(texture=>texture.dispose())
     release(board);renderer.dispose();renderer.forceContextLoss();shell.remove()
   }}
 }

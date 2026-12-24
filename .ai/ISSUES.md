@@ -1,5 +1,7 @@
 # Known issues and risks
 
+P23-A1 R2-B (2026-12-24): independent six-dimension visual scoring remains OPEN. The isolated roof has no structural support and sector boundaries may be subtle at game scale; the door can read as a stencil rather than finished architecture, and the light stair can lose contrast. The tab/slot geometry and 51.8° noncoplanar fold passed inspection but visual credibility needs review. No complete Temple or M4 Metal benchmark was measured. R2-A preview texture disposal defect was fixed and targeted browser counts passed; this does not prove global GPU/heap leak freedom. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
+
 P23-A1 R2-A: R1's independent visual score was 60/100, so the previous roof and door remain rejected. The new abstract lab's cardstock impression at game scale is unapproved; its material comparison is a runtime repack of the frozen R1 atlas, not a rebuild of R1 geometry. Blender 5.3.1 saved different `.blend` bytes on repeated runs although GLB and PNG hashes matched; the current manifest hashes the delivered editable file. Hardware M4 performance and full-product regression are deferred by the visual gate.
 
 

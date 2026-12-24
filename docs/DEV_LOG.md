@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-24 — P23-A1 R2-B architectural paper coupons
+
+Following the user's conditional 84/100 acceptance of R2-A, built three isolated roof/door/stair paper craft coupons and a fixed-camera local viewer. Used the frozen V2 atlas; kept the formal app, V1/R1/R2-A assets and production output unchanged. Corrected R2-A viewer texture ownership after a real double-dispose/lost-reference reproduction. Blender inspector, typecheck, lint, production build and targeted SwiftShader lifecycle checks passed; 26 local raw screenshots and two contact sheets were retained. This is an engineering candidate pending independent visual review, not the complete Temple or Gate B. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
+
 ## 2026-12-23 — P23-A1 independent paper Temple, visual Gate A
 
 Main-based P23 worktree created without touching P22. Verified frozen V2 ZIP

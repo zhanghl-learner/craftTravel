@@ -49,9 +49,13 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 ## Quality and current status
 
+### P23-A1 R2-B architectural coupon gate
+
+The user conditionally accepted R2-A at 84/100 and authorized `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001` only on `codex/p23-paper-world`. This gate permits independent roof/door/stair paper coupons, editable Blender source, a dev-only viewer, targeted checks and evidence, plus a minimal R2-A preview texture ownership fix. Freeze original V1/R1/R2-A assets and the V2 atlas; keep the formal product and build output unchanged. The R2-B delivery remains pending independent visual review. Do not begin the complete Temple A2, Gate B, product integration or P22 follow-ups from this candidate. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
+
 ### P23-A1 R2-A Paper Craft Lab gate
 
-`CT-P23A1-R2-PAPER-FIRST-BENCHMARK-001` authorizes only four independent foundational paper craft coupons, Paper Material V2, a dev-only preview, targeted evidence/tests and context updates on `codex/p23-paper-world`. Keep V1 Temple and R1 sample assets/behavior frozen. R1 visual review was 60/100; R2-A is an engineering candidate pending independent visual acceptance. Do not begin R2-B, complete Temple A2, Gate B or product integration from this candidate alone. See `docs/P23_PAPER_FIRST_REVIEW.md`.
+`CT-P23A1-R2-PAPER-FIRST-BENCHMARK-001` delivered four independent foundational paper craft coupons and Paper Material V2. Keep V1 Temple and R1 sample assets/behavior frozen. R1 visual review was 60/100; the user conditionally accepted R2-A at 84/100, permitting only the separate R2-B task above. See `docs/P23_PAPER_FIRST_REVIEW.md`.
 
 
 ### P23-A1 R1 local craft gate

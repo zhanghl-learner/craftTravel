@@ -1,5 +1,7 @@
 # Confirmed decisions
 
+DEC-035 P23-A1 R2-B: User conditionally accepted the R2-A Paper Craft Lab at 84/100 and explicitly authorized only independent architectural roof, door and stair coupons, fixed-camera local review, and a minimal R2-A preview resource release repair. Preserve frozen V1/R1/R2-A assets and formal product isolation. R2-B visual acceptance, complete Temple A2 and Gate B remain separate decisions. Source: `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001` and `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
+
 DEC-034 P23-A1 R2: The user task authorizes only Gate R2-A: four foundational Paper Craft Lab coupons and Paper Material V2, with independent visual review before R2-B. Keep the V1 Temple and R1 samples frozen; do not infer approval of the R2-A visual from engineering checks. R2-B, full A2 and Gate B require later decisions.
 
 

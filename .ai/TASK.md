@@ -1,9 +1,16 @@
 # Current Codex task
 
+- Task: `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001`, **Gate R2-B only**.
+- Starting baseline: `1c675cc0ac174fd6015ae45ffed7539299db59ea`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. R2-A was conditionally accepted at 84/100. Three architectural paper coupons, editable source, independent preview, resource ownership repair, local checks and 26 screenshot views were delivered. Complete Temple A2, Gate B, formal product integration and P22 work remain unstarted. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md` and the latest HANDOFF.
+
+## Prior R2-A task
+
 - Task: `CT-P23A1-R2-PAPER-FIRST-BENCHMARK-001`, **Gate R2-A only**.
 - Starting baseline: `72e78a51e54139d5f6048890b43a653fbb30c605`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
-- Status: **ENGINEERING CANDIDATE / PENDING INDEPENDENT VISUAL REVIEW**. Four independent Paper Craft Lab coupons and Paper Material V2 are delivered. R1 visual 60/100 remains failed. R2-B, full Temple A2 and Gate B are blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.
+- Status: **CONDITIONALLY ACCEPTED BY USER AT 84/100**. Four independent Paper Craft Lab coupons and Paper Material V2 were delivered. R1 visual 60/100 remains failed. Only R2-B was subsequently authorized; full Temple A2 and Gate B remain blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.
 
 ## Prior R1 task
 
