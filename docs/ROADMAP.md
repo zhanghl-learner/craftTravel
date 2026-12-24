@@ -1,5 +1,7 @@
 # Roadmap
 
+2026-12-24: P23-A1 R2-B received 79/100 in independent visual review and failed the art gate. User-approved direction A refined only local architectural paper coupons and V2.1 candidate material. R2-B R1 remains pending independent visual acceptance; no complete Temple A2 or Gate B. See `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md`.
+
 2026-12-24: R2-A Paper Craft Lab received conditional 84/100 acceptance. P23-A1 R2-B delivered independent architectural paper coupons for visual review; full Temple A2, Gate B and product integration remain unstarted. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
 
 2026-12-23: P23-A1 R2-A Paper Craft Lab delivered as an independent visual-review candidate. R1 60/100 failed; R2-B, full Temple A2 and Gate B remain blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.

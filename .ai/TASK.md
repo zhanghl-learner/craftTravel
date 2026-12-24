@@ -1,9 +1,16 @@
 # Current Codex task
 
+- Task: `CT-P23A1-R2B-R1-PAPER-ARCHITECTURE-001`, local architecture refinement only.
+- Starting baseline: `3914b461f9b524094b451c9dde4d9d0e35d11383`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. R2-B's independent 79/100 did not pass. Derived candidate door/roof/stair craft, V2.1 atlas, editable Blender/GLB, dev-only viewer, targeted validation and local evidence are delivered. Full Temple A2, Gate B and formal product integration remain unstarted. See `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md` and top HANDOFF.
+
+## Prior R2-B task
+
 - Task: `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001`, **Gate R2-B only**.
 - Starting baseline: `1c675cc0ac174fd6015ae45ffed7539299db59ea`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
-- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. R2-A was conditionally accepted at 84/100. Three architectural paper coupons, editable source, independent preview, resource ownership repair, local checks and 26 screenshot views were delivered. Complete Temple A2, Gate B, formal product integration and P22 work remain unstarted. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md` and the latest HANDOFF.
+- Status: **ENGINEERING COMPLETE / VISUAL 79/100 NOT PASSED**. R2-A was conditionally accepted at 84/100. Three architectural paper coupons, editable source, independent preview, resource ownership repair, local checks and 26 screenshot views were delivered. Frozen comparison baseline for current R1 refinement. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
 
 ## Prior R2-A task
 

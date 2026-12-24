@@ -49,9 +49,13 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 ## Quality and current status
 
+### P23-A1 R2-B R1 paper architecture refinement gate
+
+The user approved direction A after R2-B's independent 79/100 visual rejection and authorized `CT-P23A1-R2B-R1-PAPER-ARCHITECTURE-001` only. Keep all V1/R1/R2-A/R2-B assets, the V2 atlas, formal product and P22 frozen. The new architectural coupon and V2.1 material are independent candidates; the local build and review evidence do not constitute visual acceptance or a material freeze. Full Temple A2, Gate B and product integration require a later decision. See `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md`.
+
 ### P23-A1 R2-B architectural coupon gate
 
-The user conditionally accepted R2-A at 84/100 and authorized `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001` only on `codex/p23-paper-world`. This gate permits independent roof/door/stair paper coupons, editable Blender source, a dev-only viewer, targeted checks and evidence, plus a minimal R2-A preview texture ownership fix. Freeze original V1/R1/R2-A assets and the V2 atlas; keep the formal product and build output unchanged. The R2-B delivery remains pending independent visual review. Do not begin the complete Temple A2, Gate B, product integration or P22 follow-ups from this candidate. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
+The user conditionally accepted R2-A at 84/100 and authorized `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001` only on `codex/p23-paper-world`. This gate delivered independent roof/door/stair paper coupons and a dev-only viewer. Its independent visual score was 79/100, so the assets are retained as a frozen comparison baseline for the separate R1 refinement above. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
 
 ### P23-A1 R2-A Paper Craft Lab gate
 

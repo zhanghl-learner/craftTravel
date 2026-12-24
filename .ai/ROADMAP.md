@@ -1,5 +1,7 @@
 # AI collaboration roadmap
 
+2026-12-24: R2-B's independent 79/100 visual score did not pass. Direction A local R2-B R1 architecture refinement is an engineering candidate pending independent visual scoring. The full Temple A2, Gate B, formal product integration and P22 follow-ups remain unstarted. See `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md`.
+
 2026-12-24 P23-A1 R2-A was conditionally accepted at 84/100. R2-B paper-first architectural coupons are an engineering candidate pending independent visual scoring. Complete Temple A2, Gate B, formal product integration and P22 follow-ups remain unstarted. See `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.
 
 2026-12-23 P23-A1 R2-A Paper Craft Lab engineering candidate awaits independent visual review. R1 visual 60/100 failed; R2-B, full Temple A2 and Gate B are blocked. See `docs/P23_PAPER_FIRST_REVIEW.md`.
