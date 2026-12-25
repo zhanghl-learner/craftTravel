@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-037 P23-A1 A2: The user independently scored R2-B R1 at 86/100 (85-point gate passed) and authorized only A2.1/A2.2/A2.3, a static independent complete Paper Temple V2. Freeze the accepted Paper-First craft and V2.1 building atlas; preserve historical assets and product/P22 isolation. A2 engineering evidence does not automatically pass the independent visual review. Gate B, environment, animation and product integration need a later decision. Source: `CT-P23A1-A2-PAPER-TEMPLE-V2-001` and `docs/P23_TEMPLE_V2_REVIEW.md`.
+
+
 DEC-036 P23-A1 R2-B R1: After independent R2-B 79/100 visual rejection, the user approved direction A for one local architecture refinement. Preserve all historical V1/R1/R2-A/R2-B assets and the V2 atlas; derive a separate door/roof/stair candidate and optional V2.1 paper texture, then stop for independent visual scoring. No complete Temple, formal integration, Gate A2/B or P22 authorization follows from this task. Source: `CT-P23A1-R2B-R1-PAPER-ARCHITECTURE-001` and `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md`.
 
 DEC-035 P23-A1 R2-B: User conditionally accepted the R2-A Paper Craft Lab at 84/100 and explicitly authorized only independent architectural roof, door and stair coupons, fixed-camera local review, and a minimal R2-A preview resource release repair. Preserve frozen V1/R1/R2-A assets and formal product isolation. R2-B visual acceptance, complete Temple A2 and Gate B remain separate decisions. Source: `CT-P23A1-R2B-PAPER-FIRST-LANDMARK-COUPONS-001` and `docs/P23_R2B_LANDMARK_COUPONS_REVIEW.md`.

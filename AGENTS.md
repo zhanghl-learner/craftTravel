@@ -47,6 +47,10 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 - Use coloured shadows, a 24–32° macro lens, 40–55° camera pitch, and ground beyond every frame edge.
 - Prints need 3+ value steps, contrasting motifs, paper fibre, cut edge, and contact shadow.
 
+### P23 A2 static Paper Temple V2 boundary
+
+The user independently accepted R2-B R1 at 86/100 and authorized `CT-P23A1-A2-PAPER-TEMPLE-V2-001` on `codex/p23-paper-world`. The complete six-root Temple V2 is an independent static Blender/GLB and dev-only viewer candidate. Freeze historical art/reference assets and the V2.1 building atlas; do not import this model into the formal app. Engineering completion and local M4 evidence do not constitute independent visual acceptance. Gate B, terrain, environment, animation, product integration and P22-B4B remain locked pending a separate decision. See `docs/P23_TEMPLE_V2_REVIEW.md`.
+
 ## Quality and current status
 
 ### P23-A1 R2-B R1 paper architecture refinement gate

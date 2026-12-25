@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-24 — P23-A1 A2 complete static Paper Temple V2
+
+Following the user's independent 86/100 acceptance of R2-B R1, built an original full six-root Temple V2 with three closed folded roof tiers, pierced circular hall, three-tier ivory base with rails and stairs, and matte gold finial. Kept the accepted atlas and all historical product/art assets untouched. Blender inspector, deterministic GLB rebuild, 24 fixed browser views, 8 orbit frames/short video, native Blender frame, 10-cycle viewer ownership check, typecheck/lint/build and 18/18 production build hash comparison passed. M4 Metal clean 30 s V2 run measured 59.99 FPS/P95 16.7 ms, 13 draws/120,604 full-pass triangles. First screenshot-loaded V2 run was 57.69 FPS; both retained. Independent visual review remains pending; no Gate B or formal entry. See `docs/P23_TEMPLE_V2_REVIEW.md`.
+
+
 ## 2026-12-24 — P23-A1 R2-B R1 local architecture refinement
 
 After the R2-B 79/100 visual rejection, direction A produced an independent three-bay door, stronger roof ribs, a V2.1 paper atlas and corrected neutral-light comparison. The frozen 12-card stair structure and historical assets remain. Blender/GLB inspection, repeated build hashes, 28 Chromium views, targeted lifecycle tests, typecheck/lint/build and independent 18-file production output comparison passed. The candidate awaits independent visual scoring; full Temple and Gate B remain stopped. See `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md`.

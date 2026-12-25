@@ -1,5 +1,12 @@
 # Current Codex task
 
+- Task: `CT-P23A1-A2-PAPER-TEMPLE-V2-001`, complete static Temple V2 only.
+- Starting baseline: `abff8b262408e420007bc068dec46e37fffa9292`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. User's R2-B R1 independent score was 86/100. New editable whitebox/final Temple, six-root GLB, dev-only viewer, Blender and browser/M4 evidence are delivered. See `docs/P23_TEMPLE_V2_REVIEW.md`. No Gate B, environment, animation or formal product integration is authorized.
+
+## Prior R2-B R1 task
+
 - Task: `CT-P23A1-R2B-R1-PAPER-ARCHITECTURE-001`, local architecture refinement only.
 - Starting baseline: `3914b461f9b524094b451c9dde4d9d0e35d11383`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
