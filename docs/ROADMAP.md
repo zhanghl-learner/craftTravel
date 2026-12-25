@@ -1,5 +1,8 @@
 # Roadmap
 
+2026-12-25: Independent Temple V2 art score 81/100 failed the 85-point gate. User-approved option B delivered an independent Temple V2.1 art closeout engineering candidate with actual roof seam/overlap diagnostics and local M4/browser evidence. Await independent visual review; Gate B, environment/terrain, animation, product integration and P22-B4B remain locked. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
+
+
 2026-12-24: R2-B R1 passed independent visual review at 86/100. The separately authorized static Paper Temple V2 A2.1–A2.3 engineering candidate is complete and awaits independent visual review. Gate B, environment, terrain, animation, formal app entry and P22-B4B remain locked. See `docs/P23_TEMPLE_V2_REVIEW.md`.
 
 

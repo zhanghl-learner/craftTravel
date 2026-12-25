@@ -1,5 +1,12 @@
 # Current Codex task
 
+- Task: `CT-P23A1-A2-R1-TEMPLE-ART-CLOSEOUT-001`, option B Temple V2.1 static art closeout only.
+- Starting baseline: `06a5dabf8a115b5a1f186fa73f3ee6df1aa2a5bb`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. Independent Temple V2 score 81/100 did not pass. Parallel V2.1 editable asset, true mesh seam/overlap check, dev-only viewer and local visual/M4 evidence delivered. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`. Gate B, environment, animation, formal integration and P22 remain locked.
+
+## Prior A2 task
+
 - Task: `CT-P23A1-A2-PAPER-TEMPLE-V2-001`, complete static Temple V2 only.
 - Starting baseline: `abff8b262408e420007bc068dec46e37fffa9292`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.

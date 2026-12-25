@@ -1,5 +1,8 @@
 # Known issues and risks
 
+P23-A1 A2 R1 (2026-12-25): independent V2.1 visual review OPEN after prior V2 scored 81/100. Dense roof rhythm, repeated circular bay grid and pale ivory railing/core may still read weakly at game scale. The previous V2 review described 1.84/1.45/1.10 mm roof seam values as measured, but they came from radius/angle inputs; new evaluated-source/exported-GLB checks show actual maxima .922/.727/.551 mm and reveal V2 tile-layer penetration of 14.4–14.6 mm. V2.1 closes the tile intersection with 6.4+ mm measured clearance; the correction is documented without changing frozen V2 files. Single-building M4 results do not establish full-scene GPU/memory behavior. Gate B full tests/audits NOT RUN. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
+
+
 P23-A1 A2 (2026-12-24): independent visual review OPEN. The pale ivory railing/core and repeated circular bay grid may be too fine or regular at game distance. Close-up isolated roof images cast diagnostic shadows without the supporting groups; judge whole-building images as well. First V2 Metal sample included screenshot overhead (57.69 FPS); clean 30 s repeat reached 59.99 FPS, both raw results retained. The local browser/Blender checks do not replace Gate B full tests, product GPU/memory profiling or final art scoring. See `docs/P23_TEMPLE_V2_REVIEW.md`.
 
 

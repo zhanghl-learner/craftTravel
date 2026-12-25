@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-038 P23-A1 A2 R1: After independent Temple V2 art scoring 81/100, the user approved option B: a parallel static Temple V2.1 architectural/paper craft closeout only. Keep V1/V2 and Paper Material V2.1 atlas frozen, six semantic roots and hard budgets. Require actual source/export mesh seam and tile-overlap measurement with a negative case. Engineering checks do not grant art acceptance or authorize Gate B, environment/terrain, animation, product integration or P22-B4B. Source: `CT-P23A1-A2-R1-TEMPLE-ART-CLOSEOUT-001`, `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
+
+
 DEC-037 P23-A1 A2: The user independently scored R2-B R1 at 86/100 (85-point gate passed) and authorized only A2.1/A2.2/A2.3, a static independent complete Paper Temple V2. Freeze the accepted Paper-First craft and V2.1 building atlas; preserve historical assets and product/P22 isolation. A2 engineering evidence does not automatically pass the independent visual review. Gate B, environment, animation and product integration need a later decision. Source: `CT-P23A1-A2-PAPER-TEMPLE-V2-001` and `docs/P23_TEMPLE_V2_REVIEW.md`.
 
 

@@ -51,6 +51,10 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 The user independently accepted R2-B R1 at 86/100 and authorized `CT-P23A1-A2-PAPER-TEMPLE-V2-001` on `codex/p23-paper-world`. The complete six-root Temple V2 is an independent static Blender/GLB and dev-only viewer candidate. Freeze historical art/reference assets and the V2.1 building atlas; do not import this model into the formal app. Engineering completion and local M4 evidence do not constitute independent visual acceptance. Gate B, terrain, environment, animation, product integration and P22-B4B remain locked pending a separate decision. See `docs/P23_TEMPLE_V2_REVIEW.md`.
 
+### P23 A2 R1 Temple V2.1 art closeout boundary
+
+The user independently scored Temple V2 at 81/100 and approved option B for `CT-P23A1-A2-R1-TEMPLE-ART-CLOSEOUT-001`. Temple V2.1 is a parallel, static architectural art candidate in `temple_v2_1`/`temple-v2-1`/`templeV21`, not a change to the frozen Paper Material V2.1 atlas or historical V1/V2 assets. Require actual evaluated-source and exported-GLB seam/overlap measurement with a defect negative case; design-radius calculations alone are insufficient. Preserve the six semantic roots, budgets, dev-only viewer, product build isolation and local evidence. Engineering completion does not imply independent visual acceptance. Do not start Gate B, terrain/environment, animation, formal app integration or P22-B4B without later approval. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
+
 ## Quality and current status
 
 ### P23-A1 R2-B R1 paper architecture refinement gate

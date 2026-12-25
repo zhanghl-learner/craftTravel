@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-25 — P23-A1 A2 R1 Temple V2.1 art closeout
+
+After the independent V2 visual score of 81/100, implemented user-approved option B in parallel paths. Four stair-aligned entrances, distinct secondary/window wall bays and folded red door leaves replace the uniform hall grid; ivory paper tiers and rails have stronger readable edges; continuous folded tile cards strengthen three blue roofs. A new evaluated-source/exported-GLB measurement corrected the old design-derived seam report and detected real V2 tile interpenetration, then verified V2.1 clearance with a 25 mm defect negative case. Six-root GLB and historical atlas are preserved. Targeted browser lifecycle, 24 fixed views, orbit video, native Blender render, M4 Metal, typecheck/lint/build and independent 18/18 production hash comparison passed. The candidate awaits independent visual scoring; no Gate B or product integration. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
+
+
 ## 2026-12-24 — P23-A1 A2 complete static Paper Temple V2
 
 Following the user's independent 86/100 acceptance of R2-B R1, built an original full six-root Temple V2 with three closed folded roof tiers, pierced circular hall, three-tier ivory base with rails and stairs, and matte gold finial. Kept the accepted atlas and all historical product/art assets untouched. Blender inspector, deterministic GLB rebuild, 24 fixed browser views, 8 orbit frames/short video, native Blender frame, 10-cycle viewer ownership check, typecheck/lint/build and 18/18 production build hash comparison passed. M4 Metal clean 30 s V2 run measured 59.99 FPS/P95 16.7 ms, 13 draws/120,604 full-pass triangles. First screenshot-loaded V2 run was 57.69 FPS; both retained. Independent visual review remains pending; no Gate B or formal entry. See `docs/P23_TEMPLE_V2_REVIEW.md`.
