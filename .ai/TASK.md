@@ -1,5 +1,13 @@
 # Current Codex task
 
+- Task: `CT-P23A1-GATE-B-FINAL-REGRESSION-001`, Paper Landmark V1.0 candidate archive and complete Gate B regression.
+- Starting baseline: `62c193a2c363d69937b8900c1fcce27d48eaecd4`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING FINAL CHATGPT REVIEW**. User confirmed independent static V2.2 art at 87/100. Frozen assets and formal product source unchanged. B1 freeze/rebuild/geometry, B2 full unit/two E2E/audit, B3 18/18 product build isolation, B4 dynamic/lifecycle/M4 checks passed. See `docs/P23_A1_GATE_B_REVIEW.md`, `docs/P23_PAPER_LANDMARK_V1_0.md`, and top HANDOFF. Stop here; no P23-A2 or integration.
+
+## Prior A2 R2 task
+
+
 - Task: `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001`, option C Temple V2.2 roof visual repair only.
 - Starting baseline: `030dd0f34b1fef7b79d0cb513557326d797aa96d`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.

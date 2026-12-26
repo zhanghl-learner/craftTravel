@@ -1,5 +1,9 @@
 # CraftTravel agent guide
 
+## P23-A1 Gate B final regression boundary
+
+The user independently accepted the static Temple V2.2 art at 87/100 and authorized `CT-P23A1-GATE-B-FINAL-REGRESSION-001`. The frozen Paper Landmark V1.0 candidate remains in the independent P23 worktree with its original GLB, editable Blender source, atlas, art references and historical assets unchanged. Gate B engineering checks and the production specification are recorded in `docs/P23_A1_GATE_B_REVIEW.md` and `docs/P23_PAPER_LANDMARK_V1_0.md`. Engineering completion awaits final ChatGPT review; it does not authorize P23-A2 environment, A3 terrain, A4 animation, A5 scene, formal app integration or P22-B4B/C. Keep the existing DeepSeek 413 short-context and external-browser-output practices.
+
 ## P23 A2 R2 roof repair boundary
 
 `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001` authorizes only a separate static Temple V2.2 roof backside material/UV repair in the independent P23 worktree. Keep V1/V2/V2.1, the V2.1 atlas, all 12 reference images, base/hall/finial, six roots, formal product and P22 frozen. The candidate and its dev-only viewer require independent visual review after engineering checks; the prior V2.1 score was 83/100 and did not pass. Gate B, environment, terrain, animation and formal integration remain outside this approval. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.

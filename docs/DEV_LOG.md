@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-26 — P23-A1 Gate B final regression and Paper Landmark V1.0 candidate
+
+The user's independent Temple V2.2 static art score of 87/100 enabled Gate B. Archived a SHA-indexed 100-file P23 source/runtime/asset inventory plus 12 reference hashes, verified two independent GLB rebuilds and editable-source semantics, and reran geometric/negative checks. Full `npm ci`, typecheck, lint, build, 357 Vitest tests, two separate 59/59 Playwright rounds, patch verification and both zero-vulnerability audits passed. Official main/candidate dist matched 18/18 SHA values; a production browser trace found no P23 asset request. Rechecked fixed and rotating/zooming browser views, ten mount/dispose cycles and M4 Metal 59.99 FPS/P95 16.7 ms. Initial diagnostic/environment failures and reruns are retained in the Gate B report. Engineering complete, final ChatGPT review pending; no later P23 gate or formal app integration. See `docs/P23_A1_GATE_B_REVIEW.md`.
+
+
 ## 2026-12-26 — P23-A1 A2 R2 roof visual repair
 
 After V2.1 received an independent 83/100, a controlled V2.1 material/sector diagnostic traced the bright roof bars to ivory backs of folded tile cards. Built a separate V2.2 with blue backside atlas assignment; warm-grey physical cut edges and all geometry stay intact. Blender source/export freeze and seam checks, negative cases, native render, 33 fixed Chromium views, 8-frame orbit/WebM, 10-cycle ownership, M4 Metal, type/lint/build and 18/18 formal dist comparison passed. The fixed-view pale diagnostic count fell 11,763→33. Review evidence and both light contacts are under ignored `frames/p23a1-a2-r2-review/`. Independent visual scoring is pending; no Gate B or formal product integration. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.

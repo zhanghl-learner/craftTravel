@@ -1,5 +1,8 @@
 # Engineering progress
 
+2026-12-26 `CT-P23A1-GATE-B-FINAL-REGRESSION-001`: User independently accepted static Temple V2.2 at 87/100, enabling Gate B. Frozen 100 tracked P23 files/12 references, two matching GLB rebuilds, 705-mesh semantic source comparison, source/export seams and negatives passed. `npm ci`, typecheck, lint, build, Vitest 42 files/357 tests, Papercraft patch and zero-vulnerability audits passed. Two independent canonical E2E rounds passed 59/59 each. Main/candidate formal dist matched 18/18 files; production runtime requested no P23 asset. New fixed/rotating/zooming browser evidence and 10-cycle ownership passed; fresh M4 Metal V2.2 59.99 FPS/P95 16.7 ms, 13 draws/132,444 full-pass triangles. **ENGINEERING COMPLETE / PENDING FINAL CHATGPT REVIEW**; no P23-A2 or formal integration. See `docs/P23_A1_GATE_B_REVIEW.md`.
+
+
 2026-12-26 `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001`: Independent V2.1 art score 83/100 failed; user confirmed option C. Controlled diagnosis identified broad ivory tile backs visible through radial gaps. Separate Temple V2.2 changes only 648 roof tile backside atlas roles/UVs; true cut edges remain warm grey, frozen groups and roof geometry are unchanged. Source/export seam and negative checks, 33 fixed browser views, orbit, 10-cycle ownership, M4 Metal 59.97 FPS/P95 16.7 ms, type/lint/build and independent formal dist 18/18 SHA comparison passed. Diagnostic game roof pale pixels fell 11,763→33. **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**; no new art score, Gate B or formal integration. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
 
 

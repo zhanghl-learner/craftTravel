@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-040 P23-A1 Gate B: The user independently scored the static Temple V2.2 candidate 87/100 (≥85) and approved freezing its art/source and running full Gate B engineering regression plus a Paper Landmark V1.0 production candidate specification. The 87/100 is a user-confirmed static art assessment, not Codex self-scoring or final ChatGPT engineering acceptance. Keep all frozen assets and formal product behavior unchanged; P23-A2 environment, A3 terrain, A4 animation, A5 scene, formal integration and P22-B4B/C require separate authorization. Source: `CT-P23A1-GATE-B-FINAL-REGRESSION-001`, `docs/P23_A1_GATE_B_REVIEW.md`.
+
+
 DEC-039 P23-A1 A2 R2: After independent Temple V2.1 art scoring 83/100, the user approved option C: a focused static repair of the three-roof white radial bars in a separate candidate. Preserve frozen base/hall/finial, roof shape/geometry, six roots, V2.1 atlas, historical assets, references and formal product. Require root-cause and single-sector proof before applying to all three tiers; engineering completion does not grant visual acceptance or Gate B. Source: `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001`, `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
 
 

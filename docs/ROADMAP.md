@@ -1,5 +1,8 @@
 # Roadmap
 
+2026-12-26: User independently accepted static Temple V2.2 at 87/100 and authorized P23-A1 Gate B. Freeze inventory, two matching rebuilds, 357 Vitest tests, two 59/59 E2E rounds, audits, formal 18/18 dist isolation, dynamic viewer/lifecycle and M4 Metal budgets passed. Paper Landmark V1.0 remains an engineering-complete **candidate awaiting final ChatGPT review**. P23-A2 environment, terrain, animation, scene integration and P22-B4B/C remain locked. See `docs/P23_A1_GATE_B_REVIEW.md` and `docs/P23_PAPER_LANDMARK_V1_0.md`.
+
+
 2026-12-26: Temple V2.1 scored 83/100 in independent visual review and did not reach the 85-point gate. User-approved option C produced a focused V2.2 roof-backside visual repair, with engineering checks and local evidence complete. Await independent art review; Gate B, environment/terrain, animation, formal integration and P22-B4B/C remain locked. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
 
 

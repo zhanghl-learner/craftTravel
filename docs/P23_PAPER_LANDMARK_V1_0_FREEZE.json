@@ -1,0 +1,907 @@
+{
+  "frozenCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+  "blenderVersion": "5.3.1",
+  "gitTrackedP23FileCount": 100,
+  "referenceCount": 12,
+  "source": "Git tree bytes and user-provided Art Direction V2 manifest",
+  "files": [
+    {
+      "path": "p23-architecture-preview.html",
+      "bytes": 299,
+      "sha256": "00c9e2ebd8fa7a171f4af801bbccd2dc0e6fcd620e8b60f6dd7008d03f5cbe78",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-craft-preview.html",
+      "bytes": 295,
+      "sha256": "c596a7afe93e58af85afc87ada421e5d39fbdedf1a85d3abced7bad8780cdda3",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-landmark-coupons-preview.html",
+      "bytes": 303,
+      "sha256": "354b69c8ba4255c9485b758b30898d429d58708e61b41076503d636ec8223faa",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-landmark-preview.html",
+      "bytes": 299,
+      "sha256": "e484caf5ec6298584ac48045512b6d4e4e9ef7a8d2712c5f2fb33e851b70ebfc",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-paper-lab-preview.html",
+      "bytes": 289,
+      "sha256": "11ebda81881775b706db112204333b8e4631b78d52d64bbcc45e045af2d94d87",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-temple-v2-1-preview.html",
+      "bytes": 293,
+      "sha256": "8bc8307e292d635db682e97bbab4dd4089c417b1815ad2e1d41c6e4b73531007",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-temple-v2-2-preview.html",
+      "bytes": 293,
+      "sha256": "01ed00b92cff70f13bc1af36b71c9de75e7d1b0528b9645a1b41e0959978d878",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "p23-temple-v2-preview.html",
+      "bytes": 287,
+      "sha256": "c9e977224cc5df6a1f90c9e0995b305e5a59876825e5d717b3c238813bc17405",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/architecture/main.ts",
+      "bytes": 298,
+      "sha256": "4ff51f165bc66fc9afe6bd3b85c60651918f5241e94e35bccbf6a303805aaf9f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/architecture/preview.ts",
+      "bytes": 10900,
+      "sha256": "c840f4307e1c0d637a76c230b0cec3498129ec2221dfc9302d77a7c5e892f033",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/architecture-r1/architecture_r1.blend",
+      "bytes": 555815,
+      "sha256": "d46c7423b810c2ae70b4cd6f638d2574c7fb75b0de56d8118c2b9ecbca0ad295",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/architecture-r1/architecture_r1.glb",
+      "bytes": 598932,
+      "sha256": "bc87e88aa0fa1fb847e6da055b9c695602f4dc749b81a51f15cce6aba96aeaf4",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/architecture-r1/manifest.json",
+      "bytes": 1515,
+      "sha256": "80cf61752357c53e23a8249a24b1c86d45102a47ba19aedd79a224214d79cec5",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/architecture-r1/paper_material_v2_1_512.png",
+      "bytes": 375235,
+      "sha256": "b1b64a8c2cebc3e8568a589ba613207b251089d6302d250002e6536c0c401342",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/craft-samples/craft_samples_v1.blend",
+      "bytes": 130198,
+      "sha256": "4f81870e5e4d4200c156911f48226475325f32e7ba64e178c645ea1c8ad005ab",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/craft-samples/craft_samples_v1.glb",
+      "bytes": 272616,
+      "sha256": "dac5492b3c0208347e360a71d5e82282f8943dbae5d21a49660c431127c0947c",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/craft-samples/manifest.json",
+      "bytes": 677,
+      "sha256": "7e0dbfe018737a852cd7374dba1fc66898233a32b1e466b6ea2796d92d28583d",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/craft-samples/paper_atlas_256x512.png",
+      "bytes": 143948,
+      "sha256": "e78e3397d3ec4037487f54199951d2d8d4f265656d228bcc96fb60ac8cc68e2f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/landmark-coupons/landmark_coupons_v2.blend",
+      "bytes": 396443,
+      "sha256": "d7b9133516cddde0ff79872bf9e0c66a44781de9229c4bc28ea4743096e5cd46",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/landmark-coupons/landmark_coupons_v2.glb",
+      "bytes": 426060,
+      "sha256": "cde5bc29c0e7d16b3a48775fc2cbc29e0a10866bfdd720131c76d7dac6084da4",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/landmark-coupons/manifest.json",
+      "bytes": 1323,
+      "sha256": "74173126c9fc0af6e6e544e7a654921e251ba6a64b24c40a8ab7ef07b6b110ac",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/landmark/temple_paper_v1.blend",
+      "bytes": 222055,
+      "sha256": "8aef6ed3921f7693f143dfcd676745a14e0d5c72b4f1eed91c30ecf8b980c49f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/landmark/temple_paper_v1.glb",
+      "bytes": 938796,
+      "sha256": "b8365a556ee7c41467dd0dede3e93e03dadf1e9f7b34d33b7edb4c97775fcf5d",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/paper-lab/manifest.json",
+      "bytes": 3389,
+      "sha256": "97a777c81cf572e30d1f36dcc7f497a22c9bc610f8c0a50c9e6236814cfef4da",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/paper-lab/paper_lab_v2.blend",
+      "bytes": 168832,
+      "sha256": "0dc93ce0c1d8c38e3a9f8ce4192305690ae47e3f4b62e2ae5533c9ce5ae4f92b",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/paper-lab/paper_lab_v2.glb",
+      "bytes": 436216,
+      "sha256": "6440e1af0c83d0d215f2889e5ee9749191c9a88627622aab389d0e651a5e007d",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/paper-lab/paper_material_v2_512.png",
+      "bytes": 233885,
+      "sha256": "55afcf49af20340db45b929c6bdb2a4fe300376b3ab5d3ffe1268ce1c4172904",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-1/temple_v2_1.blend",
+      "bytes": 1447277,
+      "sha256": "6fc552b451e1462b5e1df348f0ddb88d401946c5127dcb924e87a0a0c4f22647",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-1/temple_v2_1.glb",
+      "bytes": 3603488,
+      "sha256": "9daa16f4ee4a5be7eafc9beee8bfb53264378833172f9b067638ed81f2d59f22",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-1/temple_v2_1_manifest.json",
+      "bytes": 8290,
+      "sha256": "859d33fb2b7aa0a62a31b2e0f416cec8e07e4bf463954101674d7222a38da38e",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-1/temple_v2_1_whitebox.blend",
+      "bytes": 527333,
+      "sha256": "a59abf55e4f045b451ccfc26cd73a88f7ab9c946c17ebc81d7a626a0031f202a",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-1/temple_v2_1_whitebox.glb",
+      "bytes": 1672204,
+      "sha256": "c6958f21dbf7915031deba39632121c7165775cead7f258a82c7e8adf98ae1af",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-1/temple_v2_1_whitebox_manifest.json",
+      "bytes": 8188,
+      "sha256": "481ed6b6010b8c8ad92e34b3d6a67df0b869ca5e2a4c3773a167da41e80264df",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-2/temple_v2_2.blend",
+      "bytes": 1420454,
+      "sha256": "cfa8559b5f45fd31e251fd3463aca4d28b75b4a943104bbe523ffd167e399698",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-2/temple_v2_2.glb",
+      "bytes": 3603488,
+      "sha256": "039f8cc3d8a16207d4e8c4eddda6159a792f836d079dc8e130ed55788c9d1693",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2-2/temple_v2_2_manifest.json",
+      "bytes": 8567,
+      "sha256": "2e29bf3cc66465d49c28f58877a7d9e96d08975a3df2dce9586eedad75d30721",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2/temple_v2.blend",
+      "bytes": 1331052,
+      "sha256": "b7435b2766e8de2f89ed8ca15645732f70a2f3bf5de7c5237f130bda2a36e464",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2/temple_v2.glb",
+      "bytes": 3284248,
+      "sha256": "f1dcc6232cabe7fcd6f9df49ad954294db71c16f7df3d24c0abb77e14388fb06",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2/temple_v2_manifest.json",
+      "bytes": 18630,
+      "sha256": "b49ebddf020df5c1798be618eff9425fde14ded2cc3202f8ed0fd92baeb8c398",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2/temple_v2_whitebox.blend",
+      "bytes": 530714,
+      "sha256": "7b62f84ec8b6da4f63949e0d2e0c5da83557aa445b024e152e946816366d2c88",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2/temple_v2_whitebox.glb",
+      "bytes": 1754304,
+      "sha256": "453918abf4d8f9c0d28373d4c8b34cfdf4d66f6bb80562152154de3e3ced5a10",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/assets/temple-v2/temple_v2_whitebox_manifest.json",
+      "bytes": 18529,
+      "sha256": "6373194d931cb898168836aee41e3e73c8b656f5df9462a989d6c011b0204772",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/craft-samples/main.ts",
+      "bytes": 312,
+      "sha256": "6cca03bce97920961c4ddabcf44d0f1b6a005505a23bd40fd3e3eaaf1fcb50d8",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/landmark/main.ts",
+      "bytes": 270,
+      "sha256": "be588fd47fa7fa3af693ad71bc822a39ebb669822d3023926265aa04061aa4cf",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/landmark/preview.css",
+      "bytes": 1092,
+      "sha256": "a793b66ca0fa43ee637dcde1d5af83fa1f26897136af32a3ce9278e3a966f211",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/landmark/preview.ts",
+      "bytes": 8543,
+      "sha256": "45d353ed551a83b4d104eb08570d751d0106da2f87d92a2b84dd89d4bf6c5fd1",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/landmarkCoupons/main.ts",
+      "bytes": 288,
+      "sha256": "647edef432433ebf01716aafcc608df6789d5366b09278096abed42862e31a63",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/landmarkCoupons/preview.ts",
+      "bytes": 9532,
+      "sha256": "2294790e26659c6640af4ee9757de51eb0ecae7b875f3f1447f7c577b0f15418",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/paperLab/main.ts",
+      "bytes": 274,
+      "sha256": "45c631523ab4c498541048bcb36b14ef07f0decf96b83714cf620ed0c316394e",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/paperLab/preview.ts",
+      "bytes": 9517,
+      "sha256": "daba52c24f8c1246457b7dec547dca97954140affd00e52379ece884b2a23df3",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/templeV2/main.ts",
+      "bytes": 276,
+      "sha256": "c513cc44d5b5bc088b05d4476faa1bc177b5389a095f5ef0eb6772d554c096bc",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/templeV2/preview.ts",
+      "bytes": 9330,
+      "sha256": "26ba0e04b57e2b81eec35bdf7b4501845912ad970874a435c7ee0a5ddc50011a",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/templeV21/main.ts",
+      "bytes": 278,
+      "sha256": "c1448f84faa0be95a0aa011c31b0311f110e82db29cce53e7fd180300a7382a8",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/templeV21/preview.ts",
+      "bytes": 9480,
+      "sha256": "639cf91ca18b21b40a3c6cbdecc02be790dbe4729ac62715da09d66f3712ba57",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/templeV22/main.ts",
+      "bytes": 278,
+      "sha256": "49b24c928f8cc10d34151c27b63ca85462cced3db2dae19518392e29a8e9e8e8",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "src/p23/templeV22/preview.ts",
+      "bytes": 9642,
+      "sha256": "ea08fd471d3764485a997c67f4548e68b739e63d517c3251a484e58b4ee79c8f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/architecture_r1/browser-check.mjs",
+      "bytes": 6402,
+      "sha256": "c941be1afd1986aebf15305761f4fd3d919cd9f7bbae244a059aa2657743530e",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/architecture_r1/build.py",
+      "bytes": 20107,
+      "sha256": "d42560384b50baaf8fe405a8dfd7a92240ec7d65a928725e64caae0ce6dc7797",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/architecture_r1/inspect.py",
+      "bytes": 3625,
+      "sha256": "58fe543cdae0c40f9194cc6dbc5d9fa1677cdff9deac55f202a5011565324ad9",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/build_temple.py",
+      "bytes": 9722,
+      "sha256": "5bebcfa27ee8bbd2b18467a564739833722829ac76c49a5ddd489406ab652ab2",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/craft_samples/build.py",
+      "bytes": 8671,
+      "sha256": "4b737d31cfedb42b1559173c8323e464e1bbae6b94d2c1daf16087b144d351bc",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/craft_samples/inspect.py",
+      "bytes": 1548,
+      "sha256": "23dc7da4af264431ce42d6105bafae51cc817f5aa702fc41b5527549986e2b2a",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/inspect_glb.py",
+      "bytes": 2427,
+      "sha256": "a5a29816b2d440c72e94d3b7ec6628717d469ac9b46255ea87d5feb6164b443f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/landmark_coupons/browser-check.mjs",
+      "bytes": 6123,
+      "sha256": "43eb66d39e90cccd2da5bf0cd91225bda55d59e966f3106ba654f36aae6af0e8",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/landmark_coupons/build.py",
+      "bytes": 13539,
+      "sha256": "8213fcb2b05aa187721ba24aecf25420ba4c101621ac20293c390f800910bd20",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/landmark_coupons/inspect.py",
+      "bytes": 3728,
+      "sha256": "707c4aabfa3f729a834436ffb73e7d9927a842acd2e1fdeb7f6b9e2effbfeffd",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/paper_lab/browser-check.mjs",
+      "bytes": 3119,
+      "sha256": "5278ae503c1a014ca80a38027a7a0fdf06e293b1123ec1f7ffe4b99a07fe5700",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/paper_lab/build.py",
+      "bytes": 9514,
+      "sha256": "355d47d75a2c2eac7e1950b705798f4c12122ab6e320308372e9f7f5d5be984c",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/paper_lab/inspect.py",
+      "bytes": 3327,
+      "sha256": "fe024dd3c962a76e13a8c4d9dbd809e29c4ca9bb4309ed311b1e87d99a2ab996",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/browser-check.mjs",
+      "bytes": 5701,
+      "sha256": "617770e61e2f755e87cca481e42a7cb7d230b5e4376a682205ff590b0a74fe4f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/build.py",
+      "bytes": 16581,
+      "sha256": "b0f20617c905c85d9fb08a03572dcc9a06a4e0ca9c4fcb13aa889e56c567add3",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/contacts.mjs",
+      "bytes": 1598,
+      "sha256": "23faa8a3b85113509c90dc7e32493bf5e267fd190e86d28c750d48e1b4637e26",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/inspect.py",
+      "bytes": 5719,
+      "sha256": "d89e44206069c53005d42fb7a2ea5147ff96e2fc9b1b375fc716ac6d097ec05e",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/metal-check.mjs",
+      "bytes": 2696,
+      "sha256": "11d1d5cdb8e4e6ab719aed580d8b46ee14dc6982040833198d2a57a377fbe05e",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/orbit-capture.mjs",
+      "bytes": 1838,
+      "sha256": "e6ed55f8ac5585b787d53020a51414cc7145897d87746d4a04de0a7ece70d1fe",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2/render.py",
+      "bytes": 1331,
+      "sha256": "7d1abe5b094c4b866778192abff9cddc1996a90d52a46c034a2a368d9e2dfdc7",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/browser-check.mjs",
+      "bytes": 5744,
+      "sha256": "b4c480912dadf1b45df4e2c657db306869df37bc2811b2cba85070a7f96764c6",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/build.py",
+      "bytes": 18768,
+      "sha256": "e41a3eb0feee81f6d1c3c61866d5bc5f3ac0c3c9a0cd290c3cb8b5e037cb73b1",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/capture.mjs",
+      "bytes": 2759,
+      "sha256": "3ea3ed899cd67d48dd36d59b6264a2b94c6295f9a2c3673027d27a9329af5870",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/contacts.mjs",
+      "bytes": 1621,
+      "sha256": "210b15106e14e9abe0f13fa32dc5e0743ae53786b764748aa0c5e545e6477c12",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/inspect.py",
+      "bytes": 5827,
+      "sha256": "09f3ec8f306d89699c94b52a35f6f1c679219fcf0e432a9bd8fa31f01df6f85c",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/metal-check.mjs",
+      "bytes": 2823,
+      "sha256": "e09a9130d972013e50d7d2d950c4266b16c0f77206d6e9881dad7dabff988441",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/orbit-capture.mjs",
+      "bytes": 1845,
+      "sha256": "874b0bf93982444fc710286b89fdd61c9c900b434bef581031120a0b8d6c03f8",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/render.py",
+      "bytes": 1340,
+      "sha256": "d2d3bc27a45caceee8d52641239430dc83762ea3c7ed00ecfb2cefa7f4d505e2",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_1/seams.py",
+      "bytes": 9116,
+      "sha256": "d2afa42f5490747e9204284f26a5a3dd9e2cd4c3780f2062e19028ddf9c11793",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/browser-check.mjs",
+      "bytes": 5776,
+      "sha256": "8cf7b82f18194090bd765b04ba6e27a2a5c49924bb293a34a702780f42546085",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/build.py",
+      "bytes": 4178,
+      "sha256": "522e9de7b17b0e175685de93209f7c9737dacea5e88a1432d29731e75cf1ebf2",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/capture.mjs",
+      "bytes": 3353,
+      "sha256": "4e99ed72abf0c7722dcb90a8d25918022e803c5e8dfea318c1bb65557b2bc965",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/compare_frozen.py",
+      "bytes": 7124,
+      "sha256": "cfe774528df085b95153d6bb970c62de3f2bd3846a5d46e0617d5632ff2848f9",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/contacts.mjs",
+      "bytes": 2690,
+      "sha256": "3ffdd2adaf3f444d7436ef99c5792ecb4b3a141f5bce0200a3131c9868b9e0d9",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/diagnose.py",
+      "bytes": 3405,
+      "sha256": "6d13d0555d5ed7c0bda59609d39cb13cff8bb7b9c3f493e119ddbc2d87f82f1f",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/diagnostic-capture.mjs",
+      "bytes": 2343,
+      "sha256": "ceb8b8d180be8fb8233e2dcee159338c7b67409034a397d5ed7c0953cccc0b8b",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/diagnostic-summary.mjs",
+      "bytes": 2874,
+      "sha256": "18883d17c9067f2ecf710a49216d8ad6685d37169dc93b71a74e2442f8f37d0b",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/inspect.py",
+      "bytes": 6166,
+      "sha256": "7fa0ff949d9628676d8ddec0ba9a8e267b2ccdfbc48c685a9f73d22571ded4cd",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/metal-check.mjs",
+      "bytes": 2855,
+      "sha256": "563d89dc67dffe483931db4a73cae93b2eac791fafbc9f56db262395b3188886",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/orbit-capture.mjs",
+      "bytes": 2253,
+      "sha256": "93227be4b1892036bfdb0644ac4226f087b47ccc5645fac7adbc9aa98b7b59c1",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/orbit-check.mjs",
+      "bytes": 1971,
+      "sha256": "7105bd3d17c4c9884e24c39067a957fec8c8a32687517e3a27dffd47f30f7926",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/render.py",
+      "bytes": 1340,
+      "sha256": "4cce2189357679b13a604c76a4af1ac1af2f2e1ff903cc367215955d1884bd3e",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/seams.py",
+      "bytes": 9891,
+      "sha256": "dc73d4ea3c88f5f9fc461cd0e64a20460560e145359d88cb9fb1ce2b16a00fd1",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    },
+    {
+      "path": "tools/art/blender/p23/temple_v2_2/visual-check.mjs",
+      "bytes": 1983,
+      "sha256": "7ede58a2572751fa43044298e08577903d9e7eab4493e45424acc9250e0c2f59",
+      "sourceCommit": "62c193a2c363d69937b8900c1fcce27d48eaecd4",
+      "origin": "CraftTravel original procedural work",
+      "license": "Original CraftTravel procedural work"
+    }
+  ],
+  "references": [
+    {
+      "path": "original/V4-GAME.png",
+      "bytes": 2913907,
+      "sha256": "0a05c55eb209a7118bdb80bdb66758e3a2ccb8ef1f551bcaf0d160de8d9afb02",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "light/V4-GAME.jpg",
+      "bytes": 186907,
+      "sha256": "cb0937c0567001472dd1e8547bbb477ffabf55f0314b6d431bb8c3bb57c284bb",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "original/V4-DETAIL.png",
+      "bytes": 2573184,
+      "sha256": "35255d542f7f8256d9875b31e6a03a192a385f625728c33300d0f8e39b117061",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "light/V4-DETAIL.jpg",
+      "bytes": 185761,
+      "sha256": "e64f2d37a50d254cd1809ae673b14c126ff8b57ab4fc5f98e807259246558eab",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "original/A-LANDMARK.png",
+      "bytes": 2689053,
+      "sha256": "e37a960d7e8782c7b14a2d78125d4823b35eb52decf9aa6a2eefdf1c14367561",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "light/A-LANDMARK.jpg",
+      "bytes": 189422,
+      "sha256": "75fd6c9fa442e2f7780e078f7d65e9be4ffdd1e727356165c8d8a2d775834dcd",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "original/B-ENVIRONMENT.png",
+      "bytes": 3084487,
+      "sha256": "6cd4212a0334fee383ab0168f11022b6595aa73bd16fda26be2e33b0bcd874de",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "light/B-ENVIRONMENT.jpg",
+      "bytes": 195082,
+      "sha256": "ca58b7ba06e1b93feacd812d080b699544803c7428585cfdc556a74754d68339",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "original/C-TERRAIN.png",
+      "bytes": 2719274,
+      "sha256": "48b21b7b129e963e46c9bfc51f604a50c2821805ec5f7c384c99d946a1d6dcfc",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "light/C-TERRAIN.jpg",
+      "bytes": 197308,
+      "sha256": "7dad44455d70c0185e71511fd1b7bbab273f6eb3e1f4a52adc09879b396123f1",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "original/D-FOLDING.png",
+      "bytes": 2425439,
+      "sha256": "26d104350bf9f8216a231b73e25faaafdc16415e19268f4be03baa35454789f3",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    },
+    {
+      "path": "light/D-FOLDING.jpg",
+      "bytes": 194829,
+      "sha256": "5c6b7446887c6c469641179db4a2b545981def251fb831b2f86ccf83997f73c0",
+      "origin": "user-provided Art Direction V2 reference ZIP",
+      "license": "User-provided reference; redistribution rights not asserted"
+    }
+  ],
+  "manifestCrossCheck": [
+    "temple-v2",
+    "temple-v2-1",
+    "temple-v2-2"
+  ],
+  "referenceArchive": {
+    "name": "CT-P23-ART-DIRECTION-V2.zip",
+    "bytes": 17266665,
+    "sha256": "048783c57b2b439075728709909932b6b79dcf042c9f299bf6f577f975d49081",
+    "origin": "user-provided Art Direction V2 ZIP",
+    "license": "User-provided reference; redistribution rights not asserted"
+  }
+}

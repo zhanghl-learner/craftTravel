@@ -1,5 +1,8 @@
 # Known issues and risks
 
+P23-A1 Gate B (2026-12-26): engineering checks passed, final ChatGPT review remains OPEN. The user's accepted 87/100 static art review retained minor dark-blue roof seam rhythm, pale ivory base contrast and subtle game-scale fibre; no new art iteration is authorized by Gate B. Sparse orbit-video inspection and pixel masks are diagnostics, not a frame-by-frame proof of all motion. Single-building M4 figures do not establish integrated city-scene performance. `.blend` bytes differ across deterministic GLB rebuilds, while full editable-source semantics match. Production makes pre-existing Google Fonts network requests, but no P23 asset requests; main/candidate `dist` is 18/18 byte-identical. Existing Vite large-chunk warning remains. See `docs/P23_A1_GATE_B_REVIEW.md`.
+
+
 P23-A1 A2 R2 (2026-12-26): independent V2.1 visual score 83/100 failed due in part to bright radial roof bars. V2.2 engineering diagnosis and backside finish repair eliminate the large pale-pixel pattern in fixed and orbit captures, but **independent art review remains OPEN**; an automated color threshold does not establish craft quality. The previously accepted hall/base are frozen. The V2.2 preview M4 result is a single-building measurement, not full-scene GPU/memory behavior. Full Gate B Vitest/E2E/audits were not run. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
 
 
