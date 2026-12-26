@@ -1,0 +1,408 @@
+{
+  "version": "P23 A2 R2 Paper Temple V2.2 roof visual fix",
+  "phase": "final",
+  "units": "metres",
+  "license": "Original CraftTravel procedural work",
+  "roots": [
+    "base",
+    "hall",
+    "roofLower",
+    "roofMiddle",
+    "roofUpper",
+    "finial"
+  ],
+  "pivotsBlenderMetres": {
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "hall": [
+      0,
+      0,
+      0.8
+    ],
+    "roofLower": [
+      0,
+      0,
+      3.2
+    ],
+    "roofMiddle": [
+      0,
+      0,
+      4.85
+    ],
+    "roofUpper": [
+      0,
+      0,
+      6.36
+    ],
+    "finial": [
+      0,
+      0,
+      7.32
+    ]
+  },
+  "sourceMeshCounts": {
+    "base": 102,
+    "hall": 99,
+    "roofLower": 146,
+    "roofMiddle": 172,
+    "roofUpper": 172,
+    "finial": 14
+  },
+  "roofSectorsPerTier": 36,
+  "roofProfiles": [
+    [
+      1.96,
+      4.4,
+      4.12,
+      3.2
+    ],
+    [
+      1.43,
+      3.47,
+      5.72,
+      4.85
+    ],
+    [
+      0.46,
+      2.63,
+      7.34,
+      6.36
+    ]
+  ],
+  "railCardsByTier": [
+    28,
+    28
+  ],
+  "bayTypes": {
+    "mainEntrance": 4,
+    "secondaryWindow": 8,
+    "wallWindow": 12
+  },
+  "hallBays": 24,
+  "windowApertures": 44,
+  "windowCentres": [
+    {
+      "bay": 0,
+      "bayType": "mainEntrance",
+      "angle": -1.5707963267948966,
+      "u": 0.0,
+      "z": 1.5888235294117647
+    },
+    {
+      "bay": 0,
+      "bayType": "mainEntrance",
+      "angle": -1.5707963267948966,
+      "u": -0.1364450809320476,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 0,
+      "bayType": "mainEntrance",
+      "angle": -1.5707963267948966,
+      "u": 0.13644508093204755,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 1,
+      "bayType": "secondaryWindow",
+      "angle": -1.3089969389957472,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 2,
+      "bayType": "wallWindow",
+      "angle": -1.0471975511965979,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 2,
+      "bayType": "wallWindow",
+      "angle": -1.0471975511965979,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 3,
+      "bayType": "wallWindow",
+      "angle": -0.7853981633974483,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 3,
+      "bayType": "wallWindow",
+      "angle": -0.7853981633974483,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 4,
+      "bayType": "wallWindow",
+      "angle": -0.5235987755982989,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 4,
+      "bayType": "wallWindow",
+      "angle": -0.5235987755982989,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 5,
+      "bayType": "secondaryWindow",
+      "angle": -0.26179938779914935,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 6,
+      "bayType": "mainEntrance",
+      "angle": 0.0,
+      "u": 0.0,
+      "z": 1.5888235294117647
+    },
+    {
+      "bay": 6,
+      "bayType": "mainEntrance",
+      "angle": 0.0,
+      "u": -0.1364450809320476,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 6,
+      "bayType": "mainEntrance",
+      "angle": 0.0,
+      "u": 0.13644508093204755,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 7,
+      "bayType": "secondaryWindow",
+      "angle": 0.26179938779914935,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 8,
+      "bayType": "wallWindow",
+      "angle": 0.5235987755982987,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 8,
+      "bayType": "wallWindow",
+      "angle": 0.5235987755982987,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 9,
+      "bayType": "wallWindow",
+      "angle": 0.7853981633974483,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 9,
+      "bayType": "wallWindow",
+      "angle": 0.7853981633974483,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 10,
+      "bayType": "wallWindow",
+      "angle": 1.0471975511965979,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 10,
+      "bayType": "wallWindow",
+      "angle": 1.0471975511965979,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 11,
+      "bayType": "secondaryWindow",
+      "angle": 1.308996938995747,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 12,
+      "bayType": "mainEntrance",
+      "angle": 1.5707963267948966,
+      "u": 0.0,
+      "z": 1.5888235294117647
+    },
+    {
+      "bay": 12,
+      "bayType": "mainEntrance",
+      "angle": 1.5707963267948966,
+      "u": -0.1364450809320476,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 12,
+      "bayType": "mainEntrance",
+      "angle": 1.5707963267948966,
+      "u": 0.13644508093204755,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 13,
+      "bayType": "secondaryWindow",
+      "angle": 1.8325957145940461,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 14,
+      "bayType": "wallWindow",
+      "angle": 2.0943951023931953,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 14,
+      "bayType": "wallWindow",
+      "angle": 2.0943951023931953,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 15,
+      "bayType": "wallWindow",
+      "angle": 2.3561944901923444,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 15,
+      "bayType": "wallWindow",
+      "angle": 2.3561944901923444,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 16,
+      "bayType": "wallWindow",
+      "angle": 2.617993877991494,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 16,
+      "bayType": "wallWindow",
+      "angle": 2.617993877991494,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 17,
+      "bayType": "secondaryWindow",
+      "angle": 2.879793265790644,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 18,
+      "bayType": "mainEntrance",
+      "angle": 3.141592653589793,
+      "u": 0.0,
+      "z": 1.5888235294117647
+    },
+    {
+      "bay": 18,
+      "bayType": "mainEntrance",
+      "angle": 3.141592653589793,
+      "u": -0.1364450809320476,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 18,
+      "bayType": "mainEntrance",
+      "angle": 3.141592653589793,
+      "u": 0.13644508093204755,
+      "z": 2.7958823529411765
+    },
+    {
+      "bay": 19,
+      "bayType": "secondaryWindow",
+      "angle": 3.4033920413889422,
+      "u": 0.0,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 20,
+      "bayType": "wallWindow",
+      "angle": 3.6651914291880923,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 20,
+      "bayType": "wallWindow",
+      "angle": 3.6651914291880923,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 21,
+      "bayType": "wallWindow",
+      "angle": 3.9269908169872414,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 21,
+      "bayType": "wallWindow",
+      "angle": 3.9269908169872414,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 22,
+      "bayType": "wallWindow",
+      "angle": 4.1887902047863905,
+      "u": -0.1364450809320476,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 22,
+      "bayType": "wallWindow",
+      "angle": 4.1887902047863905,
+      "u": 0.13644508093204755,
+      "z": 2.033529411764706
+    },
+    {
+      "bay": 23,
+      "bayType": "secondaryWindow",
+      "angle": 4.45058959258554,
+      "u": 0.0,
+      "z": 2.033529411764706
+    }
+  ],
+  "connectorSlots": 4,
+  "atlasSource": "src/p23/assets/architecture-r1/paper_material_v2_1_512.png",
+  "atlasSha256": "b1b64a8c2cebc3e8568a589ba613207b251089d6302d250002e6536c0c401342",
+  "files": {
+    "temple_v2_2.blend": "cfa8559b5f45fd31e251fd3463aca4d28b75b4a943104bbe523ffd167e399698",
+    "temple_v2_2.glb": "039f8cc3d8a16207d4e8c4eddda6159a792f836d079dc8e130ed55788c9d1693"
+  },
+  "derivedFromGlbSha256": "9daa16f4ee4a5be7eafc9beee8bfb53264378833172f9b067638ed81f2d59f22",
+  "roofTileBackFaceAtlasBand": "mineral blue",
+  "roofTileCoreAtlasBand": "warm grey core",
+  "recoloredRoofTileObjects": 324,
+  "recoloredRoofTileBackPolygons": 648
+}

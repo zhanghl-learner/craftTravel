@@ -1,5 +1,13 @@
 # Current Codex task
 
+- Task: `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001`, option C Temple V2.2 roof visual repair only.
+- Starting baseline: `030dd0f34b1fef7b79d0cb513557326d797aa96d`, clean and equal to fetched `origin/codex/p23-paper-world`.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. Independent Temple V2.1 score 83/100 did not pass. Broad ivory tile backs caused the white radial bars; only their material index/UV changed in the separate V2.2 candidate. Blender/GLB freeze and seam checks, targeted browser/lifecycle/M4 checks, type/lint/build and 18/18 formal dist comparison passed; full Gate B tests/audits not run. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md` and the top HANDOFF. Stop here pending independent visual review; Gate B and later P23/P22 remain locked.
+
+## Prior A2 R1 task
+
+
 - Task: `CT-P23A1-A2-R1-TEMPLE-ART-CLOSEOUT-001`, option B Temple V2.1 static art closeout only.
 - Starting baseline: `06a5dabf8a115b5a1f186fa73f3ee6df1aa2a5bb`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.

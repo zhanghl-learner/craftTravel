@@ -1,5 +1,8 @@
 # Roadmap
 
+2026-12-26: Temple V2.1 scored 83/100 in independent visual review and did not reach the 85-point gate. User-approved option C produced a focused V2.2 roof-backside visual repair, with engineering checks and local evidence complete. Await independent art review; Gate B, environment/terrain, animation, formal integration and P22-B4B/C remain locked. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
+
+
 2026-12-25: Independent Temple V2 art score 81/100 failed the 85-point gate. User-approved option B delivered an independent Temple V2.1 art closeout engineering candidate with actual roof seam/overlap diagnostics and local M4/browser evidence. Await independent visual review; Gate B, environment/terrain, animation, product integration and P22-B4B remain locked. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
 
 

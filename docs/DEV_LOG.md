@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-26 — P23-A1 A2 R2 roof visual repair
+
+After V2.1 received an independent 83/100, a controlled V2.1 material/sector diagnostic traced the bright roof bars to ivory backs of folded tile cards. Built a separate V2.2 with blue backside atlas assignment; warm-grey physical cut edges and all geometry stay intact. Blender source/export freeze and seam checks, negative cases, native render, 33 fixed Chromium views, 8-frame orbit/WebM, 10-cycle ownership, M4 Metal, type/lint/build and 18/18 formal dist comparison passed. The fixed-view pale diagnostic count fell 11,763→33. Review evidence and both light contacts are under ignored `frames/p23a1-a2-r2-review/`. Independent visual scoring is pending; no Gate B or formal product integration. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
+
+
 ## 2026-12-25 — P23-A1 A2 R1 Temple V2.1 art closeout
 
 After the independent V2 visual score of 81/100, implemented user-approved option B in parallel paths. Four stair-aligned entrances, distinct secondary/window wall bays and folded red door leaves replace the uniform hall grid; ivory paper tiers and rails have stronger readable edges; continuous folded tile cards strengthen three blue roofs. A new evaluated-source/exported-GLB measurement corrected the old design-derived seam report and detected real V2 tile interpenetration, then verified V2.1 clearance with a 25 mm defect negative case. Six-root GLB and historical atlas are preserved. Targeted browser lifecycle, 24 fixed views, orbit video, native Blender render, M4 Metal, typecheck/lint/build and independent 18/18 production hash comparison passed. The candidate awaits independent visual scoring; no Gate B or product integration. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.

@@ -1,5 +1,9 @@
 # CraftTravel agent guide
 
+## P23 A2 R2 roof repair boundary
+
+`CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001` authorizes only a separate static Temple V2.2 roof backside material/UV repair in the independent P23 worktree. Keep V1/V2/V2.1, the V2.1 atlas, all 12 reference images, base/hall/finial, six roots, formal product and P22 frozen. The candidate and its dev-only viewer require independent visual review after engineering checks; the prior V2.1 score was 83/100 and did not pass. Gate B, environment, terrain, animation and formal integration remain outside this approval. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
+
 ## Product
 
 CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立体纸艺旅行 Web 应用。当前以北京和广州局部场景验证核心交互与多城市架构；世界地图和跨城旅途仍是 synthetic debug prototype。

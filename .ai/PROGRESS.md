@@ -1,5 +1,8 @@
 # Engineering progress
 
+2026-12-26 `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001`: Independent V2.1 art score 83/100 failed; user confirmed option C. Controlled diagnosis identified broad ivory tile backs visible through radial gaps. Separate Temple V2.2 changes only 648 roof tile backside atlas roles/UVs; true cut edges remain warm grey, frozen groups and roof geometry are unchanged. Source/export seam and negative checks, 33 fixed browser views, orbit, 10-cycle ownership, M4 Metal 59.97 FPS/P95 16.7 ms, type/lint/build and independent formal dist 18/18 SHA comparison passed. Diagnostic game roof pale pixels fell 11,763→33. **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**; no new art score, Gate B or formal integration. See `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
+
+
 2026-12-25 `CT-P23A1-A2-R1-TEMPLE-ART-CLOSEOUT-001`: Temple V2 independent art score 81/100 failed; user approved option B. Independent Temple V2.1 candidate differentiates four main entrances, eight secondary windows and twelve wall bays; 44/44 assembled openings, four slots, stronger ivory tiers/rails and folded layered blue roofs. Actual evaluated/GLB seam check covers all 36 pairs/tier with defect negative case and distinguishes legal tile overlap from V2's previously unmeasured tile penetration. V2.1 GLB 3,603,488 B/66,216 model tris; warm full frame 13 draws/132,444 tris; warmed-up M4 Metal 30 s ~60 FPS/P95 16.7 ms. Type/lint/build, independent production 18/18 SHA match, targeted lifecycle and local capture passed. **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**; no Gate B or formal integration. See `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
 
 

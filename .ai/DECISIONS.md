@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-039 P23-A1 A2 R2: After independent Temple V2.1 art scoring 83/100, the user approved option C: a focused static repair of the three-roof white radial bars in a separate candidate. Preserve frozen base/hall/finial, roof shape/geometry, six roots, V2.1 atlas, historical assets, references and formal product. Require root-cause and single-sector proof before applying to all three tiers; engineering completion does not grant visual acceptance or Gate B. Source: `CT-P23A1-A2-R2-ROOF-VISUAL-FIX-001`, `docs/P23_TEMPLE_V22_ROOF_FIX_REVIEW.md`.
+
+
 DEC-038 P23-A1 A2 R1: After independent Temple V2 art scoring 81/100, the user approved option B: a parallel static Temple V2.1 architectural/paper craft closeout only. Keep V1/V2 and Paper Material V2.1 atlas frozen, six semantic roots and hard budgets. Require actual source/export mesh seam and tile-overlap measurement with a negative case. Engineering checks do not grant art acceptance or authorize Gate B, environment/terrain, animation, product integration or P22-B4B. Source: `CT-P23A1-A2-R1-TEMPLE-ART-CLOSEOUT-001`, `docs/P23_TEMPLE_V21_ART_CLOSEOUT_REVIEW.md`.
 
 
