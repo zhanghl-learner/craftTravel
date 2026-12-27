@@ -1,5 +1,12 @@
 # Current Codex task
 
+- Task: `CT-P23A2-1-R1-VEGETATION-ART-CLOSEOUT-001`, independent Paper Vegetation V1.1 candidate only.
+- Starting baseline: `ccef900ff155de778cbfd6ed038af6aa71cfdd00`, clean/equal fetched origin.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING_REVIEW**. The user's V1.0 78/100 did not pass the 85 art gate. V1.1 broadleaf/blossom/shrub and projected orthographic Auto LOD were delivered beside frozen V1.0; pine geometry stayed identical. Final 361/361 unit, 64/64 E2E, type/lint/build, patch/audits, two reproducible Blender rebuilds, 18/18 formal dist isolation and M4 Metal pass. Four-angle shrub LOD1 remains below the suggested IoU target and far appearance requires independent review. See `docs/P23_A2_1_R1_VEGETATION_REVIEW.md` and top HANDOFF; stop before A2.2, formal integration or P22.
+
+## Prior P23-A2.1 V1.0 task
+
 - Task: `CT-P23A2-1-PAPER-VEGETATION-001`, Paper Vegetation V1.0 only.
 - Starting baseline: `b27a388216cb6dd81e0475c33d604d5b7e3964eb`, clean/equal to fetched origin.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.

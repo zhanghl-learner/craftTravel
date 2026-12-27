@@ -1,5 +1,9 @@
 # CraftTravel agent guide
 
+## P23-A2.1 R1 paper vegetation boundary
+
+The user independently scored Paper Vegetation V1.0 at 78/100 and authorized `CT-P23A2-1-R1-VEGETATION-ART-CLOSEOUT-001` in the independent P23 worktree. V1.1 may change only its separate vegetation authoring/asset/viewer, isolated tests and evidence. Preserve all V1.0 files, the three pine geometry streams, frozen Temple/references, formal product and P22. Orthographic Auto LOD uses projected CSS pixels with hysteresis; diagnostic silhouette targets are reports, not a new acceptance rule. V1.1 remains **PENDING_REVIEW** until independent art scoring. No A2.2, formal integration or next phase follows automatically. See `docs/P23_A2_1_R1_VEGETATION_REVIEW.md`.
+
 ## P23-A1 Gate B final regression boundary
 
 The user independently accepted the static Temple V2.2 art at 87/100 and authorized `CT-P23A1-GATE-B-FINAL-REGRESSION-001`. The frozen Paper Landmark V1.0 candidate remains in the independent P23 worktree with its original GLB, editable Blender source, atlas, art references and historical assets unchanged. Gate B engineering checks and the production specification are recorded in `docs/P23_A1_GATE_B_REVIEW.md` and `docs/P23_PAPER_LANDMARK_V1_0.md`. Engineering completion awaits final ChatGPT review; it does not authorize P23-A2 environment, A3 terrain, A4 animation, A5 scene, formal app integration or P22-B4B/C. Keep the existing DeepSeek 413 short-context and external-browser-output practices.

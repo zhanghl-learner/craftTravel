@@ -1,5 +1,7 @@
 # Confirmed decisions
 
+DEC-042 P23-A2.1 R1 scope: The user's independent Paper Vegetation V1.0 score was 78/100, below the 85-point art gate. The user authorized a separate V1.1 candidate to refine broadleaf, blossom and shrub silhouettes, preserve all three pine geometry streams, and use projected CSS-pixel orthographic LOD with hysteresis. Keep V1.0, frozen Temple/reference assets and formal product untouched. Engineering completion leaves V1.1 PENDING_REVIEW; independent art scoring is still required before any freeze or A2.2. Source: `CT-P23A2-1-R1-VEGETATION-ART-CLOSEOUT-001`.
+
 DEC-041 P23-A2.1 scope: User accepted P23-A1 Gate B/Paper Landmark V1.0 at 87/100 and authorized only four original paper plant species, three LODs, shared material, independent dev preview, visual/performance/lifecycle evidence. Keep frozen Temple and 12 references unchanged. Engineering completion and Codex self-score do not approve vegetation art; require independent visual acceptance before A2.2 or formal integration. Source: `CT-P23A2-1-PAPER-VEGETATION-001` and `docs/P23_A2_1_VEGETATION_REVIEW.md`.
 
 

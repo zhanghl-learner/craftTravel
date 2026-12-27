@@ -1,5 +1,7 @@
 # Known issues and risks
 
+P23-A2.1 R1 (2026-12-27): V1.0 received an independent 78/100, below the 85-point art gate. The authorized V1.1 repair improves broadleaf/blossom silhouettes and orthographic Auto LOD but remains **PENDING_REVIEW**, not frozen. Four-angle crown-mask minimum IoU against LOD0 is shrub LOD1 0.664 (below the suggested 0.70), LOD2 0.602 (just above the suggested 0.60); far max projected width ratio 1.184 exceeds the suggested 1.15. Under the hard 40-triangle cap its low folded canopy can read flat at forced game scale; visual review remains necessary. These are diagnostic suggestions, not accepted exceptions or a license to relax the budget. A single isolated preview and device benchmark do not establish full city performance. See `docs/P23_A2_1_R1_VEGETATION_REVIEW.md`.
+
 P23-A2.1 (2026-12-27): independent art review OPEN. Far broadleaf/blossom LOD retains folded paper volume but its pointed simplified silhouette differs visibly from dense LOD0; judge continuous transition video. Provisional Codex self-score 81/100 is below independent 85-point line and is not acceptance. One isolated M4 viewer result cannot establish integrated city GPU/memory behaviour. The first standalone inspector filename was discovered by Vitest and first production audit timed out; corrected/retried checks passed. Existing Vite large-chunk warning remains. See `docs/P23_A2_1_VEGETATION_REVIEW.md`.
 
 

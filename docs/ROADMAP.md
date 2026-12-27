@@ -1,5 +1,7 @@
 # Roadmap
 
+2026-12-27: Independent Paper Vegetation V1.0 art score 78/100 failed the 85 gate. The user approved only P23-A2.1 R1: a separate V1.1 broadleaf/blossom/shrub refinement and orthographic zoom LOD repair, preserving pine, V1.0, frozen Temple/references and product code. Engineering candidate and local evidence are in `docs/P23_A2_1_R1_VEGETATION_REVIEW.md`; status **PENDING_REVIEW**. Shrub far LOD remains a visual review risk. No A2.2, formal integration or P22 migration is opened.
+
 2026-12-27: P23-A1 Paper Landmark V1.0 accepted by user at 87/100. Authorized A2.1 Paper Vegetation only: four species/three LODs, shared atlas and isolated viewer delivered with engineering regression and M4 diagnostic. Candidate awaits independent visual scoring (Codex provisional 81/100, not acceptance). A2.2 rock, A2.3 water/bridge, A2.4 unified review, formal integration and P22 remain paused. See `docs/P23_A2_1_VEGETATION_REVIEW.md`.
 
 

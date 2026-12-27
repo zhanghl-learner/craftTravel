@@ -1,5 +1,7 @@
 # Development log
 
+2026-12-27 — `CT-P23A2-1-R1-VEGETATION-ART-CLOSEOUT-001`: After the user's independent V1.0 vegetation score of 78/100, built isolated V1.1 folded-card broadleaf, blossom and shrub LODs; kept pine decoded geometry identical. Added projected CSS-pixel Auto LOD, silhouette diagnostics, asset negative cases, isolated zoom/ownership browser tests and repeatable Blender rebuild evidence. Four-angle shrub silhouette still misses suggested IoU targets and awaits art review. Observed full verification and evidence paths are in `docs/P23_A2_1_R1_VEGETATION_REVIEW.md` and `.ai/HANDOFF.md`. No product/P22/A2.2 work.
+
 ## 2026-12-27 — P23-A2.1 Paper Vegetation V1.0
 
 After P23-A1 87/100 acceptance, built four original paper plants × three LODs with one atlas/material and an isolated instanced viewer. Sparse close crowns and far silhouette were locally refined before final evidence. Blender source/GLB inspection and three negative cases, two isolated rebuilds, 32 fixed browser frames, continuous orbit video, ten mount/dispose cycles, M4 Metal 30 s, 358 Vitest and 61 E2E tests passed. Formal dist matched main 18/18; production Desk/Beijing/Guangzhou requested no P23 asset. Initial Vitest inspector-name discovery and audit timeout were corrected/retried. Independent visual gate remains open; far LOD shape is the main concern. See `docs/P23_A2_1_VEGETATION_REVIEW.md` and ignored `frames/p23a2-1-review/`.
