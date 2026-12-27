@@ -1,0 +1,15 @@
+html, body, #p23-root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font-family: Georgia, 'Noto Serif SC', serif; color: #31453b; background: #ece8d9; }
+.vegetation-preview { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.vegetation-canvas { display: block; width: 100%; height: 100%; }
+.vegetation-panel { position: absolute; z-index: 3; top: 14px; left: 14px; max-width: min(420px, calc(100vw - 28px));
+  padding: 12px 15px; border: 1px solid #a7ac97; border-radius: 6px; background: #f4f0e6eb;
+  box-shadow: 0 4px 17px #4d57452b; font-size: 12px; line-height: 1.45; }
+.vegetation-panel h1 { margin: 0 0 4px; font-size: 17px; }
+.vegetation-panel p { margin: 4px 0; }
+.vegetation-panel nav { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+.vegetation-panel button { padding: 3px 6px; border: 1px solid #a9b19e; border-radius: 3px; color: #2c4436;
+  background: #fffaf0; font: inherit; cursor: pointer; }
+.vegetation-panel button[aria-pressed=true] { background: #587a61; border-color: #496a52; color: #fff; }
+.vegetation-panel [role=status] { display: block; margin-top: 5px; }
+.vegetation-preview[data-clean=true] .vegetation-panel { display: none; }

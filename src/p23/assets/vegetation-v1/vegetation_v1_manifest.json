@@ -1,0 +1,294 @@
+{
+  "task": "CT-P23A2-1-PAPER-VEGETATION-001",
+  "stage": "V1 candidate",
+  "license": "Original CraftTravel procedural work",
+  "seed": 23021,
+  "units": "metres",
+  "blenderAxes": "Z-up/front -Y",
+  "gltfAxes": "Y-up/front +Z",
+  "roots": [
+    "pine_LOD0",
+    "pine_LOD1",
+    "pine_LOD2",
+    "broadleaf_LOD0",
+    "broadleaf_LOD1",
+    "broadleaf_LOD2",
+    "blossom_LOD0",
+    "blossom_LOD1",
+    "blossom_LOD2",
+    "shrub_LOD0",
+    "shrub_LOD1",
+    "shrub_LOD2"
+  ],
+  "assetIds": [
+    "pine",
+    "broadleaf",
+    "blossom",
+    "shrub"
+  ],
+  "heightsMetres": {
+    "pine": 2.6,
+    "broadleaf": 2.277089,
+    "blossom": 2.38314,
+    "shrub": 0.6708
+  },
+  "designHeightTargetsMetres": {
+    "pine": 2.6,
+    "broadleaf": 2.26,
+    "blossom": 2.56,
+    "shrub": 0.78
+  },
+  "cardThicknessMetres": {
+    "foliage": 0.018,
+    "trunk": 0.028,
+    "shrub": 0.014
+  },
+  "palette": [
+    {
+      "hex": "#355E4B",
+      "name": "pine shadow"
+    },
+    {
+      "hex": "#52785C",
+      "name": "pine middle"
+    },
+    {
+      "hex": "#7FA178",
+      "name": "pine light"
+    },
+    {
+      "hex": "#587451",
+      "name": "broadleaf shadow"
+    },
+    {
+      "hex": "#87A273",
+      "name": "broadleaf middle"
+    },
+    {
+      "hex": "#ADC08B",
+      "name": "broadleaf light"
+    },
+    {
+      "hex": "#C58E99",
+      "name": "blossom shadow"
+    },
+    {
+      "hex": "#DDAAB2",
+      "name": "blossom middle"
+    },
+    {
+      "hex": "#ECC7C7",
+      "name": "blossom light"
+    },
+    {
+      "hex": "#85664C",
+      "name": "folded trunk"
+    },
+    {
+      "hex": "#6D8B61",
+      "name": "shrub green"
+    },
+    {
+      "hex": "#938A75",
+      "name": "paper core"
+    }
+  ],
+  "atlas": "paper_environment_v1_512.png",
+  "atlasSize": [
+    512,
+    512
+  ],
+  "atlasColorSpace": "sRGB",
+  "frontBackCoreRoles": "species ink / darker species ink / warm paper core",
+  "sourceMeshCounts": {
+    "pine_LOD0": 14,
+    "pine_LOD1": 6,
+    "pine_LOD2": 5,
+    "broadleaf_LOD0": 34,
+    "broadleaf_LOD1": 17,
+    "broadleaf_LOD2": 9,
+    "blossom_LOD0": 37,
+    "blossom_LOD1": 20,
+    "blossom_LOD2": 9,
+    "shrub_LOD0": 10,
+    "shrub_LOD1": 6,
+    "shrub_LOD2": 2
+  },
+  "sourceBoundsBlenderMetres": {
+    "pine_LOD0": {
+      "min": [
+        -0.7900000214576721,
+        -0.7900000214576721,
+        0.0
+      ],
+      "max": [
+        0.7900000214576721,
+        0.7900000214576721,
+        2.5999999046325684
+      ]
+    },
+    "pine_LOD1": {
+      "min": [
+        -0.7900000214576721,
+        -0.7900000214576721,
+        0.0
+      ],
+      "max": [
+        0.7900000214576721,
+        0.7900000214576721,
+        2.5999999046325684
+      ]
+    },
+    "pine_LOD2": {
+      "min": [
+        -0.800000011920929,
+        -0.800000011920929,
+        0.0
+      ],
+      "max": [
+        0.800000011920929,
+        0.800000011920929,
+        2.5999999046325684
+      ]
+    },
+    "broadleaf_LOD0": {
+      "min": [
+        -0.7417755126953125,
+        -0.7770376205444336,
+        0.0
+      ],
+      "max": [
+        0.7426659464836121,
+        0.758313000202179,
+        2.2770893573760986
+      ]
+    },
+    "broadleaf_LOD1": {
+      "min": [
+        -0.675626277923584,
+        -0.6339116096496582,
+        0.0
+      ],
+      "max": [
+        0.7121383547782898,
+        0.6694624423980713,
+        2.1353650093078613
+      ]
+    },
+    "broadleaf_LOD2": {
+      "min": [
+        -0.6096889972686768,
+        -0.6096889972686768,
+        0.0
+      ],
+      "max": [
+        0.5890620350837708,
+        0.6096889972686768,
+        2.4038684368133545
+      ]
+    },
+    "blossom_LOD0": {
+      "min": [
+        -0.7272732257843018,
+        -0.7518718242645264,
+        0.0
+      ],
+      "max": [
+        0.7546073198318481,
+        0.7088236808776855,
+        2.3831396102905273
+      ]
+    },
+    "blossom_LOD1": {
+      "min": [
+        -0.6207786798477173,
+        -0.6373479962348938,
+        0.0
+      ],
+      "max": [
+        0.585161030292511,
+        0.603220522403717,
+        2.302015542984009
+      ]
+    },
+    "blossom_LOD2": {
+      "min": [
+        -0.6306496262550354,
+        -0.6045186519622803,
+        0.0
+      ],
+      "max": [
+        0.6306496262550354,
+        0.6306496262550354,
+        2.551879644393921
+      ]
+    },
+    "shrub_LOD0": {
+      "min": [
+        -0.35503053665161133,
+        -0.35503053665161133,
+        0.0
+      ],
+      "max": [
+        0.35503053665161133,
+        0.35503053665161133,
+        0.670799970626831
+      ]
+    },
+    "shrub_LOD1": {
+      "min": [
+        -0.3409998416900635,
+        -0.3409998416900635,
+        0.0
+      ],
+      "max": [
+        0.3409998416900635,
+        0.3409998416900635,
+        0.670799970626831
+      ]
+    },
+    "shrub_LOD2": {
+      "min": [
+        -0.30887511372566223,
+        -0.1807062178850174,
+        0.06400000303983688
+      ],
+      "max": [
+        0.30887511372566223,
+        0.1807062178850174,
+        0.7440000176429749
+      ]
+    }
+  },
+  "exportTriangles": {
+    "pine_LOD0": 440,
+    "pine_LOD1": 240,
+    "pine_LOD2": 96,
+    "broadleaf_LOD0": 976,
+    "broadleaf_LOD1": 356,
+    "broadleaf_LOD2": 144,
+    "blossom_LOD0": 1032,
+    "blossom_LOD1": 428,
+    "blossom_LOD2": 144,
+    "shrub_LOD0": 288,
+    "shrub_LOD1": 128,
+    "shrub_LOD2": 32
+  },
+  "exportMeshCount": 12,
+  "exportMaterialCount": 1,
+  "embeddedImageCount": 1,
+  "files": {
+    "vegetation_v1.blend": {
+      "bytes": 518107,
+      "sha256": "ae335fd1c4e24e137ee295a70020eed286ad1d48447274ee02c4fa42ddfe633a"
+    },
+    "vegetation_v1.glb": {
+      "bytes": 659112,
+      "sha256": "381fa5a3e14533e8fcaf28aaf302a6314943c56a8b81386c297c20c774aad95d"
+    },
+    "paper_environment_v1_512.png": {
+      "bytes": 272539,
+      "sha256": "73e4626636d9d0660b69189146f409430783d4cb00c2214efed5b937e60b6311"
+    }
+  }
+}
