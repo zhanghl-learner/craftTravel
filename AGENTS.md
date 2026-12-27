@@ -1,5 +1,9 @@
 # CraftTravel agent guide
 
+## P23-A2.2 R1-G1 volumetric rock boundary
+
+The user's independent Paper Rock V1.0 visual score was 66/100. `CT-P23A2-2-R1-G1-VOLUMETRIC-CRAFT-001` authorizes option C geometry redesign for **rockA, cliffA and ridgeA LOD0 only** in separate V2 G1 asset, Blender authoring, viewer, test and review paths. Preserve V1, accepted Paper Vegetation V1.1, frozen Temple, original references and all formal product code/assets. G1 is a candidate pending independent 85-point art review, not a Paper Rock V2.0 freeze. Do not start G2/G3, other variants or LODs, terrain, water/bridge, animation, formal integration or P22. Keep raw browser evidence outside the Vite-served tree until the server stops; retain the DeepSeek 413 short-context checkpoints. See `docs/P23_A2_2_R1_G1_REVIEW.md`.
+
 ## P23-A2.1 R1 paper vegetation boundary
 
 The user independently scored Paper Vegetation V1.0 at 78/100 and authorized `CT-P23A2-1-R1-VEGETATION-ART-CLOSEOUT-001` in the independent P23 worktree. V1.1 may change only its separate vegetation authoring/asset/viewer, isolated tests and evidence. Preserve all V1.0 files, the three pine geometry streams, frozen Temple/references, formal product and P22. Orthographic Auto LOD uses projected CSS pixels with hysteresis; diagnostic silhouette targets are reports, not a new acceptance rule. V1.1 remains **PENDING_REVIEW** until independent art scoring. No A2.2, formal integration or next phase follows automatically. See `docs/P23_A2_1_R1_VEGETATION_REVIEW.md`.

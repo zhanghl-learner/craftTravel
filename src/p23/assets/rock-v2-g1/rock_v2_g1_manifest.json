@@ -1,0 +1,102 @@
+{
+  "task": "CT-P23A2-2-R1-G1-VOLUMETRIC-CRAFT-001",
+  "version": "Paper Rock V2.0 G1 candidate only",
+  "license": "Original CraftTravel procedural work",
+  "units": "metres",
+  "blenderAxes": "Z-up/front -Y",
+  "gltfAxes": "Y-up/front +Z",
+  "roots": [
+    "rockA_LOD0",
+    "cliffA_LOD0",
+    "ridgeA_LOD0"
+  ],
+  "budgets": {
+    "rockA": 600,
+    "cliffA": 1800,
+    "ridgeA": 3000
+  },
+  "exportTriangles": {
+    "rockA": 120,
+    "cliffA": 300,
+    "ridgeA": 136
+  },
+  "materialCount": 1,
+  "embeddedAtlasCount": 1,
+  "atlasOrigin": "byte-identical copy of Paper Rock V1.0 atlas",
+  "sourceComponentCount": 5,
+  "sourceSemanticSha256": "c5ee636d1ffc7a8aca5c93be9f3e76cc763b3d5d3904deab7db05fa251ff9a0b",
+  "sourceBoundsBlenderMetres": {
+    "rockA_LOD0": {
+      "min": [
+        -0.8033837080001831,
+        -0.5049704313278198,
+        0.0
+      ],
+      "max": [
+        0.7851306796073914,
+        0.5531970858573914,
+        0.5199999809265137
+      ]
+    },
+    "cliffA_LOD0": {
+      "min": [
+        -1.5084234476089478,
+        -1.0363609790802002,
+        0.0
+      ],
+      "max": [
+        1.566313624382019,
+        1.0870035886764526,
+        2.700000047683716
+      ]
+    },
+    "ridgeA_LOD0": {
+      "min": [
+        -3.670907974243164,
+        -1.934340476989746,
+        0.0
+      ],
+      "max": [
+        3.8247008323669434,
+        1.934340476989746,
+        4.745431900024414
+      ]
+    }
+  },
+  "parameters": {
+    "rockRingVertices": 12,
+    "rockShellRings": 5,
+    "cliffRingVerticesPerMass": 10,
+    "cliffMassRings": 5,
+    "cliffGroundedMasses": 3,
+    "ridgeGrid": [
+      9,
+      5
+    ],
+    "atlasSize": [
+      512,
+      512
+    ],
+    "randomness": "none; fixed analytic folds"
+  },
+  "construction": {
+    "rockA": "one closed four-ring folded shell with irregular top and ground base",
+    "cliffA": "three grounded, offset, closed folded stratum masses with perimeter creases",
+    "ridgeA": "one continuous front/back/side folded canopy and closed bottom"
+  },
+  "generationCommand": "Blender -b -t 4 --python tools/art/blender/p23/rock_v2_g1/build.py",
+  "files": {
+    "rock_v2_g1.blend": {
+      "bytes": 364489,
+      "sha256": "ead8b73f4bb36f467de06ead602626d7f934f4e2415bc61d471c8bd46dfaa411"
+    },
+    "rock_v2_g1.glb": {
+      "bytes": 307960,
+      "sha256": "dfcf8285724b95b5182406123ed8a0b546580d2574f651bbc1ad9f0193277dc6"
+    },
+    "paper_rock_v2_g1_512.png": {
+      "bytes": 253334,
+      "sha256": "9fafa71a79d26226b7f64b68ee817f68018143b60095509764fcdefedf40618b"
+    }
+  }
+}

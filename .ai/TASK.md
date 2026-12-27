@@ -1,5 +1,11 @@
 # Current Codex task
 
+- Task: `CT-P23A2-2-R1-G1-VOLUMETRIC-CRAFT-001`, option C volumetric Paper Rock V2.0 **G1 only**.
+- Starting baseline: `0cf87484ed130481bf4b47c86f5533ad98fe68f5`, clean/equal fetched `origin/codex/p23-paper-world`; worktree/branch `craftTravel-p23` / `codex/p23-paper-world`.
+- Status: **ENGINEERING CANDIDATE / PENDING_REVIEW**. User's independent V1 score 66/100 failed. Three separate rockA/cliffA/ridgeA LOD0 closed volumetric samples, independent preview, diagnostics and local evidence delivered. No independent ≥85/100 V2 acceptance or freeze. See `docs/P23_A2_2_R1_G1_REVIEW.md` and top HANDOFF. Stop here; no G2/G3, formal product or P22 continuation.
+
+## Historical task below
+
 - Task: `CT-P23A2-2-PAPER-ROCK-001`, original isolated Paper Rock V1.0 candidate.
 - Starting baseline: `c920b612b8ba604bba3ae255a7c855ac57ece10a`, clean/equal fetched origin; branch/worktree `codex/p23-paper-world` / `craftTravel-p23`.
 - Status: **ENGINEERING COMPLETE / PENDING_REVIEW**. The user accepted and froze Paper Vegetation V1.1 at 86/100; DEC-043 supersedes the historical V1.1 pending statement below. Seven rock variants × three LODs, one original atlas/material, editable Blender source, isolated preview and evidence were delivered. All hard asset caps, two independent rebuilds, targeted tests, type/lint, 364/364 unit, 68/68 full zero-retry browser tests, exact 18/18 formal dist comparison, M4 Metal, audits and patch checks pass. Rock art remains unaccepted; no A2.3, A2.4, terrain, formal integration or P22 continuation. See `docs/P23_A2_2_ROCK_REVIEW.md` and top HANDOFF.
