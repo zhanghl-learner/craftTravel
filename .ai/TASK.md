@@ -1,5 +1,12 @@
 # Current Codex task
 
+- Task: `CT-P23A2-1-PAPER-VEGETATION-001`, Paper Vegetation V1.0 only.
+- Starting baseline: `b27a388216cb6dd81e0475c33d604d5b7e3964eb`, clean/equal to fetched origin.
+- Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**. Four species, three LODs, one shared atlas and isolated viewer/stress evidence delivered. All required engineering checks passed after documented reruns. Provisional visual self-score 81/100 is below the independent 85-point gate. See `docs/P23_A2_1_VEGETATION_REVIEW.md`; stop before A2.2 or formal integration.
+
+## Prior P23-A1 Gate B task
+
 - Task: `CT-P23A1-GATE-B-FINAL-REGRESSION-001`, Paper Landmark V1.0 candidate archive and complete Gate B regression.
 - Starting baseline: `62c193a2c363d69937b8900c1fcce27d48eaecd4`, clean and equal to fetched `origin/codex/p23-paper-world`.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.

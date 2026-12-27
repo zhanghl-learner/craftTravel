@@ -1,5 +1,8 @@
 # Confirmed decisions
 
+DEC-041 P23-A2.1 scope: User accepted P23-A1 Gate B/Paper Landmark V1.0 at 87/100 and authorized only four original paper plant species, three LODs, shared material, independent dev preview, visual/performance/lifecycle evidence. Keep frozen Temple and 12 references unchanged. Engineering completion and Codex self-score do not approve vegetation art; require independent visual acceptance before A2.2 or formal integration. Source: `CT-P23A2-1-PAPER-VEGETATION-001` and `docs/P23_A2_1_VEGETATION_REVIEW.md`.
+
+
 DEC-040 P23-A1 Gate B: The user independently scored the static Temple V2.2 candidate 87/100 (≥85) and approved freezing its art/source and running full Gate B engineering regression plus a Paper Landmark V1.0 production candidate specification. The 87/100 is a user-confirmed static art assessment, not Codex self-scoring or final ChatGPT engineering acceptance. Keep all frozen assets and formal product behavior unchanged; P23-A2 environment, A3 terrain, A4 animation, A5 scene, formal integration and P22-B4B/C require separate authorization. Source: `CT-P23A1-GATE-B-FINAL-REGRESSION-001`, `docs/P23_A1_GATE_B_REVIEW.md`.
 
 

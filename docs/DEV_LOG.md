@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-27 — P23-A2.1 Paper Vegetation V1.0
+
+After P23-A1 87/100 acceptance, built four original paper plants × three LODs with one atlas/material and an isolated instanced viewer. Sparse close crowns and far silhouette were locally refined before final evidence. Blender source/GLB inspection and three negative cases, two isolated rebuilds, 32 fixed browser frames, continuous orbit video, ten mount/dispose cycles, M4 Metal 30 s, 358 Vitest and 61 E2E tests passed. Formal dist matched main 18/18; production Desk/Beijing/Guangzhou requested no P23 asset. Initial Vitest inspector-name discovery and audit timeout were corrected/retried. Independent visual gate remains open; far LOD shape is the main concern. See `docs/P23_A2_1_VEGETATION_REVIEW.md` and ignored `frames/p23a2-1-review/`.
+
+
 ## 2026-12-26 — P23-A1 Gate B final regression and Paper Landmark V1.0 candidate
 
 The user's independent Temple V2.2 static art score of 87/100 enabled Gate B. Archived a SHA-indexed 100-file P23 source/runtime/asset inventory plus 12 reference hashes, verified two independent GLB rebuilds and editable-source semantics, and reran geometric/negative checks. Full `npm ci`, typecheck, lint, build, 357 Vitest tests, two separate 59/59 Playwright rounds, patch verification and both zero-vulnerability audits passed. Official main/candidate dist matched 18/18 SHA values; a production browser trace found no P23 asset request. Rechecked fixed and rotating/zooming browser views, ten mount/dispose cycles and M4 Metal 59.99 FPS/P95 16.7 ms. Initial diagnostic/environment failures and reruns are retained in the Gate B report. Engineering complete, final ChatGPT review pending; no later P23 gate or formal app integration. See `docs/P23_A1_GATE_B_REVIEW.md`.

@@ -1,5 +1,8 @@
 # Known issues and risks
 
+P23-A2.1 (2026-12-27): independent art review OPEN. Far broadleaf/blossom LOD retains folded paper volume but its pointed simplified silhouette differs visibly from dense LOD0; judge continuous transition video. Provisional Codex self-score 81/100 is below independent 85-point line and is not acceptance. One isolated M4 viewer result cannot establish integrated city GPU/memory behaviour. The first standalone inspector filename was discovered by Vitest and first production audit timed out; corrected/retried checks passed. Existing Vite large-chunk warning remains. See `docs/P23_A2_1_VEGETATION_REVIEW.md`.
+
+
 P23-A1 Gate B (2026-12-26): engineering checks passed, final ChatGPT review remains OPEN. The user's accepted 87/100 static art review retained minor dark-blue roof seam rhythm, pale ivory base contrast and subtle game-scale fibre; no new art iteration is authorized by Gate B. Sparse orbit-video inspection and pixel masks are diagnostics, not a frame-by-frame proof of all motion. Single-building M4 figures do not establish integrated city-scene performance. `.blend` bytes differ across deterministic GLB rebuilds, while full editable-source semantics match. Production makes pre-existing Google Fonts network requests, but no P23 asset requests; main/candidate `dist` is 18/18 byte-identical. Existing Vite large-chunk warning remains. See `docs/P23_A1_GATE_B_REVIEW.md`.
 
 

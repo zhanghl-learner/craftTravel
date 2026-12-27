@@ -1,5 +1,8 @@
 # Engineering progress
 
+2026-12-27 `CT-P23A2-1-PAPER-VEGETATION-001`: User accepted P23-A1 at 87/100. Four original folded-card species × three LODs, one shared 512² atlas/material and instanced dev-only viewer delivered. GLB 659,112 B; 100 all-LOD0 models 68,400 triangles, full pass 136,812. Two isolated rebuilds and Blender semantic comparison matched. Asset/negative checks, 358 Vitest, 61 E2E, type/lint/build/patch/audits, frozen 100+12 inventory and 18/18 formal dist isolation passed; M4 Metal 59.98 FPS/P95 16.7 ms. First standalone inspector discovery and audit timeout passed on correction/retry. **ENGINEERING COMPLETE / PENDING INDEPENDENT VISUAL REVIEW**; provisional self-score 81/100. See `docs/P23_A2_1_VEGETATION_REVIEW.md`. No A2.2 or product integration.
+
+
 2026-12-26 `CT-P23A1-GATE-B-FINAL-REGRESSION-001`: User independently accepted static Temple V2.2 at 87/100, enabling Gate B. Frozen 100 tracked P23 files/12 references, two matching GLB rebuilds, 705-mesh semantic source comparison, source/export seams and negatives passed. `npm ci`, typecheck, lint, build, Vitest 42 files/357 tests, Papercraft patch and zero-vulnerability audits passed. Two independent canonical E2E rounds passed 59/59 each. Main/candidate formal dist matched 18/18 files; production runtime requested no P23 asset. New fixed/rotating/zooming browser evidence and 10-cycle ownership passed; fresh M4 Metal V2.2 59.99 FPS/P95 16.7 ms, 13 draws/132,444 full-pass triangles. **ENGINEERING COMPLETE / PENDING FINAL CHATGPT REVIEW**; no P23-A2 or formal integration. See `docs/P23_A1_GATE_B_REVIEW.md`.
 
 

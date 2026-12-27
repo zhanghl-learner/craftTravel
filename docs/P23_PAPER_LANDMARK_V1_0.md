@@ -1,6 +1,6 @@
 # Paper Landmark V1.0 · production candidate specification
 
-Status: **Gate A2-R2 static visual accepted by user at 87/100; Gate B engineering complete, final ChatGPT review pending**. This is the independent P23 Temple of Heaven benchmark, not an integration into the formal CraftTravel product. The Temple V2.2 GLB, editable Blender source, source manifest, art references, Paper Craft Lab and material atlases are frozen at Git `62c193a2c363d69937b8900c1fcce27d48eaecd4`. Machine-readable SHA inventory: `docs/P23_PAPER_LANDMARK_V1_0_FREEZE.json`. Local build and review evidence is retained outside the served source tree. This document describes a repeatable craft workflow; it does not prescribe the Temple's geometry or its six node names for other landmarks.
+Status: **P23-A1 Gate B / Paper Landmark V1.0 accepted by user at 87/100; frozen**. This is the independent P23 Temple of Heaven benchmark, not an integration into the formal CraftTravel product. The Temple V2.2 GLB, editable Blender source, source manifest, art references, Paper Craft Lab and material atlases are frozen at Git `62c193a2c363d69937b8900c1fcce27d48eaecd4`. Machine-readable SHA inventory: `docs/P23_PAPER_LANDMARK_V1_0_FREEZE.json`. Local build and review evidence is retained outside the served source tree. This document describes a repeatable craft workflow; it does not prescribe the Temple's geometry or its six node names for other landmarks.
 
 ## Reusable authoring and acceptance workflow
 
@@ -23,4 +23,4 @@ Status: **Gate A2-R2 static visual accepted by user at 87/100; Gate B engineerin
 
 ## Remaining scope
 
-User-confirmed 87/100 applies to the reviewed static overview/craft images. Slight dark-blue seam rhythm, low contrast ivory base and subtle fibre at game scale are known non-blocking visual risks. Gate B completed the continuous-motion evidence and full engineering regression; final ChatGPT review remains open. No environment, terrain, animation, formal product integration or P22-B4B/C is included here.
+User-confirmed 87/100 applies to the reviewed static overview/craft images. Slight dark-blue seam rhythm, low contrast ivory base and subtle fibre at game scale are known non-blocking visual risks. Gate B completed the continuous-motion evidence and full engineering regression; the user subsequently accepted P23-A1 as Paper Landmark V1.0 and separately authorized isolated P23-A2.1 vegetation. Formal product integration and P22-B4B/C remain outside that authorization.

@@ -1,5 +1,10 @@
 # Current architecture
 
+## P23-A2.1 isolated vegetation benchmark
+
+`p23-vegetation-v1-preview.html` is a Vite dev-only entry outside formal production build/routing. `src/p23/vegetationV1/preview.ts` owns one Three renderer/canvas/RAF/observer, one local GLB and InstancedMesh buckets with distance-based LOD hysteresis; disposal cancels fetch and releases GPU resources. `tools/art/blender/p23/vegetation_v1/` generates one original 12-root GLB with embedded atlas plus editable source and inspectors. No formal City, SceneHost, Progress, Guide, Journal or P22 module imports it. See `docs/P23_A2_1_VEGETATION_REVIEW.md`.
+
+
 ## P23-A1 independent benchmark
 
 `p23-landmark-preview.html` is a Vite dev-only HTML entry, outside the formal

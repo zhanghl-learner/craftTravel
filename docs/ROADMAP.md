@@ -1,5 +1,8 @@
 # Roadmap
 
+2026-12-27: P23-A1 Paper Landmark V1.0 accepted by user at 87/100. Authorized A2.1 Paper Vegetation only: four species/three LODs, shared atlas and isolated viewer delivered with engineering regression and M4 diagnostic. Candidate awaits independent visual scoring (Codex provisional 81/100, not acceptance). A2.2 rock, A2.3 water/bridge, A2.4 unified review, formal integration and P22 remain paused. See `docs/P23_A2_1_VEGETATION_REVIEW.md`.
+
+
 2026-12-26: User independently accepted static Temple V2.2 at 87/100 and authorized P23-A1 Gate B. Freeze inventory, two matching rebuilds, 357 Vitest tests, two 59/59 E2E rounds, audits, formal 18/18 dist isolation, dynamic viewer/lifecycle and M4 Metal budgets passed. Paper Landmark V1.0 remains an engineering-complete **candidate awaiting final ChatGPT review**. P23-A2 environment, terrain, animation, scene integration and P22-B4B/C remain locked. See `docs/P23_A1_GATE_B_REVIEW.md` and `docs/P23_PAPER_LANDMARK_V1_0.md`.
 
 
