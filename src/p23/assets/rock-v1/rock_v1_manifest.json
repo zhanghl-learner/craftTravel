@@ -1,0 +1,462 @@
+{
+  "task": "CT-P23A2-2-PAPER-ROCK-001",
+  "stage": "V1.0 candidate",
+  "license": "Original CraftTravel procedural work",
+  "seed": 23022,
+  "units": "metres",
+  "blenderAxes": "Z-up/front -Y",
+  "gltfAxes": "Y-up/front +Z",
+  "roots": [
+    "rockA_LOD0",
+    "rockA_LOD1",
+    "rockA_LOD2",
+    "rockB_LOD0",
+    "rockB_LOD1",
+    "rockB_LOD2",
+    "rockC_LOD0",
+    "rockC_LOD1",
+    "rockC_LOD2",
+    "cliffA_LOD0",
+    "cliffA_LOD1",
+    "cliffA_LOD2",
+    "cliffB_LOD0",
+    "cliffB_LOD1",
+    "cliffB_LOD2",
+    "ridgeA_LOD0",
+    "ridgeA_LOD1",
+    "ridgeA_LOD2",
+    "ridgeB_LOD0",
+    "ridgeB_LOD1",
+    "ridgeB_LOD2"
+  ],
+  "assetIds": [
+    "rockA",
+    "rockB",
+    "rockC",
+    "cliffA",
+    "cliffB",
+    "ridgeA",
+    "ridgeB"
+  ],
+  "intendedUses": {
+    "rockA": "roadside low wide",
+    "rockB": "shoreline leaning",
+    "rockC": "irregular broken block",
+    "cliffA": "gentle stepped wall",
+    "cliffB": "steep cut wall",
+    "ridgeA": "continuous calm ridge",
+    "ridgeB": "staggered multiple peaks"
+  },
+  "designDimensionsMetres": {
+    "rockA": {
+      "width": 1.42,
+      "height": 0.52,
+      "depth": 0.78
+    },
+    "rockB": {
+      "width": 1.13,
+      "height": 1.12,
+      "depth": 0.75
+    },
+    "rockC": {
+      "width": 1.58,
+      "height": 0.79,
+      "depth": 1.04
+    },
+    "cliffA": {
+      "width": 3.1,
+      "height": 2.7,
+      "depth": 1.05
+    },
+    "cliffB": {
+      "width": 2.65,
+      "height": 4.02,
+      "depth": 0.96
+    },
+    "ridgeA": {
+      "width": 7.5,
+      "height": 4.9,
+      "depth": 1.48
+    },
+    "ridgeB": {
+      "width": 6.8,
+      "height": 6.7,
+      "depth": 1.65
+    }
+  },
+  "palette": [
+    {
+      "hex": "#655F58",
+      "name": "warm grey shadow"
+    },
+    {
+      "hex": "#8F877D",
+      "name": "warm grey middle"
+    },
+    {
+      "hex": "#BAB0A0",
+      "name": "warm grey light"
+    },
+    {
+      "hex": "#806B56",
+      "name": "sandstone shadow"
+    },
+    {
+      "hex": "#AD9272",
+      "name": "sandstone middle"
+    },
+    {
+      "hex": "#D5B996",
+      "name": "sandstone light"
+    },
+    {
+      "hex": "#58695C",
+      "name": "grey green shadow"
+    },
+    {
+      "hex": "#82917B",
+      "name": "grey green middle"
+    },
+    {
+      "hex": "#AFBA9F",
+      "name": "grey green light"
+    },
+    {
+      "hex": "#6C655B",
+      "name": "reverse grey"
+    },
+    {
+      "hex": "#9B8875",
+      "name": "reverse sandstone"
+    },
+    {
+      "hex": "#B8AA94",
+      "name": "cut cardstock core"
+    }
+  ],
+  "atlas": "paper_rock_v1_512.png",
+  "atlasSize": [
+    512,
+    512
+  ],
+  "atlasColorSpace": "sRGB",
+  "craft": "independent grounded closed folded relief cards; overlaps between authored layers intentional",
+  "sourceMeshCounts": {
+    "rockA_LOD0": 5,
+    "rockA_LOD1": 3,
+    "rockA_LOD2": 2,
+    "rockB_LOD0": 5,
+    "rockB_LOD1": 3,
+    "rockB_LOD2": 2,
+    "rockC_LOD0": 5,
+    "rockC_LOD1": 3,
+    "rockC_LOD2": 2,
+    "cliffA_LOD0": 9,
+    "cliffA_LOD1": 6,
+    "cliffA_LOD2": 4,
+    "cliffB_LOD0": 9,
+    "cliffB_LOD1": 6,
+    "cliffB_LOD2": 4,
+    "ridgeA_LOD0": 5,
+    "ridgeA_LOD1": 4,
+    "ridgeA_LOD2": 4,
+    "ridgeB_LOD0": 5,
+    "ridgeB_LOD1": 4,
+    "ridgeB_LOD2": 4
+  },
+  "sourceBoundsBlenderMetres": {
+    "rockA_LOD0": {
+      "min": [
+        -0.7099999785423279,
+        -0.17933931946754456,
+        0.0
+      ],
+      "max": [
+        0.7099999785423279,
+        0.4707642197608948,
+        0.38502296805381775
+      ]
+    },
+    "rockA_LOD1": {
+      "min": [
+        -0.7099999785423279,
+        -0.17933931946754456,
+        0.0
+      ],
+      "max": [
+        0.7099999785423279,
+        0.4707642197608948,
+        0.38502296805381775
+      ]
+    },
+    "rockA_LOD2": {
+      "min": [
+        -0.7099999785423279,
+        -0.17933931946754456,
+        0.0
+      ],
+      "max": [
+        0.7099999785423279,
+        0.4370917081832886,
+        0.38502296805381775
+      ]
+    },
+    "rockB_LOD0": {
+      "min": [
+        -0.5649999976158142,
+        -0.12331931293010712,
+        0.0
+      ],
+      "max": [
+        0.5649999976158142,
+        0.4113277196884155,
+        1.116485595703125
+      ]
+    },
+    "rockB_LOD1": {
+      "min": [
+        -0.5649999976158142,
+        -0.12331931293010712,
+        0.0
+      ],
+      "max": [
+        0.5649999976158142,
+        0.4113277196884155,
+        1.116485595703125
+      ]
+    },
+    "rockB_LOD2": {
+      "min": [
+        -0.5649999976158142,
+        -0.12331931293010712,
+        0.0
+      ],
+      "max": [
+        0.5649999976158142,
+        0.379451721906662,
+        1.116485595703125
+      ]
+    },
+    "rockC_LOD0": {
+      "min": [
+        -0.7900000214576721,
+        -0.17372965812683105,
+        0.0
+      ],
+      "max": [
+        0.7900000214576721,
+        0.558628261089325,
+        0.7402697801589966
+      ]
+    },
+    "rockC_LOD1": {
+      "min": [
+        -0.7900000214576721,
+        -0.17372965812683105,
+        0.0
+      ],
+      "max": [
+        0.7900000214576721,
+        0.558628261089325,
+        0.7402697801589966
+      ]
+    },
+    "rockC_LOD2": {
+      "min": [
+        -0.7900000214576721,
+        -0.17372965812683105,
+        0.0
+      ],
+      "max": [
+        0.7900000214576721,
+        0.5128030776977539,
+        0.7402697801589966
+      ]
+    },
+    "cliffA_LOD0": {
+      "min": [
+        -1.5785455703735352,
+        -0.34157705307006836,
+        0.0
+      ],
+      "max": [
+        1.548760175704956,
+        0.5503832101821899,
+        1.9278000593185425
+      ]
+    },
+    "cliffA_LOD1": {
+      "min": [
+        -1.5785455703735352,
+        -0.3140000104904175,
+        0.0
+      ],
+      "max": [
+        1.548760175704956,
+        0.5503832101821899,
+        1.8757848739624023
+      ]
+    },
+    "cliffA_LOD2": {
+      "min": [
+        -1.5785455703735352,
+        -0.34157705307006836,
+        0.0
+      ],
+      "max": [
+        1.548760175704956,
+        0.34275421500205994,
+        1.8757848739624023
+      ]
+    },
+    "cliffB_LOD0": {
+      "min": [
+        -1.349401831626892,
+        -0.3375698924064636,
+        0.0
+      ],
+      "max": [
+        1.3239401578903198,
+        0.5077783465385437,
+        4.0475873947143555
+      ]
+    },
+    "cliffB_LOD1": {
+      "min": [
+        -1.349401831626892,
+        -0.3025280237197876,
+        0.0
+      ],
+      "max": [
+        1.3239401578903198,
+        0.5077783465385437,
+        4.0475873947143555
+      ]
+    },
+    "cliffB_LOD2": {
+      "min": [
+        -1.349401831626892,
+        -0.3375698924064636,
+        0.0
+      ],
+      "max": [
+        1.3239401578903198,
+        0.3094812035560608,
+        4.0475873947143555
+      ]
+    },
+    "ridgeA_LOD0": {
+      "min": [
+        -3.7492430210113525,
+        -0.7670720219612122,
+        0.0
+      ],
+      "max": [
+        3.7477033138275146,
+        1.0341376066207886,
+        3.9442243576049805
+      ]
+    },
+    "ridgeA_LOD1": {
+      "min": [
+        -3.7492430210113525,
+        -0.7232232093811035,
+        0.0
+      ],
+      "max": [
+        3.7477033138275146,
+        0.9707097411155701,
+        3.9442243576049805
+      ]
+    },
+    "ridgeA_LOD2": {
+      "min": [
+        -3.7492430210113525,
+        -0.7670720219612122,
+        0.0
+      ],
+      "max": [
+        3.7477033138275146,
+        0.9707097411155701,
+        3.9442243576049805
+      ]
+    },
+    "ridgeB_LOD0": {
+      "min": [
+        -3.3994574546813965,
+        -0.8590828776359558,
+        0.0
+      ],
+      "max": [
+        3.3979177474975586,
+        1.071074366569519,
+        5.933663368225098
+      ]
+    },
+    "ridgeB_LOD1": {
+      "min": [
+        -3.3994574546813965,
+        -0.7853441834449768,
+        0.0
+      ],
+      "max": [
+        3.3979177474975586,
+        1.0203516483306885,
+        5.933663368225098
+      ]
+    },
+    "ridgeB_LOD2": {
+      "min": [
+        -3.3994574546813965,
+        -0.8590828776359558,
+        0.0
+      ],
+      "max": [
+        3.3979177474975586,
+        1.0203516483306885,
+        5.933663368225098
+      ]
+    }
+  },
+  "exportTriangles": {
+    "rockA_LOD0": 260,
+    "rockA_LOD1": 108,
+    "rockA_LOD2": 72,
+    "rockB_LOD0": 260,
+    "rockB_LOD1": 132,
+    "rockB_LOD2": 56,
+    "rockC_LOD0": 260,
+    "rockC_LOD1": 132,
+    "rockC_LOD2": 56,
+    "cliffA_LOD0": 672,
+    "cliffA_LOD1": 288,
+    "cliffA_LOD2": 204,
+    "cliffB_LOD0": 672,
+    "cliffB_LOD1": 288,
+    "cliffB_LOD2": 204,
+    "ridgeA_LOD0": 500,
+    "ridgeA_LOD1": 272,
+    "ridgeA_LOD2": 208,
+    "ridgeB_LOD0": 500,
+    "ridgeB_LOD1": 240,
+    "ridgeB_LOD2": 240
+  },
+  "exportMeshCount": 21,
+  "exportMaterialCount": 1,
+  "embeddedImageCount": 1,
+  "generationCommand": "Blender -b -t 4 --python tools/art/blender/p23/rock_v1/build.py",
+  "files": {
+    "rock_v1.blend": {
+      "bytes": 464001,
+      "sha256": "06f792e547e8fd4839d6bf95ed5982d944f2817c1479e9f6b89624aff0e885d4"
+    },
+    "rock_v1.glb": {
+      "bytes": 722520,
+      "sha256": "8124d74fbd20d9b0a8c8efa3eb2caf4f197de65be4985fa5f46d5673e3e60944"
+    },
+    "paper_rock_v1_512.png": {
+      "bytes": 253334,
+      "sha256": "9fafa71a79d26226b7f64b68ee817f68018143b60095509764fcdefedf40618b"
+    }
+  }
+}

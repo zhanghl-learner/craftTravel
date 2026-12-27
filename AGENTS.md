@@ -61,7 +61,11 @@ CraftTravel（纸间旅行）是一款以中国城市文化为主题的互动立
 
 ### P23-A2.1 paper vegetation scope
 
-`CT-P23A2-1-PAPER-VEGETATION-001` authorizes only original four-species, three-LOD vegetation, a shared atlas, editable Blender source, independent dev preview and evidence on `codex/p23-paper-world`. P23-A1 Paper Landmark V1.0 was accepted at 87/100 and its 100 frozen files and 12 references must stay unchanged. The vegetation candidate awaits independent visual review; no A2.2 rock, A2.3 water/bridge, A2.4 unified review, terrain, formal product import or P22 continuation follows. See `docs/P23_A2_1_VEGETATION_REVIEW.md`.
+`CT-P23A2-1-PAPER-VEGETATION-001` authorized original four-species, three-LOD vegetation, a shared atlas, editable Blender source, independent dev preview and evidence on `codex/p23-paper-world`. P23-A1 Paper Landmark V1.0 was accepted at 87/100 and its 100 frozen files and 12 references remain protected. The subsequent V1.1 refinement was independently accepted at 86/100 and is frozen, including its Paper Environment Material V1.1 and projected CSS-pixel orthographic LOD algorithm. Preserve V1.0 and V1.1 assets, code, historical previews and references. See `docs/P23_A2_1_R1_VEGETATION_REVIEW.md` and DEC-043.
+
+### P23-A2.2 isolated paper rock boundary
+
+`CT-P23A2-2-PAPER-ROCK-001` authorizes only seven original paper rock variants with three LODs each, one independent material/atlas, editable Blender source, dev-only preview, tests and review evidence on `codex/p23-paper-world`. Reuse the frozen V1.1 LOD pure function without changing it. Keep all Temple, vegetation, reference and product files unchanged. Engineering delivery leaves Paper Rock V1.0 pending independent art and engineering review; it is not frozen. Water, bridge, unified review, continuous terrain, animation, formal product entry and P22 continuation remain outside this task.
 
 ### P23 A2 static Paper Temple V2 boundary
 

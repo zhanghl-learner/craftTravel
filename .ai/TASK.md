@@ -1,5 +1,11 @@
 # Current Codex task
 
+- Task: `CT-P23A2-2-PAPER-ROCK-001`, original isolated Paper Rock V1.0 candidate.
+- Starting baseline: `c920b612b8ba604bba3ae255a7c855ac57ece10a`, clean/equal fetched origin; branch/worktree `codex/p23-paper-world` / `craftTravel-p23`.
+- Status: **ENGINEERING COMPLETE / PENDING_REVIEW**. The user accepted and froze Paper Vegetation V1.1 at 86/100; DEC-043 supersedes the historical V1.1 pending statement below. Seven rock variants × three LODs, one original atlas/material, editable Blender source, isolated preview and evidence were delivered. All hard asset caps, two independent rebuilds, targeted tests, type/lint, 364/364 unit, 68/68 full zero-retry browser tests, exact 18/18 formal dist comparison, M4 Metal, audits and patch checks pass. Rock art remains unaccepted; no A2.3, A2.4, terrain, formal integration or P22 continuation. See `docs/P23_A2_2_ROCK_REVIEW.md` and top HANDOFF.
+
+## Historical task below
+
 - Task: `CT-P23A2-1-R1-VEGETATION-ART-CLOSEOUT-001`, independent Paper Vegetation V1.1 candidate only.
 - Starting baseline: `ccef900ff155de778cbfd6ed038af6aa71cfdd00`, clean/equal fetched origin.
 - Branch/worktree: `codex/p23-paper-world` / `craftTravel-p23`.
