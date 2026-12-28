@@ -1,0 +1,101 @@
+{
+  "task": "CT-P23A2-2-R1-G1-R2-ART-FIRST-001",
+  "version": "Paper Rock V3.0 G1 candidate only",
+  "license": "Original CraftTravel procedural work",
+  "units": "metres",
+  "blenderAxes": "Z-up/front -Y",
+  "gltfAxes": "Y-up/front +Z",
+  "roots": [
+    "rockA_LOD0",
+    "cliffA_LOD0",
+    "ridgeA_LOD0"
+  ],
+  "budgets": {
+    "rockA": 600,
+    "cliffA": 1800,
+    "ridgeA": 3000
+  },
+  "exportTriangles": {
+    "rockA": 138,
+    "cliffA": 192,
+    "ridgeA": 340
+  },
+  "materialCount": 1,
+  "embeddedAtlasCount": 1,
+  "atlasOrigin": "versioned tonal refinement of V2.0 G1 atlas; original fibre and other bands retained",
+  "sourceComponentCount": 9,
+  "sourceSemanticSha256": "6e5f56825ca5339370cb25cd42e11362d8209b219dcd6ba7e6086359f4ae8541",
+  "sourceBoundsBlenderMetres": {
+    "rockA_LOD0": {
+      "min": [
+        -0.7693990468978882,
+        -0.5295910835266113,
+        0.0
+      ],
+      "max": [
+        0.7272462248802185,
+        0.5698950886726379,
+        0.6039999723434448
+      ]
+    },
+    "cliffA_LOD0": {
+      "min": [
+        -1.5499999523162842,
+        -1.0399999618530273,
+        0.0
+      ],
+      "max": [
+        1.5299999713897705,
+        1.0199999809265137,
+        2.8644704818725586
+      ]
+    },
+    "ridgeA_LOD0": {
+      "min": [
+        -3.805887460708618,
+        -2.159426689147949,
+        0.0
+      ],
+      "max": [
+        3.825582265853882,
+        2.12442684173584,
+        3.806985855102539
+      ]
+    }
+  },
+  "parameters": {
+    "rockRingVertices": 10,
+    "rockShellRings": 5,
+    "cliffCoreRingVertices": 11,
+    "cliffWrapLayers": 3,
+    "ridgeGrid": [
+      15,
+      7
+    ],
+    "atlasSize": [
+      512,
+      512
+    ],
+    "randomness": "none; fixed analytic folds"
+  },
+  "construction": {
+    "rockA": "one closed directional folded shell with one local cut shoulder overlap",
+    "cliffA": "one continuous broad closed scarp plus three overlapping irregular die-cut closed folds",
+    "ridgeA": "one continuous longitudinally folded front/back/side canopy and closed bottom"
+  },
+  "generationCommand": "Blender -b -t 4 --python tools/art/blender/p23/rock_v3_g1/build.py",
+  "files": {
+    "rock_v3_g1.blend": {
+      "bytes": 375180,
+      "sha256": "8e44553d90d94e7748ed1a16abd5f5cb426a8e01495e1c8fbb98cee8c7410740"
+    },
+    "rock_v3_g1.glb": {
+      "bytes": 317780,
+      "sha256": "ae457792d128bf0359e60f4ba10ead45e5ab87372a869b095867c83a4f156eb6"
+    },
+    "paper_rock_v3_g1_512.png": {
+      "bytes": 259954,
+      "sha256": "f3e2f45170272fd40fe5d77d4b078a9ee967bb430f60003361b7b652760a7b3a"
+    }
+  }
+}

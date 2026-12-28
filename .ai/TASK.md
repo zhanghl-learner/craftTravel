@@ -1,5 +1,17 @@
 # Current Codex task
 
+- Task: `CT-P23-R2A-D1-ARCHIVE-001`, historical failed R2a archive and D1 prerequisite closeout.
+- Starting baseline: `6499301ef7d47652b25cf010d159c73e7340dd2e`, branch/worktree `codex/p23-paper-world` / `craftTravel-p23`.
+- Delivery state: **LOCAL ARCHIVE VERIFIED; D1 NOT STARTED**. V3 R2a independent whitebox 68/100 failed; T0.1-D1 design approved but not implemented or art accepted. Two original attempts copied to an explicit rejected-history asset path; all evidence and scripts backed up outside the worktree with ZIP CRC/extracted SHA verification. Freeze and formal product isolation checks are in `docs/P23_R2A_REJECTED_ARCHIVE.md` and top HANDOFF. This task permits one local commit only, with no push. D1 must adopt the resulting Git baseline and await a separate start instruction. No R2b/R2c/G2/G3.
+
+## Historical task below
+
+- Task: `CT-P23A2-2-R1-G1-R2-ART-FIRST-001`, Paper Rock V3 Art-First G1 LOD0 only.
+- Starting baseline: `6499301ef7d47652b25cf010d159c73e7340dd2e`, clean/equal fetched origin; worktree/branch `craftTravel-p23` / `codex/p23-paper-world`.
+- Status: **REWORK_REQUIRED at R2a whitebox stop**. User's independent V2.1 76/100 failed. Reference ZIP and three embedded PNG hashes verified. Two Blender neutral whitebox attempts were generated and visually inspected; cliff remains applied-bar-like and ridge double-cone-like, visibly short of reference C. WIP generator/renderer are untracked, evidence ignored, no commit/push. R2b/R2c and final regression not run. See top HANDOFF and `docs/P23_A2_2_R1_G1_R2_REVIEW.md`. Do not advance to material, G2/G3 or formal product.
+
+## Historical task below
+
 - Task: `CT-P23A2-2-R1-G1-R1-PAPER-CRAFT-REFINEMENT-001`, user-selected direction B.
 - Starting baseline: `155e8fbbb3d7c084e76a3cd780cf8c1e5c7ce54c`, clean/equal fetched `origin/codex/p23-paper-world`; worktree/branch `craftTravel-p23` / `codex/p23-paper-world`.
 - Status: **ENGINEERING COMPLETE / PENDING_REVIEW**. The independent V2.0 G1 score was 75/100 and failed the art gate. Separate V2.1 rockA/cliffA/ridgeA LOD0 whitebox, paper material, editable source, viewer and engineering evidence are delivered. R1a/R1b/R1c are internal checks only. Final full regression: 364/364 Vitest and 74/74 zero-retry E2E, plus type/lint/build/patch/audits/isolated dist and M4 checks. See `docs/P23_A2_2_R1_G1_R1_REVIEW.md` and top HANDOFF. Stop pending independent art review; no freeze, G2/G3 or formal integration.

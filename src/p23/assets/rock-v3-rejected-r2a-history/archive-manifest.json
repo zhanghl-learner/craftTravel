@@ -1,0 +1,64 @@
+{
+  "task": "CT-P23-R2A-D1-ARCHIVE-001",
+  "state": "REJECTED_HISTORY_ONLY",
+  "independentWhiteboxScore": "68/100 failed",
+  "sourceBaseline": "6499301ef7d47652b25cf010d159c73e7340dd2e",
+  "runtimeRegistration": false,
+  "d1GeometryAuthority": false,
+  "attempts": {
+    "attempt-1": {
+      "paper_rock_v3_g1_512.png": {
+        "bytes": 259954,
+        "sha256": "f3e2f45170272fd40fe5d77d4b078a9ee967bb430f60003361b7b652760a7b3a",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-1/assets/paper_rock_v3_g1_512.png"
+      },
+      "rock_v3_g1.blend": {
+        "bytes": 375248,
+        "sha256": "76429f7a94f04672bce2a52378025b862e5818f4f19d9123bc22c2c0660f5292",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-1/assets/rock_v3_g1.blend"
+      },
+      "rock_v3_g1.glb": {
+        "bytes": 317780,
+        "sha256": "7e7f9e999703d6e4ba6ba1d8242e4c6d1f91aa1f0c651d549e4ea0e3ba7624ad",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-1/assets/rock_v3_g1.glb"
+      },
+      "rock_v3_g1_manifest.json": {
+        "bytes": 2598,
+        "sha256": "2c07f2dbb24f265552a79cc156c58fc4cdf004693d26a2f8618bf0c472aba226",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-1/assets/rock_v3_g1_manifest.json"
+      }
+    },
+    "attempt-2": {
+      "paper_rock_v3_g1_512.png": {
+        "bytes": 259954,
+        "sha256": "f3e2f45170272fd40fe5d77d4b078a9ee967bb430f60003361b7b652760a7b3a",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-2/assets/paper_rock_v3_g1_512.png"
+      },
+      "rock_v3_g1.blend": {
+        "bytes": 375180,
+        "sha256": "8e44553d90d94e7748ed1a16abd5f5cb426a8e01495e1c8fbb98cee8c7410740",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-2/assets/rock_v3_g1.blend"
+      },
+      "rock_v3_g1.glb": {
+        "bytes": 317780,
+        "sha256": "ae457792d128bf0359e60f4ba10ead45e5ab87372a869b095867c83a4f156eb6",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-2/assets/rock_v3_g1.glb"
+      },
+      "rock_v3_g1_manifest.json": {
+        "bytes": 2581,
+        "sha256": "3218f9597163ee0cb8a3b0c3206d4fe55ef1f7976dae9ed8b27b4c315fccb48b",
+        "originalEvidence": "frames/p23a2-2-r1-g1-r2-review/r2a/attempt-2/assets/rock_v3_g1_manifest.json"
+      }
+    }
+  },
+  "sourceScripts": {
+    "tools/art/blender/p23/rock_v3_g1/build.py": {
+      "bytes": 16031,
+      "sha256": "eb80f031fbe90898e13944d9ae90de89a2499edbafe0aaef9304feef7a787405"
+    },
+    "tools/art/blender/p23/rock_v3_g1/render-native.py": {
+      "bytes": 3042,
+      "sha256": "599e09a89610fddfe3eb5e986a37fd9f8f8e936e96b550e149e82d721ae196e3"
+    }
+  }
+}

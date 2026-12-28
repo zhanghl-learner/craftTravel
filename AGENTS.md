@@ -1,5 +1,13 @@
 # CraftTravel agent guide
 
+## P23 R2a rejected-history archive boundary
+
+`CT-P23-R2A-D1-ARCHIVE-001` authorizes one local-only commit archiving the failed V3 R2a whitebox experiments and accurate context. Independent scores: Paper Rock V2.0 75/100 failed, V2.1 76/100 failed, V3 R2a whitebox 68/100 failed. The two original experiments, scripts and evidence remain unaltered; eight copied core files live only under `src/p23/assets/rock-v3-rejected-r2a-history/`, with complete evidence backed up outside the worktree. This archive is not a V3 art freeze or D1 geometry authority. T0.1-D1 is approved as a design direction but D1 modeling still requires a separate start instruction and an updated Git baseline. No remote push, R2b/R2c/G2/G3 or formal product import is authorized by this archive. See `docs/P23_R2A_REJECTED_ARCHIVE.md`.
+
+## P23-A2.2 R2 Art-First V3 whitebox gate
+
+The user's independent V2.1 Paper Rock score was **76/100**, below the 85-point gate. `CT-P23A2-2-R1-G1-R2-ART-FIRST-001` authorizes only a separate V3 rockA/cliffA/ridgeA LOD0 candidate using the verified A/B/C reference ZIP, with C construction primary. Two R2a neutral whitebox attempts remain **REWORK_REQUIRED**: cliff layers look applied and ridge folds still read as two cones. Per the task stop condition, R2b material, R2c engineering, full regression, commit/push and G2/G3 are stopped until the whitebox direction is corrected. Preserve all historical/frozen assets and formal product. See `docs/P23_A2_2_R1_G1_R2_REVIEW.md` and the local R2a checkpoint; keep DeepSeek 413 context short.
+
 ## P23-A2.2 R1-G1 R1 Paper Rock V2.1 candidate boundary
 
 The user's independent V2.0 G1 visual score was **75/100**, below the 85-point art gate; the user selected direction B. `CT-P23A2-2-R1-G1-R1-PAPER-CRAFT-REFINEMENT-001` authorizes only separate rockA, cliffA and ridgeA **LOD0** V2.1 craft samples, their editable Blender source, asset checks, dev-only preview, evidence and review context. Preserve all V1/V2 rock, frozen Temple/vegetation/material, art references, product and P22. R1a whitebox, R1b material and R1c engineering are internal checkpoints, not independent art acceptance. V2.1 remains **PENDING_REVIEW** until independent scoring of at least 85/100 without blocking craft defects. Do not start G2/G3, other LODs/variants, water/bridge, terrain, animation or formal integration. Retain short DeepSeek 413 checkpoints and keep raw browser output outside the served tree until Vite stops. See `docs/P23_A2_2_R1_G1_R1_REVIEW.md`.

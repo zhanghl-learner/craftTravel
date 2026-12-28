@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-28 — P23 R2a rejected-history archive
+
+Preflight confirmed only the previously reviewed context changes and failed R2a experiments. Backed up 61 payload files (16,048,343 B) to `/Users/zhl/craftTravel-archives/P23/Paper-Rock-V3/R2a-rejected/`; ZIP CRC and isolated extraction/hash verification passed. Copied both original editable Blender sources, GLBs, atlases and manifests into a separate rejected-history asset path without changing their bytes or generator behavior. Archived scores V2.0 75/100, V2.1 76/100, R2a whitebox 68/100, all failed; D1 blueprint is design-approved only. Freeze, historical assets and formal product isolation were checked. No Blender rebuild, browser art/performance, full unit/E2E or D1 development was run. Detailed paths, hashes and scope are in `docs/P23_R2A_REJECTED_ARCHIVE.md` and HANDOFF.
+
+## 2026-12-28 — P23-A2.2 G1 R2 Art-First V3 whitebox stop
+
+Verified the three approved concept PNGs against the reference ZIP SHA256SUMS and attempted two isolated Blender whitebox reconstructions. The first showed thin front shelves on a tapered cliff and two pointed mountain cones; the second made layers genuinely closed and thicker, raised the rock shoulder and lowered ridge peaks, but the cliff still reads as applied horizontal bars and the mountain as two cones. Six-view neutral Workbench evidence and both experimental source assets are retained in ignored `frames/p23a2-2-r1-g1-r2-review/r2a/`. Per the R2a stop gate, R2b/R2c, final tests, commit and push were not performed. See `docs/P23_A2_2_R1_G1_R2_REVIEW.md` for hashes, measurements, exact omissions and the required structural redesign. No historical/frozen/product files changed.
+
 ## 2026-12-28 — P23-A2.2 G1 R1 V2.1 paper craft refinement
 
 After independent V2.0 G1 review scored 75/100, direction B refined only rockA/cliffA/ridgeA LOD0 in separate versioned paths. Whitebox iteration rejected ladder and cake-like cliff constructions; the delivered wall and three closed physical cut folds, rock shoulder and continuous ridge shell remain editable Blender components. Versioned single atlas, Three.js three-version viewer, 75 final fixed frames, six contacts, three 360° videos and native structure views support independent review. Final two GLB/atlas/semantic rebuilds, eight negative cases, 364 Vitest tests, 74 zero-retry full Chromium E2E, type/lint/build/patch, two zero-finding audits, 18/18 official dist SHA comparison, ten release cycles and three uncontended M4 Metal 30-second runs passed. Detailed metrics and limitations are in `docs/P23_A2_2_R1_G1_R1_REVIEW.md` and HANDOFF. Engineering complete; art remains PENDING_REVIEW, with no G2/G3 or product integration.

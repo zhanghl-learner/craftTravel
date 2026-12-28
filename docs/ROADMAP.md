@@ -1,5 +1,9 @@
 # Roadmap
 
+2026-12-28: Rejected V3 R2a whitebox independently scored **68/100** and is archived as history, with all local evidence backed up outside the worktree. T0's regular cake risk remains historical; user-approved T0.1-D1 is a design blueprint only. D1 modeling has not started and needs a new post-archive Git baseline plus separate instruction. R2b/R2c/G2/G3, formal integration and P22 remain locked. See `docs/P23_R2A_REJECTED_ARCHIVE.md`.
+
+2026-12-28: Independent Paper Rock V2.1 art score **76/100 failed**. The user authorized Art-First V3 for only rockA/cliffA/ridgeA LOD0 with a verified A/B/C reference ZIP. Two R2a whitebox attempts visibly missed reference C, so the task is **REWORK_REQUIRED** and stopped before material/engineering/full regression or Git delivery. No V3 freeze, G2/G3, product integration or P22. See `docs/P23_A2_2_R1_G1_R2_REVIEW.md`.
+
 2026-12-28: Independent V2.0 G1 Paper Rock art score **75/100 failed**. User-selected direction B delivered a separate P23-A2.2 G1 R1 V2.1 candidate for rockA/cliffA/ridgeA LOD0 through internal whitebox/material/engineering checkpoints. Engineering regression and formal product isolation passed; independent art review at ≥85/100 without blockers remains pending. V2.1 is unfrozen; G2/G3, other variants/LODs, water/bridge, terrain, animation, formal integration and P22 remain unopened. See `docs/P23_A2_2_R1_G1_R1_REVIEW.md`.
 
 2026-12-27: Independent Paper Rock V1.0 art score **66/100 failed** the 85-point gate. User-selected option C authorizes only P23-A2.2 R1-G1: separate volumetric rockA/cliffA/ridgeA **LOD0** paper craft candidates, independent comparison/rotation evidence and engineering validation. G1 is **PENDING_REVIEW** and Paper Rock V2.0 remains unfrozen. G2 remaining variants/LODs, G3 full certification, A2.3 water/bridge, terrain, animation, product integration and P22 remain unopened. See `docs/P23_A2_2_R1_G1_REVIEW.md`.

@@ -1,0 +1,22 @@
+# Paper Rock V3 R2a rejected experiment archive
+
+Task `CT-P23-R2A-D1-ARCHIVE-001`. Starting Git baseline `6499301ef7d47652b25cf010d159c73e7340dd2e` on `codex/p23-paper-world`; this is a **historical failed candidate archive**, not an accepted Paper Rock V3 asset or a D1 implementation. Paper Rock V2.0 independently scored **75/100 failed**, V2.1 **76/100 failed**, and V3 R2a whitebox **68/100 failed**. The R2a-T0 closed-ring design had regular stair/cake-silhouette risk. The T0.1-D1 sectional blueprint has user design approval only; it has not passed an engineering whitebox review and D1 modeling has not started.
+
+## Complete evidence backup outside the worktree
+
+- Absolute backup: `/Users/zhl/craftTravel-archives/P23/Paper-Rock-V3/R2a-rejected/`.
+- `payload/` contains **61 copied files / 16,048,343 bytes**: all 57 indexed R2a evidence files plus their index, both original experimental Python scripts, and the R2a review. Original worktree files were neither moved nor deleted.
+- `evidence.zip`: **15,649,206 bytes**, SHA-256 `63e9ab2bc7df0c9e973da5a34cc9aa18331c0e3082692886874f5baafc6a41ba`. ZIP CRC passed; extraction into an isolated temporary directory and SHA-256/size comparison of all 61 payload files passed. External `manifest.json` contains the complete relative-path, size, SHA-256 and original-source inventory. No similarly named backup was overwritten.
+- The ignored original evidence remains at `frames/p23a2-2-r1-g1-r2-review/r2a/`, with 57 indexed files plus the index: 19 native views and four core assets per attempt, build/render logs, checkpoint, rejected-view JPEGs and four V3 contact sheets. The original evidence is not forced into Git.
+
+## Git core archive boundary
+
+`src/p23/assets/rock-v3-rejected-r2a-history/attempt-{1,2}/` contains exact copies of each experiment's editable `.blend`, GLB, atlas and manifest (**8 files / 1,911,075 bytes**). `archive-manifest.json` lists each path, byte size, SHA-256 and original ignored-evidence path; its own SHA-256 before Git commit is `49c1a3a4c3e21bd4774f72778d91445e909de280378b7a131a21488696caaee8`. The two unchanged historical scripts remain in `tools/art/blender/p23/rock_v3_g1/`, SHA-256 `eb80f031fbe90898e13944d9ae90de89a2499edbafe0aaef9304feef7a787405` (`build.py`) and `599e09a89610fddfe3eb5e986a37fd9f8f8e936e96b550e149e82d721ae196e3` (`render-native.py`). Copies and sources were byte-compared; the archive manifest's hashes were rechecked. This path is not registered in the formal product or any preview. D1 must read only its approved geometry JSON, never these failed meshes.
+
+The archived generators still contain inherited V2.1 wording and prior atlas logic. They reproduce a rejected experiment; the archive does **not** certify their output as a deterministic released V3 kit. The R2a review and concise AI records preserve the stop reason: cliff layers still read as applied horizontal bars, ridge as two cones, and the rock shoulder is too subtle. No historical asset was relabeled accepted or frozen.
+
+## Verification boundary
+
+The 100-file Paper Landmark freeze inventory and all 12 original art references matched SHA-256 before and after archive; historical rock V1/V2/V2.1 and vegetation V1.1 manifest files matched their recorded hashes. D1 input ZIP remained byte-identical to SHA-256 `b65daada4d9bf1b6e3138886669bd71b3bd9a653f9c150f703a6466c9c269e3b`. The full D1 preflight verified all six outer checksums, safe ZIP paths and the nested original V3 reference. Actual archival static checks: `npm run build` PASS (includes `tsc -b`), `npm run lint` PASS, Papercraft patch forward/reverse/vendor verification PASS, `git diff --check` PASS, both copy-hash checks and restored backup SHA PASS. An isolated `git archive` at the starting SHA used the same lockfile with `npm ci` and `npm run build`; formal `dist` paths and SHA-256 matched the candidate **18/18**, with zero P23 resources. The existing Vite >500-kB warning and an npm ESLint deprecation warning remain. Blender modeling, browser art review, M4 performance, unit/full E2E, npm audit and R2b/R2c/G2/G3 tests are **NOT RUN** in this archival task.
+
+This archive clears the *dirty historical-worktree prerequisite* only after its explicit local Git commit and final checks. D1 still requires a separate user start instruction and must use the resulting new baseline SHA. No remote push, main/P22 merge or later phase is part of this task.
