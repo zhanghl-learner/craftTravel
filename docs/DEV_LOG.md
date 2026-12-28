@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-28 — P23-A2.2 G1 R1 V2.1 paper craft refinement
+
+After independent V2.0 G1 review scored 75/100, direction B refined only rockA/cliffA/ridgeA LOD0 in separate versioned paths. Whitebox iteration rejected ladder and cake-like cliff constructions; the delivered wall and three closed physical cut folds, rock shoulder and continuous ridge shell remain editable Blender components. Versioned single atlas, Three.js three-version viewer, 75 final fixed frames, six contacts, three 360° videos and native structure views support independent review. Final two GLB/atlas/semantic rebuilds, eight negative cases, 364 Vitest tests, 74 zero-retry full Chromium E2E, type/lint/build/patch, two zero-finding audits, 18/18 official dist SHA comparison, ten release cycles and three uncontended M4 Metal 30-second runs passed. Detailed metrics and limitations are in `docs/P23_A2_2_R1_G1_R1_REVIEW.md` and HANDOFF. Engineering complete; art remains PENDING_REVIEW, with no G2/G3 or product integration.
+
 ## 2026-12-27 — P23-A2.2 R1-G1 volumetric paper rock candidate
 
 The user's independent V1 rock score was 66/100; option C replaced only the G1 samples with separate rockA/cliffA/ridgeA LOD0 folded volumes. Five closed editable Blender components export as three grounded semantic roots, 556 total triangles and one 307,960 B GLB/atlas material. Two isolated builds match export bytes and source semantics. GLB/source inspectors and six injected invalid cases pass; fixed V1/V2 browser views, material/context contacts, 360° video, same-camera volume masks and ten lifecycle cycles are captured outside the served tree. The formal product dist remains 18/18 byte-identical to an archived baseline. Complete observed regression and performance results are in `docs/P23_A2_2_R1_G1_REVIEW.md` and HANDOFF. G1 is pending independent visual scoring; no G2/G3, freeze or product integration.

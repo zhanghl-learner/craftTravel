@@ -1,5 +1,11 @@
 # Current Codex task
 
+- Task: `CT-P23A2-2-R1-G1-R1-PAPER-CRAFT-REFINEMENT-001`, user-selected direction B.
+- Starting baseline: `155e8fbbb3d7c084e76a3cd780cf8c1e5c7ce54c`, clean/equal fetched `origin/codex/p23-paper-world`; worktree/branch `craftTravel-p23` / `codex/p23-paper-world`.
+- Status: **ENGINEERING COMPLETE / PENDING_REVIEW**. The independent V2.0 G1 score was 75/100 and failed the art gate. Separate V2.1 rockA/cliffA/ridgeA LOD0 whitebox, paper material, editable source, viewer and engineering evidence are delivered. R1a/R1b/R1c are internal checks only. Final full regression: 364/364 Vitest and 74/74 zero-retry E2E, plus type/lint/build/patch/audits/isolated dist and M4 checks. See `docs/P23_A2_2_R1_G1_R1_REVIEW.md` and top HANDOFF. Stop pending independent art review; no freeze, G2/G3 or formal integration.
+
+## Historical task below
+
 - Task: `CT-P23A2-2-R1-G1-VOLUMETRIC-CRAFT-001`, option C volumetric Paper Rock V2.0 **G1 only**.
 - Starting baseline: `0cf87484ed130481bf4b47c86f5533ad98fe68f5`, clean/equal fetched `origin/codex/p23-paper-world`; worktree/branch `craftTravel-p23` / `codex/p23-paper-world`.
 - Status: **ENGINEERING CANDIDATE / PENDING_REVIEW**. User's independent V1 score 66/100 failed. Three separate rockA/cliffA/ridgeA LOD0 closed volumetric samples, independent preview, diagnostics and local evidence delivered. No independent ≥85/100 V2 acceptance or freeze. See `docs/P23_A2_2_R1_G1_REVIEW.md` and top HANDOFF. Stop here; no G2/G3, formal product or P22 continuation.

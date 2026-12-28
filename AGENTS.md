@@ -1,5 +1,9 @@
 # CraftTravel agent guide
 
+## P23-A2.2 R1-G1 R1 Paper Rock V2.1 candidate boundary
+
+The user's independent V2.0 G1 visual score was **75/100**, below the 85-point art gate; the user selected direction B. `CT-P23A2-2-R1-G1-R1-PAPER-CRAFT-REFINEMENT-001` authorizes only separate rockA, cliffA and ridgeA **LOD0** V2.1 craft samples, their editable Blender source, asset checks, dev-only preview, evidence and review context. Preserve all V1/V2 rock, frozen Temple/vegetation/material, art references, product and P22. R1a whitebox, R1b material and R1c engineering are internal checkpoints, not independent art acceptance. V2.1 remains **PENDING_REVIEW** until independent scoring of at least 85/100 without blocking craft defects. Do not start G2/G3, other LODs/variants, water/bridge, terrain, animation or formal integration. Retain short DeepSeek 413 checkpoints and keep raw browser output outside the served tree until Vite stops. See `docs/P23_A2_2_R1_G1_R1_REVIEW.md`.
+
 ## P23-A2.2 R1-G1 volumetric rock boundary
 
 The user's independent Paper Rock V1.0 visual score was 66/100. `CT-P23A2-2-R1-G1-VOLUMETRIC-CRAFT-001` authorizes option C geometry redesign for **rockA, cliffA and ridgeA LOD0 only** in separate V2 G1 asset, Blender authoring, viewer, test and review paths. Preserve V1, accepted Paper Vegetation V1.1, frozen Temple, original references and all formal product code/assets. G1 is a candidate pending independent 85-point art review, not a Paper Rock V2.0 freeze. Do not start G2/G3, other variants or LODs, terrain, water/bridge, animation, formal integration or P22. Keep raw browser evidence outside the Vite-served tree until the server stops; retain the DeepSeek 413 short-context checkpoints. See `docs/P23_A2_2_R1_G1_REVIEW.md`.
