@@ -93,6 +93,10 @@ The user independently scored Temple V2 at 81/100 and approved option B for `CT-
 
 ## Quality and current status
 
+### P23 cliffA T0.1-D1 precise whitebox boundary
+
+The user accepted the rejected R2a history archive at `40ab7a6`, authorized its normal push, and separately started `CT-P23A2-2-R1-G1-R2A-T0.1-D1-CLIFFA-001` on `codex/p23-paper-world`. D1 may add only an isolated cliffA LOD0 editable eight-module Blender source, exact approved-JSON runtime GLB, dev-only viewer, validators, tests and ignored review evidence. The original JSON coordinates, frozen 100-file manifest, 12 art references, old rock and vegetation/Temple assets, formal product, Papercraft, dependencies and build entry remain protected. D1 engineering evidence does not award the independent whitebox art score or freeze Paper Rock V3.0. Stop at ChatGPT's independent cliffA whitebox gate; R2b/R2c/G2/G3 need separate authorization. Preserve short checkpoint notes and local file-based hash/log checks under the DeepSeek 413 control. See `docs/P23_A2_2_R1_G1_R2A_T01_D1_REVIEW.md`.
+
 ### P23-A1 R2-B R1 paper architecture refinement gate
 
 The user approved direction A after R2-B's independent 79/100 visual rejection and authorized `CT-P23A1-R2B-R1-PAPER-ARCHITECTURE-001` only. Keep all V1/R1/R2-A/R2-B assets, the V2 atlas, formal product and P22 frozen. The new architectural coupon and V2.1 material are independent candidates; the local build and review evidence do not constitute visual acceptance or a material freeze. Full Temple A2, Gate B and product integration require a later decision. See `docs/P23_R2B_R1_PAPER_ARCHITECTURE_REVIEW.md`.

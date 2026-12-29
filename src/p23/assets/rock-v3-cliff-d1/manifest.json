@@ -1,0 +1,71 @@
+{
+  "task": "CT-P23A2-2-R1-G1-R2A-T0.1-D1-CLIFFA-001",
+  "status": "independent-whitebox-pending-review",
+  "designSha256": "323bf9fef5ed72a2c204b84ee3b67ab231a3eb5da03b465810ea8f5109c3515a",
+  "sourceReference": "R2a rejected attempt-2 width only",
+  "widthMetres": 3.0799999237060547,
+  "blenderAxes": "X transverse, Y rear, Z up",
+  "gltfAxes": "X transverse, Y up, Z -rear",
+  "transform": "Blender local = approved normalized XYZ * widthMetres; GLB export Y-up; ground Z=0",
+  "inverseTransform": "approved X=GLB X/W, Y=-GLB Z/W, Z=GLB Y/W",
+  "sourceModules": {
+    "B0": {
+      "triangles": 104,
+      "volume_m3": 0.05656627980426094,
+      "vertices": 54
+    },
+    "L1": {
+      "triangles": 144,
+      "volume_m3": 0.020872591923568915,
+      "vertices": 74
+    },
+    "L2": {
+      "triangles": 152,
+      "volume_m3": 0.018807562942561425,
+      "vertices": 78
+    },
+    "L3": {
+      "triangles": 136,
+      "volume_m3": 0.016410749312168602,
+      "vertices": 70
+    },
+    "C": {
+      "triangles": 140,
+      "volume_m3": 0.037481199340051445,
+      "vertices": 72
+    },
+    "R": {
+      "triangles": 104,
+      "volume_m3": 0.035815994356262947,
+      "vertices": 54
+    },
+    "E-L": {
+      "triangles": 48,
+      "volume_m3": 0.004750198824174995,
+      "vertices": 26
+    },
+    "E-R": {
+      "triangles": 48,
+      "volume_m3": 0.007258329897573055,
+      "vertices": 26
+    }
+  },
+  "sourceTriangles": 876,
+  "runtimeTriangles": 580,
+  "runtimeUniqueVertices": 294,
+  "netShellVolumeNormalized": 0.006775350372573523,
+  "files": {
+    "cliffA-T0.1-D1-geometry.json": {
+      "bytes": 82643,
+      "sha256": "323bf9fef5ed72a2c204b84ee3b67ab231a3eb5da03b465810ea8f5109c3515a"
+    },
+    "cliffA_d1.blend": {
+      "bytes": 122022,
+      "sha256": "ac6e7a785c2ce5158cf0af6fee84b52e014a5c36104156da64c5c75ed3156a91"
+    },
+    "cliffA_d1.glb": {
+      "bytes": 42952,
+      "sha256": "6ba153b42836ef01e04da9d106f80a11d16222cc7bc5cd964041f72bf351a54f"
+    }
+  }
+}

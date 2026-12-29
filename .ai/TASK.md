@@ -1,5 +1,11 @@
 # Current Codex task
 
+- Task: `CT-P23A2-2-R1-G1-R2A-T0.1-D1-CLIFFA-001`, exact cliffA D1 isolated whitebox.
+- Starting baseline: `40ab7a624b96452817b21b2f466c2826e47da9ff`, normally synced to `origin/codex/p23-paper-world` before D1. Delivery SHA: resolve from live Git after the D1 commit/push.
+- Final status: **ENGINEERING COMPLETE / PENDING INDEPENDENT CLIFFA WHITEBOX REVIEW**. Eight editable closed source modules, exact 580-triangle runtime GLB, neutral viewer, real multiview/context/orbit evidence, coplanar-aware geometry controls and full regression results are in `docs/P23_A2_2_R1_G1_R2A_T01_D1_REVIEW.md` and top HANDOFF. The independent ≥85/100 art gate is pending; no asset freeze, R2b/R2c/G2/G3 or formal integration.
+
+## Historical task below
+
 - Task: `CT-P23-R2A-D1-ARCHIVE-001`, historical failed R2a archive and D1 prerequisite closeout.
 - Starting baseline: `6499301ef7d47652b25cf010d159c73e7340dd2e`, branch/worktree `codex/p23-paper-world` / `craftTravel-p23`.
 - Delivery state: **LOCAL ARCHIVE VERIFIED; D1 NOT STARTED**. V3 R2a independent whitebox 68/100 failed; T0.1-D1 design approved but not implemented or art accepted. Two original attempts copied to an explicit rejected-history asset path; all evidence and scripts backed up outside the worktree with ZIP CRC/extracted SHA verification. Freeze and formal product isolation checks are in `docs/P23_R2A_REJECTED_ARCHIVE.md` and top HANDOFF. This task permits one local commit only, with no push. D1 must adopt the resulting Git baseline and await a separate start instruction. No R2b/R2c/G2/G3.

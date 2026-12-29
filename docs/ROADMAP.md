@@ -1,5 +1,7 @@
 # Roadmap
 
+2026-12-29: cliffA T0.1-D1 exact-coordinate whitebox is an isolated engineering candidate following the normally synced R2a rejected-history archive. Eight editable closed source components, one 580-triangle runtime GLB and actual multiview/browser evidence are ready for independent ChatGPT whitebox review. The ≥85 independent art gate is still pending; Paper Rock V3 is not frozen. R2b/R2c/G2/G3 and formal integration remain locked. See `docs/P23_A2_2_R1_G1_R2A_T01_D1_REVIEW.md`.
+
 2026-12-28: Rejected V3 R2a whitebox independently scored **68/100** and is archived as history, with all local evidence backed up outside the worktree. T0's regular cake risk remains historical; user-approved T0.1-D1 is a design blueprint only. D1 modeling has not started and needs a new post-archive Git baseline plus separate instruction. R2b/R2c/G2/G3, formal integration and P22 remain locked. See `docs/P23_R2A_REJECTED_ARCHIVE.md`.
 
 2026-12-28: Independent Paper Rock V2.1 art score **76/100 failed**. The user authorized Art-First V3 for only rockA/cliffA/ridgeA LOD0 with a verified A/B/C reference ZIP. Two R2a whitebox attempts visibly missed reference C, so the task is **REWORK_REQUIRED** and stopped before material/engineering/full regression or Git delivery. No V3 freeze, G2/G3, product integration or P22. See `docs/P23_A2_2_R1_G1_R2_REVIEW.md`.

@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-29 — cliffA T0.1-D1 exact whitebox
+
+Synced approved rejected R2a archive `40ab7a6` to the experimental branch, then built D1 strictly from the approved JSON. Saved `.blend` has eight closed editable modules and 148 opposing temporary seam pairs; exported 42,952-byte one-mesh GLB has 580 oriented triangles and a one-sided matte placeholder. Two independent GLB rebuilds matched SHA. Actual Blender and Three multiview, fixed-scale historical/context views, 360° orbit, 12 mutation rejects, four coplanar/piercing controls, and 30-second M4 Metal metrics are recorded in the D1 review. An initial BVH coplanar control exposed a false negative and was replaced by a direct triangle checker; the final saved-mesh check passed. Independent art acceptance remains pending; no material or later-phase work was started.
+
 ## 2026-12-28 — P23 R2a rejected-history archive
 
 Preflight confirmed only the previously reviewed context changes and failed R2a experiments. Backed up 61 payload files (16,048,343 B) to `/Users/zhl/craftTravel-archives/P23/Paper-Rock-V3/R2a-rejected/`; ZIP CRC and isolated extraction/hash verification passed. Copied both original editable Blender sources, GLBs, atlases and manifests into a separate rejected-history asset path without changing their bytes or generator behavior. Archived scores V2.0 75/100, V2.1 76/100, R2a whitebox 68/100, all failed; D1 blueprint is design-approved only. Freeze, historical assets and formal product isolation were checked. No Blender rebuild, browser art/performance, full unit/E2E or D1 development was run. Detailed paths, hashes and scope are in `docs/P23_R2A_REJECTED_ARCHIVE.md` and HANDOFF.
